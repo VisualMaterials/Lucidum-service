@@ -1,0 +1,38 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`regression snapshot > top three results for fixed queries 1`] = `
+{
+  "backpack": [
+    "nf-008",
+    "nf-009",
+  ],
+  "camping stove": [
+    "nf-016",
+    "nf-012",
+    "nf-013",
+  ],
+  "hiking": [
+    "nf-005",
+    "nf-007",
+    "nf-001",
+  ],
+  "jacket": [
+    "nf-001",
+    "nf-002",
+  ],
+  "sleeping bag": [
+    "nf-012",
+    "nf-013",
+  ],
+  "waterproof": [
+    "nf-001",
+    "nf-002",
+    "nf-005",
+  ],
+  "winter": [
+    "nf-003",
+    "nf-018",
+    "nf-019",
+  ],
+}
+`;
