@@ -1,0 +1,73 @@
+import { loadAcpFeed, loadCatalog, loadShopifyExport } from "@agent-ready/catalog-core";
+import type { ServerConfig } from "./server.ts";
+
+/**
+ * Environment variables read by `pnpm dev` (src/main.ts). Nothing here is a
+ * secret; an OAuth deployment would add its own verifier config.
+ *
+ * | Variable                   | Default     | Meaning                                                       |
+ * | -------------------------- | ----------- | ------------------------------------------------------------- |
+ * | PORT                       | 3000        | HTTP port                                                     |
+ * | HOST                       | 127.0.0.1   | Bind address. Use 0.0.0.0 in a container                      |
+ * | AUTH_MODE                  | none        | `none` or `oauth`. `oauth` needs a TokenVerifier in code      |
+ * | RATE_LIMIT_CAPACITY        | 30          | Token bucket size per client                                  |
+ * | RATE_LIMIT_REFILL_PER_SEC  | 1           | Tokens refilled per second                                    |
+ * | RATE_LIMIT_DISABLED        | false       | `true` turns the limiter off                                  |
+ * | TRUST_PROXY                | false       | `true` keys clients by the rightmost X-Forwarded-For entry    |
+ * | CATALOG_FORMAT             | native      | `native`, `acp` or `shopify`                                  |
+ * | CATALOG_PATH               | fixture     | Catalogue file (JSON, ACP JSONL, or Shopify CSV)              |
+ * | CATALOG_STORE_PATH         | (none)      | Store sidecar JSON, required for `acp` and `shopify`          |
+ */
+export interface EnvConfig {
+  port: number;
+  host: string;
+  server: ServerConfig;
+}
+
+const num = (v: string | undefined, name: string, fallback: number): number => {
+  if (v === undefined || v === "") return fallback;
+  const n = Number(v);
+  if (!Number.isFinite(n) || n <= 0) throw new Error(`${name} must be a positive number`);
+  return n;
+};
+
+export function configFromEnv(env: NodeJS.ProcessEnv = process.env): EnvConfig {
+  const authMode = env.AUTH_MODE ?? "none";
+  if (authMode === "oauth") {
+    throw new Error(
+      "AUTH_MODE=oauth is an interface stub: pass a TokenVerifier to createServer({ auth }) in code. " +
+        "No OAuth provider ships with this server.",
+    );
+  }
+  if (authMode !== "none") throw new Error(`AUTH_MODE must be 'none' or 'oauth', got '${authMode}'`);
+
+  const format = env.CATALOG_FORMAT ?? "native";
+  const path = env.CATALOG_PATH;
+  const storePath = env.CATALOG_STORE_PATH;
+  const needStore = (): string => {
+    if (!path || !storePath) throw new Error(`CATALOG_FORMAT=${format} needs CATALOG_PATH and CATALOG_STORE_PATH`);
+    return storePath;
+  };
+  let catalog: ServerConfig["catalog"];
+  if (format === "native") catalog = path ? loadCatalog(path) : loadCatalog();
+  else if (format === "acp") catalog = loadAcpFeed(path ?? "", needStore());
+  else if (format === "shopify") catalog = loadShopifyExport(path ?? "", needStore());
+  else throw new Error(`CATALOG_FORMAT must be native, acp or shopify, got '${format}'`);
+
+  return {
+    port: num(env.PORT, "PORT", 3000),
+    host: env.HOST ?? "127.0.0.1",
+    server: {
+      catalog,
+      auth: { mode: "none" },
+      trustProxy: env.TRUST_PROXY === "true",
+      rateLimit:
+        env.RATE_LIMIT_DISABLED === "true"
+          ? false
+          : {
+              capacity: num(env.RATE_LIMIT_CAPACITY, "RATE_LIMIT_CAPACITY", 30),
+              refillPerSecond: num(env.RATE_LIMIT_REFILL_PER_SEC, "RATE_LIMIT_REFILL_PER_SEC", 1),
+            },
+    },
+  };
+}

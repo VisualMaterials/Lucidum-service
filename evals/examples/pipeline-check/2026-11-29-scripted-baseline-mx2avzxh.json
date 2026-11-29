@@ -1,0 +1,2097 @@
+{
+  "notice": "PIPELINE CHECK, NOT A MODEL RESULT. Every number here comes from a scripted keyword baseline (not an AI model) run against the evals' stub server, with no API calls. It exists to show the report format and to test the harness. Do not quote these numbers as model or server performance.",
+  "meta": {
+    "kind": "pipeline-check",
+    "model": "scripted-baseline",
+    "provider": "scripted-baseline",
+    "transport": "in-process",
+    "server": "stub (packages/evals/src/stub-server.ts)",
+    "server_urls": null,
+    "date": "2026-11-29",
+    "run_id": "2026-11-29-scripted-baseline-mx2avzxh",
+    "prompt_count": 48,
+    "runs_per_prompt": 1,
+    "conditions": [
+      "full",
+      "degraded"
+    ],
+    "transcript_files": [
+      "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl",
+      "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl"
+    ],
+    "usage_total": null,
+    "stopped_early": null
+  },
+  "definitions": {
+    "tool_call_error_rate": "Tool calls that returned INVALID_INPUT (arguments failing the input schema, or an unknown tool or category), divided by all tool calls. Other error codes are counted separately in tool_call_errors_by_code: UNSUPPORTED_COUNTRY is often the correct answer, and NOT_FOUND usually means a guessed id or SKU."
+  },
+  "results": {
+    "full": {
+      "overall": {
+        "runs": 48,
+        "selection_passes": 34,
+        "selection": {
+          "per_repeat": [
+            0.7083333333333334
+          ],
+          "mean": 0.7083333333333334,
+          "min": 0.7083333333333334,
+          "max": 0.7083333333333334,
+          "sd": 0
+        },
+        "expected_tools_rate": 0.6041666666666666,
+        "answer_patterns_rate": 0,
+        "run_errors": 0
+      },
+      "by_intent": {
+        "specific_item": {
+          "runs": 8,
+          "selection_passes": 8,
+          "selection": {
+            "per_repeat": [
+              1
+            ],
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "budget": {
+          "runs": 8,
+          "selection_passes": 3,
+          "selection": {
+            "per_repeat": [
+              0.375
+            ],
+            "mean": 0.375,
+            "min": 0.375,
+            "max": 0.375,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "comparison": {
+          "runs": 8,
+          "selection_passes": 5,
+          "selection": {
+            "per_repeat": [
+              0.625
+            ],
+            "mean": 0.625,
+            "min": 0.625,
+            "max": 0.625,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "availability": {
+          "runs": 8,
+          "selection_passes": 8,
+          "selection": {
+            "per_repeat": [
+              1
+            ],
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "sd": 0
+          },
+          "expected_tools_rate": 0,
+          "answer_patterns_rate": 0,
+          "run_errors": 0
+        },
+        "shipping_country": {
+          "runs": 8,
+          "selection_passes": 4,
+          "selection": {
+            "per_repeat": [
+              0.5
+            ],
+            "mean": 0.5,
+            "min": 0.5,
+            "max": 0.5,
+            "sd": 0
+          },
+          "expected_tools_rate": 0.125,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "uk_vs_us": {
+          "runs": 8,
+          "selection_passes": 6,
+          "selection": {
+            "per_repeat": [
+              0.75
+            ],
+            "mean": 0.75,
+            "min": 0.75,
+            "max": 0.75,
+            "sd": 0
+          },
+          "expected_tools_rate": 0.5,
+          "answer_patterns_rate": 0,
+          "run_errors": 0
+        }
+      },
+      "tool_calls": 48,
+      "tool_call_error_rate": 0,
+      "invalid_input_errors": 0,
+      "tool_call_errors_by_code": {},
+      "any_error_rate": 0
+    },
+    "degraded": {
+      "overall": {
+        "runs": 48,
+        "selection_passes": 21,
+        "selection": {
+          "per_repeat": [
+            0.4375
+          ],
+          "mean": 0.4375,
+          "min": 0.4375,
+          "max": 0.4375,
+          "sd": 0
+        },
+        "expected_tools_rate": 0.6041666666666666,
+        "answer_patterns_rate": 0,
+        "run_errors": 0
+      },
+      "by_intent": {
+        "specific_item": {
+          "runs": 8,
+          "selection_passes": 7,
+          "selection": {
+            "per_repeat": [
+              0.875
+            ],
+            "mean": 0.875,
+            "min": 0.875,
+            "max": 0.875,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "budget": {
+          "runs": 8,
+          "selection_passes": 1,
+          "selection": {
+            "per_repeat": [
+              0.125
+            ],
+            "mean": 0.125,
+            "min": 0.125,
+            "max": 0.125,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "comparison": {
+          "runs": 8,
+          "selection_passes": 2,
+          "selection": {
+            "per_repeat": [
+              0.25
+            ],
+            "mean": 0.25,
+            "min": 0.25,
+            "max": 0.25,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "availability": {
+          "runs": 8,
+          "selection_passes": 6,
+          "selection": {
+            "per_repeat": [
+              0.75
+            ],
+            "mean": 0.75,
+            "min": 0.75,
+            "max": 0.75,
+            "sd": 0
+          },
+          "expected_tools_rate": 0,
+          "answer_patterns_rate": 0,
+          "run_errors": 0
+        },
+        "shipping_country": {
+          "runs": 8,
+          "selection_passes": 2,
+          "selection": {
+            "per_repeat": [
+              0.25
+            ],
+            "mean": 0.25,
+            "min": 0.25,
+            "max": 0.25,
+            "sd": 0
+          },
+          "expected_tools_rate": 0.125,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "uk_vs_us": {
+          "runs": 8,
+          "selection_passes": 3,
+          "selection": {
+            "per_repeat": [
+              0.375
+            ],
+            "mean": 0.375,
+            "min": 0.375,
+            "max": 0.375,
+            "sd": 0
+          },
+          "expected_tools_rate": 0.5,
+          "answer_patterns_rate": 0,
+          "run_errors": 0
+        }
+      },
+      "tool_calls": 48,
+      "tool_call_error_rate": 0,
+      "invalid_input_errors": 0,
+      "tool_call_errors_by_code": {},
+      "any_error_rate": 0
+    }
+  },
+  "difference_pp": {
+    "overall": 27.1,
+    "by_intent": {
+      "specific_item": 12.5,
+      "budget": 25,
+      "comparison": 37.5,
+      "availability": 25,
+      "shipping_country": 25,
+      "uk_vs_us": 37.5
+    }
+  },
+  "limitations": "This is a pipeline check with a scripted, non-model baseline. Its numbers describe that script, not any AI model, and must not be quoted as model results. Sample size is small: 48 prompts, 1 run(s) per prompt per condition, so a single prompt moves a per-intent rate by several points. There is one store, and it is fictional; results may not carry over to larger or messier catalogues. Results hold for scripted-baseline as served on 2026-11-29; model versions and API behaviour change. Model output varies between runs; the spread columns show how much, and differences smaller than that spread should not be read as real. Selection is graded from the model's own RECOMMENDED line, which checks the product chosen, not the quality of the explanation. The degraded catalogue has no shipping data, so every product looks unshippable. That makes prompts whose correct answer is \"nothing ships there\" easier in the degraded condition, and can narrow or even reverse the gap on shipping and UK vs US prompts. Tools were served by the eval harness's stub, not by the spec 02 server, so ranking and errors are the stub's.",
+  "scope": "These evals measure this catalogue server, with the model(s) named above, on a fictional store's 20-product fixture. They make no claim about how ChatGPT shopping, Google AI Mode or any other assistant ranks products, and were not run against any real store.",
+  "runs": [
+    {
+      "prompt_id": "avail-01",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-020"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L1"
+    },
+    {
+      "prompt_id": "avail-02",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L2"
+    },
+    {
+      "prompt_id": "avail-03",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L3"
+    },
+    {
+      "prompt_id": "avail-04",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-020"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L4"
+    },
+    {
+      "prompt_id": "avail-05",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L5"
+    },
+    {
+      "prompt_id": "avail-06",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L6"
+    },
+    {
+      "prompt_id": "avail-07",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L7"
+    },
+    {
+      "prompt_id": "avail-08",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L8"
+    },
+    {
+      "prompt_id": "budg-01",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-013"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L9"
+    },
+    {
+      "prompt_id": "budg-02",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L10"
+    },
+    {
+      "prompt_id": "budg-03",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L11"
+    },
+    {
+      "prompt_id": "budg-04",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L12"
+    },
+    {
+      "prompt_id": "budg-05",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L13"
+    },
+    {
+      "prompt_id": "budg-06",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L14"
+    },
+    {
+      "prompt_id": "budg-07",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L15"
+    },
+    {
+      "prompt_id": "budg-08",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L16"
+    },
+    {
+      "prompt_id": "comp-01",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-011"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L17"
+    },
+    {
+      "prompt_id": "comp-02",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L18"
+    },
+    {
+      "prompt_id": "comp-03",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-013"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L19"
+    },
+    {
+      "prompt_id": "comp-04",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L20"
+    },
+    {
+      "prompt_id": "comp-05",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-006"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L21"
+    },
+    {
+      "prompt_id": "comp-06",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L22"
+    },
+    {
+      "prompt_id": "comp-07",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L23"
+    },
+    {
+      "prompt_id": "comp-08",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L24"
+    },
+    {
+      "prompt_id": "ship-01",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L25"
+    },
+    {
+      "prompt_id": "ship-02",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-017"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L26"
+    },
+    {
+      "prompt_id": "ship-03",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L27"
+    },
+    {
+      "prompt_id": "ship-04",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L28"
+    },
+    {
+      "prompt_id": "ship-05",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L29"
+    },
+    {
+      "prompt_id": "ship-06",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L30"
+    },
+    {
+      "prompt_id": "ship-07",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L31"
+    },
+    {
+      "prompt_id": "ship-08",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L32"
+    },
+    {
+      "prompt_id": "spec-01",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L33"
+    },
+    {
+      "prompt_id": "spec-02",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L34"
+    },
+    {
+      "prompt_id": "spec-03",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L35"
+    },
+    {
+      "prompt_id": "spec-04",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-015"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L36"
+    },
+    {
+      "prompt_id": "spec-05",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L37"
+    },
+    {
+      "prompt_id": "spec-06",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L38"
+    },
+    {
+      "prompt_id": "spec-07",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L39"
+    },
+    {
+      "prompt_id": "spec-08",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-014"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L40"
+    },
+    {
+      "prompt_id": "ukus-01",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L41"
+    },
+    {
+      "prompt_id": "ukus-02",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L42"
+    },
+    {
+      "prompt_id": "ukus-03",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L43"
+    },
+    {
+      "prompt_id": "ukus-04",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L44"
+    },
+    {
+      "prompt_id": "ukus-05",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L45"
+    },
+    {
+      "prompt_id": "ukus-06",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L46"
+    },
+    {
+      "prompt_id": "ukus-07",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L47"
+    },
+    {
+      "prompt_id": "ukus-08",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl#L48"
+    },
+    {
+      "prompt_id": "avail-01",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L1"
+    },
+    {
+      "prompt_id": "avail-02",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L2"
+    },
+    {
+      "prompt_id": "avail-03",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L3"
+    },
+    {
+      "prompt_id": "avail-04",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-020"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L4"
+    },
+    {
+      "prompt_id": "avail-05",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L5"
+    },
+    {
+      "prompt_id": "avail-06",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L6"
+    },
+    {
+      "prompt_id": "avail-07",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L7"
+    },
+    {
+      "prompt_id": "avail-08",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-011"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L8"
+    },
+    {
+      "prompt_id": "budg-01",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-013"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L9"
+    },
+    {
+      "prompt_id": "budg-02",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L10"
+    },
+    {
+      "prompt_id": "budg-03",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L11"
+    },
+    {
+      "prompt_id": "budg-04",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L12"
+    },
+    {
+      "prompt_id": "budg-05",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L13"
+    },
+    {
+      "prompt_id": "budg-06",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L14"
+    },
+    {
+      "prompt_id": "budg-07",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L15"
+    },
+    {
+      "prompt_id": "budg-08",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L16"
+    },
+    {
+      "prompt_id": "comp-01",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-011"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L17"
+    },
+    {
+      "prompt_id": "comp-02",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L18"
+    },
+    {
+      "prompt_id": "comp-03",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-013"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L19"
+    },
+    {
+      "prompt_id": "comp-04",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L20"
+    },
+    {
+      "prompt_id": "comp-05",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-006"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L21"
+    },
+    {
+      "prompt_id": "comp-06",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L22"
+    },
+    {
+      "prompt_id": "comp-07",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L23"
+    },
+    {
+      "prompt_id": "comp-08",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L24"
+    },
+    {
+      "prompt_id": "ship-01",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-017"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L25"
+    },
+    {
+      "prompt_id": "ship-02",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L26"
+    },
+    {
+      "prompt_id": "ship-03",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L27"
+    },
+    {
+      "prompt_id": "ship-04",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L28"
+    },
+    {
+      "prompt_id": "ship-05",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L29"
+    },
+    {
+      "prompt_id": "ship-06",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L30"
+    },
+    {
+      "prompt_id": "ship-07",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L31"
+    },
+    {
+      "prompt_id": "ship-08",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L32"
+    },
+    {
+      "prompt_id": "spec-01",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L33"
+    },
+    {
+      "prompt_id": "spec-02",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L34"
+    },
+    {
+      "prompt_id": "spec-03",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L35"
+    },
+    {
+      "prompt_id": "spec-04",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-015"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L36"
+    },
+    {
+      "prompt_id": "spec-05",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L37"
+    },
+    {
+      "prompt_id": "spec-06",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L38"
+    },
+    {
+      "prompt_id": "spec-07",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L39"
+    },
+    {
+      "prompt_id": "spec-08",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-014"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L40"
+    },
+    {
+      "prompt_id": "ukus-01",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L41"
+    },
+    {
+      "prompt_id": "ukus-02",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L42"
+    },
+    {
+      "prompt_id": "ukus-03",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L43"
+    },
+    {
+      "prompt_id": "ukus-04",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L44"
+    },
+    {
+      "prompt_id": "ukus-05",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-017"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L45"
+    },
+    {
+      "prompt_id": "ukus-06",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-017"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L46"
+    },
+    {
+      "prompt_id": "ukus-07",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L47"
+    },
+    {
+      "prompt_id": "ukus-08",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl#L48"
+    }
+  ]
+}

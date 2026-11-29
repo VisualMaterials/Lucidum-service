@@ -2,7 +2,8 @@
 
 Status: **skeleton**, 29 Nov 2026. Each section has a short prompt saying what
 goes in it. Fill a section only once the work it describes exists, and replace
-the prompt when you do.
+the prompt when you do. As of this date, specs 01 to 04 are built. Host
+testing, hosting and a real eval run are not done.
 
 Rules for filling this in:
 
@@ -33,37 +34,55 @@ Rules for filling this in:
 
 ## 4. What was built
 
-> _Prompt:_ The four read-only tools, the `ui://` resources and the feed
-> adapters. Link [`docs/architecture.md`](architecture.md). Describe only parts
-> that exist on `main` at the time of writing.
+> _Prompt:_ The four read-only tools (`apps/server`), the two `ui://`
+> resources (`packages/ui`), the ACP-style and Shopify-style adapters
+> (`packages/catalog-core`) and the evals harness (`packages/evals`). Link
+> [`docs/architecture.md`](architecture.md). Say plainly that the server has not
+> yet been tested in a real Claude or ChatGPT host, until it has, and link the
+> PR that records it.
+>
+> Screenshots: `packages/ui/screenshots/` come from the local mock host. Label
+> them that way, or replace them with real-host screenshots from spec 04.
 
 ## 5. Decisions and trade-offs
 
 > _Prompt:_ The choices a senior engineer would question: money as decimal
-> strings, out-of-stock as an answer not an error, self-contained schemas,
-> transparent ranking, read-only scope. One line on why for each, and what it
-> cost. Source: [`contracts/README.md`](../contracts/README.md) and PR
-> descriptions.
+> strings, out-of-stock as an answer not an error, errors as a JSON text block
+> rather than `structuredContent` (changed on 29 Nov 2026), self-contained
+> schemas, keyword ranking with published weights, read-only scope, MCP SDK 1.x
+> with hand-registered UI resources, rate-limit defaults left untuned. One line
+> on why for each, and what it cost. Sources:
+> [`contracts/README.md`](../contracts/README.md),
+> [`apps/server/README.md`](../apps/server/README.md),
+> [`packages/ui/README.md`](../packages/ui/README.md) and PR descriptions.
 
 ## 6. How it was measured
 
-> _Prompt:_ The eval method from [spec 03](../specs/03-evals.md): prompt set
-> and intent tags, runs per prompt, the degraded vs full catalogue comparison,
-> and the model(s) used. Method only, no results here.
+> _Prompt:_ The method as built ([`evals/README.md`](../evals/README.md)):
+> 48 prompts across six intent tags, full vs degraded catalogue, repeats per
+> prompt, deterministic grading (selection, expected tool calls, tool-call
+> error rate), the budget guard, and which transport attached the server. Name
+> the model(s) only once a real run exists. Method only, no results here.
 
 ## 7. Results
 
 > **PLACEHOLDER — fill from evals/reports/&lt;file&gt; only**
 >
-> No eval has run yet. When one has, quote figures from a single named report
-> (`evals/reports/<date>-<model>.md`), give its date and model ID, show the
-> spread across runs as well as averages, and copy its limitations paragraph.
-> Don't round, combine or extrapolate beyond what the report states.
+> No real model run has been made. `evals/reports/` holds only `TEMPLATE.md`.
+> `evals/examples/pipeline-check/` is a scripted baseline, not a model, so
+> don't quote it here. When a real run exists, quote figures from a single
+> named report (`evals/reports/<run id>.md`), give its date and model ID, show
+> the spread across runs as well as averages, and copy its limitations
+> paragraph. Don't round, combine or extrapolate beyond what the report
+> states.
 
 ## 8. What broke along the way
 
 > _Prompt:_ The two or three most instructive problems, each linked to the PR
 > or issue where it was fixed. Pull from `docs/what-broke.md` once that exists.
+> Known candidates to check against the PRs: the error-shape change (SDK
+> clients validated `structuredContent` on errors) and the rate-limit
+> `X-Forwarded-For` bypass fix.
 
 ## 9. Limits
 

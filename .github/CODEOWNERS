@@ -1,0 +1,6 @@
+# Default owner for everything until per-spec owners are assigned.
+* @VisualMaterials
+
+# Shared contracts: changes affect specs 02–04, so they always need owner review.
+/contracts/ @VisualMaterials
+/packages/catalog-core/ @VisualMaterials

@@ -1,0 +1,312 @@
+import { randomUUID } from "node:crypto";
+import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from "node:http";
+import type { AddressInfo } from "node:net";
+import { loadCatalog } from "@agent-ready/catalog-core";
+import {
+  type Catalog,
+  loadToolDefinitions,
+  parseToolError,
+  TOOL_NAMES,
+  type ToolErrorCode,
+  type ToolName,
+} from "@agent-ready/contracts";
+import { listUiResources, readUiResource, UI_RESOURCES } from "@agent-ready/ui";
+import { Server } from "@modelcontextprotocol/sdk/server/index.js";
+import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import {
+  CallToolRequestSchema,
+  type CallToolResult,
+  ErrorCode,
+  ListResourcesRequestSchema,
+  ListToolsRequestSchema,
+  McpError,
+  ReadResourceRequestSchema,
+} from "@modelcontextprotocol/sdk/types.js";
+import { type AuthConfig, authenticate } from "./auth.ts";
+import { errorResult, INTERNAL_MESSAGE, ToolFailure } from "./errors.ts";
+import { type Logger, stdoutLogger } from "./logging.ts";
+import { DEFAULT_RATE_LIMIT, type RateLimitConfig, TokenBucketLimiter } from "./rate-limit.ts";
+import { CatalogTools } from "./tools.ts";
+import { createInputValidators } from "./validation.ts";
+
+export const SERVER_NAME = "agent-ready-catalogue";
+export const SERVER_VERSION = "0.1.0";
+export const MCP_PATH = "/mcp";
+export const HEALTH_PATH = "/healthz";
+
+export interface ServerConfig {
+  /** Catalogue to serve. Default: the Northfield fixture. */
+  catalog?: Catalog;
+  /** Default `{ mode: "none" }`. */
+  auth?: AuthConfig;
+  /** Token bucket per client. `false` turns rate limiting off. Default DEFAULT_RATE_LIMIT. */
+  rateLimit?: Partial<RateLimitConfig> | false;
+  /**
+   * Key clients by the rightmost X-Forwarded-For address, the one appended by the single trusted
+   * proxy in front of this server. Only enable behind such a proxy. Default false.
+   */
+  trustProxy?: boolean;
+  /** Log sink. Default: JSON lines on stdout. */
+  logger?: Logger;
+  /**
+   * MCP Apps UI resources (spec 04) served as `ui://` resources. `false` turns them off.
+   * `imageDomains` defaults to the origins of the catalogue's image URLs; `distDir` to
+   * packages/ui/dist (run `pnpm --filter @agent-ready/ui build` first).
+   */
+  ui?: { imageDomains?: string[]; distDir?: string } | false;
+  /** Clock in ms, for tests. */
+  now?: () => number;
+}
+
+export interface CallContext {
+  /** Who the rate limiter counts this call against. Never logged. */
+  clientKey?: string;
+  /** Correlates tool log lines with their HTTP request line. */
+  requestId?: string;
+}
+
+export interface AgentReadyServer {
+  /** A fresh MCP server with the four tools. Connect it to any transport, e.g. InMemoryTransport in tests. */
+  createMcpServer(ctx?: CallContext): Server;
+  /** Run one tool through the same validation, rate limiting and logging as MCP calls. */
+  callTool(name: string, args: unknown, ctx?: CallContext): Promise<CallToolResult>;
+  /** Node HTTP handler: Streamable HTTP MCP on /mcp, health on /healthz. */
+  handleHttp(req: IncomingMessage, res: ServerResponse): Promise<void>;
+  /** Listen on a port (0 picks a free one). Resolves with the MCP URL. */
+  listen(port?: number, host?: string): Promise<{ url: string; close: () => Promise<void> }>;
+}
+
+const errorCodeOf = (r: CallToolResult): ToolErrorCode | "ok" =>
+  r.isError ? (parseToolError(r)?.error.code ?? "INTERNAL") : "ok";
+
+/** Distinct http(s) origins of the catalogue's image URLs, for the UI's CSP resourceDomains. */
+export function imageOrigins(catalog: Catalog): string[] {
+  const origins = new Set<string>();
+  for (const item of catalog.items) {
+    try {
+      const u = new URL(item.image_url);
+      if (u.protocol === "https:" || u.protocol === "http:") origins.add(u.origin);
+    } catch {
+      // Not an absolute URL: nothing to allow.
+    }
+  }
+  return [...origins].sort();
+}
+
+export function createServer(config: ServerConfig = {}): AgentReadyServer {
+  const catalog = config.catalog ?? loadCatalog();
+  const auth: AuthConfig = config.auth ?? { mode: "none" };
+  if (auth.mode === "oauth" && typeof auth.verifier?.verify !== "function") {
+    throw new Error("auth mode 'oauth' needs a TokenVerifier; no OAuth provider ships with this server");
+  }
+  const log = config.logger ?? stdoutLogger;
+  const now = config.now ?? Date.now;
+  const limiter =
+    config.rateLimit === false
+      ? undefined
+      : new TokenBucketLimiter({ ...DEFAULT_RATE_LIMIT, ...config.rateLimit }, now);
+
+  const ui =
+    config.ui === false
+      ? undefined
+      : { imageDomains: config.ui?.imageDomains ?? imageOrigins(catalog), distDir: config.ui?.distDir };
+
+  const definitions = loadToolDefinitions();
+  const validate = createInputValidators(definitions);
+  const tools = new CatalogTools(catalog);
+  const isToolName = (n: string): n is ToolName => (TOOL_NAMES as readonly string[]).includes(n);
+
+  const run = (name: ToolName, args: unknown): unknown => {
+    validate(name, args);
+    switch (name) {
+      case "search_products":
+        return tools.searchProducts(args as Parameters<CatalogTools["searchProducts"]>[0]);
+      case "get_product":
+        return tools.getProduct(args as Parameters<CatalogTools["getProduct"]>[0]);
+      case "check_availability":
+        return tools.checkAvailability(args as Parameters<CatalogTools["checkAvailability"]>[0]);
+      case "get_shipping_options":
+        return tools.getShippingOptions(args as Parameters<CatalogTools["getShippingOptions"]>[0]);
+    }
+  };
+
+  const callTool = async (name: string, args: unknown, ctx: CallContext = {}): Promise<CallToolResult> => {
+    const started = now();
+    let result: CallToolResult;
+    try {
+      if (!isToolName(name)) throw new ToolFailure("INVALID_INPUT", `Unknown tool "${name}".`);
+      const take = limiter?.take(ctx.clientKey ?? "anonymous");
+      if (take && !take.allowed) {
+        throw new ToolFailure(
+          "RATE_LIMITED",
+          `Too many requests. Try again in ${take.retryAfterSeconds} second${take.retryAfterSeconds === 1 ? "" : "s"}.`,
+          { retry_after_seconds: take.retryAfterSeconds },
+        );
+      }
+      const structured = run(name, args) as Record<string, unknown>;
+      result = { content: [{ type: "text", text: JSON.stringify(structured) }], structuredContent: structured };
+    } catch (err) {
+      result =
+        err instanceof ToolFailure
+          ? errorResult(err.code, err.message, err.details)
+          : errorResult("INTERNAL", INTERNAL_MESSAGE);
+    }
+    log({
+      ts: new Date(now()).toISOString(),
+      event: "tool_call",
+      request_id: ctx.requestId ?? randomUUID(),
+      tool: isToolName(name) ? name : "unknown",
+      outcome: errorCodeOf(result),
+      duration_ms: Math.max(0, now() - started),
+      result_bytes: Buffer.byteLength(JSON.stringify(result)),
+    });
+    return result;
+  };
+
+  const createMcpServer = (ctx: CallContext = {}): Server => {
+    const server = new Server(
+      { name: SERVER_NAME, version: SERVER_VERSION, title: `${catalog.store.name} catalogue` },
+      {
+        capabilities: ui ? { tools: {}, resources: {} } : { tools: {} },
+        instructions:
+          `Read-only catalogue for ${catalog.store.name}. Search products, get details, check stock and price ` +
+          "for a country, and list shipping options. Prices are decimal strings; show them as returned.",
+      },
+    );
+    server.setRequestHandler(ListToolsRequestSchema, () => ({
+      tools: definitions.map((d) => ({
+        name: d.name,
+        title: d.title,
+        description: d.description,
+        annotations: d.annotations,
+        ...(d._meta ? { _meta: d._meta } : {}),
+        inputSchema: d.inputSchema as { type: "object" },
+        outputSchema: d.outputSchema as { type: "object" },
+      })),
+    }));
+    server.setRequestHandler(CallToolRequestSchema, (req) => callTool(req.params.name, req.params.arguments, ctx));
+    if (ui) {
+      server.setRequestHandler(ListResourcesRequestSchema, () => ({
+        resources: listUiResources({ imageDomains: ui.imageDomains }),
+      }));
+      server.setRequestHandler(ReadResourceRequestSchema, (req) => {
+        const { uri } = req.params;
+        if (!UI_RESOURCES.some((r) => r.uri === uri)) {
+          throw new McpError(ErrorCode.InvalidParams, `Unknown resource ${uri}.`);
+        }
+        try {
+          return readUiResource(uri, { imageDomains: ui.imageDomains }, ...(ui.distDir ? [ui.distDir] : []));
+        } catch {
+          // Only an unbuilt dist/ gets here. Say so without leaking paths.
+          throw new McpError(ErrorCode.InternalError, "UI resource is not built on this server.");
+        }
+      });
+    }
+    return server;
+  };
+
+  const clientKeyFor = (req: IncomingMessage, subject: string | undefined): string => {
+    if (subject) return `sub:${subject}`;
+    if (config.trustProxy) {
+      // Use the rightmost entry: the one the trusted proxy appended. Entries to its left
+      // come from the client and can be spoofed to dodge the rate limiter.
+      const fwd = req.headers["x-forwarded-for"];
+      const hops = (Array.isArray(fwd) ? fwd.join(",") : (fwd ?? ""))
+        .split(",")
+        .map((h) => h.trim())
+        .filter(Boolean);
+      const last = hops.at(-1);
+      if (last) return `ip:${last}`;
+    }
+    return `ip:${req.socket.remoteAddress ?? "unknown"}`;
+  };
+
+  const sendJson = (res: ServerResponse, status: number, body: unknown, headers: Record<string, string> = {}) => {
+    res.writeHead(status, { "content-type": "application/json", ...headers });
+    res.end(JSON.stringify(body));
+  };
+
+  const handleHttp = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
+    const started = now();
+    const requestId = randomUUID();
+    const path = (req.url ?? "/").split("?")[0] ?? "/";
+    res.on("finish", () =>
+      log({
+        ts: new Date(now()).toISOString(),
+        event: "http_request",
+        request_id: requestId,
+        method: req.method ?? "UNKNOWN",
+        // Only known paths are logged verbatim; anything else could carry arbitrary text.
+        path: path === MCP_PATH || path === HEALTH_PATH ? path : "other",
+        status: res.statusCode,
+        duration_ms: Math.max(0, now() - started),
+        auth_mode: auth.mode,
+      }),
+    );
+
+    try {
+      if (path === HEALTH_PATH && req.method === "GET") {
+        return sendJson(res, 200, { status: "ok", name: SERVER_NAME, version: SERVER_VERSION, items: tools.itemCount });
+      }
+      if (path !== MCP_PATH) {
+        return sendJson(res, 404, {
+          error: { code: "NOT_FOUND", message: `Nothing at ${path}. MCP is at ${MCP_PATH}.` },
+        });
+      }
+      const authOutcome = await authenticate(auth, req);
+      if (!authOutcome.ok) {
+        return sendJson(
+          res,
+          401,
+          { error: { code: "UNAUTHORIZED", message: "A valid bearer token is required." } },
+          { "www-authenticate": authOutcome.wwwAuthenticate },
+        );
+      }
+      if (req.method !== "POST") {
+        // Stateless server: no standalone SSE stream (GET) and no sessions to delete (DELETE).
+        return sendJson(
+          res,
+          405,
+          {
+            jsonrpc: "2.0",
+            error: { code: -32000, message: "Method not allowed. Send JSON-RPC with POST." },
+            id: null,
+          },
+          { allow: "POST" },
+        );
+      }
+      // Stateless Streamable HTTP (no sessionIdGenerator): a fresh server and transport per request.
+      const server = createMcpServer({ clientKey: clientKeyFor(req, authOutcome.subject), requestId });
+      const transport = new StreamableHTTPServerTransport({ enableJsonResponse: true });
+      res.on("close", () => {
+        void transport.close();
+        void server.close();
+      });
+      await server.connect(transport);
+      await transport.handleRequest(req, res);
+    } catch {
+      if (!res.headersSent) sendJson(res, 500, { error: { code: "INTERNAL", message: INTERNAL_MESSAGE } });
+      else res.end();
+    }
+  };
+
+  const listen = (port = 0, host = "127.0.0.1") =>
+    new Promise<{ url: string; close: () => Promise<void> }>((resolve, reject) => {
+      const http = createHttpServer((req, res) => void handleHttp(req, res));
+      http.once("error", reject);
+      http.listen(port, host, () => {
+        const { port: bound } = http.address() as AddressInfo;
+        const shownHost = host.includes(":") ? `[${host}]` : host;
+        resolve({
+          url: `http://${shownHost}:${bound}${MCP_PATH}`,
+          close: () =>
+            new Promise<void>((done, fail) => {
+              http.closeAllConnections();
+              http.close((e) => (e ? fail(e) : done()));
+            }),
+        });
+      });
+    });
+
+  return { createMcpServer, callTool, handleHttp, listen };
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent-Ready UI preview</title>
+<style>
+  :root { color-scheme: light; --bg: #eef0f3; --panel: #ffffff; --text: #1f2328; --muted: #57606a; --border: #d0d7de; }
+  :root[data-theme="dark"] { color-scheme: dark; --bg: #0d0f12; --panel: #16181d; --text: #e6e8eb; --muted: #a3aab3; --border: #3a3f48; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header, main, footer { max-width: 1240px; margin: 0 auto; padding: 16px 24px; }
+  h1 { font-size: 1.2rem; margin: 0 0 4px; }
+  header p, footer { color: var(--muted); margin: 0; }
+  a { color: inherit; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 24px; align-items: start; }
+  section { min-width: 0; }
+  h2 { font-size: 0.95rem; margin: 0 0 8px; color: var(--muted); font-weight: 600; }
+  code { font-family: ui-monospace, monospace; }
+  .slot { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .slot iframe { display: block; width: 100%; height: 320px; border: 0; }
+  body.single main { grid-template-columns: 1fr; max-width: 1088px; }
+  body.single header, body.single footer, body.single h2 { display: none; }
+  body.single section:not(:has(iframe)) { display: none; }
+  #bridge-log { font-family: ui-monospace, monospace; font-size: 0.8rem; padding-left: 1.2em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Agent-Ready UI preview</h1>
+  <p>Both MCP Apps resources rendered by a local mock host with Northfield fixture data (a fictional store). Theme: <a href="?theme=light">light</a> · <a href="?theme=dark">dark</a></p>
+</header>
+<main>
+  <section aria-labelledby="list-heading" data-screenshot="list">
+    <h2 id="list-heading"><code>ui://catalog/product-list</code> ← search_products</h2>
+    <div class="slot" id="list-slot"></div>
+  </section>
+  <section aria-labelledby="card-heading" data-screenshot="card">
+    <h2 id="card-heading"><code>ui://catalog/product-card</code> ← get_product</h2>
+    <div class="slot" id="card-slot"></div>
+  </section>
+</main>
+<footer>
+  <h2>Bridge log</h2>
+  <ul id="bridge-log" aria-live="polite"></ul>
+</footer>
+<script type="module" src="host.js"></script>
+</body>
+</html>
