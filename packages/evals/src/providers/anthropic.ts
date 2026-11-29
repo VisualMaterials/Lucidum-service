@@ -5,6 +5,7 @@
 // answer with a different model and blur which model the report measures. A
 // refusal is recorded as stop_reason "refusal" and counts as a failed run.
 import Anthropic from "@anthropic-ai/sdk";
+import { parseToolError } from "../tool-error.ts";
 import type { ToolCallRecord } from "../types.ts";
 import {
   errorMessage,
@@ -88,8 +89,11 @@ export function anthropicMcpProvider(opts: AnthropicOptions): ModelProvider {
             } else if (block.type === "mcp_tool_result") {
               const call = calls.get(block.tool_use_id);
               if (call) {
-                const text = typeof block.content === "string" ? block.content : textOf(block.content);
-                call.output = parseToolText(text);
+                const blocks =
+                  typeof block.content === "string" ? [{ type: "text", text: block.content }] : block.content;
+                call.output = block.is_error
+                  ? (parseToolError({ isError: true, content: blocks }) ?? parseToolText(textOf(blocks)))
+                  : parseToolText(textOf(blocks));
                 call.is_error = block.is_error;
               }
             }
@@ -157,11 +161,12 @@ export function anthropicLocalProvider(opts: AnthropicOptions): ModelProvider {
           for (const block of res.content) {
             if (block.type !== "tool_use") continue;
             const out = await server.callTool(block.name, block.input);
-            calls.push({ name: block.name, input: block.input, output: out.structuredContent, is_error: out.isError });
+            const output = out.isError ? (parseToolError(out) ?? out.content) : out.structuredContent;
+            calls.push({ name: block.name, input: block.input, output, is_error: out.isError });
             results.push({
               type: "tool_result",
               tool_use_id: block.id,
-              content: JSON.stringify(out.structuredContent),
+              content: out.content.map((c) => c.text).join("\n"),
               is_error: out.isError,
             });
           }

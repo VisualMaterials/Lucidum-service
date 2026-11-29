@@ -48,6 +48,7 @@ function defaultMakeProvider(kind: string, opts: AnthropicOptions, transport: "m
   throw new Error(`Unknown provider ${kind}`);
 }
 
+const PIPELINE_DIR = "evals/examples/pipeline-check";
 const EFFORTS = ["low", "medium", "high", "xhigh", "max"] as const;
 
 /** Returns the process exit code. */
@@ -149,7 +150,9 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
     provider,
     servers,
     serverUrls,
-    transcriptsDir: io.transcriptsDir ?? join(REPO_ROOT, "evals/transcripts"),
+    // Pipeline checks never go in evals/reports or evals/transcripts, which hold real results only.
+    transcriptsDir:
+      io.transcriptsDir ?? join(REPO_ROOT, scripted ? `${PIPELINE_DIR}/transcripts` : "evals/transcripts"),
     concurrency: Number(v.concurrency),
     keepRaw: !scripted,
     onProgress: (d, t) => {
@@ -172,7 +175,7 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
     usage_total: out.usage,
   };
   const report = buildReport(meta, out.graded);
-  const paths = writeReport(report, io.reportsDir ?? join(REPO_ROOT, "evals/reports"));
+  const paths = writeReport(report, io.reportsDir ?? join(REPO_ROOT, scripted ? PIPELINE_DIR : "evals/reports"));
   io.log(`Report: ${paths.md}`);
   io.log(`        ${paths.json}`);
   return 0;

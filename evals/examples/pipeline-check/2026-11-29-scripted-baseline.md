@@ -1,6 +1,6 @@
-# Eval report: scripted-baseline, 2026-11-29
+# Pipeline check (scripted stub, not a model run), 2026-11-29
 
-> **PIPELINE CHECK, NOT A MODEL RESULT.** Produced by a scripted keyword baseline against the stub server, with no API calls. It exists to show the report format and to check the harness end to end. Do not quote these numbers as model performance.
+> **PIPELINE CHECK, NOT A MODEL RESULT. Every number here comes from a scripted keyword baseline (not an AI model) run against the evals' stub server, with no API calls. It exists to show the report format and to test the harness. Do not quote these numbers as model or server performance.**
 
 | Field | Value |
 | --- | --- |
@@ -9,11 +9,11 @@
 | Transport | in-process |
 | Server | stub (packages/evals/src/stub-server.ts) |
 | Date | 2026-11-29 |
-| Run ID | `2026-11-29-scripted-baseline-mx16mag6` |
+| Run ID | `2026-11-29-scripted-baseline-mx2a9j4c` |
 | Prompt count | 48 |
 | Runs per prompt (per condition) | 1 |
 | Conditions | full, degraded |
-| Raw transcripts | `evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl`, `evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl` |
+| Raw transcripts | `evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl`, `evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl` |
 | Tokens used (from API usage) | n/a (no API calls) |
 
 ## Condition: full catalogue

@@ -53,6 +53,8 @@ export interface ConditionStats {
 }
 
 export interface Report {
+  /** Present on pipeline checks: says the numbers are from a scripted stub, not a model. */
+  notice?: string;
   meta: ReportMeta;
   results: Partial<Record<Condition, ConditionStats>>;
   /** full minus degraded mean selection rate, in percentage points. Present when both conditions ran. */
@@ -130,8 +132,12 @@ export function buildReport(meta: ReportMeta, runs: GradedRun[]): Report {
           ) as Record<Intent, number>,
         }
       : null;
-  return { meta, results, difference_pp, limitations: limitations(meta), scope: SCOPE, runs };
+  const report: Report = { meta, results, difference_pp, limitations: limitations(meta), scope: SCOPE, runs };
+  return meta.kind === "pipeline-check" ? { notice: PIPELINE_NOTICE, ...report } : report;
 }
+
+export const PIPELINE_NOTICE =
+  "PIPELINE CHECK, NOT A MODEL RESULT. Every number here comes from a scripted keyword baseline (not an AI model) run against the evals' stub server, with no API calls. It exists to show the report format and to test the harness. Do not quote these numbers as model or server performance.";
 
 export const SCOPE =
   "These evals measure this catalogue server, with the model(s) named above, on a fictional store's 20-product fixture. They make no claim about how ChatGPT shopping, Google AI Mode or any other assistant ranks products, and were not run against any real store.";
@@ -183,11 +189,11 @@ function conditionTable(s: ConditionStats): string {
 export function renderMarkdown(r: Report): string {
   const m = r.meta;
   const out: string[] = [];
-  out.push(`# Eval report: ${m.model}, ${m.date}`);
   if (m.kind === "pipeline-check") {
-    out.push(
-      "> **PIPELINE CHECK, NOT A MODEL RESULT.** Produced by a scripted keyword baseline against the stub server, with no API calls. It exists to show the report format and to check the harness end to end. Do not quote these numbers as model performance.",
-    );
+    out.push(`# Pipeline check (scripted stub, not a model run), ${m.date}`);
+    out.push(`> **${r.notice ?? PIPELINE_NOTICE}**`);
+  } else {
+    out.push(`# Eval report: ${m.model}, ${m.date}`);
   }
   out.push(
     [

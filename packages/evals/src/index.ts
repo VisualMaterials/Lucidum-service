@@ -6,4 +6,5 @@ export * from "./report.ts";
 export * from "./runner.ts";
 export * from "./server.ts";
 export * from "./stub-server.ts";
+export * from "./tool-error.ts";
 export * from "./types.ts";

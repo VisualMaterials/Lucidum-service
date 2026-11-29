@@ -137,6 +137,9 @@ describe("report", () => {
   it("labels pipeline-check reports", async () => {
     const out = await run();
     const md = renderMarkdown(buildReport({ ...meta(out), kind: "pipeline-check" }, out.graded));
-    expect(md).toContain("PIPELINE CHECK, NOT A MODEL RESULT");
+    const [title, , banner] = md.split("\n");
+    expect(title).toBe("# Pipeline check (scripted stub, not a model run), 2026-11-29");
+    expect(banner).toContain("PIPELINE CHECK, NOT A MODEL RESULT");
+    expect(buildReport({ ...meta(out), kind: "pipeline-check" }, out.graded).notice).toMatch(/^PIPELINE CHECK/);
   });
 });

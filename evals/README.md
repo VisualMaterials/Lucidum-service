@@ -7,24 +7,30 @@ copy of the fictional Northfield catalogue. Code is in `packages/evals`.
 | Path | What |
 | --- | --- |
 | `evals/prompts/*.jsonl` | 48 shopper prompts, one file per intent, each with its acceptable products, expected tool calls and a note citing the fixture facts behind it. |
-| `evals/reports/` | `<date>-<model>.md` and `.json` reports, plus `TEMPLATE.md`. |
-| `evals/transcripts/<run id>/` | `full.jsonl` and `degraded.jsonl`, one complete run per line. |
+| `evals/reports/` | Real model-run reports only (`<date>-<model>.md` and `.json`), plus `TEMPLATE.md`. Empty of results until the first real run. |
+| `evals/transcripts/<run id>/` | Transcripts of real runs: `full.jsonl` and `degraded.jsonl`, one complete run per line. |
+| `evals/examples/pipeline-check/` | The scripted-stub pipeline check and its transcripts. Not a model result. |
 
 ## Current status
 
-No real model run has been made. The only report here,
-`reports/2026-11-29-scripted-baseline.md`, is a **pipeline check**: a scripted
-keyword baseline (not a model) run against the stub server with no API calls.
-Its numbers describe that script only.
+No real model run has been made, so `evals/reports/` holds no results. The
+only report in the repo, `examples/pipeline-check/2026-11-29-scripted-baseline.md`,
+is a **pipeline check**: a scripted keyword baseline (not a model) run against
+the stub server with no API calls. Its numbers describe that script only.
+`--provider scripted` always writes to `evals/examples/pipeline-check/`.
 
-The tools are served by a stub (`packages/evals/src/stub-server.ts`) until spec
-02's server lands. The swap is at `packages/evals/src/server.ts`.
+The tools are served by a stub (`packages/evals/src/stub-server.ts`). Spec 02's
+server is now on main; the swap is at `packages/evals/src/server.ts`.
+
+Tool errors are read with `parseToolError` (`packages/evals/src/tool-error.ts`),
+which accepts a JSON text block or `structuredContent`, so the harness works
+whether or not the proposed error-shape change is made.
 
 ## Run
 
 ```sh
 pnpm evals:run --dry-run                     # calls, estimated tokens and cost; no API calls
-pnpm evals:run --provider scripted --repeats 1   # pipeline check, no API calls
+pnpm evals:run --provider scripted --repeats 1   # pipeline check, no API calls; writes to evals/examples/
 
 # Real run: Claude with the server attached as an MCP connector.
 export ANTHROPIC_API_KEY=...                 # read only from the environment

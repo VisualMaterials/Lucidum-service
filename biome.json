@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!**/*.md", "!evals/reports", "!evals/transcripts"]
+    "includes": ["**", "!**/*.md", "!evals/reports", "!evals/transcripts", "!evals/examples"]
   },
   "formatter": {
     "enabled": true,

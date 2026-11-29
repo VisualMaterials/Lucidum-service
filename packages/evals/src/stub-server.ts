@@ -39,11 +39,17 @@ export function tokenize(text: string): string[] {
     .filter((t) => (t.length > 1 || /\d/.test(t)) && !STOPWORDS.has(t));
 }
 
-const fail = (code: ToolErrorCode, message: string): ToolCallResult => ({
-  structuredContent: { error: { code, message } } satisfies ToolError,
-  isError: true,
+// Errors carry the ToolError both as a JSON text block and as structuredContent
+// (the frozen contract). Readers use parseToolError, so they work with either.
+const fail = (code: ToolErrorCode, message: string): ToolCallResult => {
+  const body: ToolError = { error: { code, message } };
+  return { content: [{ type: "text", text: JSON.stringify(body) }], structuredContent: body, isError: true };
+};
+const ok = (structuredContent: unknown): ToolCallResult => ({
+  content: [{ type: "text", text: JSON.stringify(structuredContent) }],
+  structuredContent,
+  isError: false,
 });
-const ok = (structuredContent: unknown): ToolCallResult => ({ structuredContent, isError: false });
 
 function priceIn(variant: Variant, currency: Currency): Money | undefined {
   return variant.prices.find((p) => p.currency === currency);

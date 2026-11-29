@@ -5,7 +5,8 @@ import { loadCatalog } from "@agent-ready/catalog-core";
 import { loadErrorSchema, loadToolDefinitions, TOOL_NAMES } from "@agent-ready/contracts";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
-import { createEvalServer } from "../src/server.ts";
+import { createEvalServer, type ToolCallResult } from "../src/server.ts";
+import { parseToolError } from "../src/tool-error.ts";
 
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 const tools = loadToolDefinitions();
@@ -16,17 +17,17 @@ const server = createEvalServer(loadCatalog());
 async function call(name: string, args: unknown) {
   const res = await server.callTool(name, args);
   if (res.isError) {
-    expect(validateError(res.structuredContent), JSON.stringify(validateError.errors)).toBe(true);
+    const err = parseToolError(res);
+    expect(err, "error result must carry a ToolError").toBeDefined();
+    expect(validateError(err), JSON.stringify(validateError.errors)).toBe(true);
   } else {
     const v = outputValidators[name];
     expect(v?.(res.structuredContent), JSON.stringify(v?.errors)).toBe(true);
   }
   return res;
 }
-const errorCode = (r: { structuredContent: unknown }) =>
-  (r.structuredContent as { error: { code: string } }).error.code;
-const ids = (r: { structuredContent: unknown }) =>
-  (r.structuredContent as { results: Array<{ id: string }> }).results.map((p) => p.id);
+const errorCode = (r: ToolCallResult) => parseToolError(r)?.error.code;
+const ids = (r: ToolCallResult) => (r.structuredContent as { results: Array<{ id: string }> }).results.map((p) => p.id);
 
 describe("tool list", () => {
   it("lists the four frozen tools", () => {

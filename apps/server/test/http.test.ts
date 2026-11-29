@@ -1,0 +1,225 @@
+import { SAMPLE_FEEDS } from "@agent-ready/catalog-core";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
+import { afterEach, describe, expect, it } from "vitest";
+import {
+  configFromEnv,
+  createServer,
+  LOG_FIELDS,
+  type LogEntry,
+  type ServerConfig,
+  TokenBucketLimiter,
+} from "../src/index.ts";
+import { checkResult, errorOf } from "./helpers.ts";
+
+const closers: (() => Promise<void>)[] = [];
+afterEach(async () => {
+  while (closers.length) await closers.pop()?.();
+});
+
+async function start(config: ServerConfig = {}) {
+  const logs: LogEntry[] = [];
+  const { url, close } = await createServer({ ...config, logger: (e) => logs.push(e) }).listen(0);
+  closers.push(close);
+  return { url, logs, base: url.replace(/\/mcp$/, "") };
+}
+
+async function mcpClient(url: string, headers: Record<string, string> = {}) {
+  const client = new Client({ name: "http-test", version: "0.0.0" });
+  await client.connect(new StreamableHTTPClientTransport(new URL(url), { requestInit: { headers } }));
+  closers.push(() => client.close());
+  return client;
+}
+
+const rawCall = (client: Client, name: string, args: Record<string, unknown>) =>
+  client.request({ method: "tools/call", params: { name, arguments: args } }, CallToolResultSchema);
+
+describe("HTTP", () => {
+  it("serves /healthz", async () => {
+    const { base } = await start();
+    const res = await fetch(`${base}/healthz`);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ status: "ok", name: "agent-ready-catalogue", version: "0.1.0", items: 20 });
+  });
+
+  it("speaks Streamable HTTP MCP on /mcp: lists four read-only tools and calls each", async () => {
+    const { url } = await start();
+    const client = await mcpClient(url);
+    const { tools } = await client.listTools();
+    expect(tools.map((t) => [t.name, t.title, t.annotations?.readOnlyHint])).toEqual([
+      ["search_products", "Search products", true],
+      ["get_product", "Get product details", true],
+      ["check_availability", "Check availability", true],
+      ["get_shipping_options", "Get shipping options", true],
+    ]);
+    const calls = [
+      ["search_products", { query: "tent" }],
+      ["get_product", { id: "nf-010" }],
+      ["check_availability", { sku: "NF-010-STD", quantity: 1, ship_to_country: "GB" }],
+      ["get_shipping_options", { sku: "NF-010-STD", ship_to_country: "GB" }],
+    ] as const;
+    for (const [name, args] of calls) {
+      const result = await client.callTool({ name, arguments: args });
+      expect(result.isError).toBeFalsy();
+      checkResult(name, result as never);
+    }
+  });
+
+  it("returns 404 for unknown paths and 405 for GET /mcp", async () => {
+    const { base } = await start();
+    expect((await fetch(`${base}/nope`)).status).toBe(404);
+    const get = await fetch(`${base}/mcp`);
+    expect(get.status).toBe(405);
+    expect(get.headers.get("allow")).toBe("POST");
+  });
+});
+
+describe("rate limiting", () => {
+  it("token bucket allows a burst, then refuses until it refills", () => {
+    let t = 0;
+    const limiter = new TokenBucketLimiter({ capacity: 2, refillPerSecond: 0.5, maxClients: 10 }, () => t);
+    expect(limiter.take("a")).toEqual({ allowed: true });
+    expect(limiter.take("a")).toEqual({ allowed: true });
+    expect(limiter.take("a")).toEqual({ allowed: false, retryAfterSeconds: 2 });
+    expect(limiter.take("b")).toEqual({ allowed: true }); // per client
+    t = 2000;
+    expect(limiter.take("a")).toEqual({ allowed: true });
+  });
+
+  it("evicts the least recently seen client beyond maxClients", () => {
+    const limiter = new TokenBucketLimiter({ capacity: 1, refillPerSecond: 0.001, maxClients: 2 }, () => 0);
+    limiter.take("a");
+    limiter.take("b");
+    limiter.take("c"); // evicts "a"
+    expect(limiter.take("a")).toEqual({ allowed: true });
+  });
+
+  it("returns a clear RATE_LIMITED tool error over HTTP after the limit", async () => {
+    const { url, logs } = await start({ rateLimit: { capacity: 3, refillPerSecond: 0.1 } });
+    const client = await mcpClient(url);
+    for (let i = 0; i < 3; i++) expect((await rawCall(client, "get_product", { id: "nf-001" })).isError).toBeFalsy();
+    const limited = await rawCall(client, "get_product", { id: "nf-001" });
+    checkResult("get_product", limited);
+    expect(limited.isError).toBe(true);
+    expect(errorOf(limited)).toEqual({
+      code: "RATE_LIMITED",
+      message: "Too many requests. Try again in 10 seconds.",
+      details: { retry_after_seconds: 10 },
+    });
+    expect(logs.filter((l) => l.event === "tool_call").map((l) => "outcome" in l && l.outcome)).toEqual([
+      "ok",
+      "ok",
+      "ok",
+      "RATE_LIMITED",
+    ]);
+  });
+});
+
+describe("auth mode switch", () => {
+  const verifier = { verify: async (token: string) => (token === "good" ? { subject: "user-1" } : null) };
+
+  it("defaults to none: no Authorization header needed", async () => {
+    const { url } = await start();
+    await expect(mcpClient(url)).resolves.toBeDefined();
+  });
+
+  it("oauth stub: 401 with a Bearer challenge without a valid token, 200 with one", async () => {
+    const { url, logs } = await start({
+      auth: {
+        mode: "oauth",
+        verifier,
+        resourceMetadataUrl: "https://mcp.example/.well-known/oauth-protected-resource",
+      },
+    });
+    const init = {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+    };
+    const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" });
+
+    const missing = await fetch(url, { ...init, body });
+    expect(missing.status).toBe(401);
+    expect(missing.headers.get("www-authenticate")).toBe(
+      'Bearer resource_metadata="https://mcp.example/.well-known/oauth-protected-resource"',
+    );
+    expect(await missing.json()).toEqual({
+      error: { code: "UNAUTHORIZED", message: "A valid bearer token is required." },
+    });
+
+    const bad = await fetch(url, { ...init, headers: { ...init.headers, authorization: "Bearer nope" }, body });
+    expect(bad.status).toBe(401);
+    expect(bad.headers.get("www-authenticate")).toMatch(/error="invalid_token"/);
+
+    const client = await mcpClient(url, { authorization: "Bearer good" });
+    expect((await client.listTools()).tools).toHaveLength(4);
+    expect(JSON.stringify(logs)).not.toMatch(/user-1|good/);
+  });
+
+  it("oauth without a verifier fails at startup", () => {
+    expect(() => createServer({ auth: { mode: "oauth" } as never })).toThrow(/needs a TokenVerifier/);
+    expect(() => configFromEnv({ AUTH_MODE: "oauth" })).toThrow(/interface stub/);
+  });
+});
+
+describe("request logs", () => {
+  it("contain only the documented fields and no personal data", async () => {
+    const { url, logs, base } = await start({ trustProxy: true });
+    const secretQuery = "jacket for Jane Doe at 1 High Street jane@example.com";
+    const client = await mcpClient(url, { "x-forwarded-for": "203.0.113.7", "user-agent": "SecretAgent/1.0" });
+    await rawCall(client, "search_products", { query: secretQuery });
+    await rawCall(client, "get_product", { id: "nf-999" });
+    await fetch(`${base}/private/jane@example.com?token=abc`);
+
+    expect(logs.length).toBeGreaterThan(3);
+    for (const entry of logs) {
+      for (const key of Object.keys(entry)) expect(LOG_FIELDS).toContain(key);
+    }
+    const text = JSON.stringify(logs);
+    for (const forbidden of [
+      "Jane",
+      "jane@example.com",
+      "High Street",
+      "203.0.113.7",
+      "127.0.0.1",
+      "SecretAgent",
+      "token=abc",
+      "nf-999",
+    ]) {
+      expect(text).not.toContain(forbidden);
+    }
+    expect(logs.find((l) => l.event === "http_request" && l.status === 404)).toMatchObject({ path: "other" });
+    const toolLogs = logs.filter((l) => l.event === "tool_call");
+    expect(toolLogs.map((l) => "tool" in l && [l.tool, l.outcome])).toEqual([
+      ["search_products", "ok"],
+      ["get_product", "NOT_FOUND"],
+    ]);
+  });
+});
+
+describe("configFromEnv", () => {
+  it("has documented defaults and loads feed formats", () => {
+    const c = configFromEnv({});
+    expect(c).toMatchObject({ port: 3000, host: "127.0.0.1", server: { auth: { mode: "none" }, trustProxy: false } });
+    expect(c.server.rateLimit).toEqual({ capacity: 30, refillPerSecond: 1 });
+    expect(configFromEnv({ RATE_LIMIT_DISABLED: "true" }).server.rateLimit).toBe(false);
+    expect(() => configFromEnv({ CATALOG_FORMAT: "acp" })).toThrow(/needs CATALOG_PATH and CATALOG_STORE_PATH/);
+    expect(() => configFromEnv({ PORT: "abc" })).toThrow(/PORT must be a positive number/);
+  });
+
+  it("serves a catalogue loaded through a feed adapter", async () => {
+    for (const [format, path] of [
+      ["acp", SAMPLE_FEEDS.acp],
+      ["shopify", SAMPLE_FEEDS.shopify],
+    ] as const) {
+      const { server } = configFromEnv({
+        CATALOG_FORMAT: format,
+        CATALOG_PATH: path,
+        CATALOG_STORE_PATH: SAMPLE_FEEDS.store,
+      });
+      const app = createServer({ ...server, logger: () => {} });
+      const r = await app.callTool("search_products", { query: "tent" });
+      expect((r.structuredContent as { results: { id: string }[] }).results.map((x) => x.id)).toEqual(["nf-010"]);
+    }
+  });
+});

@@ -121,3 +121,33 @@ describe("anthropicLocalProvider", () => {
     expect(res.usage).toEqual({ input_tokens: 200, output_tokens: 40 });
   });
 });
+
+describe("anthropicMcpProvider error results", () => {
+  it("reads a ToolError from a JSON text block with no structuredContent", async () => {
+    const err = { error: { code: "UNSUPPORTED_COUNTRY", message: "Not shipped to US." } };
+    const f = fakeFetch([
+      message(
+        [
+          {
+            type: "mcp_tool_use",
+            id: "t1",
+            name: "get_shipping_options",
+            server_name: "northfield-catalogue",
+            input: { sku: "NF-003-M", ship_to_country: "US" },
+          },
+          {
+            type: "mcp_tool_result",
+            tool_use_id: "t1",
+            is_error: true,
+            content: [{ type: "text", text: JSON.stringify(err) }],
+          },
+          { type: "text", text: "We don't ship that to the US.\nRECOMMENDED: none" },
+        ],
+        "end_turn",
+      ),
+    ]);
+    const p = anthropicMcpProvider({ apiKey: "sk-test-not-real", model: "claude-opus-5-5", fetch: f.fn });
+    const res = await p.run({ prompt, condition: "full", server, serverUrl: "https://mcp.example/mcp" });
+    expect(res.tool_calls[0]).toMatchObject({ is_error: true, output: err });
+  });
+});

@@ -48,7 +48,7 @@ export type Condition = "full" | "degraded";
 export interface ToolCallRecord {
   name: string;
   input: unknown;
-  /** structuredContent, or parsed text content, returned by the server. */
+  /** Successful output (structuredContent or parsed text), or the ToolError read by parseToolError. */
   output: unknown;
   is_error: boolean;
 }

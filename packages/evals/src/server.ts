@@ -5,8 +5,14 @@ import type { Catalog, ToolDefinition } from "@agent-ready/contracts";
 import { createStubServer } from "./stub-server.ts";
 
 export interface ToolCallResult {
-  /** The tool's structuredContent: its outputSchema shape, or a ToolError when isError is true. */
-  structuredContent: unknown;
+  /** Text content blocks. On success, the JSON of structuredContent; on error, JSON.stringify(ToolError). */
+  content: Array<{ type: "text"; text: string }>;
+  /**
+   * The tool's outputSchema shape on success. On error the frozen contract puts
+   * the ToolError here too; a proposed change drops it. Read errors with
+   * parseToolError (tool-error.ts), which accepts either shape.
+   */
+  structuredContent?: unknown;
   isError: boolean;
 }
 

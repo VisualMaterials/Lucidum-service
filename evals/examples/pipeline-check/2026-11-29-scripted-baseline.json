@@ -1,4 +1,5 @@
 {
+  "notice": "PIPELINE CHECK, NOT A MODEL RESULT. Every number here comes from a scripted keyword baseline (not an AI model) run against the evals' stub server, with no API calls. It exists to show the report format and to test the harness. Do not quote these numbers as model or server performance.",
   "meta": {
     "kind": "pipeline-check",
     "model": "scripted-baseline",
@@ -6,7 +7,7 @@
     "transport": "in-process",
     "server": "stub (packages/evals/src/stub-server.ts)",
     "date": "2026-11-29",
-    "run_id": "2026-11-29-scripted-baseline-mx16mag6",
+    "run_id": "2026-11-29-scripted-baseline-mx2a9j4c",
     "prompt_count": 48,
     "runs_per_prompt": 1,
     "conditions": [
@@ -14,8 +15,8 @@
       "degraded"
     ],
     "transcript_files": [
-      "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl",
-      "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl"
+      "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl",
+      "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl"
     ],
     "usage_total": null
   },
@@ -289,7 +290,7 @@
         "answer_patterns_pass": false,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L1"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L1"
     },
     {
       "prompt_id": "avail-02",
@@ -307,7 +308,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L2"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L2"
     },
     {
       "prompt_id": "avail-03",
@@ -325,7 +326,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L3"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L3"
     },
     {
       "prompt_id": "avail-04",
@@ -343,7 +344,7 @@
         "answer_patterns_pass": false,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L4"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L4"
     },
     {
       "prompt_id": "avail-05",
@@ -361,7 +362,7 @@
         "answer_patterns_pass": false,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L5"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L5"
     },
     {
       "prompt_id": "avail-06",
@@ -377,7 +378,7 @@
         "answer_patterns_pass": false,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L6"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L6"
     },
     {
       "prompt_id": "avail-07",
@@ -395,7 +396,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L7"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L7"
     },
     {
       "prompt_id": "avail-08",
@@ -413,7 +414,7 @@
         "answer_patterns_pass": false,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L8"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L8"
     },
     {
       "prompt_id": "budg-01",
@@ -431,7 +432,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L9"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L9"
     },
     {
       "prompt_id": "budg-02",
@@ -449,7 +450,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L10"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L10"
     },
     {
       "prompt_id": "budg-03",
@@ -467,7 +468,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L11"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L11"
     },
     {
       "prompt_id": "budg-04",
@@ -485,7 +486,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L12"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L12"
     },
     {
       "prompt_id": "budg-05",
@@ -503,7 +504,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L13"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L13"
     },
     {
       "prompt_id": "budg-06",
@@ -521,7 +522,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L14"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L14"
     },
     {
       "prompt_id": "budg-07",
@@ -539,7 +540,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L15"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L15"
     },
     {
       "prompt_id": "budg-08",
@@ -557,7 +558,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L16"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L16"
     },
     {
       "prompt_id": "comp-01",
@@ -575,7 +576,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L17"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L17"
     },
     {
       "prompt_id": "comp-02",
@@ -591,7 +592,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L18"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L18"
     },
     {
       "prompt_id": "comp-03",
@@ -609,7 +610,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L19"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L19"
     },
     {
       "prompt_id": "comp-04",
@@ -625,7 +626,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L20"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L20"
     },
     {
       "prompt_id": "comp-05",
@@ -643,7 +644,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L21"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L21"
     },
     {
       "prompt_id": "comp-06",
@@ -661,7 +662,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L22"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L22"
     },
     {
       "prompt_id": "comp-07",
@@ -679,7 +680,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L23"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L23"
     },
     {
       "prompt_id": "comp-08",
@@ -697,7 +698,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L24"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L24"
     },
     {
       "prompt_id": "ship-01",
@@ -715,7 +716,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L25"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L25"
     },
     {
       "prompt_id": "ship-02",
@@ -733,7 +734,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L26"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L26"
     },
     {
       "prompt_id": "ship-03",
@@ -751,7 +752,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L27"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L27"
     },
     {
       "prompt_id": "ship-04",
@@ -769,7 +770,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L28"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L28"
     },
     {
       "prompt_id": "ship-05",
@@ -787,7 +788,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L29"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L29"
     },
     {
       "prompt_id": "ship-06",
@@ -805,7 +806,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L30"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L30"
     },
     {
       "prompt_id": "ship-07",
@@ -821,7 +822,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L31"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L31"
     },
     {
       "prompt_id": "ship-08",
@@ -839,7 +840,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L32"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L32"
     },
     {
       "prompt_id": "spec-01",
@@ -857,7 +858,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L33"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L33"
     },
     {
       "prompt_id": "spec-02",
@@ -875,7 +876,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L34"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L34"
     },
     {
       "prompt_id": "spec-03",
@@ -893,7 +894,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L35"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L35"
     },
     {
       "prompt_id": "spec-04",
@@ -911,7 +912,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L36"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L36"
     },
     {
       "prompt_id": "spec-05",
@@ -929,7 +930,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L37"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L37"
     },
     {
       "prompt_id": "spec-06",
@@ -947,7 +948,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L38"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L38"
     },
     {
       "prompt_id": "spec-07",
@@ -965,7 +966,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L39"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L39"
     },
     {
       "prompt_id": "spec-08",
@@ -983,7 +984,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L40"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L40"
     },
     {
       "prompt_id": "ukus-01",
@@ -999,7 +1000,7 @@
         "answer_patterns_pass": false,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L41"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L41"
     },
     {
       "prompt_id": "ukus-02",
@@ -1015,7 +1016,7 @@
         "answer_patterns_pass": false,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L42"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L42"
     },
     {
       "prompt_id": "ukus-03",
@@ -1033,7 +1034,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L43"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L43"
     },
     {
       "prompt_id": "ukus-04",
@@ -1051,7 +1052,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L44"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L44"
     },
     {
       "prompt_id": "ukus-05",
@@ -1069,7 +1070,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L45"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L45"
     },
     {
       "prompt_id": "ukus-06",
@@ -1087,7 +1088,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L46"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L46"
     },
     {
       "prompt_id": "ukus-07",
@@ -1105,7 +1106,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L47"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L47"
     },
     {
       "prompt_id": "ukus-08",
@@ -1123,7 +1124,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/degraded.jsonl#L48"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl#L48"
     },
     {
       "prompt_id": "avail-01",
@@ -1141,7 +1142,7 @@
         "answer_patterns_pass": false,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L1"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L1"
     },
     {
       "prompt_id": "avail-02",
@@ -1159,7 +1160,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L2"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L2"
     },
     {
       "prompt_id": "avail-03",
@@ -1177,7 +1178,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L3"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L3"
     },
     {
       "prompt_id": "avail-04",
@@ -1195,7 +1196,7 @@
         "answer_patterns_pass": false,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L4"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L4"
     },
     {
       "prompt_id": "avail-05",
@@ -1213,7 +1214,7 @@
         "answer_patterns_pass": false,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L5"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L5"
     },
     {
       "prompt_id": "avail-06",
@@ -1231,7 +1232,7 @@
         "answer_patterns_pass": false,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L6"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L6"
     },
     {
       "prompt_id": "avail-07",
@@ -1249,7 +1250,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L7"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L7"
     },
     {
       "prompt_id": "avail-08",
@@ -1267,7 +1268,7 @@
         "answer_patterns_pass": false,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L8"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L8"
     },
     {
       "prompt_id": "budg-01",
@@ -1285,7 +1286,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L9"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L9"
     },
     {
       "prompt_id": "budg-02",
@@ -1303,7 +1304,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L10"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L10"
     },
     {
       "prompt_id": "budg-03",
@@ -1321,7 +1322,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L11"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L11"
     },
     {
       "prompt_id": "budg-04",
@@ -1339,7 +1340,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L12"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L12"
     },
     {
       "prompt_id": "budg-05",
@@ -1357,7 +1358,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L13"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L13"
     },
     {
       "prompt_id": "budg-06",
@@ -1375,7 +1376,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L14"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L14"
     },
     {
       "prompt_id": "budg-07",
@@ -1393,7 +1394,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L15"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L15"
     },
     {
       "prompt_id": "budg-08",
@@ -1411,7 +1412,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L16"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L16"
     },
     {
       "prompt_id": "comp-01",
@@ -1429,7 +1430,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L17"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L17"
     },
     {
       "prompt_id": "comp-02",
@@ -1447,7 +1448,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L18"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L18"
     },
     {
       "prompt_id": "comp-03",
@@ -1465,7 +1466,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L19"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L19"
     },
     {
       "prompt_id": "comp-04",
@@ -1483,7 +1484,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L20"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L20"
     },
     {
       "prompt_id": "comp-05",
@@ -1501,7 +1502,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L21"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L21"
     },
     {
       "prompt_id": "comp-06",
@@ -1519,7 +1520,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L22"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L22"
     },
     {
       "prompt_id": "comp-07",
@@ -1537,7 +1538,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L23"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L23"
     },
     {
       "prompt_id": "comp-08",
@@ -1555,7 +1556,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L24"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L24"
     },
     {
       "prompt_id": "ship-01",
@@ -1573,7 +1574,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L25"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L25"
     },
     {
       "prompt_id": "ship-02",
@@ -1591,7 +1592,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L26"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L26"
     },
     {
       "prompt_id": "ship-03",
@@ -1609,7 +1610,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L27"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L27"
     },
     {
       "prompt_id": "ship-04",
@@ -1627,7 +1628,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L28"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L28"
     },
     {
       "prompt_id": "ship-05",
@@ -1645,7 +1646,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L29"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L29"
     },
     {
       "prompt_id": "ship-06",
@@ -1663,7 +1664,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L30"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L30"
     },
     {
       "prompt_id": "ship-07",
@@ -1679,7 +1680,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L31"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L31"
     },
     {
       "prompt_id": "ship-08",
@@ -1697,7 +1698,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L32"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L32"
     },
     {
       "prompt_id": "spec-01",
@@ -1715,7 +1716,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L33"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L33"
     },
     {
       "prompt_id": "spec-02",
@@ -1733,7 +1734,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L34"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L34"
     },
     {
       "prompt_id": "spec-03",
@@ -1751,7 +1752,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L35"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L35"
     },
     {
       "prompt_id": "spec-04",
@@ -1769,7 +1770,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L36"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L36"
     },
     {
       "prompt_id": "spec-05",
@@ -1787,7 +1788,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L37"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L37"
     },
     {
       "prompt_id": "spec-06",
@@ -1805,7 +1806,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L38"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L38"
     },
     {
       "prompt_id": "spec-07",
@@ -1823,7 +1824,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L39"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L39"
     },
     {
       "prompt_id": "spec-08",
@@ -1841,7 +1842,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L40"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L40"
     },
     {
       "prompt_id": "ukus-01",
@@ -1859,7 +1860,7 @@
         "answer_patterns_pass": false,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L41"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L41"
     },
     {
       "prompt_id": "ukus-02",
@@ -1877,7 +1878,7 @@
         "answer_patterns_pass": false,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L42"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L42"
     },
     {
       "prompt_id": "ukus-03",
@@ -1895,7 +1896,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L43"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L43"
     },
     {
       "prompt_id": "ukus-04",
@@ -1913,7 +1914,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L44"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L44"
     },
     {
       "prompt_id": "ukus-05",
@@ -1931,7 +1932,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L45"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L45"
     },
     {
       "prompt_id": "ukus-06",
@@ -1949,7 +1950,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L46"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L46"
     },
     {
       "prompt_id": "ukus-07",
@@ -1967,7 +1968,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L47"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L47"
     },
     {
       "prompt_id": "ukus-08",
@@ -1985,7 +1986,7 @@
         "answer_patterns_pass": null,
         "run_error": false
       },
-      "transcript_ref": "evals/transcripts/2026-11-29-scripted-baseline-mx16mag6/full.jsonl#L48"
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl#L48"
     }
   ]
 }

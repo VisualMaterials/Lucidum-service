@@ -4,6 +4,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
 import { degradeCatalog } from "../src/degrade.ts";
 import { createEvalServer } from "../src/server.ts";
+import { parseToolError } from "../src/tool-error.ts";
 
 const full = loadCatalog();
 const degraded = degradeCatalog(full);
@@ -38,6 +39,6 @@ describe("degraded catalogue", () => {
       ship_to_country: "GB",
     });
     expect(r.isError).toBe(true);
-    expect((r.structuredContent as { error: { code: string } }).error.code).toBe("UNSUPPORTED_COUNTRY");
+    expect(parseToolError(r)?.error.code).toBe("UNSUPPORTED_COUNTRY");
   });
 });
