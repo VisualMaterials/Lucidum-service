@@ -16,4 +16,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
+      # Browser tests in packages/ui (axe + network checks) need Chromium.
+      - run: pnpm --filter @agent-ready/ui exec playwright install --with-deps chromium
       - run: pnpm test
