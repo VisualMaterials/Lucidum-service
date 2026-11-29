@@ -3,7 +3,7 @@ import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { budgetRefusal, costUsd, defaultAssumptions, planRun } from "../src/budget.ts";
+import { budgetRefusal, costUsd, defaultAssumptions, formatPlan, planRun } from "../src/budget.ts";
 import { main } from "../src/cli.ts";
 import { loadPrompts } from "../src/prompts.ts";
 import type { ModelProvider } from "../src/providers/provider.ts";
@@ -46,7 +46,30 @@ describe("budget", () => {
     expect(budgetRefusal(plan, undefined)).toMatch(/No budget/);
     expect(budgetRefusal(plan, 0.01)).toMatch(/above the budget/);
     expect(budgetRefusal(plan, 1e9)).toBeNull();
-    expect(budgetRefusal({ ...plan, max_cost_usd: null }, 1e9)).toMatch(/No price/);
+    expect(budgetRefusal({ ...plan, estimated_cost_usd: null }, 1e9)).toMatch(/No price/);
+  });
+  it("by default the estimate is the worst case", () => {
+    const plan = planRun(base);
+    expect(plan.uses_assumed_output).toBe(false);
+    expect(plan.estimated_cost_usd).toBe(plan.max_cost_usd);
+    expect(plan.estimated_output_tokens).toBe(plan.max_output_tokens);
+  });
+  it("--assume-output-tokens lowers the estimate the guard uses, but keeps the worst case", () => {
+    const worst = planRun({ ...base, assumptions: defaultAssumptions(4000) });
+    const measured = planRun({ ...base, assumptions: defaultAssumptions(4000, 500) });
+    expect(measured.uses_assumed_output).toBe(true);
+    expect(measured.max_cost_usd).toBe(worst.max_cost_usd);
+    expect(measured.estimated_output_tokens).toBe(measured.model_turns * 500);
+    expect(measured.estimated_cost_usd ?? 0).toBeLessThan(worst.max_cost_usd ?? 0);
+    // A budget between the two: refused on the worst case, allowed on the measured estimate.
+    const between = ((measured.estimated_cost_usd ?? 0) + (worst.max_cost_usd ?? 0)) / 2;
+    expect(budgetRefusal(worst, between)).toMatch(/Worst-case cost/);
+    expect(budgetRefusal(measured, between)).toBeNull();
+    expect(budgetRefusal(measured, 0.01)).toMatch(/Estimated cost \$[0-9.]+ \(at 500 output tokens per turn\)/);
+    expect(formatPlan(measured)).toMatch(/NOT a worst case/);
+  });
+  it("rejects an assumed output above max_tokens", () => {
+    expect(() => defaultAssumptions(1000, 2000)).toThrow(/cannot be above --max-tokens/);
   });
   it("prices usage from the table", () => {
     expect(costUsd("claude-opus-5-5", { input_tokens: 1e6, output_tokens: 1e6 })).toBe(24);

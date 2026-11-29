@@ -7,8 +7,13 @@
 // Both transports are estimated the same way. With the MCP connector,
 // Anthropic runs the tool loop server-side, but every internal model turn still
 // re-reads the whole context and is billed for it, exactly as when the client
-// runs the loop. Output is budgeted at the configured max_tokens on every turn
-// (the worst case), so the guard errs high, never low.
+// runs the loop. By default output is budgeted at the configured max_tokens on
+// every turn (the worst case), so the guard errs high, never low.
+//
+// --assume-output-tokens lets the guard use a measured output size per turn
+// instead (e.g. from an earlier run's recorded usage). The estimate is then no
+// longer a worst case; the worst case is still computed and printed, and the
+// runner's stop on recorded usage still applies.
 import type { ToolDefinition } from "@agent-ready/contracts";
 import type { Condition, EvalPrompt } from "./types.ts";
 
@@ -28,18 +33,32 @@ export interface PlanAssumptions {
   turns_per_run: number;
   /** Tokens one tool result adds to the context. */
   tokens_per_tool_result: number;
-  /** max_tokens sent with each request. Output is budgeted at this on every turn. */
+  /** max_tokens sent with each request: the most one turn can output. */
   max_tokens: number;
+  /**
+   * Output tokens per turn the estimate assumes. Equal to max_tokens (worst case)
+   * unless set from measured usage with --assume-output-tokens.
+   */
+  assumed_output_tokens: number;
 }
 
 /** Default max_tokens per request for eval runs (answers are short; thinking needs room). */
 export const DEFAULT_MAX_TOKENS = 8000;
 
-export const defaultAssumptions = (maxTokens: number = DEFAULT_MAX_TOKENS): PlanAssumptions => ({
-  turns_per_run: 5,
-  tokens_per_tool_result: 1500,
-  max_tokens: maxTokens,
-});
+export const defaultAssumptions = (
+  maxTokens: number = DEFAULT_MAX_TOKENS,
+  assumedOutputTokens: number = maxTokens,
+): PlanAssumptions => {
+  if (assumedOutputTokens > maxTokens) {
+    throw new Error(`--assume-output-tokens (${assumedOutputTokens}) cannot be above --max-tokens (${maxTokens})`);
+  }
+  return {
+    turns_per_run: 5,
+    tokens_per_tool_result: 1500,
+    max_tokens: maxTokens,
+    assumed_output_tokens: assumedOutputTokens,
+  };
+};
 
 export interface RunPlan {
   model: string;
@@ -49,10 +68,16 @@ export interface RunPlan {
   runs: number;
   model_turns: number;
   estimated_input_tokens: number;
+  /** Output at assumed_output_tokens per turn. */
+  estimated_output_tokens: number;
+  /** Cost at the assumed output size; what the guard compares with the budget. null when the model has no price. */
+  estimated_cost_usd: number | null;
   /** Worst case: max_tokens on every turn. */
   max_output_tokens: number;
-  /** null when the model has no entry in PRICES_USD_PER_MTOK. */
+  /** Worst-case cost (max_tokens on every turn). null when the model has no entry in PRICES_USD_PER_MTOK. */
   max_cost_usd: number | null;
+  /** True when the estimate uses a measured output size rather than max_tokens. */
+  uses_assumed_output: boolean;
   assumptions: PlanAssumptions;
 }
 
@@ -75,18 +100,24 @@ export function planRun(opts: {
   const a = opts.assumptions;
   const fixed = estimateTokens(opts.systemPrompt) + estimateTokens(JSON.stringify(opts.tools));
   const runsPerPrompt = opts.repeats * opts.conditions.length;
-  let input = 0;
-  for (const p of opts.prompts) {
-    const base = fixed + estimateTokens(p.text) + 50;
-    // Turn t re-reads everything before it: t tool results and t earlier outputs.
-    let perRun = 0;
-    for (let t = 0; t < a.turns_per_run; t++) perRun += base + t * (a.tokens_per_tool_result + a.max_tokens);
-    input += perRun * runsPerPrompt;
-  }
+  // Turn t re-reads everything before it: t tool results and t earlier outputs.
+  const inputFor = (outputPerTurn: number): number => {
+    let input = 0;
+    for (const p of opts.prompts) {
+      const base = fixed + estimateTokens(p.text) + 50;
+      let perRun = 0;
+      for (let t = 0; t < a.turns_per_run; t++) perRun += base + t * (a.tokens_per_tool_result + outputPerTurn);
+      input += perRun * runsPerPrompt;
+    }
+    return input;
+  };
   const runs = opts.prompts.length * runsPerPrompt;
   const turns = runs * a.turns_per_run;
-  const output = turns * a.max_tokens;
-  const cost = costUsd(opts.model, { input_tokens: input, output_tokens: output });
+  const round = (c: number | null) => (c === null ? null : Math.round(c * 100) / 100);
+  const worstInput = inputFor(a.max_tokens);
+  const worstOutput = turns * a.max_tokens;
+  const estInput = inputFor(a.assumed_output_tokens);
+  const estOutput = turns * a.assumed_output_tokens;
   return {
     model: opts.model,
     prompts: opts.prompts.length,
@@ -94,9 +125,12 @@ export function planRun(opts: {
     conditions: opts.conditions,
     runs,
     model_turns: turns,
-    estimated_input_tokens: input,
-    max_output_tokens: output,
-    max_cost_usd: cost === null ? null : Math.round(cost * 100) / 100,
+    estimated_input_tokens: estInput,
+    estimated_output_tokens: estOutput,
+    estimated_cost_usd: round(costUsd(opts.model, { input_tokens: estInput, output_tokens: estOutput })),
+    max_output_tokens: worstOutput,
+    max_cost_usd: round(costUsd(opts.model, { input_tokens: worstInput, output_tokens: worstOutput })),
+    uses_assumed_output: a.assumed_output_tokens !== a.max_tokens,
     assumptions: a,
   };
 }
@@ -106,11 +140,14 @@ export function budgetRefusal(plan: RunPlan, budgetUsd: number | undefined): str
   if (budgetUsd === undefined || Number.isNaN(budgetUsd)) {
     return "No budget set. Pass --budget-usd or set EVALS_BUDGET_USD.";
   }
-  if (plan.max_cost_usd === null) {
+  if (plan.estimated_cost_usd === null) {
     return `No price for model ${plan.model} in PRICES_USD_PER_MTOK, so the run cannot be budgeted.`;
   }
-  if (plan.max_cost_usd > budgetUsd) {
-    return `Worst-case cost $${plan.max_cost_usd.toFixed(2)} is above the budget of $${budgetUsd.toFixed(2)}. Lower --max-tokens, --repeats or --limit, or raise the budget.`;
+  if (plan.estimated_cost_usd > budgetUsd) {
+    const what = plan.uses_assumed_output
+      ? `Estimated cost $${plan.estimated_cost_usd.toFixed(2)} (at ${plan.assumptions.assumed_output_tokens} output tokens per turn)`
+      : `Worst-case cost $${plan.estimated_cost_usd.toFixed(2)}`;
+    return `${what} is above the budget of $${budgetUsd.toFixed(2)}. Lower --max-tokens, --repeats or --limit, set --assume-output-tokens from measured usage, or raise the budget.`;
   }
   return null;
 }
@@ -126,6 +163,11 @@ export function formatPlan(plan: RunPlan): string {
     `Est. input tokens:  ${plan.estimated_input_tokens.toLocaleString("en-GB")}`,
     `Max output tokens:  ${plan.max_output_tokens.toLocaleString("en-GB")} (max_tokens ${a.max_tokens} on every turn)`,
     `Worst-case cost:    ${plan.max_cost_usd === null ? "unknown (model not in price table)" : `$${plan.max_cost_usd.toFixed(2)}`}`,
+    ...(plan.uses_assumed_output
+      ? [
+          `Estimated cost:     ${plan.estimated_cost_usd === null ? "unknown" : `$${plan.estimated_cost_usd.toFixed(2)}`} (assuming ${a.assumed_output_tokens} output tokens per turn; NOT a worst case; the budget guard uses this)`,
+        ]
+      : []),
     `Assumptions:        chars/4 tokens; ${a.tokens_per_tool_result} tokens per tool result; prices copied 2026-11-03`,
   ].join("\n");
 }
