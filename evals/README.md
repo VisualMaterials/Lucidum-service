@@ -36,7 +36,7 @@ pnpm evals:run --provider scripted --repeats 1   # pipeline check, no API calls;
 
 # Real run: Claude with the server attached as an MCP connector.
 export ANTHROPIC_API_KEY=...                 # read only from the environment
-export EVALS_BUDGET_USD=...                  # refuses to start if the worst case is above this
+export EVALS_BUDGET_USD=...                  # refuses to start if the estimate is above this
 export EVALS_SERVER_URL_FULL=https://...     # server serving the full catalogue
 export EVALS_SERVER_URL_DEGRADED=https://... # server serving the degraded catalogue
 pnpm evals:run --model <claude model id>
@@ -46,7 +46,8 @@ pnpm evals:run --transport local --model <claude model id>
 ```
 
 Options: `--repeats` (default 5), `--conditions full,degraded`, `--limit <n>`,
-`--effort`, `--concurrency` (default 2), `--max-tokens` (default 8000), `--date`.
+`--effort`, `--concurrency` (default 2), `--max-tokens` (default 8000),
+`--assume-output-tokens` (see Budget guard), `--date`.
 Number options must be positive integers; anything else stops the run before
 it starts. `--provider openai` is
 reserved and not implemented (spec 03 open question 2).
@@ -88,10 +89,25 @@ table copied on 2026-11-03 (see `packages/evals/src/budget.ts`). Both
 transports are estimated the same way: with the MCP connector the tool loop
 runs on Anthropic's side, but every internal turn still re-reads and is billed
 for the whole context. Output is budgeted at `--max-tokens` on every turn, so
-the figure is a worst case, not a forecast.
+by default the figure is a worst case, not a forecast.
+
+Real turns usually output far fewer tokens than `--max-tokens`, so the worst
+case can be many times what a run actually costs. To budget from measured
+usage instead, pass `--assume-output-tokens <n>`: the guard then compares the
+budget with the cost at `n` output tokens per turn. Take `n` from the output
+tokens per turn that an earlier run's report records, with headroom. The dry
+run prints both figures, and labels the estimate as not a worst case. `n`
+can't be above `--max-tokens`. The input side stays cautious (1,500 tokens per
+tool result, 5 turns per run).
+
+```sh
+pnpm evals:run --dry-run --transport local --model claude-opus-5-5 \
+  --repeats 3 --max-tokens 4000 --assume-output-tokens 500
+```
 
 A real run refuses to start with no budget, with a model missing from the price
-table, or with a worst case above the budget. While it runs, it adds up the
+table, or with an estimate (the worst case, unless `--assume-output-tokens` is
+set) above the budget. While it runs, it adds up the
 API's recorded `usage` and stops starting new runs once that costs as much as
 the budget; runs already in flight (at most `--concurrency`) finish, and the
 report says it stopped early.

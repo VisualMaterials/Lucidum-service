@@ -13,6 +13,8 @@
 //   --effort <level>           Optional output_config.effort
 //   --concurrency <n>          Parallel runs (default 2)
 //   --max-tokens <n>           max_tokens per request (default 8000); the budget guard assumes this on every turn
+//   --assume-output-tokens <n> Budget at n output tokens per turn instead of max_tokens. Set from an earlier
+//                              run's recorded usage; the estimate is then not a worst case (both are printed)
 //   --date <YYYY-MM-DD>        Report date (default today, UTC)
 //
 // The API key is read only from ANTHROPIC_API_KEY.
@@ -78,6 +80,7 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
       effort: { type: "string" },
       concurrency: { type: "string", default: "2" },
       "max-tokens": { type: "string", default: String(DEFAULT_MAX_TOKENS) },
+      "assume-output-tokens": { type: "string" },
       date: { type: "string" },
       prompts: { type: "string", default: PROMPTS_DIR },
     },
@@ -91,6 +94,10 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
   const repeats = positiveInt(v.repeats, "--repeats");
   const concurrency = positiveInt(v.concurrency, "--concurrency");
   const maxTokens = positiveInt(v["max-tokens"], "--max-tokens");
+  const assumedOutputTokens =
+    v["assume-output-tokens"] === undefined
+      ? maxTokens
+      : positiveInt(v["assume-output-tokens"], "--assume-output-tokens");
   const limit = v.limit === undefined ? undefined : positiveInt(v.limit, "--limit");
   if (conditions.length === 0) throw new Error("--conditions must name at least one of full, degraded");
   if (v.effort && !(EFFORTS as readonly string[]).includes(v.effort))
@@ -109,7 +116,7 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
     conditions,
     systemPrompt: SYSTEM_PROMPT,
     tools: loadToolDefinitions(),
-    assumptions: defaultAssumptions(maxTokens),
+    assumptions: defaultAssumptions(maxTokens, assumedOutputTokens),
   });
   const budgetRaw = v["budget-usd"] ?? io.env.EVALS_BUDGET_USD;
   const refusal = scripted ? null : budgetRefusal(plan, budgetRaw === undefined ? undefined : Number(budgetRaw));
