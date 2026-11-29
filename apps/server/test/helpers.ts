@@ -1,4 +1,4 @@
-import { loadErrorSchema, loadToolDefinitions, type ToolName } from "@agent-ready/contracts";
+import { loadErrorSchema, loadToolDefinitions, parseToolError, type ToolName } from "@agent-ready/contracts";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { type CallToolResult, CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
@@ -19,7 +19,17 @@ export function checkResult(name: ToolName, result: CallToolResult): void {
   const bytes = Buffer.byteLength(JSON.stringify(result));
   largestResultBytes.value = Math.max(largestResultBytes.value, bytes);
   expect(bytes).toBeLessThan(MAX_RESULT_BYTES);
-  const validate = result.isError ? errorValidator : outputValidators.get(name);
+  if (result.isError) {
+    // Errors: no structuredContent, one text block holding a ToolError as JSON.
+    expect(result.structuredContent).toBeUndefined();
+    expect(result.content).toHaveLength(1);
+    const text = (result.content[0] as { text?: string }).text ?? "";
+    expect(errorValidator(JSON.parse(text))).toBe(true);
+    expect(parseToolError(result)).toBeDefined();
+    expect(text).not.toMatch(/\bat .+\.(ts|js):\d+/); // no stack traces
+    return;
+  }
+  const validate = outputValidators.get(name);
   const ok = validate?.(result.structuredContent);
   expect(validate?.errors ?? []).toEqual([]);
   expect(ok).toBe(true);
@@ -35,9 +45,8 @@ export async function connect(config: ServerConfig = {}) {
   const client = new Client({ name: "test-client", version: "0.0.0" });
   await client.connect(clientSide);
 
-  // Raw tools/call request, so error results reach us even though the SDK's Client.callTool
-  // rejects them (it checks error structuredContent against outputSchema; see the PR's contract note).
-  // checkResult does the contract validation instead: output schema on success, error schema on isError.
+  // Raw tools/call request so checkResult sees exactly what the server sent:
+  // output schema on success, error schema (in the text block) on isError.
   const call = async (name: ToolName, args: Record<string, unknown>): Promise<CallToolResult> => {
     const result = await client.request(
       { method: "tools/call", params: { name, arguments: args } },
@@ -49,5 +58,8 @@ export async function connect(config: ServerConfig = {}) {
   return { app, client, call, logs };
 }
 
-export const errorOf = (r: CallToolResult) =>
-  (r.structuredContent as { error: { code: string; message: string; details?: Record<string, unknown> } }).error;
+export const errorOf = (r: CallToolResult) => {
+  const parsed = parseToolError(r);
+  if (!parsed) throw new Error("expected a ToolError result");
+  return parsed.error;
+};

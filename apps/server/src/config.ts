@@ -13,7 +13,7 @@ import type { ServerConfig } from "./server.ts";
  * | RATE_LIMIT_CAPACITY        | 30          | Token bucket size per client                                  |
  * | RATE_LIMIT_REFILL_PER_SEC  | 1           | Tokens refilled per second                                    |
  * | RATE_LIMIT_DISABLED        | false       | `true` turns the limiter off                                  |
- * | TRUST_PROXY                | false       | `true` keys clients by X-Forwarded-For (only behind a proxy)  |
+ * | TRUST_PROXY                | false       | `true` keys clients by the rightmost X-Forwarded-For entry    |
  * | CATALOG_FORMAT             | native      | `native`, `acp` or `shopify`                                  |
  * | CATALOG_PATH               | fixture     | Catalogue file (JSON, ACP JSONL, or Shopify CSV)              |
  * | CATALOG_STORE_PATH         | (none)      | Store sidecar JSON, required for `acp` and `shopify`          |

@@ -23,8 +23,9 @@ annotations, `_meta`, input and output schema. Arguments are checked with Ajv
 against the same input schema before any tool logic runs.
 
 Each success result has `structuredContent` that matches the output schema,
-plus the same JSON as a text block. Each failure has `isError: true` and
-`structuredContent` shaped like `contracts/error.schema.json`:
+plus the same JSON as a text block. Each failure has `isError: true`, no
+`structuredContent`, and one text block holding a `contracts/error.schema.json`
+object as JSON. Read it with `parseToolError()` from `@agent-ready/contracts`:
 
 | Code                  | When                                                                       |
 | --------------------- | -------------------------------------------------------------------------- |
@@ -88,8 +89,10 @@ in memory. These defaults are starting values for a demo and have not been
 tuned against real traffic.
 
 The client key is the bearer token's subject in `oauth` mode. Otherwise it is
-the socket address, or the first `X-Forwarded-For` address when
-`TRUST_PROXY=true`. Keys stay in memory and are never logged. The limiter runs
+the socket address, or the rightmost `X-Forwarded-For` entry when
+`TRUST_PROXY=true`. That is the entry the proxy in front of the server
+appended; entries to its left come from the client and are ignored, so they
+cannot be used to get a fresh bucket. This assumes exactly one trusted proxy hop. Keys stay in memory and are never logged. The limiter runs
 in one process, so several replicas would each keep their own buckets.
 
 ### Auth
@@ -145,10 +148,8 @@ await app.callTool("search_products", { query: "tent" });
 const { url, close } = await app.listen(0);
 ```
 
-Note: `Client.callTool` in `@modelcontextprotocol/sdk` 1.32.2 rejects error
-results, because it checks their `structuredContent` against the tool's output
-schema. Use `client.request({ method: "tools/call", params }, CallToolResultSchema)`
-or `app.callTool` to see error results. This is open in the spec 02 PR.
+`Client.callTool` returns error results normally (`isError: true`); pass the
+result to `parseToolError()` to get the code and message.
 
 ## Result size
 

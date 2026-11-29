@@ -1,5 +1,6 @@
 import { loadCatalog } from "@agent-ready/catalog-core";
-import { loadToolDefinitions, TOOL_NAMES, UI_RESOURCE_URIS } from "@agent-ready/contracts";
+import { loadToolDefinitions, parseToolError, TOOL_NAMES, UI_RESOURCE_URIS } from "@agent-ready/contracts";
+import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { rank, score, terms } from "../src/index.ts";
 import { connect, errorOf, largestResultBytes, MAX_RESULT_BYTES } from "./helpers.ts";
@@ -218,14 +219,16 @@ describe("get_shipping_options", () => {
   });
 });
 
-describe("contract note: SDK client and error structuredContent", () => {
-  // contracts/README.md puts ToolError in structuredContent when isError is true. The official TS SDK
-  // client (1.32.2) checks structuredContent against the tool's outputSchema even for errors, so
-  // Client.callTool rejects them. This pins the behaviour until the contract question in the PR is decided.
-  it("Client.callTool rejects a contract-shaped error result", async () => {
-    await expect(ctx.client.callTool({ name: "get_product", arguments: { id: "nf-999" } })).rejects.toThrow(
-      /Structured content does not match the tool's output schema/,
-    );
+describe("standard MCP clients accept error results", () => {
+  // Errors carry no structuredContent (contracts/README.md), so the SDK client's outputSchema
+  // check does not reject them. Before the contract change, Client.callTool threw here.
+  it("Client.callTool resolves with isError and a parseable ToolError", async () => {
+    const r = await ctx.client.callTool({ name: "get_product", arguments: { id: "nf-999" } });
+    expect(r.isError).toBe(true);
+    expect(r.structuredContent).toBeUndefined();
+    expect(parseToolError(r as CallToolResult)).toEqual({
+      error: { code: "NOT_FOUND", message: "No product with id nf-999.", details: { id: "nf-999" } },
+    });
   });
 
   it("Client.callTool accepts success results (output schema check passes)", async () => {

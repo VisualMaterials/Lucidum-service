@@ -8,7 +8,7 @@ stop and say so in your PR. Do not edit them yourself.
 | --------------------- | ------------------------------------------------------------------------------------------ |
 | `catalog.schema.json` | Native catalogue format: store, markets, `CatalogItem`, variants, prices, shipping.        |
 | `tools/<name>.json`   | One MCP tool each: `name`, `title`, `annotations`, `_meta`, `inputSchema`, `outputSchema`. |
-| `error.schema.json`   | The `structuredContent` of a tool result with `isError: true`.                             |
+| `error.schema.json`   | The JSON in the single text content block of a tool result with `isError: true`.           |
 
 TypeScript mirrors live in `packages/contracts` (`@agent-ready/contracts`).
 `packages/contracts/test/contracts.test.ts` checks that the types, the fixture
@@ -20,6 +20,13 @@ and the schemas agree.
   the UI show it exactly as returned. No floats, no client-side conversion.
 - **Prices per currency.** Each variant carries a GBP, USD and EUR price. The
   shopper's currency comes from `store.markets` for their `ship_to_country`.
+- **Errors travel as text, not `structuredContent`.** A result with
+  `isError: true` has no `structuredContent` and exactly one text content
+  block whose text is `JSON.stringify(ToolError)`. Read it with
+  `parseToolError()` from `@agent-ready/contracts`. Changed on 29 Nov 2026
+  with Taylor's approval: the MCP TypeScript SDK client and MCP Inspector check
+  `structuredContent` against the tool's `outputSchema` even on errors, so
+  errors in `structuredContent` were rejected as invalid output.
 - **Out of stock is an answer, not an error.** `check_availability` returns
   `available: false` with `reason: OUT_OF_STOCK | INSUFFICIENT_STOCK`.
   Errors are for bad input, unknown IDs/SKUs, unsupported countries, rate

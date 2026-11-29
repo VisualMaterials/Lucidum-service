@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "error.schema.json",
   "title": "ToolError",
+  "description": "A tool error. When a tool result has isError: true, it has no structuredContent and exactly one text content block whose text is this object serialised with JSON.stringify.",
   "type": "object",
   "additionalProperties": false,
   "required": ["error"],
