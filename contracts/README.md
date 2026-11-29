@@ -2,7 +2,8 @@
 
 The connector's tool surface: wire names, JSON Schemas for input and output, MCP annotations,
 example inputs, and the `ToolHandlers` type the server must implement. Defined by spec 01;
-owned by spec 02 from here on. Specs 03 (evals) and 04 (UI) consume it read-only.
+**frozen** from here on (see `CLAUDE.md`): spec 02 implements it and specs 03 (evals) and 04 (UI)
+consume it, but none of them edit it. A change needs a PR that says why and a human sign-off.
 
 **Contracts only.** There is no server, transport or business logic here. `stubHandlers`
 rejects every call with `NotImplementedError` (`code: "NOT_IMPLEMENTED"`).
@@ -42,7 +43,7 @@ const tools = Object.values(toolContracts).map(
 const handlers: ToolHandlers = {/* ... */};
 ```
 
-## Rules for changing a contract
+## Rules for a contract change (human-approved only)
 
 - Wire names are permanent once shipped. Add a new tool rather than renaming one.
 - Every input schema sets `additionalProperties: false`, so unknown arguments are rejected.

@@ -37,16 +37,16 @@ Each folder is owned by one spec. Work for a spec stays inside its folders. Touc
 spec's folder needs that owner's agreement and must be listed under "Out of scope touched" in
 the PR.
 
-| Folder                                                  | Owner   | Contents                                                                                                    |
-| ------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------- |
-| `packages/catalog-core/`                                | 01 → 02 | `CatalogItem` types and JSON Schema, `loadCatalog()`, fixture generator. 02 adds feed loaders.              |
-| `contracts/`                                            | 01 → 02 | Tool names, input/output schemas, `ToolHandlers` type, stub handlers. 02 owns changes; 03 and 04 read only. |
-| `packages/server/`                                      | 02      | MCP server, transport, real handlers (not started)                                                          |
-| `packages/ui/`                                          | 04      | MCP App resources (not started)                                                                             |
-| `evals/`                                                | 03      | Selection and tool-use evals (not started)                                                                  |
-| `docs/`                                                 | 05      | Public docs and submission packs (not started)                                                              |
-| `fixtures/`                                             | 01      | Fictional demo data only                                                                                    |
-| repo root, `.github/`, `.claude/`, `scripts/`, `tests/` | 01      | Tooling, CI, hooks                                                                                          |
+| Folder                                                  | Owner   | Contents                                                                                                                                                                   |
+| ------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/catalog-core/`                                | 01 → 02 | `CatalogItem` types and JSON Schema, `loadCatalog()`, fixture generator. 02 adds feed loaders.                                                                             |
+| `contracts/`                                            | 01      | Tool names, input/output schemas, `ToolHandlers` type, stub handlers. **Frozen** (see `CLAUDE.md`): 02 implements, 03 and 04 consume; changes need human sign-off in a PR. |
+| `packages/server/`                                      | 02      | MCP server, transport, real handlers (not started)                                                                                                                         |
+| `packages/ui/`                                          | 04      | MCP App resources (not started)                                                                                                                                            |
+| `evals/`                                                | 03      | Selection and tool-use evals (not started)                                                                                                                                 |
+| `docs/`                                                 | 05      | Public docs and submission packs (not started)                                                                                                                             |
+| `fixtures/`                                             | 01      | Fictional demo data only                                                                                                                                                   |
+| repo root, `.github/`, `.claude/`, `scripts/`, `tests/` | 01      | Tooling, CI, hooks                                                                                                                                                         |
 
 ## Shared contract
 
