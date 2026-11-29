@@ -1,0 +1,121 @@
+{
+  "name": "Northfield Outdoor (fictional)",
+  "base_url": "https://northfield.example",
+  "markets": [
+    { "country": "GB", "currency": "GBP" },
+    { "country": "US", "currency": "USD" },
+    { "country": "DE", "currency": "EUR" },
+    { "country": "FR", "currency": "EUR" },
+    { "country": "IE", "currency": "EUR" }
+  ],
+  "base_currency": "GBP",
+  "shopify_market_currencies": { "United States": "USD", "Europe": "EUR" },
+  "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+  "shipping_profiles": {
+    "default": [
+      {
+        "country": "GB",
+        "service": "Standard",
+        "price": { "amount": "3.95", "currency": "GBP" },
+        "min_days": 2,
+        "max_days": 4
+      },
+      {
+        "country": "GB",
+        "service": "Next day",
+        "price": { "amount": "9.95", "currency": "GBP" },
+        "min_days": 1,
+        "max_days": 1
+      },
+      {
+        "country": "US",
+        "service": "Standard",
+        "price": { "amount": "14.00", "currency": "USD" },
+        "min_days": 6,
+        "max_days": 10
+      },
+      {
+        "country": "DE",
+        "service": "Standard",
+        "price": { "amount": "8.00", "currency": "EUR" },
+        "min_days": 4,
+        "max_days": 7
+      },
+      {
+        "country": "FR",
+        "service": "Standard",
+        "price": { "amount": "8.00", "currency": "EUR" },
+        "min_days": 4,
+        "max_days": 7
+      },
+      {
+        "country": "IE",
+        "service": "Standard",
+        "price": { "amount": "8.00", "currency": "EUR" },
+        "min_days": 4,
+        "max_days": 7
+      }
+    ],
+    "bulky": [
+      {
+        "country": "GB",
+        "service": "Standard",
+        "price": { "amount": "6.95", "currency": "GBP" },
+        "min_days": 2,
+        "max_days": 4
+      },
+      {
+        "country": "GB",
+        "service": "Next day",
+        "price": { "amount": "12.95", "currency": "GBP" },
+        "min_days": 1,
+        "max_days": 1
+      },
+      {
+        "country": "US",
+        "service": "Standard",
+        "price": { "amount": "24.00", "currency": "USD" },
+        "min_days": 6,
+        "max_days": 10
+      },
+      {
+        "country": "DE",
+        "service": "Standard",
+        "price": { "amount": "14.00", "currency": "EUR" },
+        "min_days": 4,
+        "max_days": 7
+      },
+      {
+        "country": "FR",
+        "service": "Standard",
+        "price": { "amount": "14.00", "currency": "EUR" },
+        "min_days": 4,
+        "max_days": 7
+      },
+      {
+        "country": "IE",
+        "service": "Standard",
+        "price": { "amount": "14.00", "currency": "EUR" },
+        "min_days": 4,
+        "max_days": 7
+      }
+    ],
+    "gb-road-only": [
+      {
+        "country": "GB",
+        "service": "Standard",
+        "price": { "amount": "3.95", "currency": "GBP" },
+        "min_days": 2,
+        "max_days": 4
+      },
+      {
+        "country": "GB",
+        "service": "Next day",
+        "price": { "amount": "9.95", "currency": "GBP" },
+        "min_days": 1,
+        "max_days": 1
+      }
+    ]
+  },
+  "product_shipping_profile": { "nf-010": "bulky", "nf-017": "gb-road-only" }
+}
