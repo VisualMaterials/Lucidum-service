@@ -116,6 +116,36 @@ describe("rate limiting", () => {
   });
 });
 
+describe("TRUST_PROXY client key", () => {
+  it("keys on the rightmost X-Forwarded-For entry, so spoofed left-hand entries share one bucket", async () => {
+    const { base } = await start({ trustProxy: true, rateLimit: { capacity: 2, refillPerSecond: 0.01 } });
+    const call = (xff: string) =>
+      fetch(`${base}/mcp`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: "application/json, text/event-stream",
+          "x-forwarded-for": xff,
+        },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "tools/call",
+          params: { name: "get_product", arguments: { id: "nf-001" } },
+        }),
+      }).then(async (r) => (await r.json()) as { result: { isError?: boolean; structuredContent?: unknown } });
+    const outcomes = [];
+    for (let i = 1; i <= 5; i++) {
+      const r = await call(`198.51.100.${i}, 203.0.113.9`);
+      outcomes.push(r.result.isError ? errorOf(r.result as never).code : "ok");
+    }
+    expect(outcomes).toEqual(["ok", "ok", "RATE_LIMITED", "RATE_LIMITED", "RATE_LIMITED"]);
+    // A different proxy-appended address is a different client.
+    const other = await call("198.51.100.1, 203.0.113.10");
+    expect(other.result.isError).toBeFalsy();
+  });
+});
+
 describe("auth mode switch", () => {
   const verifier = { verify: async (token: string) => (token === "good" ? { subject: "user-1" } : null) };
 
