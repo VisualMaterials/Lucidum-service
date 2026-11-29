@@ -15,6 +15,7 @@ export {
   type CallContext,
   createServer,
   HEALTH_PATH,
+  imageOrigins,
   MCP_PATH,
   SERVER_NAME,
   SERVER_VERSION,

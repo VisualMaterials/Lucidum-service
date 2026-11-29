@@ -1,6 +1,6 @@
 /// <reference lib="dom" />
 import type { CatalogItem, CheckAvailabilityInput, GetProductOutput } from "@agent-ready/contracts";
-import { parseToolError } from "../lib/tool-error";
+import { parseToolError } from "@agent-ready/contracts/browser";
 import { defaultCountry, defaultVariant } from "../lib/view-model";
 import { renderStatus, renderToolError } from "../views/common";
 import {

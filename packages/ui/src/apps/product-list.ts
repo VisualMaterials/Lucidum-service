@@ -1,6 +1,6 @@
 /// <reference lib="dom" />
 import type { SearchProductsOutput } from "@agent-ready/contracts";
-import { parseToolError } from "../lib/tool-error";
+import { parseToolError } from "@agent-ready/contracts/browser";
 import { renderStatus, renderToolError } from "../views/common";
 import { renderProductList } from "../views/product-list";
 import { applyHostContext, createApp, getRoot, mount, routeLinksThroughHost } from "./shared";

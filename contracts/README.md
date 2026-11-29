@@ -10,7 +10,9 @@ stop and say so in your PR. Do not edit them yourself.
 | `tools/<name>.json`   | One MCP tool each: `name`, `title`, `annotations`, `_meta`, `inputSchema`, `outputSchema`. |
 | `error.schema.json`   | The JSON in the single text content block of a tool result with `isError: true`.           |
 
-TypeScript mirrors live in `packages/contracts` (`@agent-ready/contracts`).
+TypeScript mirrors live in `packages/contracts` (`@agent-ready/contracts`). Browser code
+imports `@agent-ready/contracts/browser`: the same types and helpers without the
+schema loaders, which need Node.
 `packages/contracts/test/contracts.test.ts` checks that the types, the fixture
 and the schemas agree.
 

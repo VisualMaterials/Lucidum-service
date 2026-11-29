@@ -39,6 +39,28 @@ object as JSON. Read it with `parseToolError()` from `@agent-ready/contracts`:
 Out of stock is an answer, not an error: `check_availability` returns
 `available: false` with `reason` set to `OUT_OF_STOCK` or `INSUFFICIENT_STOCK`.
 
+## UI resources (spec 04)
+
+The server also serves the two MCP Apps views from `packages/ui` as
+resources, so hosts that support MCP Apps can render results as cards:
+
+| URI                         | Shown for         |
+| --------------------------- | ----------------- |
+| `ui://catalog/product-list` | `search_products` |
+| `ui://catalog/product-card` | `get_product`     |
+
+`resources/list` and `resources/read` return them with
+`mimeType: text/html;profile=mcp-app`. Each one declares the catalogue's image
+origins as `_meta.ui.csp.resourceDomains`, because the UI loads images and
+nothing else. By default the origins are worked out from the items'
+`image_url` values; set `ui.imageDomains` in `createServer` to override them.
+`ui: false` turns the resources off.
+
+`pnpm dev` builds the UI first. If you call `createServer` yourself, run
+`pnpm --filter @agent-ready/ui build` first, or `resources/read` returns
+"UI resource is not built on this server". Resource reads are not
+rate-limited; only `tools/call` is.
+
 ## Ranking
 
 `search_products` scores each item by keyword match. The function and its

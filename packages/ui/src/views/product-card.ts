@@ -1,5 +1,5 @@
 import type { CatalogItem, CheckAvailabilityOutput, Country, ShippingOption, Variant } from "@agent-ready/contracts";
-import { parseToolError } from "../lib/tool-error";
+import { parseToolError } from "@agent-ready/contracts/browser";
 
 /** The parts of a CallToolResult the availability view reads. */
 export interface ToolResultLike {

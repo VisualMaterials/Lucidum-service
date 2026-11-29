@@ -41,3 +41,12 @@ describe("tool errors travel as JSON text", () => {
 function ajv() {
   return new Ajv2020({ strict: true, allErrors: true });
 }
+
+describe("browser entry", () => {
+  it("imports no Node built-ins, so the UI bundle can use it", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync(new URL("../src/browser.ts", import.meta.url), "utf8");
+    expect(src).not.toMatch(/from\s+["']node:/);
+    expect(src).not.toMatch(/^import\s(?!type\b)/m);
+  });
+});
