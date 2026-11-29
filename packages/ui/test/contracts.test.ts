@@ -1,12 +1,13 @@
 // The mock structuredContent must match the frozen output schemas exactly, and
 // the exported resources must match the URIs the tool definitions point at.
 import { loadCatalog } from "@agent-ready/catalog-core";
-import { loadToolDefinitions, UI_RESOURCE_URIS } from "@agent-ready/contracts";
+import { loadErrorSchema, loadToolDefinitions, UI_RESOURCE_URIS } from "@agent-ready/contracts";
 import { RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
 import { MCP_APP_MIME_TYPE, UI_RESOURCES, uiResourceMeta } from "../src/index";
-import { mockCheckAvailability, mockGetProduct, mockSearch } from "../src/mock/northfield";
+import { parseToolError } from "../src/lib/tool-error";
+import { mockCheckAvailability, mockGetProduct, mockSearch, toToolResult } from "../src/mock/northfield";
 
 const catalog = loadCatalog();
 const tools = Object.fromEntries(loadToolDefinitions().map((t) => [t.name, t]));
@@ -32,6 +33,24 @@ describe("mock data matches the frozen output schemas", () => {
     const validate = validator("check_availability");
     const out = mockCheckAvailability(catalog, { sku: "NF-001-S", quantity: 1, ship_to_country: "US" });
     expect(validate(out), JSON.stringify(validate.errors)).toBe(true);
+  });
+});
+
+describe("mock tool errors follow the error contract", () => {
+  it("carry the ToolError as JSON text with no structuredContent", () => {
+    const validate = ajv.compile(loadErrorSchema());
+    const outputs = [
+      mockGetProduct(catalog, "nf-999"),
+      mockCheckAvailability(catalog, { sku: "NOPE", quantity: 1, ship_to_country: "GB" }),
+      mockCheckAvailability(catalog, { sku: "NF-017-STD", quantity: 1, ship_to_country: "US" }),
+    ];
+    for (const out of outputs) {
+      const result = toToolResult(out);
+      expect(result.isError).toBe(true);
+      expect(result).not.toHaveProperty("structuredContent");
+      const parsed = parseToolError(result);
+      expect(validate(parsed), JSON.stringify(validate.errors)).toBe(true);
+    }
   });
 });
 

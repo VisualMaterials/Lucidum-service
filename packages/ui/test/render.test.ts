@@ -85,16 +85,28 @@ describe("product card", () => {
       quantity_available: 4,
       unit_price: { amount: "140.00", currency: "GBP" },
     };
-    expect(renderAvailability({ ...base, available: true, reason: "AVAILABLE" }, false).value).toContain("140.00 GBP");
-    expect(
-      renderAvailability({ ...base, quantity_requested: 9, available: false, reason: "INSUFFICIENT_STOCK" }, false)
-        .value,
-    ).toContain("Only 4 available");
-    expect(renderAvailability({ ...base, available: false, reason: "OUT_OF_STOCK" }, false).value).toContain(
-      "out of stock",
+    const ok = (out: object) => renderAvailability({ structuredContent: out }).value;
+    expect(ok({ ...base, available: true, reason: "AVAILABLE" })).toContain("140.00 GBP");
+    expect(ok({ ...base, quantity_requested: 9, available: false, reason: "INSUFFICIENT_STOCK" })).toContain(
+      "Only 4 available",
     );
-    expect(renderToolError({ error: { code: "UNSUPPORTED_COUNTRY", message: "No <b>US</b>" } }).value).toContain(
-      "No &lt;b&gt;US&lt;/b&gt;",
+    expect(ok({ ...base, available: false, reason: "OUT_OF_STOCK" })).toContain("out of stock");
+  });
+
+  it("reads tool errors from the text content and escapes them", () => {
+    const error = { error: { code: "UNSUPPORTED_COUNTRY", message: "No <b>US</b>" } };
+    const markup = renderAvailability({
+      isError: true,
+      content: [{ type: "text", text: JSON.stringify(error) }],
+    }).value;
+    expect(markup).toContain("No &lt;b&gt;US&lt;/b&gt;");
+    expect(markup).toContain('role="alert"');
+  });
+
+  it("falls back to a generic message for unparseable errors", () => {
+    expect(renderAvailability({ isError: true, content: [{ type: "text", text: "boom" }] }).value).toContain(
+      "The tool returned an error.",
     );
+    expect(renderToolError(undefined).value).toContain("The tool returned an error.");
   });
 });

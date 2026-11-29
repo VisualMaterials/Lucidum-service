@@ -1,5 +1,6 @@
 /// <reference lib="dom" />
 import type { CatalogItem, CheckAvailabilityInput, GetProductOutput } from "@agent-ready/contracts";
+import { parseToolError } from "../lib/tool-error";
 import { defaultCountry, defaultVariant } from "../lib/view-model";
 import { renderStatus, renderToolError } from "../views/common";
 import {
@@ -93,7 +94,7 @@ async function checkAvailability(state: CardState): Promise<void> {
   try {
     // The host forwards this to the MCP server's check_availability tool.
     const result = await app.callServerTool({ name: "check_availability", arguments: { ...args } });
-    out.innerHTML = renderAvailability(result.structuredContent, Boolean(result.isError)).value;
+    out.innerHTML = renderAvailability(result).value;
   } catch {
     out.innerHTML = renderToolError(undefined).value;
   } finally {
@@ -103,7 +104,7 @@ async function checkAvailability(state: CardState): Promise<void> {
 
 app.ontoolresult = (result) => {
   if (result.isError) {
-    mount(root, renderToolError(result.structuredContent).value);
+    mount(root, renderToolError(parseToolError(result)).value);
     return;
   }
   show((result.structuredContent as unknown as GetProductOutput).product);

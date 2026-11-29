@@ -72,3 +72,18 @@ export function mockCheckAvailability(
     unit_price: unitPrice,
   };
 }
+
+/**
+ * Wrap a mock output as a CallToolResult. Success: JSON text plus
+ * structuredContent. Error: isError with the ToolError as JSON text and no
+ * structuredContent, per the error contract.
+ */
+export function toToolResult(out: object): {
+  isError?: true;
+  content: { type: "text"; text: string }[];
+  structuredContent?: Record<string, unknown>;
+} {
+  const content = [{ type: "text" as const, text: JSON.stringify(out) }];
+  if ("error" in out) return { isError: true, content };
+  return { content, structuredContent: out as Record<string, unknown> };
+}

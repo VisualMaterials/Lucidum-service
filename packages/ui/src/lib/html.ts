@@ -2,7 +2,10 @@
 // is already a SafeHtml produced by `html` itself, so tool data can never
 // inject markup.
 export class SafeHtml {
-  constructor(readonly value: string) {}
+  readonly value: string;
+  constructor(value: string) {
+    this.value = value;
+  }
   toString(): string {
     return this.value;
   }

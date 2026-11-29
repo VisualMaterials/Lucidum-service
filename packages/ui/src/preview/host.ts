@@ -7,7 +7,7 @@ import type { Catalog, CheckAvailabilityInput, Currency } from "@agent-ready/con
 import { PostMessageTransport } from "@modelcontextprotocol/ext-apps";
 import { AppBridge } from "@modelcontextprotocol/ext-apps/app-bridge";
 import fixture from "../../../../fixtures/northfield/catalog.json";
-import { mockCheckAvailability, mockGetProduct, mockSearch } from "../mock/northfield";
+import { mockCheckAvailability, mockGetProduct, mockSearch, toToolResult } from "../mock/northfield";
 
 const catalog = fixture as Catalog;
 const params = new URLSearchParams(location.search);
@@ -35,7 +35,7 @@ async function mountResource(
   title: string,
   toolName: string,
   toolArgs: Record<string, unknown>,
-  structuredContent: unknown,
+  output: object,
 ): Promise<void> {
   const iframe = document.createElement("iframe");
   iframe.title = title;
@@ -60,25 +60,14 @@ async function mountResource(
   bridge.oncalltool = async ({ name, arguments: args }) => {
     record(`tools/call → ${name} ${JSON.stringify(args)}`);
     if (name !== "check_availability") {
-      return { isError: true, content: [{ type: "text", text: `Preview host has no tool ${name}` }] };
+      return toToolResult({ error: { code: "NOT_FOUND", message: `Preview host has no tool ${name}.` } });
     }
-    const out = mockCheckAvailability(catalog, args as unknown as CheckAvailabilityInput);
-    const isError = "error" in out;
-    return {
-      isError,
-      content: [{ type: "text", text: JSON.stringify(out) }],
-      structuredContent: out as unknown as Record<string, unknown>,
-    };
+    return toToolResult(mockCheckAvailability(catalog, args as unknown as CheckAvailabilityInput));
   };
   bridge.oninitialized = () => {
     record(`${toolName}: view initialised`);
     void bridge.sendToolInput({ arguments: toolArgs });
-    const isError = typeof structuredContent === "object" && structuredContent !== null && "error" in structuredContent;
-    void bridge.sendToolResult({
-      isError,
-      content: [{ type: "text", text: JSON.stringify(structuredContent) }],
-      structuredContent: structuredContent as Record<string, unknown>,
-    });
+    void bridge.sendToolResult(toToolResult(output));
     slot.dataset.ready = "true";
   };
 

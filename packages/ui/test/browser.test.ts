@@ -141,6 +141,15 @@ describe("preview page in Chromium", () => {
     await page.close();
   }, 60_000);
 
+  it("shows a tool error sent as JSON text content", async () => {
+    const page = await browser.newPage();
+    await page.route("https://northfield.example/**", (route) => route.abort("namenotresolved"));
+    await page.goto(`${baseUrl}/preview/?view=card&product=nf-999`);
+    const card = page.frameLocator("#card-slot iframe");
+    await expect.poll(() => card.getByRole("alert").textContent()).toBe("No product with id nf-999.");
+    await page.close();
+  }, 60_000);
+
   it("replaces unreachable product images with a labelled placeholder", async () => {
     const page = await openPreview();
     const list = page.frameLocator("#list-slot iframe");

@@ -28,16 +28,8 @@ export function renderStatus(message: string, busy = false): SafeHtml {
   return html`<p class="status" role="status" ${busy ? html`aria-busy="true"` : ""}>${message}</p>`;
 }
 
-export function isToolError(value: unknown): value is ToolError {
-  return (
-    typeof value === "object" &&
-    value !== null &&
-    "error" in value &&
-    typeof (value as ToolError).error?.message === "string"
-  );
-}
-
-export function renderToolError(value: unknown): SafeHtml {
-  const message = isToolError(value) ? value.error.message : "The tool returned an error.";
+/** Shopper-facing error line. Unparseable errors get a generic message. */
+export function renderToolError(error: ToolError | undefined): SafeHtml {
+  const message = error?.error.message ?? "The tool returned an error.";
   return html`<p class="error" role="alert">${message}</p>`;
 }

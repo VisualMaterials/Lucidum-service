@@ -1,6 +1,7 @@
 import type { CatalogItem, CheckAvailabilityOutput, Country, ShippingOption, Variant } from "@agent-ready/contracts";
 import { formatDays, formatMoney } from "../lib/format";
 import { html, type SafeHtml } from "../lib/html";
+import { parseToolError, type ToolResultLike } from "../lib/tool-error";
 import { countryName, currencyForCountry, pricesToShow, shippingCountries, shippingFor } from "../lib/view-model";
 import { productImage, renderToolError, stockBadge, storeLink } from "./common";
 
@@ -57,9 +58,9 @@ export function renderSelected(product: CatalogItem, state: CardState): SafeHtml
 <p class="selected-stock">${stockBadge(variant.stock > 0, stockText(variant))} <span class="sku">SKU ${variant.sku}</span></p>`;
 }
 
-export function renderAvailability(result: unknown, isError: boolean): SafeHtml {
-  if (isError) return renderToolError(result);
-  const r = result as CheckAvailabilityOutput;
+export function renderAvailability(result: ToolResultLike): SafeHtml {
+  if (result.isError) return renderToolError(parseToolError(result));
+  const r = result.structuredContent as CheckAvailabilityOutput;
   const where = countryName(r.ship_to_country);
   if (r.available) {
     return html`<p class="text-ok">Available: ${r.quantity_requested} × ${r.sku} can ship to ${where} at <span data-price>${formatMoney(r.unit_price)}</span> each.</p>`;

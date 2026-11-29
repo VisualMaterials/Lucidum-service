@@ -32,6 +32,12 @@ Preview query options: `?theme=dark`, `?product=nf-017`, `?currency=USD`,
 - "Check availability" calls `app.callServerTool({ name: "check_availability" })`.
   The host forwards it to the MCP server. The button is hidden if the host
   does not advertise the `serverTools` capability.
+- **Tool errors** (`isError: true`) are read from the text content, whose
+  text is `JSON.stringify(ToolError)` (`src/lib/tool-error.ts`). Results with
+  the ToolError in `structuredContent` (servers built before that contract
+  change) are accepted as a fallback; anything unparseable shows a generic
+  message. TODO: switch to `parseToolError` from `@agent-ready/contracts`
+  once it exists.
 - `src/views/*.ts` are pure functions that turn contract types into escaped
   HTML, so they are unit tested without a browser.
 - `src/preview/` is a mock host built on the SDK's `AppBridge`. It loads each
