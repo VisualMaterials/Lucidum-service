@@ -147,7 +147,8 @@ no LLM judge.
 Two ways to attach the server:
 - **Default (`mcp`):** a real run attaches a server URL that the internet can
   reach as Claude's MCP connector. Nothing is deployed yet (see Status).
-- **`--transport local`:** the tools run against an in-process MCP server,
+- **`--transport local`:** the tools run against the real server in process
+  (`createServer` from `apps/server`),
   and the deterministic tests use the same setup.
 
 ```sh
@@ -189,7 +190,7 @@ flowchart LR
   server --> core
   core --> fixture
   core --> feeds
-  evals -- "in-process MCP server<br/>or MCP connector URL" --> server
+  evals -- "createServer in process<br/>or MCP connector URL" --> server
 ```
 
 ## Layout
