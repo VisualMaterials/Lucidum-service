@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { degradeCatalog } from "../src/degrade.ts";
 import { loadPrompts, REPO_ROOT } from "../src/prompts.ts";
 import type { ModelProvider } from "../src/providers/provider.ts";
-import { buildReport, type ReportMeta, renderMarkdown } from "../src/report.ts";
+import { buildReport, type ReportMeta, renderMarkdown, writeReport } from "../src/report.ts";
 import { runEval } from "../src/runner.ts";
 import { createEvalServer } from "../src/server.ts";
 import type { GradedRun, Transcript } from "../src/types.ts";
@@ -23,7 +23,26 @@ const flaky: ModelProvider = {
     const r = Number(prompt.id.slice(-1)) + (condition === "degraded" ? 1 : 0);
     const id = r % 2 === 0 ? (prompt.expected.acceptable[0] ?? "none") : "nf-999";
     return {
-      tool_calls: [{ name: "search_products", input: { query: prompt.text }, output: {}, is_error: r % 3 === 0 }],
+      tool_calls: [
+        { name: "search_products", input: { query: prompt.text }, output: { results: [] }, is_error: false },
+        // Every third run: one bad-argument error and one "doesn't ship there" error.
+        ...(r % 3 === 0
+          ? [
+              {
+                name: "get_product",
+                input: {},
+                output: { error: { code: "INVALID_INPUT", message: "x" } },
+                is_error: true,
+              },
+              {
+                name: "get_shipping_options",
+                input: { sku: "NF-003-M", ship_to_country: "US" },
+                output: { error: { code: "UNSUPPORTED_COUNTRY", message: "x" } },
+                is_error: true,
+              },
+            ]
+          : []),
+      ],
       final_answer: `RECOMMENDED: ${id}`,
       stop_reason: "end_turn",
       usage: { input_tokens: 10, output_tokens: 5 },
@@ -57,8 +76,10 @@ const meta = (out: Awaited<ReturnType<typeof run>>): ReportMeta => ({
   prompt_count: prompts.length,
   runs_per_prompt: 3,
   conditions: ["full", "degraded"],
+  server_urls: null,
   transcript_files: out.transcriptFiles,
   usage_total: out.usage,
+  stopped_early: out.stopped_early,
 });
 
 function readRef(ref: string): Transcript {
@@ -104,12 +125,19 @@ describe("report", () => {
     expect(r.meta.transcript_files.length).toBe(2);
     const fullStats = r.results.full;
     if (!fullStats) throw new Error("no full stats");
-    expect(fullStats.overall.selection.per_repeat).toHaveLength(3);
-    expect(fullStats.tool_call_error_rate).not.toBeNull();
+    expect(fullStats.overall.selection?.per_repeat).toHaveLength(3);
     // Recompute the overall full selection rate straight from the runs.
     const fullRuns = out.graded.filter((g: GradedRun) => g.condition === "full");
     const passRate = fullRuns.filter((g) => g.grade.selection_pass).length / fullRuns.length;
-    expect(fullStats.overall.selection.mean).toBeCloseTo(passRate, 10);
+    expect(fullStats.overall.selection?.mean).toBeCloseTo(passRate, 10);
+    // Headline error rate counts INVALID_INPUT only; other codes are broken out.
+    const invalid = fullStats.tool_call_errors_by_code.INVALID_INPUT ?? 0;
+    expect(invalid).toBeGreaterThan(0);
+    expect(fullStats.tool_call_errors_by_code.UNSUPPORTED_COUNTRY).toBe(invalid);
+    expect(fullStats.tool_call_error_rate).toBeCloseTo(invalid / fullStats.tool_calls, 10);
+    expect(fullStats.any_error_rate).toBeCloseTo((2 * invalid) / fullStats.tool_calls, 10);
+    expect(r.definitions.tool_call_error_rate).toMatch(/INVALID_INPUT/);
+    expect(r.limitations).toMatch(/nothing ships there/);
     expect(r.difference_pp).not.toBeNull();
     expect(r.limitations).toMatch(/Sample size/);
     expect(r.limitations).toMatch(/stub/);
@@ -122,7 +150,9 @@ describe("report", () => {
       "Prompt count",
       "Runs per prompt",
       "Selection rate",
-      "Tool-call error rate",
+      "Tool-call error rate (INVALID_INPUT)",
+      "UNSUPPORTED_COUNTRY",
+      "## Definitions",
       "Min – max across repeats",
       "Raw transcripts",
       "## Degraded vs full catalogue",
@@ -132,6 +162,32 @@ describe("report", () => {
       expect(md).toContain(s);
     }
     expect(md).not.toContain("PIPELINE CHECK");
+  });
+
+  it("refuses to build a report with zero runs", () => {
+    expect(() =>
+      buildReport(meta({ runId: "x", transcriptFiles: [], graded: [], usage: null, stopped_early: null }), []),
+    ).toThrow(/No runs/);
+  });
+
+  it("shows n/a, not Infinity, for intents with no runs", async () => {
+    const out = await run();
+    const onlyAvailability = out.graded.filter((g) => g.intent === "availability");
+    const md = renderMarkdown(buildReport(meta(out), onlyAvailability));
+    expect(md).not.toMatch(/Infinity|NaN/);
+    expect(md).toMatch(/\| Budget \| 0 \| n\/a/);
+  });
+
+  it("records MCP server URLs and refuses to overwrite a report", async () => {
+    const out = await run();
+    const urls = { full: "https://full.example/mcp", degraded: "https://degraded.example/mcp" };
+    const r = buildReport({ ...meta(out), transport: "mcp-connector", server_urls: urls }, out.graded);
+    expect(r.meta.server_urls).toEqual(urls);
+    expect(renderMarkdown(r)).toContain("`https://degraded.example/mcp`");
+    const dir = mkdtempSync(join(tmpdir(), "evals-report-"));
+    const paths = writeReport(r, dir);
+    expect(paths.md).toMatch(/test-run\.md$/);
+    expect(() => writeReport(r, dir)).toThrow(/Refusing to overwrite/);
   });
 
   it("labels pipeline-check reports", async () => {

@@ -1,7 +1,7 @@
 # Eval report: ‹MODEL ID›, ‹YYYY-MM-DD›
 
 > **TEMPLATE. NO RESULTS.** Every `‹…›` is a placeholder. Real reports are
-> written by `pnpm evals:run` as `<date>-<model>.md` and `.json` next to this
+> written by `pnpm evals:run` as `<run id>.md` and `.json` next to this
 > file, and every number in them comes from the transcripts they link to. Do
 > not fill this template in by hand.
 
@@ -11,6 +11,7 @@
 | Provider | ‹anthropic-mcp / anthropic-local-tools› |
 | Transport | ‹mcp-connector / local-tools› |
 | Server | ‹what served the tools› |
+| Server URLs | full: `‹url›`, degraded: `‹url›` |
 | Date | ‹YYYY-MM-DD› |
 | Run ID | `‹run id›` |
 | Prompt count | ‹n› |
@@ -31,7 +32,7 @@
 | UK vs US buyer | ‹› | ‹›% | ‹›% – ‹›% | ‹› pp | … | ‹›% | ‹› |
 | **All prompts** | ‹› | ‹›% | ‹›% – ‹›% | ‹› pp | … | ‹›% | ‹› |
 
-Tool-call error rate: ‹›% (‹errors› of ‹calls› calls returned isError).
+Tool-call error rate (INVALID_INPUT): ‹›% (‹n› of ‹calls› calls). All error results by code: ‹CODE n, …›.
 
 ## Condition: degraded catalogue
 
@@ -46,6 +47,11 @@ see `packages/evals/src/degrade.ts`.
 | Intent | Full (mean) | Degraded (mean) | Difference |
 | --- | ---: | ---: | ---: |
 | ‹intent› | ‹›% | ‹›% | ‹› pp |
+
+## Definitions
+
+**Tool-call error rate:** calls that returned INVALID_INPUT, divided by all tool
+calls. Other codes are counted separately (UNSUPPORTED_COUNTRY is often correct).
 
 ## Limitations
 

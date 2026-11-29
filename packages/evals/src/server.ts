@@ -8,9 +8,8 @@ export interface ToolCallResult {
   /** Text content blocks. On success, the JSON of structuredContent; on error, JSON.stringify(ToolError). */
   content: Array<{ type: "text"; text: string }>;
   /**
-   * The tool's outputSchema shape on success. On error the frozen contract puts
-   * the ToolError here too; a proposed change drops it. Read errors with
-   * parseToolError (tool-error.ts), which accepts either shape.
+   * The tool's outputSchema shape on success. Absent on errors: read those
+   * with parseToolError from @agent-ready/contracts.
    */
   structuredContent?: unknown;
   isError: boolean;

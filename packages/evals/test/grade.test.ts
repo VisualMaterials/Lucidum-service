@@ -43,12 +43,24 @@ describe("parseRecommended", () => {
     ["RECOMMENDED: nf-001, NF-002", ["nf-001", "nf-002"]],
     ["**RECOMMENDED:** `nf-003`", ["nf-003"]],
     ["RECOMMENDED: none", []],
+    ["RECOMMENDED: nf-001.", ["nf-001"]],
+    ["RECOMMENDED: nf-001 (women's cut)", ["nf-001"]],
+    ["RECOMMENDED: nf-001 and nf-002", ["nf-001", "nf-002"]],
+    ["RECOMMENDED: [nf-010]", ["nf-010"]],
+    ["RECOMMENDED: none (nothing ships to the US)", []],
+    ["RECOMMENDED: None.", []],
+    ["RECOMMENDED:** nf-004 **", ["nf-004"]],
     ["RECOMMENDED: nf-001\nchanged my mind\nRECOMMENDED: nf-002", ["nf-002"]],
   ])("%j -> %j", (answer, expected) => {
     expect(parseRecommended(answer)).toEqual(expected);
   });
-  it("returns null without a RECOMMENDED line", () => {
+  it("returns null without a RECOMMENDED line, or with one naming no id and not none", () => {
     expect(parseRecommended("I suggest the Fellside.")).toBeNull();
+    expect(parseRecommended("RECOMMENDED: the Fellside jacket")).toBeNull();
+    expect(parseRecommended("RECOMMENDED:")).toBeNull();
+  });
+  it("does not treat 'nonetheless' as none", () => {
+    expect(parseRecommended("RECOMMENDED: nonetheless nf-001")).toEqual(["nf-001"]);
   });
 });
 
@@ -66,6 +78,16 @@ describe("callSatisfies", () => {
     expect(callSatisfies(call, { tool: "search_products", args: { "filters.ship_to_country": "GB" } })).toBe(false);
     expect(callSatisfies(call, { tool: "get_product" })).toBe(false);
   });
+  it("accepts an alternative call", () => {
+    const product = { name: "get_product", input: { id: "nf-004" }, output: {}, is_error: false };
+    const expected = {
+      tool: "get_shipping_options" as const,
+      args: { ship_to_country: "GB" },
+      or: [{ tool: "get_product" as const, args: { id: "nf-004" } }],
+    };
+    expect(callSatisfies(product, expected)).toBe(true);
+    expect(callSatisfies({ ...product, input: { id: "nf-005" } }, expected)).toBe(false);
+  });
 });
 
 describe("gradeRun", () => {
@@ -76,6 +98,7 @@ describe("gradeRun", () => {
       selection_pass: true,
       tool_calls: 2,
       tool_call_errors: 1,
+      tool_call_errors_by_code: { UNPARSED: 1 },
       expected_tools_pass: true,
       answer_patterns_pass: true,
       run_error: false,
@@ -88,6 +111,10 @@ describe("gradeRun", () => {
     expect(gradeRun(prompt, transcript("RECOMMENDED: none")).selection_pass).toBe(true);
     const strict = { ...prompt, expected: { acceptable: ["nf-001"], allow_none: false } };
     expect(gradeRun(strict, transcript("RECOMMENDED: none")).selection_pass).toBe(false);
+  });
+  it("passes correct answers with trailing punctuation or notes", () => {
+    expect(gradeRun(prompt, transcript("It is out of stock.\nRECOMMENDED: nf-001.")).selection_pass).toBe(true);
+    expect(gradeRun(prompt, transcript("out of stock\nRECOMMENDED: none (sold out in M)")).selection_pass).toBe(true);
   });
   it("fails a missing RECOMMENDED line and a run error", () => {
     expect(gradeRun(prompt, transcript("out of stock")).selection_pass).toBe(false);

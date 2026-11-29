@@ -4,8 +4,10 @@
 // No server-side refusal fallback is configured on purpose: a fallback would
 // answer with a different model and blur which model the report measures. A
 // refusal is recorded as stop_reason "refusal" and counts as a failed run.
+
+import { parseToolError } from "@agent-ready/contracts";
 import Anthropic from "@anthropic-ai/sdk";
-import { parseToolError } from "../tool-error.ts";
+import { DEFAULT_MAX_TOKENS } from "../budget.ts";
 import type { ToolCallRecord } from "../types.ts";
 import {
   errorMessage,
@@ -19,7 +21,6 @@ import {
 
 export const MCP_BETA = "mcp-client-2025-11-20";
 const MCP_SERVER_NAME = "northfield-catalogue";
-const MAX_TOKENS = 16000;
 const MAX_CONTINUATIONS = 4; // pause_turn resumes (MCP) or tool rounds beyond the first (local) are capped
 const MAX_LOCAL_ROUNDS = 10;
 
@@ -27,6 +28,8 @@ export interface AnthropicOptions {
   apiKey: string;
   model: string;
   effort?: "low" | "medium" | "high" | "xhigh" | "max";
+  /** max_tokens per request (default DEFAULT_MAX_TOKENS). The budget guard assumes this on every turn. */
+  maxTokens?: number;
   /** Optional bearer token the MCP connector sends to the server (spec 02 auth mode "oauth"). */
   mcpAuthToken?: string;
   /** Test hook: replaces the HTTP client so tests can inspect requests without a key or network. */
@@ -65,7 +68,7 @@ export function anthropicMcpProvider(opts: AnthropicOptions): ModelProvider {
         for (let i = 0; i <= MAX_CONTINUATIONS; i++) {
           const res = await client.beta.messages.create({
             model: opts.model,
-            max_tokens: MAX_TOKENS,
+            max_tokens: opts.maxTokens ?? DEFAULT_MAX_TOKENS,
             betas: [MCP_BETA],
             system: SYSTEM_PROMPT,
             messages,
@@ -92,7 +95,7 @@ export function anthropicMcpProvider(opts: AnthropicOptions): ModelProvider {
                 const blocks =
                   typeof block.content === "string" ? [{ type: "text", text: block.content }] : block.content;
                 call.output = block.is_error
-                  ? (parseToolError({ isError: true, content: blocks }) ?? parseToolText(textOf(blocks)))
+                  ? (parseToolError({ isError: true, content: blocks }) ?? textOf(blocks))
                   : parseToolText(textOf(blocks));
                 call.is_error = block.is_error;
               }
@@ -144,7 +147,7 @@ export function anthropicLocalProvider(opts: AnthropicOptions): ModelProvider {
         for (let round = 0; round < MAX_LOCAL_ROUNDS; round++) {
           const res = await client.messages.create({
             model: opts.model,
-            max_tokens: MAX_TOKENS,
+            max_tokens: opts.maxTokens ?? DEFAULT_MAX_TOKENS,
             system: SYSTEM_PROMPT,
             tools,
             messages,

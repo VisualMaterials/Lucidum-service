@@ -8,12 +8,13 @@
 | Provider | scripted-baseline |
 | Transport | in-process |
 | Server | stub (packages/evals/src/stub-server.ts) |
+| Server URLs | n/a (tools ran in-process) |
 | Date | 2026-11-29 |
-| Run ID | `2026-11-29-scripted-baseline-mx2a9j4c` |
+| Run ID | `2026-11-29-scripted-baseline-mx2avzxh` |
 | Prompt count | 48 |
 | Runs per prompt (per condition) | 1 |
 | Conditions | full, degraded |
-| Raw transcripts | `evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/full.jsonl`, `evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2a9j4c/degraded.jsonl` |
+| Raw transcripts | `evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/full.jsonl`, `evals/examples/pipeline-check/transcripts/2026-11-29-scripted-baseline-mx2avzxh/degraded.jsonl` |
 | Tokens used (from API usage) | n/a (no API calls) |
 
 ## Condition: full catalogue
@@ -28,7 +29,7 @@
 | UK vs US buyer | 8 | 75.0% | 75.0% – 75.0% | 0.0 pp | 75.0% | 50.0% | 0 |
 | **All prompts** | 48 | 70.8% | 70.8% – 70.8% | 0.0 pp | 70.8% | 60.4% | 0 |
 
-Tool-call error rate: 0.0% (0 of 48 calls returned isError). Answer-pattern checks passed: 0.0% of runs that have them.
+Tool-call error rate (INVALID_INPUT): 0.0% (0 of 48 calls). All error results by code: none (0.0% of calls; UNSUPPORTED_COUNTRY is often the correct answer). Answer-pattern checks passed: 0.0% of runs that have them.
 
 ## Condition: degraded catalogue
 
@@ -42,7 +43,7 @@ Tool-call error rate: 0.0% (0 of 48 calls returned isError). Answer-pattern chec
 | UK vs US buyer | 8 | 37.5% | 37.5% – 37.5% | 0.0 pp | 37.5% | 50.0% | 0 |
 | **All prompts** | 48 | 43.8% | 43.8% – 43.8% | 0.0 pp | 43.8% | 60.4% | 0 |
 
-Tool-call error rate: 0.0% (0 of 48 calls returned isError). Answer-pattern checks passed: 0.0% of runs that have them.
+Tool-call error rate (INVALID_INPUT): 0.0% (0 of 48 calls). All error results by code: none (0.0% of calls; UNSUPPORTED_COUNTRY is often the correct answer). Answer-pattern checks passed: 0.0% of runs that have them.
 
 ## Degraded vs full catalogue
 
@@ -58,9 +59,13 @@ Same prompts, same run count, same scripted baseline. The degraded catalogue has
 | UK vs US buyer | 75.0% | 37.5% | 37.5 pp |
 | **All prompts** | 70.8% | 43.8% | 27.1 pp |
 
+## Definitions
+
+**Tool-call error rate:** Tool calls that returned INVALID_INPUT (arguments failing the input schema, or an unknown tool or category), divided by all tool calls. Other error codes are counted separately in tool_call_errors_by_code: UNSUPPORTED_COUNTRY is often the correct answer, and NOT_FOUND usually means a guessed id or SKU.
+
 ## Limitations
 
-This is a pipeline check with a scripted, non-model baseline. Its numbers describe that script, not any AI model, and must not be quoted as model results. Sample size is small: 48 prompts, 1 run(s) per prompt per condition, so a single prompt moves a per-intent rate by several points. There is one store, and it is fictional; results may not carry over to larger or messier catalogues. Results hold for scripted-baseline as served on 2026-11-29; model versions and API behaviour change. Model output varies between runs; the spread columns show how much, and differences smaller than that spread should not be read as real. Selection is graded from the model's own RECOMMENDED line, which checks the product chosen, not the quality of the explanation. Tools were served by the eval harness's stub, not by the spec 02 server, so ranking and errors are the stub's.
+This is a pipeline check with a scripted, non-model baseline. Its numbers describe that script, not any AI model, and must not be quoted as model results. Sample size is small: 48 prompts, 1 run(s) per prompt per condition, so a single prompt moves a per-intent rate by several points. There is one store, and it is fictional; results may not carry over to larger or messier catalogues. Results hold for scripted-baseline as served on 2026-11-29; model versions and API behaviour change. Model output varies between runs; the spread columns show how much, and differences smaller than that spread should not be read as real. Selection is graded from the model's own RECOMMENDED line, which checks the product chosen, not the quality of the explanation. The degraded catalogue has no shipping data, so every product looks unshippable. That makes prompts whose correct answer is "nothing ships there" easier in the degraded condition, and can narrow or even reverse the gap on shipping and UK vs US prompts. Tools were served by the eval harness's stub, not by the spec 02 server, so ranking and errors are the stub's.
 
 ## Scope
 

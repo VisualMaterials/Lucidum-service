@@ -20,6 +20,11 @@ export interface RunOptions {
   /** Keep raw API responses in transcripts (default true). */
   keepRaw?: boolean;
   onProgress?: (done: number, total: number) => void;
+  /**
+   * Stop starting new runs once the recorded API usage costs at least `usd`.
+   * Runs already in flight (at most `concurrency`) still finish.
+   */
+  costLimit?: { usd: number; costOf: (usage: { input_tokens: number; output_tokens: number }) => number | null };
 }
 
 export interface RunOutput {
@@ -28,6 +33,8 @@ export interface RunOutput {
   graded: GradedRun[];
   /** Sum of API usage across runs; null if no run reported usage. */
   usage: { input_tokens: number; output_tokens: number } | null;
+  /** Why the run stopped before every job ran, or null if it completed. */
+  stopped_early: string | null;
 }
 
 /** Run every prompt `repeats` times under every condition, appending each transcript as soon as it finishes. */
@@ -45,10 +52,11 @@ export async function runEval(o: RunOptions): Promise<RunOutput> {
 
   const graded: GradedRun[] = [];
   let usage: RunOutput["usage"] = null;
+  let stoppedEarly: string | null = null;
   let next = 0;
   let done = 0;
   async function worker() {
-    while (next < jobs.length) {
+    while (next < jobs.length && stoppedEarly === null) {
       const job = jobs[next++];
       if (!job) break;
       const started_at = new Date().toISOString();
@@ -80,6 +88,10 @@ export async function runEval(o: RunOptions): Promise<RunOutput> {
         usage ??= { input_tokens: 0, output_tokens: 0 };
         usage.input_tokens += transcript.usage.input_tokens;
         usage.output_tokens += transcript.usage.output_tokens;
+        const spent = o.costLimit?.costOf(usage);
+        if (o.costLimit && spent != null && spent >= o.costLimit.usd && stoppedEarly === null) {
+          stoppedEarly = `Recorded usage cost $${spent.toFixed(2)}, reaching the $${o.costLimit.usd.toFixed(2)} budget; no further runs were started.`;
+        }
       }
       appendFileSync(files[job.condition], `${JSON.stringify(transcript)}\n`);
       lineCount[job.condition] += 1;
@@ -97,5 +109,11 @@ export async function runEval(o: RunOptions): Promise<RunOutput> {
   await Promise.all(Array.from({ length: Math.max(1, o.concurrency ?? 1) }, worker));
   const order = (g: GradedRun) => `${g.condition}|${String(g.repeat).padStart(4, "0")}|${g.prompt_id}`;
   graded.sort((a, b) => order(a).localeCompare(order(b)));
-  return { runId: o.runId, transcriptFiles: o.conditions.map((c) => relative(REPO_ROOT, files[c])), graded, usage };
+  return {
+    runId: o.runId,
+    transcriptFiles: o.conditions.map((c) => relative(REPO_ROOT, files[c])),
+    graded,
+    usage,
+    stopped_early: stoppedEarly,
+  };
 }

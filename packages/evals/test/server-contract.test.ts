@@ -2,11 +2,10 @@
 // tests with fixed expected top results, and a regression snapshot. They run
 // through createEvalServer, so they test whatever server the swap point names.
 import { loadCatalog } from "@agent-ready/catalog-core";
-import { loadErrorSchema, loadToolDefinitions, TOOL_NAMES } from "@agent-ready/contracts";
+import { loadErrorSchema, loadToolDefinitions, parseToolError, TOOL_NAMES } from "@agent-ready/contracts";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
 import { createEvalServer, type ToolCallResult } from "../src/server.ts";
-import { parseToolError } from "../src/tool-error.ts";
 
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 const tools = loadToolDefinitions();
@@ -28,6 +27,16 @@ async function call(name: string, args: unknown) {
 }
 const errorCode = (r: ToolCallResult) => parseToolError(r)?.error.code;
 const ids = (r: ToolCallResult) => (r.structuredContent as { results: Array<{ id: string }> }).results.map((p) => p.id);
+
+describe("error shape (contracts/README.md)", () => {
+  it("returns errors as one JSON text block with no structuredContent", async () => {
+    const r = await server.callTool("get_product", { id: "nf-999" });
+    expect(r.isError).toBe(true);
+    expect(r.structuredContent).toBeUndefined();
+    expect(r.content).toHaveLength(1);
+    expect(JSON.parse(r.content[0]?.text ?? "")).toEqual(parseToolError(r));
+  });
+});
 
 describe("tool list", () => {
   it("lists the four frozen tools", () => {

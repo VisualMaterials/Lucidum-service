@@ -46,7 +46,7 @@ function checkPrompt(value: unknown, where: string): EvalPrompt {
     problems.push("expected.allow_none must be true when acceptable is empty");
   }
   if (!Array.isArray(p.expected_tool_calls)) problems.push("expected_tool_calls");
-  for (const c of p.expected_tool_calls ?? []) {
+  for (const c of (p.expected_tool_calls ?? []).flatMap((e) => [e, ...(e.or ?? [])])) {
     const names = Array.isArray(c.tool) ? c.tool : [c.tool];
     for (const n of names) if (!(TOOL_NAMES as readonly string[]).includes(n)) problems.push(`unknown tool ${n}`);
   }

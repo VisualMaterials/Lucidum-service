@@ -1,10 +1,9 @@
 import { loadCatalog } from "@agent-ready/catalog-core";
-import { loadCatalogSchema } from "@agent-ready/contracts";
+import { loadCatalogSchema, parseToolError } from "@agent-ready/contracts";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
 import { degradeCatalog } from "../src/degrade.ts";
 import { createEvalServer } from "../src/server.ts";
-import { parseToolError } from "../src/tool-error.ts";
 
 const full = loadCatalog();
 const degraded = degradeCatalog(full);

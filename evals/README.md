@@ -7,14 +7,14 @@ copy of the fictional Northfield catalogue. Code is in `packages/evals`.
 | Path | What |
 | --- | --- |
 | `evals/prompts/*.jsonl` | 48 shopper prompts, one file per intent, each with its acceptable products, expected tool calls and a note citing the fixture facts behind it. |
-| `evals/reports/` | Real model-run reports only (`<date>-<model>.md` and `.json`), plus `TEMPLATE.md`. Empty of results until the first real run. |
+| `evals/reports/` | Real model-run reports only (`<run id>.md` and `.json`, where the run id is `<date>-<model>-<suffix>`), plus `TEMPLATE.md`. Empty of results until the first real run. Reports are never overwritten. |
 | `evals/transcripts/<run id>/` | Transcripts of real runs: `full.jsonl` and `degraded.jsonl`, one complete run per line. |
 | `evals/examples/pipeline-check/` | The scripted-stub pipeline check and its transcripts. Not a model result. |
 
 ## Current status
 
 No real model run has been made, so `evals/reports/` holds no results. The
-only report in the repo, `examples/pipeline-check/2026-11-29-scripted-baseline.md`,
+only report in the repo, `examples/pipeline-check/2026-11-29-scripted-baseline-*.md`,
 is a **pipeline check**: a scripted keyword baseline (not a model) run against
 the stub server with no API calls. Its numbers describe that script only.
 `--provider scripted` always writes to `evals/examples/pipeline-check/`.
@@ -22,9 +22,9 @@ the stub server with no API calls. Its numbers describe that script only.
 The tools are served by a stub (`packages/evals/src/stub-server.ts`). Spec 02's
 server is now on main; the swap is at `packages/evals/src/server.ts`.
 
-Tool errors are read with `parseToolError` (`packages/evals/src/tool-error.ts`),
-which accepts a JSON text block or `structuredContent`, so the harness works
-whether or not the proposed error-shape change is made.
+Tool errors follow `contracts/README.md`: no `structuredContent`, one JSON
+text block. The stub builds them with `toolErrorContent` and everything reads
+them with `parseToolError`, both from `@agent-ready/contracts`.
 
 ## Run
 
@@ -34,7 +34,7 @@ pnpm evals:run --provider scripted --repeats 1   # pipeline check, no API calls;
 
 # Real run: Claude with the server attached as an MCP connector.
 export ANTHROPIC_API_KEY=...                 # read only from the environment
-export EVALS_BUDGET_USD=...                  # refuses to start above this estimate
+export EVALS_BUDGET_USD=...                  # refuses to start if the worst case is above this
 export EVALS_SERVER_URL_FULL=https://...     # server serving the full catalogue
 export EVALS_SERVER_URL_DEGRADED=https://... # server serving the degraded catalogue
 pnpm evals:run --model <claude model id>
@@ -44,7 +44,9 @@ pnpm evals:run --transport local --model <claude model id>
 ```
 
 Options: `--repeats` (default 5), `--conditions full,degraded`, `--limit <n>`,
-`--effort`, `--concurrency` (default 2), `--date`. `--provider openai` is
+`--effort`, `--concurrency` (default 2), `--max-tokens` (default 8000), `--date`.
+Number options must be positive integers; anything else stops the run before
+it starts. `--provider openai` is
 reserved and not implemented (spec 03 open question 2).
 
 The MCP connector is called by Anthropic's servers, so the URLs must be
@@ -57,18 +59,37 @@ Deterministic, no LLM judge. The system prompt asks the model to end with
 
 - **Selection** passes when every recommended id is in the prompt's acceptable
   set (at least one), or when nothing is recommended and the prompt allows it.
+  Only product ids (`nf-<digits>`) are read from the line, so `nf-001.` or
+  `nf-001 (women's cut)` count as `nf-001`; a line whose first word is `none`
+  means none. A line with neither fails.
 - **Expected tool calls** passes when every expected call (tool and argument
-  subset) was made at least once.
-- **Tool-call error rate** is calls returning `isError` over all calls.
+  subset, or one of its listed alternatives such as `get_product`) was made at
+  least once.
+- **Tool-call error rate** is calls returning `INVALID_INPUT` (arguments that
+  fail the input schema, or an unknown tool or category) over all calls. That
+  is what "calls the tools correctly" measures. Every other error is counted
+  by code in the report but kept out of the headline: `UNSUPPORTED_COUNTRY` is
+  often the right answer (and every shipping call returns it on the degraded
+  catalogue), and `NOT_FOUND` usually means a guessed id or SKU.
 - **Answer patterns** (a few prompts) are regexes the final answer must match,
   e.g. saying a size is out of stock.
 
 Selection is lenient for availability prompts (naming the product, or nothing,
-passes); read it together with the expected-tool-call rate.
+passes); read it together with the expected-tool-call rate. The degraded
+catalogue has no shipping data, which makes "nothing ships there" prompts
+easier in that condition; reports say so in their limitations.
 
 ## Budget guard
 
-The estimate uses a chars/4 token heuristic, fixed per-run assumptions (see
-`packages/evals/src/budget.ts`) and a price table copied on 2026-11-03. It is
-an estimate, not a quote. A real run refuses to start with no budget, with a
-model missing from the price table, or with an estimate above the budget.
+The plan uses a chars/4 token heuristic, 5 model turns per run and a price
+table copied on 2026-11-03 (see `packages/evals/src/budget.ts`). Both
+transports are estimated the same way: with the MCP connector the tool loop
+runs on Anthropic's side, but every internal turn still re-reads and is billed
+for the whole context. Output is budgeted at `--max-tokens` on every turn, so
+the figure is a worst case, not a forecast.
+
+A real run refuses to start with no budget, with a model missing from the price
+table, or with a worst case above the budget. While it runs, it adds up the
+API's recorded `usage` and stops starting new runs once that costs as much as
+the budget; runs already in flight (at most `--concurrency`) finish, and the
+report says it stopped early.

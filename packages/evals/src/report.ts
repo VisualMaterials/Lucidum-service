@@ -1,7 +1,16 @@
 // Report writer. Every number in a report is computed from the GradedRun list,
 // and every GradedRun points at the transcript line it was graded from, so
 // each figure can be traced to a transcript file (spec 03 done criterion 6).
-import { mkdirSync, writeFileSync } from "node:fs";
+//
+// Tool-call error rate (headline): calls that returned INVALID_INPUT, divided
+// by all tool calls. INVALID_INPUT means the model sent arguments that fail the
+// tool's input schema or name an unknown tool or category, which is what "calls
+// the tools correctly" is about. Other codes are reported by count but are not
+// in the headline, because they are often the correct outcome: UNSUPPORTED_COUNTRY
+// is the right answer to "do you ship X to the US?", and every shipping call
+// returns it on the degraded catalogue, which has no shipping data. NOT_FOUND
+// usually means a guessed id or SKU, so read it alongside the headline.
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Condition, type GradedRun, INTENTS, type Intent } from "./types.ts";
 
@@ -15,6 +24,8 @@ export interface ReportMeta {
   transport: string;
   /** What served the tools, e.g. "stub (packages/evals/src/stub-server.ts)". */
   server: string;
+  /** MCP server URL used for each condition; null when the tools ran in-process. */
+  server_urls: Partial<Record<Condition, string>> | null;
   date: string; // YYYY-MM-DD
   run_id: string;
   prompt_count: number;
@@ -22,6 +33,8 @@ export interface ReportMeta {
   conditions: Condition[];
   transcript_files: string[];
   usage_total: { input_tokens: number; output_tokens: number } | null;
+  /** Set when the run stopped before every job ran (e.g. the budget was reached). */
+  stopped_early: string | null;
 }
 
 export interface Spread {
@@ -37,8 +50,9 @@ export interface Spread {
 export interface GroupStats {
   runs: number;
   selection_passes: number;
-  selection: Spread;
-  expected_tools_rate: number;
+  /** null when the group has no runs (e.g. an intent left out by --limit). */
+  selection: Spread | null;
+  expected_tools_rate: number | null;
   answer_patterns_rate: number | null;
   run_errors: number;
 }
@@ -47,34 +61,41 @@ export interface ConditionStats {
   overall: GroupStats;
   by_intent: Record<Intent, GroupStats>;
   tool_calls: number;
-  tool_call_errors: number;
-  /** tool_call_errors / tool_calls; null when no tools were called. */
+  /** Headline: INVALID_INPUT errors / tool_calls. null when no tools were called. See the header comment. */
   tool_call_error_rate: number | null;
+  invalid_input_errors: number;
+  /** Every isError result, by ToolError code. */
+  tool_call_errors_by_code: Record<string, number>;
+  /** All isError results / tool_calls, whatever the code. Not a correctness measure. */
+  any_error_rate: number | null;
 }
 
 export interface Report {
   /** Present on pipeline checks: says the numbers are from a scripted stub, not a model. */
   notice?: string;
   meta: ReportMeta;
+  /** How the tool-call error rate is defined. */
+  definitions: { tool_call_error_rate: string };
   results: Partial<Record<Condition, ConditionStats>>;
-  /** full minus degraded mean selection rate, in percentage points. Present when both conditions ran. */
-  difference_pp: { overall: number; by_intent: Record<Intent, number> } | null;
+  /** full minus degraded mean selection rate, in percentage points (null where either side has no runs). */
+  difference_pp: { overall: number | null; by_intent: Record<Intent, number | null> } | null;
   limitations: string;
   scope: string;
   runs: GradedRun[];
 }
 
-const rate = (n: number, d: number) => (d === 0 ? 0 : n / d);
+export const TOOL_CALL_ERROR_RATE_DEFINITION =
+  "Tool calls that returned INVALID_INPUT (arguments failing the input schema, or an unknown tool or category), divided by all tool calls. Other error codes are counted separately in tool_call_errors_by_code: UNSUPPORTED_COUNTRY is often the correct answer, and NOT_FOUND usually means a guessed id or SKU.";
 
-function spread(runs: GradedRun[], repeats: number[]): Spread {
-  const per_repeat = repeats.map((r) => {
-    const rs = runs.filter((g) => g.repeat === r);
-    return rate(rs.filter((g) => g.grade.selection_pass).length, rs.length);
-  });
-  const mean = rate(
-    per_repeat.reduce((a, b) => a + b, 0),
-    per_repeat.length,
-  );
+const ratio = (n: number, d: number): number | null => (d === 0 ? null : n / d);
+
+function spread(runs: GradedRun[], repeats: number[]): Spread | null {
+  const per_repeat = repeats
+    .map((r) => runs.filter((g) => g.repeat === r))
+    .filter((rs) => rs.length > 0)
+    .map((rs) => rs.filter((g) => g.grade.selection_pass).length / rs.length);
+  if (per_repeat.length === 0) return null;
+  const mean = per_repeat.reduce((a, b) => a + b, 0) / per_repeat.length;
   const sd =
     per_repeat.length > 1
       ? Math.sqrt(per_repeat.reduce((a, b) => a + (b - mean) ** 2, 0) / (per_repeat.length - 1))
@@ -88,22 +109,26 @@ function groupStats(runs: GradedRun[], repeats: number[]): GroupStats {
     runs: runs.length,
     selection_passes: runs.filter((g) => g.grade.selection_pass).length,
     selection: spread(runs, repeats),
-    expected_tools_rate: rate(runs.filter((g) => g.grade.expected_tools_pass).length, runs.length),
-    answer_patterns_rate:
-      withPatterns.length === 0
-        ? null
-        : rate(withPatterns.filter((g) => g.grade.answer_patterns_pass).length, withPatterns.length),
+    expected_tools_rate: ratio(runs.filter((g) => g.grade.expected_tools_pass).length, runs.length),
+    answer_patterns_rate: ratio(withPatterns.filter((g) => g.grade.answer_patterns_pass).length, withPatterns.length),
     run_errors: runs.filter((g) => g.grade.run_error).length,
   };
 }
 
+/** Throws when there are no runs: an empty report would look like a result. */
 export function buildReport(meta: ReportMeta, runs: GradedRun[]): Report {
+  if (runs.length === 0) throw new Error("No runs to report. Nothing was written.");
   const results: Partial<Record<Condition, ConditionStats>> = {};
   for (const c of meta.conditions) {
     const rs = runs.filter((g) => g.condition === c);
     const repeats = [...new Set(rs.map((g) => g.repeat))].sort((a, b) => a - b);
     const calls = rs.reduce((a, g) => a + g.grade.tool_calls, 0);
-    const errors = rs.reduce((a, g) => a + g.grade.tool_call_errors, 0);
+    const byCode: Record<string, number> = {};
+    for (const g of rs) {
+      for (const [code, n] of Object.entries(g.grade.tool_call_errors_by_code)) byCode[code] = (byCode[code] ?? 0) + n;
+    }
+    const allErrors = rs.reduce((a, g) => a + g.grade.tool_call_errors, 0);
+    const invalid = byCode.INVALID_INPUT ?? 0;
     results[c] = {
       overall: groupStats(rs, repeats),
       by_intent: Object.fromEntries(
@@ -116,23 +141,33 @@ export function buildReport(meta: ReportMeta, runs: GradedRun[]): Report {
         ]),
       ) as Record<Intent, GroupStats>,
       tool_calls: calls,
-      tool_call_errors: errors,
-      tool_call_error_rate: calls === 0 ? null : errors / calls,
+      tool_call_error_rate: ratio(invalid, calls),
+      invalid_input_errors: invalid,
+      tool_call_errors_by_code: Object.fromEntries(Object.entries(byCode).sort(([a], [b]) => a.localeCompare(b))),
+      any_error_rate: ratio(allErrors, calls),
     };
   }
   const full = results.full;
   const degraded = results.degraded;
-  const pp = (a: number, b: number) => Math.round((a - b) * 1000) / 10;
+  const pp = (a: Spread | null, b: Spread | null) => (a && b ? Math.round((a.mean - b.mean) * 1000) / 10 : null);
   const difference_pp =
     full && degraded
       ? {
-          overall: pp(full.overall.selection.mean, degraded.overall.selection.mean),
+          overall: pp(full.overall.selection, degraded.overall.selection),
           by_intent: Object.fromEntries(
-            INTENTS.map((i) => [i, pp(full.by_intent[i].selection.mean, degraded.by_intent[i].selection.mean)]),
-          ) as Record<Intent, number>,
+            INTENTS.map((i) => [i, pp(full.by_intent[i].selection, degraded.by_intent[i].selection)]),
+          ) as Record<Intent, number | null>,
         }
       : null;
-  const report: Report = { meta, results, difference_pp, limitations: limitations(meta), scope: SCOPE, runs };
+  const report: Report = {
+    meta,
+    definitions: { tool_call_error_rate: TOOL_CALL_ERROR_RATE_DEFINITION },
+    results,
+    difference_pp,
+    limitations: limitations(meta),
+    scope: SCOPE,
+    runs,
+  };
   return meta.kind === "pipeline-check" ? { notice: PIPELINE_NOTICE, ...report } : report;
 }
 
@@ -150,11 +185,17 @@ function limitations(m: ReportMeta): string {
     "Model output varies between runs; the spread columns show how much, and differences smaller than that spread should not be read as real.",
     "Selection is graded from the model's own RECOMMENDED line, which checks the product chosen, not the quality of the explanation.",
   ];
+  if (m.conditions.includes("degraded")) {
+    parts.push(
+      'The degraded catalogue has no shipping data, so every product looks unshippable. That makes prompts whose correct answer is "nothing ships there" easier in the degraded condition, and can narrow or even reverse the gap on shipping and UK vs US prompts.',
+    );
+  }
   if (m.server.startsWith("stub")) {
     parts.push(
       "Tools were served by the eval harness's stub, not by the spec 02 server, so ranking and errors are the stub's.",
     );
   }
+  if (m.stopped_early) parts.push(`The run stopped early: ${m.stopped_early} Not every prompt ran every time.`);
   if (m.kind === "pipeline-check") {
     parts.unshift(
       "This is a pipeline check with a scripted, non-model baseline. Its numbers describe that script, not any AI model, and must not be quoted as model results.",
@@ -165,7 +206,8 @@ function limitations(m: ReportMeta): string {
 
 // ---- Markdown ----
 
-const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
+const pct = (x: number | null | undefined) => (x === null || x === undefined ? "n/a" : `${(x * 100).toFixed(1)}%`);
+const ppText = (x: number | null | undefined) => (x === null || x === undefined ? "n/a" : `${x.toFixed(1)} pp`);
 const label: Record<Intent, string> = {
   specific_item: "Specific item",
   budget: "Budget",
@@ -176,14 +218,28 @@ const label: Record<Intent, string> = {
 };
 
 function conditionTable(s: ConditionStats): string {
-  const row = (name: string, g: GroupStats) =>
-    `| ${name} | ${g.runs} | ${pct(g.selection.mean)} | ${pct(g.selection.min)} – ${pct(g.selection.max)} | ${(g.selection.sd * 100).toFixed(1)} pp | ${g.selection.per_repeat.map(pct).join(", ")} | ${pct(g.expected_tools_rate)} | ${g.run_errors} |`;
+  const row = (name: string, g: GroupStats) => {
+    const sp = g.selection;
+    return sp
+      ? `| ${name} | ${g.runs} | ${pct(sp.mean)} | ${pct(sp.min)} – ${pct(sp.max)} | ${(sp.sd * 100).toFixed(1)} pp | ${sp.per_repeat.map(pct).join(", ")} | ${pct(g.expected_tools_rate)} | ${g.run_errors} |`
+      : `| ${name} | 0 | n/a | n/a | n/a | n/a | n/a | 0 |`;
+  };
   return [
     "| Intent | Runs | Selection rate (mean) | Min – max across repeats | SD | Per repeat | Expected tool calls made | Run errors |",
     "| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |",
     ...INTENTS.map((i) => row(label[i], s.by_intent[i])),
     row("**All prompts**", s.overall),
   ].join("\n");
+}
+
+function errorText(s: ConditionStats): string {
+  if (s.tool_call_error_rate === null) return "Tool-call error rate: n/a (no tool calls).";
+  const codes = Object.entries(s.tool_call_errors_by_code);
+  const breakdown = codes.length === 0 ? "none" : codes.map(([c, n]) => `${c} ${n}`).join(", ");
+  return [
+    `Tool-call error rate (INVALID_INPUT): ${pct(s.tool_call_error_rate)} (${s.invalid_input_errors} of ${s.tool_calls} calls).`,
+    `All error results by code: ${breakdown} (${pct(s.any_error_rate)} of calls; UNSUPPORTED_COUNTRY is often the correct answer).`,
+  ].join(" ");
 }
 
 export function renderMarkdown(r: Report): string {
@@ -195,6 +251,12 @@ export function renderMarkdown(r: Report): string {
   } else {
     out.push(`# Eval report: ${m.model}, ${m.date}`);
   }
+  if (m.stopped_early) out.push(`> **Stopped early.** ${m.stopped_early}`);
+  const urls = m.server_urls
+    ? Object.entries(m.server_urls)
+        .map(([c, u]) => `${c}: \`${u}\``)
+        .join(", ")
+    : "n/a (tools ran in-process)";
   out.push(
     [
       "| Field | Value |",
@@ -203,6 +265,7 @@ export function renderMarkdown(r: Report): string {
       `| Provider | ${m.provider} |`,
       `| Transport | ${m.transport} |`,
       `| Server | ${m.server} |`,
+      `| Server URLs | ${urls} |`,
       `| Date | ${m.date} |`,
       `| Run ID | \`${m.run_id}\` |`,
       `| Prompt count | ${m.prompt_count} |`,
@@ -218,13 +281,14 @@ export function renderMarkdown(r: Report): string {
     out.push(`## Condition: ${c} catalogue`);
     out.push(conditionTable(s));
     out.push(
-      `Tool-call error rate: ${s.tool_call_error_rate === null ? "n/a (no tool calls)" : `${pct(s.tool_call_error_rate)} (${s.tool_call_errors} of ${s.tool_calls} calls returned isError)`}.` +
+      errorText(s) +
         (s.overall.answer_patterns_rate === null
           ? ""
           : ` Answer-pattern checks passed: ${pct(s.overall.answer_patterns_rate)} of runs that have them.`),
     );
   }
   if (r.difference_pp) {
+    const d = r.difference_pp;
     out.push("## Degraded vs full catalogue");
     out.push(
       `Same prompts, same run count, same ${m.kind === "pipeline-check" ? "scripted baseline" : "model"}. The degraded catalogue has no attributes or tags, vague titles (\`<brand> <category>\`) and no shipping data; see \`packages/evals/src/degrade.ts\`.`,
@@ -235,12 +299,14 @@ export function renderMarkdown(r: Report): string {
         "| --- | ---: | ---: | ---: |",
         ...INTENTS.map(
           (i) =>
-            `| ${label[i]} | ${pct(r.results.full?.by_intent[i].selection.mean ?? 0)} | ${pct(r.results.degraded?.by_intent[i].selection.mean ?? 0)} | ${r.difference_pp?.by_intent[i].toFixed(1)} pp |`,
+            `| ${label[i]} | ${pct(r.results.full?.by_intent[i].selection?.mean)} | ${pct(r.results.degraded?.by_intent[i].selection?.mean)} | ${ppText(d.by_intent[i])} |`,
         ),
-        `| **All prompts** | ${pct(r.results.full?.overall.selection.mean ?? 0)} | ${pct(r.results.degraded?.overall.selection.mean ?? 0)} | ${r.difference_pp.overall.toFixed(1)} pp |`,
+        `| **All prompts** | ${pct(r.results.full?.overall.selection?.mean)} | ${pct(r.results.degraded?.overall.selection?.mean)} | ${ppText(d.overall)} |`,
       ].join("\n"),
     );
   }
+  out.push("## Definitions");
+  out.push(`**Tool-call error rate:** ${r.definitions.tool_call_error_rate}`);
   out.push("## Limitations");
   out.push(r.limitations);
   out.push("## Scope");
@@ -252,15 +318,20 @@ export function renderMarkdown(r: Report): string {
   return `${out.join("\n\n")}\n`;
 }
 
+/** File name stem: the run id, which is unique per run (date, model and a time-based suffix). */
 export function reportBaseName(meta: ReportMeta): string {
-  return `${meta.date}-${meta.model.replace(/[^a-zA-Z0-9.-]+/g, "-")}`;
+  return meta.run_id.replace(/[^a-zA-Z0-9.-]+/g, "-");
 }
 
-/** Write <dir>/<date>-<model>.md and .json. Returns the two paths. */
+/** Write <dir>/<run id>.md and .json. Refuses to overwrite an existing report. Returns the two paths. */
 export function writeReport(r: Report, dir: string): { md: string; json: string } {
   mkdirSync(dir, { recursive: true });
   const base = join(dir, reportBaseName(r.meta));
-  writeFileSync(`${base}.md`, renderMarkdown(r));
-  writeFileSync(`${base}.json`, `${JSON.stringify(r, null, 2)}\n`);
-  return { md: `${base}.md`, json: `${base}.json` };
+  const paths = { md: `${base}.md`, json: `${base}.json` };
+  for (const p of Object.values(paths)) {
+    if (existsSync(p)) throw new Error(`Refusing to overwrite existing report ${p}.`);
+  }
+  writeFileSync(paths.md, renderMarkdown(r));
+  writeFileSync(paths.json, `${JSON.stringify(r, null, 2)}\n`);
+  return paths;
 }

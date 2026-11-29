@@ -12,6 +12,7 @@
 //   --server-url-degraded <url> MCP server serving the degraded catalogue. Or EVALS_SERVER_URL_DEGRADED.
 //   --effort <level>           Optional output_config.effort
 //   --concurrency <n>          Parallel runs (default 2)
+//   --max-tokens <n>           max_tokens per request (default 8000); the budget guard assumes this on every turn
 //   --date <YYYY-MM-DD>        Report date (default today, UTC)
 //
 // The API key is read only from ANTHROPIC_API_KEY.
@@ -20,7 +21,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { loadCatalog } from "@agent-ready/catalog-core";
 import { loadToolDefinitions } from "@agent-ready/contracts";
-import { budgetRefusal, DEFAULT_ASSUMPTIONS, formatPlan, planRun } from "./budget.ts";
+import { budgetRefusal, costUsd, DEFAULT_MAX_TOKENS, defaultAssumptions, formatPlan, planRun } from "./budget.ts";
 import { degradeCatalog } from "./degrade.ts";
 import { loadPrompts, PROMPTS_DIR, REPO_ROOT } from "./prompts.ts";
 import { type AnthropicOptions, anthropicLocalProvider, anthropicMcpProvider } from "./providers/anthropic.ts";
@@ -49,6 +50,14 @@ function defaultMakeProvider(kind: string, opts: AnthropicOptions, transport: "m
 }
 
 const PIPELINE_DIR = "evals/examples/pipeline-check";
+function positiveInt(raw: string | undefined, flag: string): number {
+  const n = Number(raw);
+  if (raw === undefined || raw.trim() === "" || !Number.isInteger(n) || n < 1) {
+    throw new Error(`${flag} must be a positive integer (got ${JSON.stringify(raw)})`);
+  }
+  return n;
+}
+
 const EFFORTS = ["low", "medium", "high", "xhigh", "max"] as const;
 
 /** Returns the process exit code. */
@@ -68,6 +77,7 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
       "server-url-degraded": { type: "string" },
       effort: { type: "string" },
       concurrency: { type: "string", default: "2" },
+      "max-tokens": { type: "string", default: String(DEFAULT_MAX_TOKENS) },
       date: { type: "string" },
       prompts: { type: "string", default: PROMPTS_DIR },
     },
@@ -78,13 +88,17 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
   if (v.transport !== "mcp" && v.transport !== "local") throw new Error(`--transport must be mcp or local`);
   const conditions = (v.conditions ?? "").split(",").filter(Boolean) as Condition[];
   for (const c of conditions) if (c !== "full" && c !== "degraded") throw new Error(`Unknown condition ${c}`);
-  const repeats = Number(v.repeats);
-  if (!Number.isInteger(repeats) || repeats < 1) throw new Error("--repeats must be a positive integer");
+  const repeats = positiveInt(v.repeats, "--repeats");
+  const concurrency = positiveInt(v.concurrency, "--concurrency");
+  const maxTokens = positiveInt(v["max-tokens"], "--max-tokens");
+  const limit = v.limit === undefined ? undefined : positiveInt(v.limit, "--limit");
+  if (conditions.length === 0) throw new Error("--conditions must name at least one of full, degraded");
   if (v.effort && !(EFFORTS as readonly string[]).includes(v.effort))
     throw new Error(`--effort must be one of ${EFFORTS.join(", ")}`);
 
   let prompts = loadPrompts(v.prompts);
-  if (v.limit) prompts = prompts.slice(0, Number(v.limit));
+  if (limit !== undefined) prompts = prompts.slice(0, limit);
+  if (prompts.length === 0) throw new Error(`No prompts found in ${v.prompts}`);
   const scripted = v.provider === "scripted";
   const model = scripted ? "scripted-baseline" : (v.model ?? "claude-opus-5-5");
 
@@ -95,14 +109,18 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
     conditions,
     systemPrompt: SYSTEM_PROMPT,
     tools: loadToolDefinitions(),
-    assumptions: DEFAULT_ASSUMPTIONS[transport],
+    assumptions: defaultAssumptions(maxTokens),
   });
   const budgetRaw = v["budget-usd"] ?? io.env.EVALS_BUDGET_USD;
   const refusal = scripted ? null : budgetRefusal(plan, budgetRaw === undefined ? undefined : Number(budgetRaw));
 
   if (v["dry-run"]) {
     io.log("DRY RUN: no API calls made.");
-    io.log(scripted ? formatPlan({ ...plan, api_requests: 0, estimated_cost_usd: 0 }) : formatPlan(plan));
+    io.log(
+      scripted
+        ? `Scripted baseline: ${plan.runs} in-process runs, 0 API calls, no cost. Writes to ${PIPELINE_DIR}/.`
+        : formatPlan(plan),
+    );
     io.log(refusal ? `Budget guard: a real run would REFUSE. ${refusal}` : "Budget guard: a real run would start.");
     return 0;
   }
@@ -133,7 +151,9 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
   }
   const provider = (io.makeProvider ?? defaultMakeProvider)(
     v.provider ?? "anthropic",
-    v.effort ? { apiKey, model, effort: v.effort as NonNullable<AnthropicOptions["effort"]> } : { apiKey, model },
+    v.effort
+      ? { apiKey, model, maxTokens, effort: v.effort as NonNullable<AnthropicOptions["effort"]> }
+      : { apiKey, model, maxTokens },
     transport,
   );
 
@@ -153,8 +173,16 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
     // Pipeline checks never go in evals/reports or evals/transcripts, which hold real results only.
     transcriptsDir:
       io.transcriptsDir ?? join(REPO_ROOT, scripted ? `${PIPELINE_DIR}/transcripts` : "evals/transcripts"),
-    concurrency: Number(v.concurrency),
+    concurrency,
     keepRaw: !scripted,
+    ...(scripted
+      ? {}
+      : {
+          costLimit: {
+            usd: Number(budgetRaw),
+            costOf: (u: { input_tokens: number; output_tokens: number }) => costUsd(model, u),
+          },
+        }),
     onProgress: (d, t) => {
       if (d % 10 === 0 || d === t) io.log(`  ${d}/${t} runs`);
     },
@@ -166,6 +194,7 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
     provider: provider.name,
     transport: scripted ? "in-process" : usesMcp ? "mcp-connector" : "local-tools",
     server: usesMcp ? "MCP server at the URLs given for each condition" : EVAL_SERVER_LABEL,
+    server_urls: usesMcp ? serverUrls : null,
     date,
     run_id: runId,
     prompt_count: prompts.length,
@@ -173,7 +202,9 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
     conditions,
     transcript_files: out.transcriptFiles,
     usage_total: out.usage,
+    stopped_early: out.stopped_early,
   };
+  if (out.stopped_early) io.log(`Stopped early: ${out.stopped_early}`);
   const report = buildReport(meta, out.graded);
   const paths = writeReport(report, io.reportsDir ?? join(REPO_ROOT, scripted ? PIPELINE_DIR : "evals/reports"));
   io.log(`Report: ${paths.md}`);

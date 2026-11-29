@@ -2,7 +2,7 @@
 // without an API key: it searches with the shopper's text and recommends the
 // top hit. Its numbers say nothing about any model and reports built from it
 // are labelled as a pipeline check.
-import { parseToolError } from "../tool-error.ts";
+import { parseToolError } from "@agent-ready/contracts";
 import type { ModelProvider, ProviderResult, RunInput } from "./provider.ts";
 
 export function scriptedProvider(): ModelProvider {

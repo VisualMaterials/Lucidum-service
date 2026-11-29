@@ -24,7 +24,7 @@ import type {
   ToolErrorCode,
   Variant,
 } from "@agent-ready/contracts";
-import { loadToolDefinitions } from "@agent-ready/contracts";
+import { loadToolDefinitions, toolErrorContent } from "@agent-ready/contracts";
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import type { CatalogServer, ToolCallResult } from "./server.ts";
 
@@ -39,11 +39,10 @@ export function tokenize(text: string): string[] {
     .filter((t) => (t.length > 1 || /\d/.test(t)) && !STOPWORDS.has(t));
 }
 
-// Errors carry the ToolError both as a JSON text block and as structuredContent
-// (the frozen contract). Readers use parseToolError, so they work with either.
+// Errors have no structuredContent and one JSON text block (contracts/README.md).
 const fail = (code: ToolErrorCode, message: string): ToolCallResult => {
   const body: ToolError = { error: { code, message } };
-  return { content: [{ type: "text", text: JSON.stringify(body) }], structuredContent: body, isError: true };
+  return { content: toolErrorContent(body), isError: true };
 };
 const ok = (structuredContent: unknown): ToolCallResult => ({
   content: [{ type: "text", text: JSON.stringify(structuredContent) }],

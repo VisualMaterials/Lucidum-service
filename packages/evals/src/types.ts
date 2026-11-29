@@ -19,6 +19,8 @@ export interface ExpectedToolCall {
   tool: ToolName | ToolName[];
   /** Subset of arguments the call must carry. Dotted keys reach into objects, e.g. "filters.ship_to_country". */
   args?: Record<string, ArgMatcher>;
+  /** Alternatives: the expectation is also met by a call matching any of these (e.g. get_product, which returns the same shipping data). */
+  or?: Array<{ tool: ToolName | ToolName[]; args?: Record<string, ArgMatcher> }>;
 }
 
 /** One line of evals/prompts/*.jsonl. */
@@ -76,7 +78,10 @@ export interface Grade {
   recommended: string[];
   selection_pass: boolean;
   tool_calls: number;
+  /** Calls that returned isError, of any code. */
   tool_call_errors: number;
+  /** Error count per ToolError code ("UNPARSED" when the error text was not a ToolError). */
+  tool_call_errors_by_code: Record<string, number>;
   expected_tools_pass: boolean;
   /** null when the prompt has no answer_patterns. */
   answer_patterns_pass: boolean | null;
