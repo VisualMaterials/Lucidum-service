@@ -7,11 +7,12 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "dev": "node src/main.ts"
+    "dev": "pnpm --filter @agent-ready/ui build && node src/main.ts"
   },
   "dependencies": {
     "@agent-ready/catalog-core": "workspace:*",
     "@agent-ready/contracts": "workspace:*",
+    "@agent-ready/ui": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "ajv": "^8.20.0"
   }

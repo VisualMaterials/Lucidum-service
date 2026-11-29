@@ -33,10 +33,9 @@ Preview query options: `?theme=dark`, `?product=nf-017`, `?currency=USD`,
   The host forwards it to the MCP server. The button is hidden if the host
   does not advertise the `serverTools` capability.
 - **Tool errors** (`isError: true`): the first content block's text is
-  `JSON.stringify(ToolError)`. `src/lib/tool-error.ts` mirrors `parseToolError`
-  from `@agent-ready/contracts`, because that package's entry loads
-  `node:path`/`node:url` and can't be bundled for the browser. A test checks
-  the two agree. Anything unparseable shows a generic message.
+  `JSON.stringify(ToolError)`, read with `parseToolError` from
+  `@agent-ready/contracts/browser` (the browser-safe entry, with no Node
+  built-ins). Anything unparseable shows a generic message.
 - `src/views/*.ts` are pure functions that turn contract types into escaped
   HTML, so they are unit tested without a browser.
 - `src/preview/` is a mock host built on the SDK's `AppBridge`. It loads each
@@ -59,6 +58,9 @@ Preview query options: `?theme=dark`, `?product=nf-017`, `?currency=USD`,
   replaced with a neutral placeholder that keeps the same accessible name.
 
 ## Wiring into the server
+
+`apps/server` already does this (see its README, "UI resources"). The notes
+below explain how, for anyone wiring a different server.
 
 `apps/server` uses `@modelcontextprotocol/sdk` **1.x**. The ext-apps helper
 `registerAppResource` (`@modelcontextprotocol/ext-apps/server`) needs
@@ -97,9 +99,6 @@ these URIs.
   input), the card (prices in the country's currency, per-country shipping,
   hidden availability check without `serverTools`), availability messages
   and tool-error display.
-- `test/tool-error.test.ts`: the local error parser gives the same result as
-  the contracts `parseToolError` on success, valid, malformed and hostile
-  inputs.
 - `test/contracts.test.ts`: mock outputs validate against the frozen output
   schemas, and resource URIs match the tools' `_meta.ui.resourceUri`.
 - `test/browser.test.ts` (Chromium through Playwright): axe finds no serious

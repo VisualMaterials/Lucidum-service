@@ -10,9 +10,18 @@ import {
   type ToolErrorCode,
   type ToolName,
 } from "@agent-ready/contracts";
+import { listUiResources, readUiResource, UI_RESOURCES } from "@agent-ready/ui";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import { CallToolRequestSchema, type CallToolResult, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
+import {
+  CallToolRequestSchema,
+  type CallToolResult,
+  ErrorCode,
+  ListResourcesRequestSchema,
+  ListToolsRequestSchema,
+  McpError,
+  ReadResourceRequestSchema,
+} from "@modelcontextprotocol/sdk/types.js";
 import { type AuthConfig, authenticate } from "./auth.ts";
 import { errorResult, INTERNAL_MESSAGE, ToolFailure } from "./errors.ts";
 import { type Logger, stdoutLogger } from "./logging.ts";
@@ -39,6 +48,12 @@ export interface ServerConfig {
   trustProxy?: boolean;
   /** Log sink. Default: JSON lines on stdout. */
   logger?: Logger;
+  /**
+   * MCP Apps UI resources (spec 04) served as `ui://` resources. `false` turns them off.
+   * `imageDomains` defaults to the origins of the catalogue's image URLs; `distDir` to
+   * packages/ui/dist (run `pnpm --filter @agent-ready/ui build` first).
+   */
+  ui?: { imageDomains?: string[]; distDir?: string } | false;
   /** Clock in ms, for tests. */
   now?: () => number;
 }
@@ -64,6 +79,20 @@ export interface AgentReadyServer {
 const errorCodeOf = (r: CallToolResult): ToolErrorCode | "ok" =>
   r.isError ? (parseToolError(r)?.error.code ?? "INTERNAL") : "ok";
 
+/** Distinct http(s) origins of the catalogue's image URLs, for the UI's CSP resourceDomains. */
+export function imageOrigins(catalog: Catalog): string[] {
+  const origins = new Set<string>();
+  for (const item of catalog.items) {
+    try {
+      const u = new URL(item.image_url);
+      if (u.protocol === "https:" || u.protocol === "http:") origins.add(u.origin);
+    } catch {
+      // Not an absolute URL: nothing to allow.
+    }
+  }
+  return [...origins].sort();
+}
+
 export function createServer(config: ServerConfig = {}): AgentReadyServer {
   const catalog = config.catalog ?? loadCatalog();
   const auth: AuthConfig = config.auth ?? { mode: "none" };
@@ -76,6 +105,11 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     config.rateLimit === false
       ? undefined
       : new TokenBucketLimiter({ ...DEFAULT_RATE_LIMIT, ...config.rateLimit }, now);
+
+  const ui =
+    config.ui === false
+      ? undefined
+      : { imageDomains: config.ui?.imageDomains ?? imageOrigins(catalog), distDir: config.ui?.distDir };
 
   const definitions = loadToolDefinitions();
   const validate = createInputValidators(definitions);
@@ -133,7 +167,7 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     const server = new Server(
       { name: SERVER_NAME, version: SERVER_VERSION, title: `${catalog.store.name} catalogue` },
       {
-        capabilities: { tools: {} },
+        capabilities: ui ? { tools: {}, resources: {} } : { tools: {} },
         instructions:
           `Read-only catalogue for ${catalog.store.name}. Search products, get details, check stock and price ` +
           "for a country, and list shipping options. Prices are decimal strings; show them as returned.",
@@ -151,6 +185,23 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
       })),
     }));
     server.setRequestHandler(CallToolRequestSchema, (req) => callTool(req.params.name, req.params.arguments, ctx));
+    if (ui) {
+      server.setRequestHandler(ListResourcesRequestSchema, () => ({
+        resources: listUiResources({ imageDomains: ui.imageDomains }),
+      }));
+      server.setRequestHandler(ReadResourceRequestSchema, (req) => {
+        const { uri } = req.params;
+        if (!UI_RESOURCES.some((r) => r.uri === uri)) {
+          throw new McpError(ErrorCode.InvalidParams, `Unknown resource ${uri}.`);
+        }
+        try {
+          return readUiResource(uri, { imageDomains: ui.imageDomains }, ...(ui.distDir ? [ui.distDir] : []));
+        } catch {
+          // Only an unbuilt dist/ gets here. Say so without leaking paths.
+          throw new McpError(ErrorCode.InternalError, "UI resource is not built on this server.");
+        }
+      });
+    }
     return server;
   };
 
