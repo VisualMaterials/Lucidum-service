@@ -5,6 +5,7 @@ import { loadCatalog } from "@agent-ready/catalog-core";
 import {
   type Catalog,
   loadToolDefinitions,
+  parseToolError,
   TOOL_NAMES,
   type ToolErrorCode,
   type ToolName,
@@ -61,7 +62,7 @@ export interface AgentReadyServer {
 }
 
 const errorCodeOf = (r: CallToolResult): ToolErrorCode | "ok" =>
-  r.isError ? ((r.structuredContent as { error?: { code?: ToolErrorCode } })?.error?.code ?? "INTERNAL") : "ok";
+  r.isError ? (parseToolError(r)?.error.code ?? "INTERNAL") : "ok";
 
 export function createServer(config: ServerConfig = {}): AgentReadyServer {
   const catalog = config.catalog ?? loadCatalog();
