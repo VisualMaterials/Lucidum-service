@@ -1,0 +1,109 @@
+{
+  "name": "get_shipping_options",
+  "title": "Get shipping options",
+  "description": "List delivery services, prices and delivery-day ranges for one SKU to one country.",
+  "annotations": {
+    "title": "Get shipping options",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["sku", "ship_to_country"],
+    "properties": {
+      "sku": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "ship_to_country": {
+        "$ref": "#/$defs/Country"
+      }
+    },
+    "$defs": {
+      "Country": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$",
+        "description": "ISO 3166-1 alpha-2 country code, upper case, e.g. GB, US, DE."
+      }
+    }
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["sku", "product_id", "ship_to_country", "options"],
+    "properties": {
+      "sku": {
+        "type": "string"
+      },
+      "product_id": {
+        "type": "string"
+      },
+      "ship_to_country": {
+        "$ref": "#/$defs/Country"
+      },
+      "options": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "$ref": "#/$defs/ShippingOption"
+        }
+      }
+    },
+    "$defs": {
+      "Country": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$",
+        "description": "ISO 3166-1 alpha-2 country code, upper case, e.g. GB, US, DE."
+      },
+      "Currency": {
+        "type": "string",
+        "enum": ["GBP", "USD", "EUR"]
+      },
+      "Money": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["amount", "currency"],
+        "properties": {
+          "amount": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d{2}$",
+            "description": "Decimal amount in major units, two places, e.g. \"49.00\". A string so it is shown exactly as returned."
+          },
+          "currency": {
+            "$ref": "#/$defs/Currency"
+          }
+        }
+      },
+      "ShippingOption": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["country", "service", "price", "min_days", "max_days"],
+        "properties": {
+          "country": {
+            "$ref": "#/$defs/Country"
+          },
+          "service": {
+            "type": "string"
+          },
+          "price": {
+            "$ref": "#/$defs/Money"
+          },
+          "min_days": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_days": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

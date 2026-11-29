@@ -1,0 +1,111 @@
+{
+  "name": "check_availability",
+  "title": "Check availability",
+  "description": "Check whether a quantity of one SKU is in stock and can ship to a country, and its unit price in that country's currency.",
+  "annotations": {
+    "title": "Check availability",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["sku", "quantity", "ship_to_country"],
+    "properties": {
+      "sku": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "quantity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "ship_to_country": {
+        "$ref": "#/$defs/Country"
+      }
+    },
+    "$defs": {
+      "Country": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$",
+        "description": "ISO 3166-1 alpha-2 country code, upper case, e.g. GB, US, DE."
+      }
+    }
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "sku",
+      "product_id",
+      "ship_to_country",
+      "quantity_requested",
+      "quantity_available",
+      "available",
+      "reason",
+      "unit_price"
+    ],
+    "properties": {
+      "sku": {
+        "type": "string"
+      },
+      "product_id": {
+        "type": "string"
+      },
+      "ship_to_country": {
+        "$ref": "#/$defs/Country"
+      },
+      "quantity_requested": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "quantity_available": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "available": {
+        "type": "boolean"
+      },
+      "reason": {
+        "type": "string",
+        "enum": ["AVAILABLE", "OUT_OF_STOCK", "INSUFFICIENT_STOCK"],
+        "description": "Why available is true or false. Out of stock is an answer, not an error."
+      },
+      "unit_price": {
+        "$ref": "#/$defs/Money"
+      }
+    },
+    "$defs": {
+      "Country": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$",
+        "description": "ISO 3166-1 alpha-2 country code, upper case, e.g. GB, US, DE."
+      },
+      "Currency": {
+        "type": "string",
+        "enum": ["GBP", "USD", "EUR"]
+      },
+      "Money": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["amount", "currency"],
+        "properties": {
+          "amount": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d{2}$",
+            "description": "Decimal amount in major units, two places, e.g. \"49.00\". A string so it is shown exactly as returned."
+          },
+          "currency": {
+            "$ref": "#/$defs/Currency"
+          }
+        }
+      }
+    }
+  }
+}
