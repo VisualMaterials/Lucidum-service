@@ -1,5 +1,6 @@
-// Server-facing exports. The MCP server (spec 02) registers these resources;
-// see README for the wiring. Build first: `pnpm --filter @agent-ready/ui build`.
+// Server-facing exports. Plain data and strings only, with no MCP SDK import, so
+// a server on @modelcontextprotocol/sdk 1.x can register the resources by hand
+// (see README). The ext-apps SDK is only bundled into the HTML at build time. Build first: `pnpm --filter @agent-ready/ui build`.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,7 +9,7 @@ import { type ToolName, UI_RESOURCE_URIS } from "@agent-ready/contracts";
 /** Where `pnpm --filter @agent-ready/ui build` writes the resources. */
 export const DIST_DIR = join(dirname(fileURLToPath(import.meta.url)), "../dist");
 
-/** Same value as RESOURCE_MIME_TYPE in @modelcontextprotocol/ext-apps (a test checks they match). */
+/** RESOURCE_MIME_TYPE from @modelcontextprotocol/ext-apps 2.1.0 (a test checks they match). */
 export const MCP_APP_MIME_TYPE = "text/html;profile=mcp-app";
 
 export interface UiResource {
@@ -50,6 +51,18 @@ export function uiResourceMeta(opts: UiResourceOptions = {}): {
   ui: { csp: { resourceDomains: string[] }; prefersBorder: boolean };
 } {
   return { ui: { csp: { resourceDomains: opts.imageDomains ?? [] }, prefersBorder: false } };
+}
+
+/** Entries for a `resources/list` result. */
+export function listUiResources(opts: UiResourceOptions = {}) {
+  return UI_RESOURCES.map((r) => ({
+    uri: r.uri,
+    name: r.name,
+    title: r.title,
+    description: r.description,
+    mimeType: MCP_APP_MIME_TYPE,
+    _meta: uiResourceMeta(opts),
+  }));
 }
 
 export function readUiResourceHtml(uri: string, distDir: string = DIST_DIR): string {

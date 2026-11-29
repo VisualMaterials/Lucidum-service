@@ -1,12 +1,11 @@
 // The mock structuredContent must match the frozen output schemas exactly, and
 // the exported resources must match the URIs the tool definitions point at.
 import { loadCatalog } from "@agent-ready/catalog-core";
-import { loadErrorSchema, loadToolDefinitions, UI_RESOURCE_URIS } from "@agent-ready/contracts";
+import { loadErrorSchema, loadToolDefinitions, parseToolError, UI_RESOURCE_URIS } from "@agent-ready/contracts";
 import { RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
-import { MCP_APP_MIME_TYPE, UI_RESOURCES, uiResourceMeta } from "../src/index";
-import { parseToolError } from "../src/lib/tool-error";
+import { listUiResources, MCP_APP_MIME_TYPE, UI_RESOURCES, uiResourceMeta } from "../src/index";
 import { mockCheckAvailability, mockGetProduct, mockSearch, toToolResult } from "../src/mock/northfield";
 
 const catalog = loadCatalog();
@@ -61,6 +60,14 @@ describe("exported UI resources", () => {
   });
   it("use the SDK's MCP Apps MIME type", () => {
     expect(MCP_APP_MIME_TYPE).toBe(RESOURCE_MIME_TYPE);
+  });
+  it("list as resources/list entries with the MCP Apps MIME type", () => {
+    const listed = listUiResources({ imageDomains: ["https://cdn.example"] });
+    expect(listed.map((r) => r.uri)).toEqual(UI_RESOURCES.map((r) => r.uri));
+    for (const r of listed) {
+      expect(r.mimeType).toBe(RESOURCE_MIME_TYPE);
+      expect(r._meta.ui.csp.resourceDomains).toEqual(["https://cdn.example"]);
+    }
   });
   it("declare no connect domains, only image origins", () => {
     expect(uiResourceMeta({ imageDomains: ["https://cdn.example"] })).toEqual({

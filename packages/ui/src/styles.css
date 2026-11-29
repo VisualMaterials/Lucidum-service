@@ -124,9 +124,16 @@ a {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    background-color 120ms ease,
-    border-color 120ms ease;
+}
+/* Motion only for people who haven't asked to reduce it. (A blanket reduce
+   rule on * would lose to these class selectors without !important.) */
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  .store-link {
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease;
+  }
 }
 .button {
   border: 1px solid var(--accent-bg);
@@ -389,14 +396,4 @@ input[type="number"] {
 }
 .card-actions {
   padding-top: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none;
-    animation: none;
-    scroll-behavior: auto;
-  }
 }

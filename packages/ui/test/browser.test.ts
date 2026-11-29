@@ -92,7 +92,10 @@ describe("preview page in Chromium", () => {
     });
     await page.route("https://northfield.example/**", (route) => route.abort("namenotresolved"));
     await page.goto(`${baseUrl}/preview/`);
-    await page.locator('#card-slot[data-ready="true"]').waitFor();
+    for (const slot of ["#list-slot", "#card-slot"]) {
+      await page.locator(`${slot}[data-ready="true"]`).waitFor();
+      await page.frameLocator(`${slot} iframe`).locator("#app:not([aria-busy])").waitFor();
+    }
     // Exercise the follow-up action too, so tool calls are covered.
     const card = page.frameLocator("#card-slot iframe");
     await card.getByRole("button", { name: "Check availability" }).click();
@@ -139,6 +142,26 @@ describe("preview page in Chromium", () => {
       .poll(() => page.locator("#bridge-log").textContent())
       .toContain("openLink → https://northfield.example/products/nf-001");
     await page.close();
+  }, 60_000);
+
+  it("drops transitions when the shopper prefers reduced motion", async () => {
+    const durations = async (reducedMotion: "reduce" | "no-preference") => {
+      const page = await browser.newPage();
+      await page.emulateMedia({ reducedMotion });
+      await page.route("https://northfield.example/**", (route) => route.abort("namenotresolved"));
+      await page.goto(`${baseUrl}/preview/?view=card`);
+      const card = page.frameLocator("#card-slot iframe");
+      await card.locator("#app:not([aria-busy])").waitFor();
+      const values = await card
+        .locator(".button, .store-link")
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el).transitionDuration));
+      await page.close();
+      return values;
+    };
+    const reduced = await durations("reduce");
+    expect(reduced.length).toBeGreaterThan(0);
+    expect(reduced.every((d) => d.split(",").every((part) => part.trim() === "0s"))).toBe(true);
+    expect((await durations("no-preference")).some((d) => d.includes("0.12s"))).toBe(true);
   }, 60_000);
 
   it("shows a tool error sent as JSON text content", async () => {

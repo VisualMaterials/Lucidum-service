@@ -1,48 +1,40 @@
-import type { ToolError } from "@agent-ready/contracts";
+// Browser-safe mirror of parseToolError from @agent-ready/contracts.
+// The contracts package can't be bundled into the UI: its entry module
+// resolves CONTRACTS_DIR with node:path/node:url at load time. Only types are
+// imported here; test/tool-error.test.ts checks this agrees with the
+// contracts implementation, so drift fails CI.
+// TODO: import from contracts directly once it has a browser-safe entry point.
+import type { ToolError, ToolErrorCode } from "@agent-ready/contracts";
 
-/** The parts of a CallToolResult the error parser looks at. */
-export interface ToolResultLike {
+const TOOL_ERROR_CODES: readonly ToolErrorCode[] = [
+  "INVALID_INPUT",
+  "NOT_FOUND",
+  "UNSUPPORTED_COUNTRY",
+  "RATE_LIMITED",
+  "UNAUTHORIZED",
+  "INTERNAL",
+];
+
+/** The ToolError in an `isError: true` result's first text block (JSON), or undefined. */
+export function parseToolError(result: {
   isError?: boolean | undefined;
   content?: unknown[] | undefined;
-  /** Only read as a transitional fallback; see parseToolError. */
-  structuredContent?: unknown;
-}
-
-export function isToolError(value: unknown): value is ToolError {
-  if (typeof value !== "object" || value === null || !("error" in value)) return false;
-  const error = (value as { error: unknown }).error;
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    typeof (error as { code?: unknown }).code === "string" &&
-    typeof (error as { message?: unknown }).message === "string"
-  );
-}
-
-/**
- * Read the ToolError from an `isError: true` result. Per the approved contract
- * change, errors carry no structuredContent: the error is one text content
- * block whose text is JSON.stringify(ToolError).
- *
- * Transitional: servers built before that change put the ToolError in
- * structuredContent, so that is accepted as a fallback. Returns undefined when
- * nothing parses; callers then show a generic message.
- *
- * TODO: switch to `parseToolError` from @agent-ready/contracts once it lands
- * (same signature for `{ isError, content }`), and drop the fallback.
- */
-export function parseToolError(result: ToolResultLike): ToolError | undefined {
+}): ToolError | undefined {
   if (!result.isError) return undefined;
-  for (const block of result.content ?? []) {
-    if (typeof block !== "object" || block === null) continue;
-    const { type, text } = block as { type?: unknown; text?: unknown };
-    if (type !== "text" || typeof text !== "string") continue;
-    try {
-      const parsed: unknown = JSON.parse(text);
-      if (isToolError(parsed)) return parsed;
-    } catch {
-      // Not JSON (e.g. a plain "CODE: message" line); keep looking.
-    }
+  const block = result.content?.[0] as { type?: unknown; text?: unknown } | undefined;
+  if (block?.type !== "text" || typeof block.text !== "string") return undefined;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(block.text);
+  } catch {
+    return undefined;
   }
-  return isToolError(result.structuredContent) ? result.structuredContent : undefined;
+  const error = (parsed as { error?: { code?: unknown; message?: unknown; details?: unknown } } | null)?.error;
+  if (!error || typeof error.message !== "string") return undefined;
+  if (!TOOL_ERROR_CODES.includes(error.code as ToolErrorCode)) return undefined;
+  const details =
+    error.details && typeof error.details === "object" && !Array.isArray(error.details)
+      ? (error.details as Record<string, unknown>)
+      : undefined;
+  return { error: { code: error.code as ToolErrorCode, message: error.message, ...(details ? { details } : {}) } };
 }

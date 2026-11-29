@@ -1,7 +1,15 @@
 import type { CatalogItem, CheckAvailabilityOutput, Country, ShippingOption, Variant } from "@agent-ready/contracts";
+import { parseToolError } from "../lib/tool-error";
+
+/** The parts of a CallToolResult the availability view reads. */
+export interface ToolResultLike {
+  isError?: boolean | undefined;
+  content?: unknown[] | undefined;
+  structuredContent?: unknown;
+}
+
 import { formatDays, formatMoney } from "../lib/format";
 import { html, type SafeHtml } from "../lib/html";
-import { parseToolError, type ToolResultLike } from "../lib/tool-error";
 import { countryName, currencyForCountry, pricesToShow, shippingCountries, shippingFor } from "../lib/view-model";
 import { productImage, renderToolError, stockBadge, storeLink } from "./common";
 

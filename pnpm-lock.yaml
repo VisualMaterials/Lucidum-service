@@ -56,6 +56,10 @@ importers:
       '@agent-ready/contracts':
         specifier: workspace:*
         version: link:../contracts
+    devDependencies:
+      '@agent-ready/catalog-core':
+        specifier: workspace:*
+        version: link:../catalog-core
       '@modelcontextprotocol/client':
         specifier: 2.4.0
         version: 2.4.0
@@ -65,13 +69,6 @@ importers:
       '@modelcontextprotocol/ext-apps':
         specifier: 2.1.0
         version: 2.1.0(@modelcontextprotocol/client@2.4.0)(@modelcontextprotocol/core@2.4.0)(zod@4.6.7)
-      zod:
-        specifier: 4.6.7
-        version: 4.6.7
-    devDependencies:
-      '@agent-ready/catalog-core':
-        specifier: workspace:*
-        version: link:../catalog-core
       axe-core:
         specifier: 4.14.0
         version: 4.14.0
@@ -81,6 +78,9 @@ importers:
       playwright:
         specifier: 1.63.0
         version: 1.63.0
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
 
 packages:
 

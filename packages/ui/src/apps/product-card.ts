@@ -89,7 +89,9 @@ async function checkAvailability(state: CardState): Promise<void> {
   }
   state.quantity = Number(quantityInput.value);
   const args: CheckAvailabilityInput = { sku: state.sku, quantity: state.quantity, ship_to_country: state.country };
-  out.innerHTML = renderStatus("Checking…", true).value;
+  // #availability-result is already a polite live region; plain text, no nested status.
+  out.textContent = "Checking…";
+  out.setAttribute("aria-busy", "true");
   if (button) button.disabled = true;
   try {
     // The host forwards this to the MCP server's check_availability tool.
@@ -98,6 +100,7 @@ async function checkAvailability(state: CardState): Promise<void> {
   } catch {
     out.innerHTML = renderToolError(undefined).value;
   } finally {
+    out.removeAttribute("aria-busy");
     if (button) button.disabled = false;
   }
 }
