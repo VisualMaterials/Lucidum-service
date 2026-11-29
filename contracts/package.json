@@ -1,0 +1,18 @@
+{
+  "name": "@lucidum/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Connector tool contracts (names, JSON Schemas, handler types) and stub handlers.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@lucidum/catalog-core": "workspace:*",
+    "@sinclair/typebox": "^0.34.52"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}

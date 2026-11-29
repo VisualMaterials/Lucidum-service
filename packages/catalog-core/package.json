@@ -1,0 +1,16 @@
+{
+  "name": "@lucidum/catalog-core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared catalogue data model, JSON Schema and loaders.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema/catalog.schema.json": "./schema/catalog.schema.json"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.52",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}

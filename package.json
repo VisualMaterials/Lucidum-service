@@ -1,0 +1,36 @@
+{
+  "name": "lucidum-service",
+  "private": true,
+  "description": "Agent-ready catalogue server. Demo data is fictional (Northfield Outdoor Supply).",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm fixtures:validate",
+    "fixtures:generate": "tsx scripts/fixtures-generate.ts",
+    "fixtures:validate": "tsx scripts/fixtures-validate.ts",
+    "schema:generate": "tsx scripts/schema-generate.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@lucidum/catalog-core": "workspace:*",
+    "@lucidum/contracts": "workspace:*",
+    "@types/node": "^22.19.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,6 @@
+packages:
+  - packages/*
+  - contracts
+  - evals
+onlyBuiltDependencies:
+  - esbuild
