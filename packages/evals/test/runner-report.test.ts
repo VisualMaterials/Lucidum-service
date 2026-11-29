@@ -70,7 +70,7 @@ const meta = (out: Awaited<ReturnType<typeof run>>): ReportMeta => ({
   model: "fake-model",
   provider: "fake",
   transport: "in-process",
-  server: "stub (packages/evals/src/stub-server.ts)",
+  server: "real (@agent-ready/server createServer, in process)",
   date: "2026-11-29",
   run_id: out.runId,
   prompt_count: prompts.length,
@@ -140,7 +140,7 @@ describe("report", () => {
     expect(r.limitations).toMatch(/nothing ships there/);
     expect(r.difference_pp).not.toBeNull();
     expect(r.limitations).toMatch(/Sample size/);
-    expect(r.limitations).toMatch(/stub/);
+    expect(r.limitations).not.toMatch(/stub/);
 
     const md = renderMarkdown(r);
     for (const s of [
@@ -194,7 +194,7 @@ describe("report", () => {
     const out = await run();
     const md = renderMarkdown(buildReport({ ...meta(out), kind: "pipeline-check" }, out.graded));
     const [title, , banner] = md.split("\n");
-    expect(title).toBe("# Pipeline check (scripted stub, not a model run), 2026-11-29");
+    expect(title).toBe("# Pipeline check (scripted baseline, not a model run), 2026-11-29");
     expect(banner).toContain("PIPELINE CHECK, NOT A MODEL RESULT");
     expect(buildReport({ ...meta(out), kind: "pipeline-check" }, out.graded).notice).toMatch(/^PIPELINE CHECK/);
   });

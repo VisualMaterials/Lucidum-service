@@ -22,7 +22,7 @@ export interface ReportMeta {
   provider: string;
   /** e.g. "mcp-connector", "local-tools", "in-process". */
   transport: string;
-  /** What served the tools, e.g. "stub (packages/evals/src/stub-server.ts)". */
+  /** What served the tools, e.g. "real (@agent-ready/server createServer, in process)". */
   server: string;
   /** MCP server URL used for each condition; null when the tools ran in-process. */
   server_urls: Partial<Record<Condition, string>> | null;
@@ -71,7 +71,7 @@ export interface ConditionStats {
 }
 
 export interface Report {
-  /** Present on pipeline checks: says the numbers are from a scripted stub, not a model. */
+  /** Present on pipeline checks: says the numbers are from a scripted baseline, not a model. */
   notice?: string;
   meta: ReportMeta;
   /** How the tool-call error rate is defined. */
@@ -172,7 +172,7 @@ export function buildReport(meta: ReportMeta, runs: GradedRun[]): Report {
 }
 
 export const PIPELINE_NOTICE =
-  "PIPELINE CHECK, NOT A MODEL RESULT. Every number here comes from a scripted keyword baseline (not an AI model) run against the evals' stub server, with no API calls. It exists to show the report format and to test the harness. Do not quote these numbers as model or server performance.";
+  "PIPELINE CHECK, NOT A MODEL RESULT. Every number here comes from a scripted keyword baseline (not an AI model) run against the server named in the table below, with no API calls. It exists to show the report format and to test the harness. Do not quote these numbers as model or server performance.";
 
 export const SCOPE =
   "These evals measure this catalogue server, with the model(s) named above, on a fictional store's 20-product fixture. They make no claim about how ChatGPT shopping, Google AI Mode or any other assistant ranks products, and were not run against any real store.";
@@ -188,11 +188,6 @@ function limitations(m: ReportMeta): string {
   if (m.conditions.includes("degraded")) {
     parts.push(
       'The degraded catalogue has no shipping data, so every product looks unshippable. That makes prompts whose correct answer is "nothing ships there" easier in the degraded condition, and can narrow or even reverse the gap on shipping and UK vs US prompts.',
-    );
-  }
-  if (m.server.startsWith("stub")) {
-    parts.push(
-      "Tools were served by the eval harness's stub, not by the spec 02 server, so ranking and errors are the stub's.",
     );
   }
   if (m.stopped_early) parts.push(`The run stopped early: ${m.stopped_early} Not every prompt ran every time.`);
@@ -246,7 +241,7 @@ export function renderMarkdown(r: Report): string {
   const m = r.meta;
   const out: string[] = [];
   if (m.kind === "pipeline-check") {
-    out.push(`# Pipeline check (scripted stub, not a model run), ${m.date}`);
+    out.push(`# Pipeline check (scripted baseline, not a model run), ${m.date}`);
     out.push(`> **${r.notice ?? PIPELINE_NOTICE}**`);
   } else {
     out.push(`# Eval report: ${m.model}, ${m.date}`);

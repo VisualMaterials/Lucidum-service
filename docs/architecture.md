@@ -54,7 +54,7 @@ flowchart TB
   contracts -. "types / schemas" .-> tools
   contracts -. "types" .-> ui
   prompts --> runner
-  runner -- "in-process MCP server (local)<br/>or MCP connector URL" --> tools
+  runner -- "createServer in process (local)<br/>or MCP connector URL" --> tools
   runner --> reports
 ```
 
@@ -69,7 +69,7 @@ flowchart TB
 | Rate limiting     | Built   | `apps/server/src/rate-limit.ts`                          | One token per `tools/call`. Defaults are demo values, not tuned. Buckets live in memory, per process. |
 | Auth              | Stub    | `apps/server/src/auth.ts`                                | `none` by default. `oauth` is an interface with no provider included. |
 | `ui://` resources | Built   | `packages/ui`                                            | Render from `structuredContent` only. The only network requests are images. Served by the server through `resources/read`. |
-| Evals harness     | Built   | `packages/evals`, `evals/`                               | 48 prompts, full vs degraded catalogue, deterministic grading. Moving the in-process path onto `createServer` is in progress. |
+| Evals harness     | Built   | `packages/evals`, `evals/`                               | 48 prompts, full vs degraded catalogue, deterministic grading. Local runs and tests call the real server through `createServer`, in process. |
 | Host testing      | Not yet | n/a                                                      | Spec 02 and spec 04 done criteria. |
 | Hosting           | Not yet | n/a                                                      | Spec 02 open question 2. |
 | Real eval run     | Not yet | `evals/reports/`                                         | Needs a model choice, a budget and an API key (spec 03 open question 1). |

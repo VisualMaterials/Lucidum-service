@@ -9,6 +9,7 @@
   "dependencies": {
     "@agent-ready/catalog-core": "workspace:*",
     "@agent-ready/contracts": "workspace:*",
+    "@agent-ready/server": "workspace:*",
     "@anthropic-ai/sdk": "1.8.0",
     "ajv": "^8.20.0"
   }
