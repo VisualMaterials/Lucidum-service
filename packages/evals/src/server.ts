@@ -1,8 +1,7 @@
-// The evals talk to the catalogue server only through this interface, so the
-// stub below can be replaced by spec 02's real server without touching the
-// runner, grader or tests.
+// The evals talk to the catalogue server only through this interface. Runs and
+// tests use spec 02's real server through the adapter in real-server.ts.
 import type { Catalog, ToolDefinition } from "@agent-ready/contracts";
-import { createStubServer } from "./stub-server.ts";
+import { createRealServer } from "./real-server.ts";
 
 export interface ToolCallResult {
   /** Text content blocks. On success, the JSON of structuredContent; on error, JSON.stringify(ToolError). */
@@ -22,8 +21,7 @@ export interface CatalogServer {
 
 export type CatalogServerFactory = (catalog: Catalog) => CatalogServer;
 
-// SWAP POINT: when spec 02's createServer(config) lands, point this at an
-// adapter over it. Until then the evals run against the stub in stub-server.ts.
-export const createEvalServer: CatalogServerFactory = createStubServer;
-/** Recorded in reports so a stub-served run can never pass for a real-server run. Update with the swap. */
-export const EVAL_SERVER_LABEL = "stub (packages/evals/src/stub-server.ts)";
+/** The server model runs use: spec 02's createServer, in process. */
+export const createEvalServer: CatalogServerFactory = createRealServer;
+/** Recorded in reports, so it is always clear which server answered the tool calls. */
+export const EVAL_SERVER_LABEL = "real (@agent-ready/server createServer, in process)";

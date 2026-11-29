@@ -1,6 +1,6 @@
 // Deterministic server tests (spec 03 scope): contract tests per tool, ranking
 // tests with fixed expected top results, and a regression snapshot. They run
-// through createEvalServer, so they test whatever server the swap point names.
+// through createEvalServer, which is spec 02's real server (see src/server.ts).
 import { loadCatalog } from "@agent-ready/catalog-core";
 import { loadErrorSchema, loadToolDefinitions, parseToolError, TOOL_NAMES } from "@agent-ready/contracts";
 import { Ajv2020 } from "ajv/dist/2020.js";
@@ -73,7 +73,13 @@ describe("search_products contract", () => {
       query: "sleeping bag",
       filters: { max_price: 100, currency: "GBP" },
     });
-    expect(ids(cheap)).toEqual(["nf-013"]);
+    // The filter's job: nothing over £100. Ranking matches any query term, so other cheap items
+    // that mention "bag" can follow, but the sleeping bag must rank first.
+    const cheapResults = (cheap.structuredContent as { results: Array<{ id: string; price_from: { amount: string } }> })
+      .results;
+    expect(cheapResults[0]?.id).toBe("nf-013");
+    for (const r of cheapResults) expect(Number(r.price_from.amount)).toBeLessThanOrEqual(100);
+    expect(ids(cheap)).not.toContain("nf-012"); // the £180 down bag
   });
   it("prices in the shopper's market currency", async () => {
     const r = await call("search_products", { query: "Bothy 2", filters: { ship_to_country: "US" }, limit: 1 });
@@ -158,9 +164,9 @@ describe("ranking", () => {
   });
 });
 
-// Regression snapshot: top three ids for a fixed set of queries. If the server
-// behind createEvalServer changes (e.g. the swap to spec 02's server), review
-// the diff and update with `pnpm test -u`.
+// Regression snapshot: top three ids for a fixed set of queries, from the real
+// server's ranking (apps/server/src/ranking.ts). If ranking changes, review the
+// diff and update with `pnpm test -u`.
 describe("regression snapshot", () => {
   it("top three results for fixed queries", async () => {
     const queries = ["jacket", "waterproof", "sleeping bag", "backpack", "winter", "camping stove", "hiking"];

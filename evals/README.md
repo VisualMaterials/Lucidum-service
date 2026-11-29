@@ -9,21 +9,23 @@ copy of the fictional Northfield catalogue. Code is in `packages/evals`.
 | `evals/prompts/*.jsonl` | 48 shopper prompts, one file per intent, each with its acceptable products, expected tool calls and a note citing the fixture facts behind it. |
 | `evals/reports/` | Real model-run reports only (`<run id>.md` and `.json`, where the run id is `<date>-<model>-<suffix>`), plus `TEMPLATE.md`. Empty of results until the first real run. Reports are never overwritten. |
 | `evals/transcripts/<run id>/` | Transcripts of real runs: `full.jsonl` and `degraded.jsonl`, one complete run per line. |
-| `evals/examples/pipeline-check/` | The scripted-stub pipeline check and its transcripts. Not a model result. |
+| `evals/examples/pipeline-check/` | The scripted-baseline pipeline check and its transcripts. Not a model result. |
 
 ## Current status
 
 No real model run has been made, so `evals/reports/` holds no results. The
 only report in the repo, `examples/pipeline-check/2026-11-29-scripted-baseline-*.md`,
 is a **pipeline check**: a scripted keyword baseline (not a model) run against
-the stub server with no API calls. Its numbers describe that script only.
+spec 02's real server, in process, with no API calls. Its numbers describe that script only.
 `--provider scripted` always writes to `evals/examples/pipeline-check/`.
 
-The tools are served by a stub (`packages/evals/src/stub-server.ts`). Spec 02's
-server is now on main; the swap is at `packages/evals/src/server.ts`.
+Runs and tests use spec 02's real server, in process: `createServer` from
+`@agent-ready/server`, through the adapter in `packages/evals/src/real-server.ts`
+(rate limiting, logs and UI resources off). Reports record this in their
+`server` field.
 
 Tool errors follow `contracts/README.md`: no `structuredContent`, one JSON
-text block. The stub builds them with `toolErrorContent` and everything reads
+text block. The server builds them with `toolErrorContent` and the evals read
 them with `parseToolError`, both from `@agent-ready/contracts`.
 
 ## Run

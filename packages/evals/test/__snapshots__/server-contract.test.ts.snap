@@ -8,8 +8,8 @@ exports[`regression snapshot > top three results for fixed queries 1`] = `
   ],
   "camping stove": [
     "nf-016",
-    "nf-012",
-    "nf-013",
+    "nf-010",
+    "nf-011",
   ],
   "hiking": [
     "nf-005",
@@ -19,10 +19,12 @@ exports[`regression snapshot > top three results for fixed queries 1`] = `
   "jacket": [
     "nf-001",
     "nf-002",
+    "nf-003",
   ],
   "sleeping bag": [
     "nf-012",
     "nf-013",
+    "nf-008",
   ],
   "waterproof": [
     "nf-001",
