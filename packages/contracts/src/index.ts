@@ -134,6 +134,48 @@ export interface ToolError {
   error: { code: ToolErrorCode; message: string; details?: Record<string, unknown> };
 }
 
+const TOOL_ERROR_CODES: readonly ToolErrorCode[] = [
+  "INVALID_INPUT",
+  "NOT_FOUND",
+  "UNSUPPORTED_COUNTRY",
+  "RATE_LIMITED",
+  "UNAUTHORIZED",
+  "INTERNAL",
+];
+
+/** Build the content of an `isError: true` tool result (see contracts/README.md). */
+export function toolErrorContent(error: ToolError): [{ type: "text"; text: string }] {
+  return [{ type: "text", text: JSON.stringify(error) }];
+}
+
+/**
+ * Read the ToolError from a tool result. Errors travel as JSON in the single
+ * text content block, not in structuredContent (see contracts/README.md).
+ * Returns undefined if the result is not an error or its text is not a ToolError.
+ */
+export function parseToolError(result: {
+  isError?: boolean | undefined;
+  content?: unknown[] | undefined;
+}): ToolError | undefined {
+  if (!result.isError) return undefined;
+  const block = result.content?.[0] as { type?: unknown; text?: unknown } | undefined;
+  if (block?.type !== "text" || typeof block.text !== "string") return undefined;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(block.text);
+  } catch {
+    return undefined;
+  }
+  const error = (parsed as { error?: { code?: unknown; message?: unknown; details?: unknown } } | null)?.error;
+  if (!error || typeof error.message !== "string") return undefined;
+  if (!TOOL_ERROR_CODES.includes(error.code as ToolErrorCode)) return undefined;
+  const details =
+    error.details && typeof error.details === "object" && !Array.isArray(error.details)
+      ? (error.details as Record<string, unknown>)
+      : undefined;
+  return { error: { code: error.code as ToolErrorCode, message: error.message, ...(details ? { details } : {}) } };
+}
+
 export const TOOL_NAMES = ["search_products", "get_product", "check_availability", "get_shipping_options"] as const;
 export type ToolName = (typeof TOOL_NAMES)[number];
 
