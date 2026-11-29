@@ -1,0 +1,15 @@
+{
+  "name": "@agent-ready/evals",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@agent-ready/catalog-core": "workspace:*",
+    "@agent-ready/contracts": "workspace:*",
+    "@anthropic-ai/sdk": "1.8.0",
+    "ajv": "^8.20.0"
+  }
+}
