@@ -5,6 +5,7 @@ import { loadCatalog } from "@agent-ready/catalog-core";
 import {
   type Catalog,
   loadToolDefinitions,
+  parseToolError,
   TOOL_NAMES,
   type ToolErrorCode,
   type ToolName,
@@ -31,7 +32,10 @@ export interface ServerConfig {
   auth?: AuthConfig;
   /** Token bucket per client. `false` turns rate limiting off. Default DEFAULT_RATE_LIMIT. */
   rateLimit?: Partial<RateLimitConfig> | false;
-  /** Use the first X-Forwarded-For address as the client key (only behind a trusted proxy). Default false. */
+  /**
+   * Key clients by the rightmost X-Forwarded-For address, the one appended by the single trusted
+   * proxy in front of this server. Only enable behind such a proxy. Default false.
+   */
   trustProxy?: boolean;
   /** Log sink. Default: JSON lines on stdout. */
   logger?: Logger;
@@ -58,7 +62,7 @@ export interface AgentReadyServer {
 }
 
 const errorCodeOf = (r: CallToolResult): ToolErrorCode | "ok" =>
-  r.isError ? ((r.structuredContent as { error?: { code?: ToolErrorCode } })?.error?.code ?? "INTERNAL") : "ok";
+  r.isError ? (parseToolError(r)?.error.code ?? "INTERNAL") : "ok";
 
 export function createServer(config: ServerConfig = {}): AgentReadyServer {
   const catalog = config.catalog ?? loadCatalog();
@@ -153,9 +157,15 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
   const clientKeyFor = (req: IncomingMessage, subject: string | undefined): string => {
     if (subject) return `sub:${subject}`;
     if (config.trustProxy) {
+      // Use the rightmost entry: the one the trusted proxy appended. Entries to its left
+      // come from the client and can be spoofed to dodge the rate limiter.
       const fwd = req.headers["x-forwarded-for"];
-      const first = (Array.isArray(fwd) ? fwd[0] : fwd)?.split(",")[0]?.trim();
-      if (first) return `ip:${first}`;
+      const hops = (Array.isArray(fwd) ? fwd.join(",") : (fwd ?? ""))
+        .split(",")
+        .map((h) => h.trim())
+        .filter(Boolean);
+      const last = hops.at(-1);
+      if (last) return `ip:${last}`;
     }
     return `ip:${req.socket.remoteAddress ?? "unknown"}`;
   };
