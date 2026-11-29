@@ -1,0 +1,2431 @@
+{
+  "schema_version": "1",
+  "store": {
+    "name": "Northfield Outdoor (fictional)",
+    "base_url": "https://northfield.example",
+    "markets": [
+      {
+        "country": "GB",
+        "currency": "GBP"
+      },
+      {
+        "country": "US",
+        "currency": "USD"
+      },
+      {
+        "country": "DE",
+        "currency": "EUR"
+      },
+      {
+        "country": "FR",
+        "currency": "EUR"
+      },
+      {
+        "country": "IE",
+        "currency": "EUR"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "nf-001",
+      "title": "Fellside Waterproof Jacket",
+      "brand": "Northfield",
+      "category": "jackets",
+      "description": "A packable 3-layer shell for wet hill days, with a helmet-compatible hood and pit zips.",
+      "tags": ["waterproof", "hiking", "lightweight"],
+      "attributes": {
+        "gender": "womens",
+        "waterproof_rating_mm": "20000",
+        "weight_g": "380",
+        "material": "3-layer recycled nylon"
+      },
+      "url": "https://northfield.example/products/nf-001",
+      "image_url": "https://northfield.example/images/nf-001.jpg",
+      "image_alt": "Fellside Waterproof Jacket",
+      "variants": [
+        {
+          "sku": "NF-001-S",
+          "title": "Small",
+          "options": {
+            "size": "S"
+          },
+          "prices": [
+            {
+              "amount": "140.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "177.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "163.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 4
+        },
+        {
+          "sku": "NF-001-M",
+          "title": "Medium",
+          "options": {
+            "size": "M"
+          },
+          "prices": [
+            {
+              "amount": "140.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "177.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "163.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 0
+        },
+        {
+          "sku": "NF-001-L",
+          "title": "Large",
+          "options": {
+            "size": "L"
+          },
+          "prices": [
+            {
+              "amount": "140.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "177.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "163.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 7
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "9.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-002",
+      "title": "Fellside Waterproof Jacket (Men's)",
+      "brand": "Northfield",
+      "category": "jackets",
+      "description": "The men's cut of our 3-layer shell, with a helmet-compatible hood and pit zips.",
+      "tags": ["waterproof", "hiking", "lightweight"],
+      "attributes": {
+        "gender": "mens",
+        "waterproof_rating_mm": "20000",
+        "weight_g": "420",
+        "material": "3-layer recycled nylon"
+      },
+      "url": "https://northfield.example/products/nf-002",
+      "image_url": "https://northfield.example/images/nf-002.jpg",
+      "image_alt": "Fellside Waterproof Jacket (Men's)",
+      "variants": [
+        {
+          "sku": "NF-002-M",
+          "title": "Medium",
+          "options": {
+            "size": "M"
+          },
+          "prices": [
+            {
+              "amount": "140.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "177.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "163.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 5
+        },
+        {
+          "sku": "NF-002-L",
+          "title": "Large",
+          "options": {
+            "size": "L"
+          },
+          "prices": [
+            {
+              "amount": "140.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "177.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "163.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 3
+        },
+        {
+          "sku": "NF-002-XL",
+          "title": "Extra large",
+          "options": {
+            "size": "XL"
+          },
+          "prices": [
+            {
+              "amount": "140.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "177.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "163.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 0
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "9.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-003",
+      "title": "Drover Insulated Parka",
+      "brand": "Northfield",
+      "category": "jackets",
+      "description": "A long, warm parka for cold city winters and frosty dog walks.",
+      "tags": ["insulated", "winter", "down"],
+      "attributes": {
+        "gender": "unisex",
+        "fill": "650 fill-power responsibly sourced down",
+        "weight_g": "910"
+      },
+      "url": "https://northfield.example/products/nf-003",
+      "image_url": "https://northfield.example/images/nf-003.jpg",
+      "image_alt": "Drover Insulated Parka",
+      "variants": [
+        {
+          "sku": "NF-003-M",
+          "title": "Medium",
+          "options": {
+            "size": "M"
+          },
+          "prices": [
+            {
+              "amount": "220.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "278.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "256.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 2
+        },
+        {
+          "sku": "NF-003-L",
+          "title": "Large",
+          "options": {
+            "size": "L"
+          },
+          "prices": [
+            {
+              "amount": "220.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "278.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "256.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 1
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "12.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-004",
+      "title": "Ridgeway Softshell",
+      "brand": "Northfield",
+      "category": "jackets",
+      "description": "A stretchy, wind-resistant layer for fast hikes and cool runs. Not waterproof.",
+      "tags": ["softshell", "windproof", "running"],
+      "attributes": {
+        "gender": "unisex",
+        "weight_g": "310"
+      },
+      "url": "https://northfield.example/products/nf-004",
+      "image_url": "https://northfield.example/images/nf-004.jpg",
+      "image_alt": "Ridgeway Softshell",
+      "variants": [
+        {
+          "sku": "NF-004-S",
+          "title": "Small",
+          "options": {
+            "size": "S"
+          },
+          "prices": [
+            {
+              "amount": "85.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "107.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "98.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 9
+        },
+        {
+          "sku": "NF-004-M",
+          "title": "Medium",
+          "options": {
+            "size": "M"
+          },
+          "prices": [
+            {
+              "amount": "85.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "107.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "98.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 12
+        },
+        {
+          "sku": "NF-004-L",
+          "title": "Large",
+          "options": {
+            "size": "L"
+          },
+          "prices": [
+            {
+              "amount": "85.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "107.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "98.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 6
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "9.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-005",
+      "title": "Scree Mid Hiking Boot",
+      "brand": "Tarn & Co",
+      "category": "footwear",
+      "description": "A supportive mid-height boot with a grippy sole for rocky paths.",
+      "tags": ["waterproof", "hiking", "leather"],
+      "attributes": {
+        "upper": "nubuck leather",
+        "membrane": "waterproof breathable",
+        "weight_g_pair": "1180"
+      },
+      "url": "https://northfield.example/products/nf-005",
+      "image_url": "https://northfield.example/images/nf-005.jpg",
+      "image_alt": "Scree Mid Hiking Boot",
+      "variants": [
+        {
+          "sku": "NF-005-UK7",
+          "title": "UK 7",
+          "options": {
+            "size": "UK 7"
+          },
+          "prices": [
+            {
+              "amount": "155.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "196.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "180.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 3
+        },
+        {
+          "sku": "NF-005-UK8",
+          "title": "UK 8",
+          "options": {
+            "size": "UK 8"
+          },
+          "prices": [
+            {
+              "amount": "155.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "196.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "180.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 0
+        },
+        {
+          "sku": "NF-005-UK9",
+          "title": "UK 9",
+          "options": {
+            "size": "UK 9"
+          },
+          "prices": [
+            {
+              "amount": "155.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "196.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "180.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 5
+        },
+        {
+          "sku": "NF-005-UK10",
+          "title": "UK 10",
+          "options": {
+            "size": "UK 10"
+          },
+          "prices": [
+            {
+              "amount": "155.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "196.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "180.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 2
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "12.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "24.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-006",
+      "title": "Beck Trail Running Shoe",
+      "brand": "Tarn & Co",
+      "category": "footwear",
+      "description": "A light trail shoe with deep lugs for mud and wet grass.",
+      "tags": ["running", "trail", "lightweight"],
+      "attributes": {
+        "drop_mm": "6",
+        "weight_g_pair": "560",
+        "waterproof": "no"
+      },
+      "url": "https://northfield.example/products/nf-006",
+      "image_url": "https://northfield.example/images/nf-006.jpg",
+      "image_alt": "Beck Trail Running Shoe",
+      "variants": [
+        {
+          "sku": "NF-006-UK7",
+          "title": "UK 7",
+          "options": {
+            "size": "UK 7"
+          },
+          "prices": [
+            {
+              "amount": "110.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "139.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "128.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 6
+        },
+        {
+          "sku": "NF-006-UK8",
+          "title": "UK 8",
+          "options": {
+            "size": "UK 8"
+          },
+          "prices": [
+            {
+              "amount": "110.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "139.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "128.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 8
+        },
+        {
+          "sku": "NF-006-UK9",
+          "title": "UK 9",
+          "options": {
+            "size": "UK 9"
+          },
+          "prices": [
+            {
+              "amount": "110.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "139.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "128.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 0
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "9.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-007",
+      "title": "Moss Merino Hiking Socks (2-pack)",
+      "brand": "Northfield",
+      "category": "accessories",
+      "description": "Cushioned merino socks that stay warm when damp.",
+      "tags": ["merino", "socks", "hiking"],
+      "attributes": {
+        "material": "70% merino wool",
+        "cushioning": "medium"
+      },
+      "url": "https://northfield.example/products/nf-007",
+      "image_url": "https://northfield.example/images/nf-007.jpg",
+      "image_alt": "Moss Merino Hiking Socks (2-pack)",
+      "variants": [
+        {
+          "sku": "NF-007-M",
+          "title": "UK 4-7",
+          "options": {
+            "size": "UK 4-7"
+          },
+          "prices": [
+            {
+              "amount": "22.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "27.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "25.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 40
+        },
+        {
+          "sku": "NF-007-L",
+          "title": "UK 8-11",
+          "options": {
+            "size": "UK 8-11"
+          },
+          "prices": [
+            {
+              "amount": "22.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "27.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "25.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 35
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "9.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-008",
+      "title": "Cairn 28L Daypack",
+      "brand": "Northfield",
+      "category": "bags",
+      "description": "A comfortable day pack with a ventilated back panel and an included rain cover.",
+      "tags": ["backpack", "daypack", "hiking"],
+      "attributes": {
+        "volume_l": "28",
+        "weight_g": "820",
+        "rain_cover": "included"
+      },
+      "url": "https://northfield.example/products/nf-008",
+      "image_url": "https://northfield.example/images/nf-008.jpg",
+      "image_alt": "Cairn 28L Daypack",
+      "variants": [
+        {
+          "sku": "NF-008-GRN",
+          "title": "Forest green",
+          "options": {
+            "colour": "Forest green"
+          },
+          "prices": [
+            {
+              "amount": "75.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "94.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "87.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 10
+        },
+        {
+          "sku": "NF-008-BLK",
+          "title": "Black",
+          "options": {
+            "colour": "Black"
+          },
+          "prices": [
+            {
+              "amount": "75.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "94.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "87.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 0
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "9.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-009",
+      "title": "Cairn 45L Trekking Pack",
+      "brand": "Northfield",
+      "category": "bags",
+      "description": "An adjustable pack for two-to-four-day trips.",
+      "tags": ["backpack", "trekking", "multi-day"],
+      "attributes": {
+        "volume_l": "45",
+        "weight_g": "1450",
+        "rain_cover": "included"
+      },
+      "url": "https://northfield.example/products/nf-009",
+      "image_url": "https://northfield.example/images/nf-009.jpg",
+      "image_alt": "Cairn 45L Trekking Pack",
+      "variants": [
+        {
+          "sku": "NF-009-SM",
+          "title": "S/M back",
+          "options": {
+            "back_length": "S/M"
+          },
+          "prices": [
+            {
+              "amount": "130.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "164.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "151.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 3
+        },
+        {
+          "sku": "NF-009-ML",
+          "title": "M/L back",
+          "options": {
+            "back_length": "M/L"
+          },
+          "prices": [
+            {
+              "amount": "130.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "164.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "151.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 4
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "12.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "24.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-010",
+      "title": "Bothy 2 Tent",
+      "brand": "Tarn & Co",
+      "category": "camping",
+      "description": "A freestanding two-person tent that pitches in under five minutes.",
+      "tags": ["tent", "camping", "backpacking", "2-person"],
+      "attributes": {
+        "berth": "2",
+        "weight_g": "1900",
+        "seasons": "3"
+      },
+      "url": "https://northfield.example/products/nf-010",
+      "image_url": "https://northfield.example/images/nf-010.jpg",
+      "image_alt": "Bothy 2 Tent",
+      "variants": [
+        {
+          "sku": "NF-010-STD",
+          "title": "Standard",
+          "options": {},
+          "prices": [
+            {
+              "amount": "290.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "367.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "338.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 2
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "12.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "24.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-011",
+      "title": "Bothy 3 Tent",
+      "brand": "Tarn & Co",
+      "category": "camping",
+      "description": "The roomier three-person version of the Bothy, with two porches.",
+      "tags": ["tent", "camping", "3-person"],
+      "attributes": {
+        "berth": "3",
+        "weight_g": "2600",
+        "seasons": "3"
+      },
+      "url": "https://northfield.example/products/nf-011",
+      "image_url": "https://northfield.example/images/nf-011.jpg",
+      "image_alt": "Bothy 3 Tent",
+      "variants": [
+        {
+          "sku": "NF-011-STD",
+          "title": "Standard",
+          "options": {},
+          "prices": [
+            {
+              "amount": "360.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "456.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "420.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 0
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "12.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "24.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-012",
+      "title": "Hearth -5 Sleeping Bag",
+      "brand": "Northfield",
+      "category": "camping",
+      "description": "A three-season down bag for UK hill camping.",
+      "tags": ["sleeping bag", "camping", "down"],
+      "attributes": {
+        "comfort_c": "0",
+        "limit_c": "-5",
+        "weight_g": "1100",
+        "fill": "duck down"
+      },
+      "url": "https://northfield.example/products/nf-012",
+      "image_url": "https://northfield.example/images/nf-012.jpg",
+      "image_alt": "Hearth -5 Sleeping Bag",
+      "variants": [
+        {
+          "sku": "NF-012-REG",
+          "title": "Regular",
+          "options": {
+            "length": "Regular"
+          },
+          "prices": [
+            {
+              "amount": "180.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "228.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "210.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 5
+        },
+        {
+          "sku": "NF-012-LNG",
+          "title": "Long",
+          "options": {
+            "length": "Long"
+          },
+          "prices": [
+            {
+              "amount": "180.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "228.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "210.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 1
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "12.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "24.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-013",
+      "title": "Hearth Synthetic Sleeping Bag",
+      "brand": "Northfield",
+      "category": "camping",
+      "description": "An affordable synthetic bag for summer camping and festivals.",
+      "tags": ["sleeping bag", "camping", "synthetic", "budget"],
+      "attributes": {
+        "comfort_c": "5",
+        "limit_c": "0",
+        "weight_g": "1400",
+        "fill": "synthetic"
+      },
+      "url": "https://northfield.example/products/nf-013",
+      "image_url": "https://northfield.example/images/nf-013.jpg",
+      "image_alt": "Hearth Synthetic Sleeping Bag",
+      "variants": [
+        {
+          "sku": "NF-013-REG",
+          "title": "Regular",
+          "options": {
+            "length": "Regular"
+          },
+          "prices": [
+            {
+              "amount": "70.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "88.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "81.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 14
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "12.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "24.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-014",
+      "title": "Gill 1L Insulated Bottle",
+      "brand": "Northfield",
+      "category": "accessories",
+      "description": "A double-walled steel bottle that keeps drinks hot for 12 hours.",
+      "tags": ["bottle", "insulated", "steel"],
+      "attributes": {
+        "volume_ml": "1000",
+        "keeps_hot_hours": "12"
+      },
+      "url": "https://northfield.example/products/nf-014",
+      "image_url": "https://northfield.example/images/nf-014.jpg",
+      "image_alt": "Gill 1L Insulated Bottle",
+      "variants": [
+        {
+          "sku": "NF-014-SLV",
+          "title": "Steel",
+          "options": {
+            "colour": "Steel"
+          },
+          "prices": [
+            {
+              "amount": "28.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "35.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "32.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 30
+        },
+        {
+          "sku": "NF-014-GRN",
+          "title": "Forest green",
+          "options": {
+            "colour": "Forest green"
+          },
+          "prices": [
+            {
+              "amount": "28.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "35.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "32.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 12
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "9.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-015",
+      "title": "Lantern 400 Headtorch",
+      "brand": "Tarn & Co",
+      "category": "accessories",
+      "description": "A rechargeable 400-lumen headtorch with a red night mode.",
+      "tags": ["headtorch", "rechargeable", "lighting"],
+      "attributes": {
+        "lumens": "400",
+        "battery": "USB-C rechargeable",
+        "weight_g": "78"
+      },
+      "url": "https://northfield.example/products/nf-015",
+      "image_url": "https://northfield.example/images/nf-015.jpg",
+      "image_alt": "Lantern 400 Headtorch",
+      "variants": [
+        {
+          "sku": "NF-015-STD",
+          "title": "Standard",
+          "options": {},
+          "prices": [
+            {
+              "amount": "45.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "56.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "52.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 18
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "9.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-016",
+      "title": "Brew Compact Gas Stove",
+      "brand": "Tarn & Co",
+      "category": "camping",
+      "description": "A tiny screw-on stove that boils a litre in about four minutes. Gas sold separately.",
+      "tags": ["stove", "camping", "cooking"],
+      "attributes": {
+        "weight_g": "95",
+        "fuel": "screw-thread gas canister (not included)"
+      },
+      "url": "https://northfield.example/products/nf-016",
+      "image_url": "https://northfield.example/images/nf-016.jpg",
+      "image_alt": "Brew Compact Gas Stove",
+      "variants": [
+        {
+          "sku": "NF-016-STD",
+          "title": "Standard",
+          "options": {},
+          "prices": [
+            {
+              "amount": "55.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "69.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "63.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 7
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "9.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-017",
+      "title": "Brew Gas Canister 230g",
+      "brand": "Tarn & Co",
+      "category": "camping",
+      "description": "Butane/propane mix canister. UK delivery only by road.",
+      "tags": ["fuel", "gas", "camping"],
+      "attributes": {
+        "net_weight_g": "230"
+      },
+      "url": "https://northfield.example/products/nf-017",
+      "image_url": "https://northfield.example/images/nf-017.jpg",
+      "image_alt": "Brew Gas Canister 230g",
+      "variants": [
+        {
+          "sku": "NF-017-STD",
+          "title": "Standard",
+          "options": {},
+          "prices": [
+            {
+              "amount": "7.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "8.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "7.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 50
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "9.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-018",
+      "title": "Tarn Fleece Beanie",
+      "brand": "Northfield",
+      "category": "accessories",
+      "description": "A warm, soft fleece hat for cold mornings.",
+      "tags": ["hat", "fleece", "winter"],
+      "attributes": {
+        "material": "recycled polyester fleece"
+      },
+      "url": "https://northfield.example/products/nf-018",
+      "image_url": "https://northfield.example/images/nf-018.jpg",
+      "image_alt": "Tarn Fleece Beanie",
+      "variants": [
+        {
+          "sku": "NF-018-GRY",
+          "title": "Grey",
+          "options": {
+            "colour": "Grey"
+          },
+          "prices": [
+            {
+              "amount": "18.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "22.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "20.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 25
+        },
+        {
+          "sku": "NF-018-ORG",
+          "title": "Orange",
+          "options": {
+            "colour": "Orange"
+          },
+          "prices": [
+            {
+              "amount": "18.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "22.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "20.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 9
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "9.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-019",
+      "title": "Grip Touchscreen Gloves",
+      "brand": "Northfield",
+      "category": "accessories",
+      "description": "Thin liner gloves with touchscreen fingertips.",
+      "tags": ["gloves", "winter", "touchscreen"],
+      "attributes": {
+        "material": "merino blend"
+      },
+      "url": "https://northfield.example/products/nf-019",
+      "image_url": "https://northfield.example/images/nf-019.jpg",
+      "image_alt": "Grip Touchscreen Gloves",
+      "variants": [
+        {
+          "sku": "NF-019-SM",
+          "title": "S/M",
+          "options": {
+            "size": "S/M"
+          },
+          "prices": [
+            {
+              "amount": "25.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "31.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "28.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 11
+        },
+        {
+          "sku": "NF-019-LXL",
+          "title": "L/XL",
+          "options": {
+            "size": "L/XL"
+          },
+          "prices": [
+            {
+              "amount": "25.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "31.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "28.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 0
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "9.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    },
+    {
+      "id": "nf-020",
+      "title": "Wainwright Walking Poles (pair)",
+      "brand": "Tarn & Co",
+      "category": "accessories",
+      "description": "Adjustable aluminium poles with flick locks. Currently out of stock.",
+      "tags": ["poles", "hiking", "aluminium"],
+      "attributes": {
+        "material": "aluminium",
+        "folded_cm": "62",
+        "weight_g_pair": "520"
+      },
+      "url": "https://northfield.example/products/nf-020",
+      "image_url": "https://northfield.example/images/nf-020.jpg",
+      "image_alt": "Wainwright Walking Poles (pair)",
+      "variants": [
+        {
+          "sku": "NF-020-STD",
+          "title": "Standard",
+          "options": {},
+          "prices": [
+            {
+              "amount": "60.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "75.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "69.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 0
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "9.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "14.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 10
+        },
+        {
+          "country": "DE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "FR",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "8.00",
+            "currency": "EUR"
+          },
+          "min_days": 4,
+          "max_days": 7
+        }
+      ],
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+    }
+  ]
+}

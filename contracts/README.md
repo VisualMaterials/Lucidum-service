@@ -1,0 +1,31 @@
+# Contracts (frozen)
+
+These JSON Schemas are the interface between the server (spec 02), evals (03),
+UI (04) and docs (05). Per `CLAUDE.md` they are frozen: if one must change,
+stop and say so in your PR. Do not edit them yourself.
+
+| File                  | What it defines                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| `catalog.schema.json` | Native catalogue format: store, markets, `CatalogItem`, variants, prices, shipping.        |
+| `tools/<name>.json`   | One MCP tool each: `name`, `title`, `annotations`, `_meta`, `inputSchema`, `outputSchema`. |
+| `error.schema.json`   | The `structuredContent` of a tool result with `isError: true`.                             |
+
+TypeScript mirrors live in `packages/contracts` (`@agent-ready/contracts`).
+`packages/contracts/test/contracts.test.ts` checks that the types, the fixture
+and the schemas agree.
+
+## Decisions baked in
+
+- **Money is a decimal string** (`"49.00"`) with a currency code, so hosts and
+  the UI show it exactly as returned. No floats, no client-side conversion.
+- **Prices per currency.** Each variant carries a GBP, USD and EUR price. The
+  shopper's currency comes from `store.markets` for their `ship_to_country`.
+- **Out of stock is an answer, not an error.** `check_availability` returns
+  `available: false` with `reason: OUT_OF_STOCK | INSUFFICIENT_STOCK`.
+  Errors are for bad input, unknown IDs/SKUs, unsupported countries, rate
+  limits and auth.
+- **A country not listed in a product's `shipping` is not shipped to.** Asking
+  for it returns `UNSUPPORTED_COUNTRY`.
+- **Every tool is read-only**: `readOnlyHint: true`, `destructiveHint: false`.
+- **Tool schemas are self-contained.** Shared types are copied into each file's
+  `$defs` so a client never has to resolve an external `$ref`.

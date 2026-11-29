@@ -1,0 +1,168 @@
+{
+  "name": "search_products",
+  "title": "Search products",
+  "description": "Search the store's catalogue by text, with optional filters. Returns up to 20 ranked product summaries. Use get_product for full details.",
+  "annotations": {
+    "title": "Search products",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "_meta": {
+    "ui": {
+      "resourceUri": "ui://catalog/product-list"
+    }
+  },
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["query"],
+    "properties": {
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "filters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "max_price": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Maximum price in major units of `currency`."
+          },
+          "currency": {
+            "$ref": "#/$defs/Currency",
+            "description": "Currency for prices and max_price. Defaults to the ship_to_country market currency, else GBP."
+          },
+          "in_stock_only": {
+            "type": "boolean",
+            "default": false
+          },
+          "ship_to_country": {
+            "$ref": "#/$defs/Country"
+          }
+        }
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "default": 10
+      }
+    },
+    "$defs": {
+      "Country": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$",
+        "description": "ISO 3166-1 alpha-2 country code, upper case, e.g. GB, US, DE."
+      },
+      "Currency": {
+        "type": "string",
+        "enum": ["GBP", "USD", "EUR"]
+      }
+    }
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["results", "total_matches"],
+    "properties": {
+      "results": {
+        "type": "array",
+        "maxItems": 20,
+        "items": {
+          "$ref": "#/$defs/ProductSummary"
+        }
+      },
+      "total_matches": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "$defs": {
+      "Country": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$",
+        "description": "ISO 3166-1 alpha-2 country code, upper case, e.g. GB, US, DE."
+      },
+      "Currency": {
+        "type": "string",
+        "enum": ["GBP", "USD", "EUR"]
+      },
+      "Money": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["amount", "currency"],
+        "properties": {
+          "amount": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d{2}$",
+            "description": "Decimal amount in major units, two places, e.g. \"49.00\". A string so it is shown exactly as returned."
+          },
+          "currency": {
+            "$ref": "#/$defs/Currency"
+          }
+        }
+      },
+      "ProductSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "brand",
+          "category",
+          "url",
+          "image_url",
+          "image_alt",
+          "price_from",
+          "in_stock",
+          "score"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "image_url": {
+            "type": "string"
+          },
+          "image_alt": {
+            "type": "string"
+          },
+          "price_from": {
+            "$ref": "#/$defs/Money",
+            "description": "Lowest variant price in the requested currency."
+          },
+          "in_stock": {
+            "type": "boolean",
+            "description": "True if any variant has stock > 0."
+          },
+          "score": {
+            "type": "number",
+            "description": "Ranking score from the documented scoring function. Higher ranks first."
+          }
+        }
+      }
+    }
+  }
+}

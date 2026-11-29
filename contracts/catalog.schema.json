@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "catalog.schema.json",
+  "title": "Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "store", "items"],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "store": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "base_url", "markets"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "base_url": {
+          "type": "string"
+        },
+        "markets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["country", "currency"],
+            "properties": {
+              "country": {
+                "$ref": "#/$defs/Country"
+              },
+              "currency": {
+                "$ref": "#/$defs/Currency"
+              }
+            }
+          },
+          "description": "Country to currency map. Prices for a shopper use their country's currency."
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CatalogItem"
+      }
+    }
+  },
+  "$defs": {
+    "Country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2 country code, upper case, e.g. GB, US, DE."
+    },
+    "Currency": {
+      "type": "string",
+      "enum": ["GBP", "USD", "EUR"]
+    },
+    "Money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "currency"],
+      "properties": {
+        "amount": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d{2}$",
+          "description": "Decimal amount in major units, two places, e.g. \"49.00\". A string so it is shown exactly as returned."
+        },
+        "currency": {
+          "$ref": "#/$defs/Currency"
+        }
+      }
+    },
+    "Variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sku", "title", "options", "prices", "stock"],
+      "properties": {
+        "sku": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Display options such as size or colour."
+        },
+        "prices": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Money"
+          },
+          "description": "One price per currency the store sells in."
+        },
+        "stock": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "ShippingOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["country", "service", "price", "min_days", "max_days"],
+      "properties": {
+        "country": {
+          "$ref": "#/$defs/Country"
+        },
+        "service": {
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/$defs/Money"
+        },
+        "min_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_days": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "CatalogItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "brand",
+        "category",
+        "description",
+        "tags",
+        "attributes",
+        "url",
+        "image_url",
+        "image_alt",
+        "variants",
+        "shipping",
+        "returns_policy"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "url": {
+          "type": "string",
+          "description": "Product page on the store's own site."
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "image_alt": {
+          "type": "string"
+        },
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Variant"
+          }
+        },
+        "shipping": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ShippingOption"
+          },
+          "description": "Countries not listed are not shipped to."
+        },
+        "returns_policy": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
