@@ -102,6 +102,7 @@ describe("gradeRun", () => {
       expected_tools_pass: true,
       answer_patterns_pass: true,
       run_error: false,
+      api_error: false,
     });
   });
   it("fails a recommendation outside the acceptable set, even alongside a correct one", () => {

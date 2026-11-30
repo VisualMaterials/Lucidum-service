@@ -111,3 +111,15 @@ set) above the budget. While it runs, it adds up the
 API's recorded `usage` and stops starting new runs once that costs as much as
 the budget; runs already in flight (at most `--concurrency`) finish, and the
 report says it stopped early.
+
+## Failed runs
+
+A run whose API call fails (connection error, timeout, API error) has no
+answer, and the rates count it as a failed selection. So if any run fails
+that way, the report starts with an **INCOMPLETE** banner giving the count
+for each condition and the error messages. The JSON has an `incomplete`
+field, and the command exits with code 3. Don't cite an incomplete report.
+Find the cause (a laptop going to sleep, a dropped network, rate limits),
+then rerun. On macOS, `caffeinate -i pnpm evals:run ...` keeps the machine
+awake for the length of the run. A refusal is the model's own answer, so it
+still counts as a failed selection but doesn't make the report incomplete.

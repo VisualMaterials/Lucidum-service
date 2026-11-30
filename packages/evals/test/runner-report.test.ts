@@ -166,7 +166,10 @@ describe("report", () => {
 
   it("refuses to build a report with zero runs", () => {
     expect(() =>
-      buildReport(meta({ runId: "x", transcriptFiles: [], graded: [], usage: null, stopped_early: null }), []),
+      buildReport(
+        meta({ runId: "x", transcriptFiles: [], graded: [], usage: null, stopped_early: null, runErrors: [] }),
+        [],
+      ),
     ).toThrow(/No runs/);
   });
 
@@ -197,5 +200,55 @@ describe("report", () => {
     expect(title).toBe("# Pipeline check (scripted baseline, not a model run), 2026-11-29");
     expect(banner).toContain("PIPELINE CHECK, NOT A MODEL RESULT");
     expect(buildReport({ ...meta(out), kind: "pipeline-check" }, out.graded).notice).toMatch(/^PIPELINE CHECK/);
+  });
+
+  describe("incomplete runs", () => {
+    const answer = (final_answer: string, stop_reason = "end_turn") => ({
+      tool_calls: [],
+      final_answer,
+      stop_reason,
+      usage: { input_tokens: 10, output_tokens: 1 },
+      error: null,
+    });
+    const runWith = (provider: ModelProvider) =>
+      runEval({
+        runId: "test-run",
+        prompts: prompts.slice(0, 2),
+        conditions: ["full", "degraded"],
+        repeats: 1,
+        provider,
+        servers,
+        transcriptsDir: mkdtempSync(join(tmpdir(), "evals-inc-")),
+      });
+
+    it("marks the report INCOMPLETE when runs fail with an API error", async () => {
+      // Like the 29 Nov Opus run: the degraded half lost its connection.
+      const out = await runWith({
+        ...flaky,
+        run: async ({ condition }) =>
+          condition === "degraded"
+            ? Promise.reject(new Error("APIConnectionError: Connection error."))
+            : answer("RECOMMENDED: none"),
+      });
+      const r = buildReport(meta(out), out.graded, out.runErrors);
+      expect(r.incomplete).toMatchObject({ failed_runs: 2, total_runs: 4, by_condition: { degraded: 2 } });
+      expect(Object.values(r.incomplete?.errors ?? {})).toEqual([2]);
+      const md = renderMarkdown(r);
+      // The banner comes straight after the title, before the metadata table.
+      const banner = md.indexOf("> **INCOMPLETE: 2 of 4 runs failed with an API error (degraded: 2)");
+      expect(banner).toBeGreaterThan(0);
+      expect(banner).toBeLessThan(md.indexOf("| Field | Value |"));
+      expect(md).toMatch(/> Errors: 2 x `[^`]*Connection error/);
+    });
+
+    it("does not count refusals or clean runs as incomplete", async () => {
+      const out = await runWith({ ...flaky, run: async () => answer("", "refusal") });
+      expect(out.graded.every((g) => g.grade.run_error && !g.grade.api_error)).toBe(true);
+      expect(buildReport(meta(out), out.graded, out.runErrors).incomplete).toBeNull();
+      const clean = await runWith({ ...flaky, run: async () => answer("RECOMMENDED: none") });
+      const r = buildReport(meta(clean), clean.graded, clean.runErrors);
+      expect(r.incomplete).toBeNull();
+      expect(renderMarkdown(r)).not.toMatch(/INCOMPLETE/);
+    });
   });
 });
