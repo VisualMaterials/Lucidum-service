@@ -35,6 +35,8 @@ export interface RunOutput {
   usage: { input_tokens: number; output_tokens: number } | null;
   /** Why the run stopped before every job ran, or null if it completed. */
   stopped_early: string | null;
+  /** The error message of every run that failed (API errors and refusals), for the report. */
+  runErrors: string[];
 }
 
 /** Run every prompt `repeats` times under every condition, appending each transcript as soon as it finishes. */
@@ -51,6 +53,7 @@ export async function runEval(o: RunOptions): Promise<RunOutput> {
       for (const prompt of o.prompts) jobs.push({ prompt, condition, repeat });
 
   const graded: GradedRun[] = [];
+  const runErrors: string[] = [];
   let usage: RunOutput["usage"] = null;
   let stoppedEarly: string | null = null;
   let next = 0;
@@ -93,6 +96,7 @@ export async function runEval(o: RunOptions): Promise<RunOutput> {
           stoppedEarly = `Recorded usage cost $${spent.toFixed(2)}, reaching the $${o.costLimit.usd.toFixed(2)} budget; no further runs were started.`;
         }
       }
+      if (transcript.error) runErrors.push(transcript.error);
       appendFileSync(files[job.condition], `${JSON.stringify(transcript)}\n`);
       lineCount[job.condition] += 1;
       graded.push({
@@ -115,5 +119,6 @@ export async function runEval(o: RunOptions): Promise<RunOutput> {
     graded,
     usage,
     stopped_early: stoppedEarly,
+    runErrors,
   };
 }
