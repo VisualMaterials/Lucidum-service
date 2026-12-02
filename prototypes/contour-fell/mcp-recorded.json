@@ -1,0 +1,335 @@
+{
+  "recorded_at": "2026-12-02T17:29:17.653Z",
+  "source": "apps/server, the same code and catalogue as the live server",
+  "demos": [
+    {
+      "id": "jacket",
+      "ask": "Find me a waterproof jacket under £150 that ships to the UK.",
+      "tool": "search_products",
+      "arguments": {
+        "query": "waterproof jacket",
+        "filters": {
+          "category": "jackets",
+          "max_price": 150,
+          "currency": "GBP",
+          "ship_to_country": "GB"
+        },
+        "limit": 3
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"results\":[{\"id\":\"nf-001\",\"title\":\"Fellside Waterproof Jacket\",\"brand\":\"Northfield\",\"category\":\"jackets\",\"url\":\"https://northfield.example/products/nf-001\",\"image_url\":\"https://northfield.example/images/nf-001.jpg\",\"image_alt\":\"Fellside Waterproof Jacket\",\"price_from\":{\"amount\":\"140.00\",\"currency\":\"GBP\"},\"in_stock\":true,\"score\":6},{\"id\":\"nf-002\",\"title\":\"Fellside Waterproof Jacket (Men's)\",\"brand\":\"Northfield\",\"category\":\"jackets\",\"url\":\"https://northfield.example/products/nf-002\",\"image_url\":\"https://northfield.example/images/nf-002.jpg\",\"image_alt\":\"Fellside Waterproof Jacket (Men's)\",\"price_from\":{\"amount\":\"140.00\",\"currency\":\"GBP\"},\"in_stock\":true,\"score\":6},{\"id\":\"nf-004\",\"title\":\"Ridgeway Softshell\",\"brand\":\"Northfield\",\"category\":\"jackets\",\"url\":\"https://northfield.example/products/nf-004\",\"image_url\":\"https://northfield.example/images/nf-004.jpg\",\"image_alt\":\"Ridgeway Softshell\",\"price_from\":{\"amount\":\"85.00\",\"currency\":\"GBP\"},\"in_stock\":true,\"score\":3}],\"total_matches\":3}"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "id": "nf-001",
+              "title": "Fellside Waterproof Jacket",
+              "brand": "Northfield",
+              "category": "jackets",
+              "url": "https://northfield.example/products/nf-001",
+              "image_url": "https://northfield.example/images/nf-001.jpg",
+              "image_alt": "Fellside Waterproof Jacket",
+              "price_from": {
+                "amount": "140.00",
+                "currency": "GBP"
+              },
+              "in_stock": true,
+              "score": 6
+            },
+            {
+              "id": "nf-002",
+              "title": "Fellside Waterproof Jacket (Men's)",
+              "brand": "Northfield",
+              "category": "jackets",
+              "url": "https://northfield.example/products/nf-002",
+              "image_url": "https://northfield.example/images/nf-002.jpg",
+              "image_alt": "Fellside Waterproof Jacket (Men's)",
+              "price_from": {
+                "amount": "140.00",
+                "currency": "GBP"
+              },
+              "in_stock": true,
+              "score": 6
+            },
+            {
+              "id": "nf-004",
+              "title": "Ridgeway Softshell",
+              "brand": "Northfield",
+              "category": "jackets",
+              "url": "https://northfield.example/products/nf-004",
+              "image_url": "https://northfield.example/images/nf-004.jpg",
+              "image_alt": "Ridgeway Softshell",
+              "price_from": {
+                "amount": "85.00",
+                "currency": "GBP"
+              },
+              "in_stock": true,
+              "score": 3
+            }
+          ],
+          "total_matches": 3
+        }
+      },
+      "ms": 77
+    },
+    {
+      "id": "size",
+      "ask": "Is the Fellside jacket in stock in medium, delivered to the UK?",
+      "tool": "check_availability",
+      "arguments": {
+        "sku": "NF-001-M",
+        "quantity": 1,
+        "ship_to_country": "GB"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"sku\":\"NF-001-M\",\"product_id\":\"nf-001\",\"ship_to_country\":\"GB\",\"quantity_requested\":1,\"quantity_available\":0,\"available\":false,\"reason\":\"OUT_OF_STOCK\",\"unit_price\":{\"amount\":\"140.00\",\"currency\":\"GBP\"}}"
+          }
+        ],
+        "structuredContent": {
+          "sku": "NF-001-M",
+          "product_id": "nf-001",
+          "ship_to_country": "GB",
+          "quantity_requested": 1,
+          "quantity_available": 0,
+          "available": false,
+          "reason": "OUT_OF_STOCK",
+          "unit_price": {
+            "amount": "140.00",
+            "currency": "GBP"
+          }
+        }
+      },
+      "ms": 9
+    },
+    {
+      "id": "ship",
+      "ask": "How fast can the Bothy 2 tent get to Ireland, and what does delivery cost?",
+      "tool": "get_shipping_options",
+      "arguments": {
+        "sku": "NF-010-STD",
+        "ship_to_country": "IE"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"sku\":\"NF-010-STD\",\"product_id\":\"nf-010\",\"ship_to_country\":\"IE\",\"options\":[{\"country\":\"IE\",\"service\":\"Standard\",\"price\":{\"amount\":\"14.00\",\"currency\":\"EUR\"},\"min_days\":4,\"max_days\":7}]}"
+          }
+        ],
+        "structuredContent": {
+          "sku": "NF-010-STD",
+          "product_id": "nf-010",
+          "ship_to_country": "IE",
+          "options": [
+            {
+              "country": "IE",
+              "service": "Standard",
+              "price": {
+                "amount": "14.00",
+                "currency": "EUR"
+              },
+              "min_days": 4,
+              "max_days": 7
+            }
+          ]
+        }
+      },
+      "ms": 7
+    },
+    {
+      "id": "boot",
+      "ask": "Tell me about the Scree Mid boot: sizes, weight and what it's made of.",
+      "tool": "get_product",
+      "arguments": {
+        "id": "nf-005"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"product\":{\"id\":\"nf-005\",\"title\":\"Scree Mid Hiking Boot\",\"brand\":\"Tarn & Co\",\"category\":\"footwear\",\"description\":\"A supportive mid-height boot with a grippy sole for rocky paths.\",\"tags\":[\"waterproof\",\"hiking\",\"leather\"],\"attributes\":{\"upper\":\"nubuck leather\",\"membrane\":\"waterproof breathable\",\"weight_g_pair\":\"1180\"},\"url\":\"https://northfield.example/products/nf-005\",\"image_url\":\"https://northfield.example/images/nf-005.jpg\",\"image_alt\":\"Scree Mid Hiking Boot\",\"variants\":[{\"sku\":\"NF-005-UK7\",\"title\":\"UK 7\",\"options\":{\"size\":\"UK 7\"},\"prices\":[{\"amount\":\"155.00\",\"currency\":\"GBP\"},{\"amount\":\"196.99\",\"currency\":\"USD\"},{\"amount\":\"180.99\",\"currency\":\"EUR\"}],\"stock\":3},{\"sku\":\"NF-005-UK8\",\"title\":\"UK 8\",\"options\":{\"size\":\"UK 8\"},\"prices\":[{\"amount\":\"155.00\",\"currency\":\"GBP\"},{\"amount\":\"196.99\",\"currency\":\"USD\"},{\"amount\":\"180.99\",\"currency\":\"EUR\"}],\"stock\":0},{\"sku\":\"NF-005-UK9\",\"title\":\"UK 9\",\"options\":{\"size\":\"UK 9\"},\"prices\":[{\"amount\":\"155.00\",\"currency\":\"GBP\"},{\"amount\":\"196.99\",\"currency\":\"USD\"},{\"amount\":\"180.99\",\"currency\":\"EUR\"}],\"stock\":5},{\"sku\":\"NF-005-UK10\",\"title\":\"UK 10\",\"options\":{\"size\":\"UK 10\"},\"prices\":[{\"amount\":\"155.00\",\"currency\":\"GBP\"},{\"amount\":\"196.99\",\"currency\":\"USD\"},{\"amount\":\"180.99\",\"currency\":\"EUR\"}],\"stock\":2}],\"shipping\":[{\"country\":\"GB\",\"service\":\"Standard\",\"price\":{\"amount\":\"6.95\",\"currency\":\"GBP\"},\"min_days\":2,\"max_days\":4},{\"country\":\"GB\",\"service\":\"Next day\",\"price\":{\"amount\":\"12.95\",\"currency\":\"GBP\"},\"min_days\":1,\"max_days\":1},{\"country\":\"US\",\"service\":\"Standard\",\"price\":{\"amount\":\"24.00\",\"currency\":\"USD\"},\"min_days\":6,\"max_days\":10},{\"country\":\"DE\",\"service\":\"Standard\",\"price\":{\"amount\":\"14.00\",\"currency\":\"EUR\"},\"min_days\":4,\"max_days\":7},{\"country\":\"FR\",\"service\":\"Standard\",\"price\":{\"amount\":\"14.00\",\"currency\":\"EUR\"},\"min_days\":4,\"max_days\":7},{\"country\":\"IE\",\"service\":\"Standard\",\"price\":{\"amount\":\"14.00\",\"currency\":\"EUR\"},\"min_days\":4,\"max_days\":7}],\"returns_policy\":\"Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.\"}}"
+          }
+        ],
+        "structuredContent": {
+          "product": {
+            "id": "nf-005",
+            "title": "Scree Mid Hiking Boot",
+            "brand": "Tarn & Co",
+            "category": "footwear",
+            "description": "A supportive mid-height boot with a grippy sole for rocky paths.",
+            "tags": ["waterproof", "hiking", "leather"],
+            "attributes": {
+              "upper": "nubuck leather",
+              "membrane": "waterproof breathable",
+              "weight_g_pair": "1180"
+            },
+            "url": "https://northfield.example/products/nf-005",
+            "image_url": "https://northfield.example/images/nf-005.jpg",
+            "image_alt": "Scree Mid Hiking Boot",
+            "variants": [
+              {
+                "sku": "NF-005-UK7",
+                "title": "UK 7",
+                "options": {
+                  "size": "UK 7"
+                },
+                "prices": [
+                  {
+                    "amount": "155.00",
+                    "currency": "GBP"
+                  },
+                  {
+                    "amount": "196.99",
+                    "currency": "USD"
+                  },
+                  {
+                    "amount": "180.99",
+                    "currency": "EUR"
+                  }
+                ],
+                "stock": 3
+              },
+              {
+                "sku": "NF-005-UK8",
+                "title": "UK 8",
+                "options": {
+                  "size": "UK 8"
+                },
+                "prices": [
+                  {
+                    "amount": "155.00",
+                    "currency": "GBP"
+                  },
+                  {
+                    "amount": "196.99",
+                    "currency": "USD"
+                  },
+                  {
+                    "amount": "180.99",
+                    "currency": "EUR"
+                  }
+                ],
+                "stock": 0
+              },
+              {
+                "sku": "NF-005-UK9",
+                "title": "UK 9",
+                "options": {
+                  "size": "UK 9"
+                },
+                "prices": [
+                  {
+                    "amount": "155.00",
+                    "currency": "GBP"
+                  },
+                  {
+                    "amount": "196.99",
+                    "currency": "USD"
+                  },
+                  {
+                    "amount": "180.99",
+                    "currency": "EUR"
+                  }
+                ],
+                "stock": 5
+              },
+              {
+                "sku": "NF-005-UK10",
+                "title": "UK 10",
+                "options": {
+                  "size": "UK 10"
+                },
+                "prices": [
+                  {
+                    "amount": "155.00",
+                    "currency": "GBP"
+                  },
+                  {
+                    "amount": "196.99",
+                    "currency": "USD"
+                  },
+                  {
+                    "amount": "180.99",
+                    "currency": "EUR"
+                  }
+                ],
+                "stock": 2
+              }
+            ],
+            "shipping": [
+              {
+                "country": "GB",
+                "service": "Standard",
+                "price": {
+                  "amount": "6.95",
+                  "currency": "GBP"
+                },
+                "min_days": 2,
+                "max_days": 4
+              },
+              {
+                "country": "GB",
+                "service": "Next day",
+                "price": {
+                  "amount": "12.95",
+                  "currency": "GBP"
+                },
+                "min_days": 1,
+                "max_days": 1
+              },
+              {
+                "country": "US",
+                "service": "Standard",
+                "price": {
+                  "amount": "24.00",
+                  "currency": "USD"
+                },
+                "min_days": 6,
+                "max_days": 10
+              },
+              {
+                "country": "DE",
+                "service": "Standard",
+                "price": {
+                  "amount": "14.00",
+                  "currency": "EUR"
+                },
+                "min_days": 4,
+                "max_days": 7
+              },
+              {
+                "country": "FR",
+                "service": "Standard",
+                "price": {
+                  "amount": "14.00",
+                  "currency": "EUR"
+                },
+                "min_days": 4,
+                "max_days": 7
+              },
+              {
+                "country": "IE",
+                "service": "Standard",
+                "price": {
+                  "amount": "14.00",
+                  "currency": "EUR"
+                },
+                "min_days": 4,
+                "max_days": 7
+              }
+            ],
+            "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+          }
+        }
+      },
+      "ms": 5
+    }
+  ]
+}

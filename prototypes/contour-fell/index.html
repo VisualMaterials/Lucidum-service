@@ -23,7 +23,7 @@
           <option value="US">United States, USD</option>
         </select>
       </label>
-      <a class="ask" href="#assistant">Ask your assistant</a>
+      <button class="try-btn" type="button" data-try="jacket"><svg class="sig" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="15" r="2" fill="currentColor"/><path d="M4 9a6 6 0 0 1 6 6M4 4a11 11 0 0 1 11 11" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Try the MCP</span></button>
       <button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="drawer">Menu</button>
     </div>
   </div>
@@ -80,10 +80,72 @@
     <div class="assist-in">
       <h2 id="assist-h">Your assistant can shop this store.</h2>
       <p>Connect Claude or another assistant and ask it what to take: what fits a budget, what's in your size, what ships to you and how soon. It reads the same catalogue as these pages.</p>
-      <p class="assist-url"><span>MCP address</span> <code>https://dry-water-8759.fly.dev/mcp</code></p>
+      <div class="assist-cta"><button class="try-btn big" type="button" data-try="jacket"><svg class="sig" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="15" r="2" fill="currentColor"/><path d="M4 9a6 6 0 0 1 6 6M4 4a11 11 0 0 1 11 11" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Try the MCP</span></button><p class="assist-url"><span>MCP address</span> <code>https://dry-water-8759.fly.dev/mcp</code></p></div>
     </div>
   </section>
 </main>
+
+<dialog class="try" id="try" aria-labelledby="try-h">
+  <div class="try-in">
+    <header class="try-top">
+      <svg class="try-contours" id="try-contours" aria-hidden="true"></svg>
+      <div class="try-title">
+        <h2 id="try-h">Try the MCP</h2>
+        <p>See what an AI assistant does when someone asks about Northfield. Pick a question, then follow the call to Northfield's server and back.</p>
+      </div>
+      <button class="try-close" type="button" id="try-close" aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.7"/></svg>
+      </button>
+    </header>
+
+    <div class="try-body">
+      <p class="mode" id="try-mode"></p>
+
+      <section class="try-ask" aria-labelledby="ask-h">
+        <h3 id="ask-h">Ask</h3>
+        <div class="asks" id="try-asks"></div>
+      </section>
+
+      <section class="trace" aria-labelledby="trace-h" aria-live="polite">
+        <h3 id="trace-h" class="sr">What happens</h3>
+        <ol class="route" id="try-route">
+          <li class="stop" data-step="1">
+            <span class="dot" aria-hidden="true"></span>
+            <p class="stop-h">Your assistant chooses a tool</p>
+            <div class="call"><p class="tool" id="try-tool"></p><pre class="json" id="try-args"></pre></div>
+          </li>
+          <li class="stop" data-step="2">
+            <span class="dot" aria-hidden="true"></span>
+            <p class="stop-h">Northfield's server answers</p>
+            <p class="status" id="try-status"></p>
+          </li>
+          <li class="stop" data-step="3">
+            <span class="dot" aria-hidden="true"></span>
+            <p class="stop-h">Your assistant sees</p>
+            <div class="answer" id="try-answer"></div>
+            <details class="raw"><summary>Show the raw response</summary><pre class="json" id="try-raw"></pre></details>
+          </li>
+        </ol>
+      </section>
+
+      <section class="try-own" aria-labelledby="own-h">
+        <h3 id="own-h">Now ask your own</h3>
+        <p>Connect Claude once, then ask anything in your own words. It reads the same products, sizes, stock and prices as this site.</p>
+        <div class="url-row"><code id="try-url">https://dry-water-8759.fly.dev/mcp</code><button type="button" class="copy" id="try-copy">Copy address</button></div>
+        <p class="copied" id="try-copied" aria-live="polite"></p>
+        <ol class="steps">
+          <li>Open claude.ai, go to Customize, then Connectors.</li>
+          <li>Choose Add, then Add custom connector.</li>
+          <li>Name it Northfield and paste the address. Choose No sign-in, then Add.</li>
+          <li>In a new chat, click +, open Connectors and switch Northfield on.</li>
+        </ol>
+        <p class="fine">Steps from Anthropic's guide "Add a connector by URL", checked 2 December 2026. ChatGPT supports MCP in developer mode, but we haven't tested this connector there yet.</p>
+      </section>
+
+      <p class="try-foot">No AI runs on this page. Your assistant does the thinking; Northfield's server only answers its questions, and it can't buy anything.</p>
+    </div>
+  </div>
+</dialog>
 
 <footer class="band foot">
   <p><strong>Northfield Outdoor</strong> is a fictional store, built to show how a retailer's catalogue can be shopped by AI assistants. Nothing here is for sale. Product photography is AI-generated and illustrative.</p>

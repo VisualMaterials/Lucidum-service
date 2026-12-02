@@ -2,6 +2,7 @@
 // three.js is self-hosted in ./vendor (no CDN, no inline script), so the page runs under a strict CSP.
 // Product data comes from data.json, which build-data.ts writes from the real catalogue.
 import * as THREE from "./vendor/three.module.js";
+import "./try-mcp.js";
 
 const $ = (id) => document.getElementById(id);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -62,6 +63,7 @@ async function buildShop() {
         el("span", { class: "row" }, priceEl(lead), el("span", { class: `st ${sc}`, text: st })),
         sizes,
         el("a", { href: `#p-${lead.id}`, text: "See the jacket" }),
+        el("button", { class: "ask-it", type: "button", "data-try": "size" }, sigIcon(), "Ask an assistant about it"),
       ),
     );
   }
@@ -111,6 +113,25 @@ async function buildShop() {
     menu.setAttribute("aria-expanded", String(open));
     drawer.hidden = !open;
   });
+}
+function sigIcon() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 20 20");
+  svg.setAttribute("class", "sig");
+  svg.setAttribute("aria-hidden", "true");
+  const c = document.createElementNS(ns, "circle");
+  for (const [k, v] of Object.entries({ cx: 4, cy: 15, r: 2, fill: "currentColor" })) c.setAttribute(k, v);
+  const path = document.createElementNS(ns, "path");
+  for (const [k, v] of Object.entries({
+    d: "M4 9a6 6 0 0 1 6 6M4 4a11 11 0 0 1 11 11",
+    fill: "none",
+    stroke: "currentColor",
+    "stroke-width": 1.7,
+  }))
+    path.setAttribute(k, v);
+  svg.append(c, path);
+  return svg;
 }
 function img(p, sizes) {
   return el("img", {
