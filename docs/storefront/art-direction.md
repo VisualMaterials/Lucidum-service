@@ -29,9 +29,46 @@ no props.
 
 | Shot | Framing |
 | --- | --- |
-| Hero | The whole product on the backdrop. Clothing is shown on an invisible "ghost" mannequin, three-quarter front view. |
-| Detail | A close crop of one material or construction feature, on the same backdrop and light. |
-| In-use (optional) | The product in a British upland landscape, under overcast light, with no people. |
+| Hero | The whole product, three-quarter front view. Clothing is shown on an invisible "ghost" mannequin. |
+| Second angle | A clearly different full view: the back for clothing and bags, a pure side profile for footwear and tents. |
+| Detail | A close crop of one material or construction feature. |
+| In-use (optional) | The product in a British upland landscape, under overcast light, at true scale, with no people. |
+
+## Proportion rules (added 2 Dec 2026, after Taylor spotted a malformed boot toe)
+
+1. **Generate loose, then crop to a standard by script.** Prompts ask for the
+   product to fill only the central 55–60% of the frame. The framing script
+   (ported to the storefront build) crops every hero and second angle so the
+   product fills **76% of the frame height or 74% of the width, whichever it
+   reaches first**, centred, with its centre at 52% of the height. It only
+   crops and scales the whole image evenly, so it can't distort a product. If
+   a shot is too tight to reach the standard, the script refuses it and the
+   shot is regenerated. It never invents backdrop.
+2. **Real proportions in every prompt.** Typical real-world dimensions for
+   the product type guide the generator only (for example, a 2-person tent is
+   about 1 m high on a 2.1 × 1.3 m floor, and a mid boot is about 30 cm long
+   and 17 cm tall). They aren't catalogue data and never appear on the site.
+3. **Every non-hero shot uses the hero as its reference** (`medias`, role
+   `image_references`), with "exactly the same product as in the reference
+   image". This covers the second angle, detail and in-use shots. A shot made
+   without that reference is rejected.
+4. **Anatomy check for every shot, close-ups included.** A shot is rejected
+   if it fails any item for its type:
+   - **Footwear:** the lacing starts about a third of the boot's length back
+     from the toe tip, with a plain vamp over the toes. The toe is low and
+     gently tapered, not bulbous. The toe rand is a narrow band. The lugs are
+     moderate, about 5 mm. The collar sits just above the ankle. Height to
+     length is about 0.5–0.65 in side profile.
+   - **Clothing:** sleeves end at the wrist, the hem length matches the
+     description (hip-length and so on), the shoulders are in proportion, and
+     the hood size suits its stated use. Front and back views keep the same
+     height-to-width ratio (within 5%).
+   - **Tents:** clearly longer and wider than tall, with the pole layout and
+     door matching the hero, and guy lines inside the frame.
+   - **All:** the same colour, materials and features as the hero. No text,
+     logos or people.
+5. **Side-by-side review.** Each product's shots are reviewed together on one
+   sheet before use, by the build session and by Taylor.
 
 ## Colour decisions
 
@@ -78,11 +115,35 @@ and optimised to WebP in the storefront build PR. They aren't committed as
 All shots are consistent: the same backdrop and the same light, with no text,
 logos or people.
 
-**Change for the full run:** in-use and detail shots pass the product's hero
-image as a reference (`medias`, role `image_references`), so the product
-matches across its shots.
+### Re-shoot under the proportion rules (2 Dec 2026)
 
-**Full-run estimate:** 17 products × (hero + detail) = 34 images, plus about
-4 in-use shots for the category heroes, gives 38 images × 2 credits ≈
-**76 credits**. The current balance (30.5) doesn't cover it. Waiting on
-Taylor's budget decision.
+The first heroes didn't hold a consistent framing: the jacket filled 93% of
+the height, the boot 90% of the width and the tent 98% of the width. The
+first boot detail (#4) had malformed anatomy, which Taylor caught: lacing
+almost at the toe tip, a bulbous toe, and an oversized rand and lugs. It had
+been made without the hero as a reference.
+
+Current set, all passing rules 1–5:
+
+| Product | Hero | Second angle | Detail | In-use |
+| --- | --- | --- | --- | --- |
+| `nf-001` Fellside | `e022a72b-1adf-4681-a7b0-ef010fe618f7` | back, `8bd60e33-9b99-41d1-b63e-d711a3f47b47` | `64d42e95-383a-4b72-a7c5-6f9c9945f832` (made before rule 3; it passes the anatomy check, but regenerate it from the hero in the full run) | n/a |
+| `nf-005` Scree Mid | `86e1be00-0517-4f33-b15e-39a40b2600b9` | side, `edb53e65-3347-44a9-89d0-d68e08f056ea` | `5bf5fc41-f08e-40b2-8642-0be602392db4` | n/a |
+| `nf-010` Bothy 2 | `d71a4bee-b1b4-48f5-956c-f2e4e4bc1448` | side, `b4de6ea7-9c7d-466a-abef-567898a71bf2` | `c459293c-ca3e-4a70-9d19-3225f32ff872` (made before rule 3; regenerate it in the full run) | `19635c0d-1f60-40db-bfea-9cdcb4b6da21` |
+
+The images superseded and not to be used are #1, #3, #4, #5 and #7 from the
+first batch, and `c89e1aa4-ca88-477a-99bf-33163a031cb3` (a "side profile"
+that came back as three-quarter).
+
+Measured after framing: the heroes and second angles all fill 76% of the
+height (jacket) or 74% of the width (boot, tent), centred at 0.50, 0.52. The
+jacket's front and back height-to-width ratios are 1.70 and 1.73. The boot's
+side profile is about 0.61 height to length.
+
+**Spend so far:** 34 credits (14 for the first batch, then 20 for the
+re-shoots, second angles and retries).
+
+**Full-run estimate under these rules:** 17 products × (hero + second angle +
+detail) = 51 images, plus 2 regenerated details and about 4 in-use shots,
+gives 57 images × 2 credits ≈ **114 credits**, plus about 10–15% for
+anatomy retries. Waiting on Taylor's budget decision.
