@@ -33,9 +33,22 @@ says (§0), where it and this spec or `CLAUDE.md` disagree, this spec and
   repos. Each one is installed only with Taylor's approval, recorded in the
   PR. Use only Anthropic's `frontend-design` unless Taylor approves more.
   Nothing is added to the runtime.
-- **Frameworks and component libraries (brief §4, §6).** No Next.js, React,
-  Tailwind or shadcn at runtime. Patterns and markup are ported into plain
-  server-rendered HTML and CSS, as the brief's §0 already says.
+- **Frameworks and component libraries (brief §0, §4, §6): this spec allows
+  them (Taylor, 2 Dec 2026).** The goal is a storefront that feels as real
+  and compelling as the best demo sites, so the build uses the same
+  ecosystem they do:
+  - **Next.js (App Router) + React + TypeScript:** static export, with every
+    page pre-rendered at build time from the catalogue.
+  - **Tailwind CSS:** build-time only, no runtime cost.
+  - **shadcn/ui and the brief's §6 libraries (21st.dev, Aceternity, Magic
+    UI, motion-primitives):** components are copied into the repo as
+    source, then re-skinned to `style.md` (brief §1 step 5). Nothing is
+    loaded from those sites at runtime.
+  - **Motion,** for feedback animation (brief §7).
+
+  Each package gets its one-line justification in the build PR's
+  dependency list (CLAUDE.md). The brief's §4 workflow applies from
+  "build a design system from this DESIGN.md" onwards.
 - **Cart and checkout patterns (brief §5 mobbin, §7 "add to cart").** Out of
   scope. Motion gives feedback on variant, currency and gallery changes
   instead.
@@ -55,16 +68,18 @@ says (§0), where it and this spec or `CLAUDE.md` disagree, this spec and
      (space, type, contrast).
   3. `docs/style.md`: colours, type scale, spacing, radius, shadows, motion
      rules and a banned list (brief §3). Every page follows it.
-  4. One HTML file with 3–4 clearly different directions, for Taylor to
-     choose from.
+  4. 3–4 clearly different directions, for Taylor to choose from, on one
+     page (an HTML file or a Next.js page).
 
   Then build (brief §1, steps 5–8): port patterns and re-skin them to
   `style.md`, screenshot every page, run the de-default loop until it's
   empty, and finish with a critique and accessibility pass. The PR records
   which reference drove each decision.
-- **Storefront (`apps/storefront`)**, server-rendered HTML from the same
-  catalogue the MCP server uses (`loadCatalog()`), so the site and the
-  assistant can never disagree.
+- **Storefront (`apps/storefront`)**, a Next.js static export built from the
+  same catalogue the MCP server uses (`loadCatalog()`, read at build time),
+  so the site and the assistant can never disagree. The export is served by
+  the existing server from the same origin as `/mcp`. There's no second
+  server process.
   - **Pages:** home (brand story, featured collections); a page per
     category (jackets, footwear, bags, camping, accessories); a product page
     for each of the 20 products, at the path the fixture's `url` already uses
@@ -74,16 +89,19 @@ says (§0), where it and this spec or `CLAUDE.md` disagree, this spec and
     selector, never by tracking), stock by variant, shipping options and
     costs for the chosen country, returns policy, and attributes (weight,
     waterproof rating, fill and so on).
-  - **Search:** uses the same ranking function as `search_products`
-    (`apps/server/src/ranking.ts`), with the same filters. What a shopper
-    finds by typing matches what an assistant finds through the tool.
+  - **Search:** runs in the browser, using the same ranking function as
+    `search_products` (`apps/server/src/ranking.ts`, which is pure
+    TypeScript), over the same catalogue, with the same filters. What a
+    shopper finds by typing matches what an assistant finds through the
+    tool.
   - **No cart, checkout, account or payment.** Wherever a real store would
     say "Add to bag", a clear notice says this is a demo store.
   - **Premium, original visual design:** typography, spacing and a restrained
     palette. It must not imitate any real brand's name, logo, look or copy.
   - Accessible (WCAG 2.2 AA checked with axe, as in spec 04), responsive
-    from 360px, and fast: no client-side framework, with JavaScript only
-    where it earns its place (the variant picker, the currency selector).
+    from 360px, and fast. Pages are pre-rendered, React components hydrate
+    only where they're interactive, and there's a stated JavaScript and
+    page-weight budget, set in the first build PR.
 - **"Connect your assistant" page:**
   - Step-by-step setup for Claude (custom connector, No sign-in), taken from
     `docs/deploy.md` with its sources and checked-on dates.
@@ -131,14 +149,17 @@ says (§0), where it and this spec or `CLAUDE.md` disagree, this spec and
   - No cookies and no sessions. The currency and country choice lives in the
     URL. No analytics or third-party scripts, fonts or images.
   - Strict response headers on every page:
-    - `Content-Security-Policy` (`default-src 'self'`, no inline scripts, no
-      framing);
+    - `Content-Security-Policy` (`default-src 'self'`, no framing). Scripts
+      come only from the same origin. Next.js's inline bootstrap scripts are
+      allowed by their hashes, computed at build time, never by
+      `'unsafe-inline'`;
     - `Strict-Transport-Security`;
     - `X-Content-Type-Options: nosniff`;
     - `Referrer-Policy: strict-origin-when-cross-origin`;
     - `Permissions-Policy` with everything off.
-  - All catalogue text is escaped on output; a test feeds hostile catalogue
-    values through every template.
+  - All catalogue text is escaped on output, which React does by default.
+    `dangerouslySetInnerHTML` is banned outside the CSP-hashed bootstrap
+    scripts. A test feeds hostile catalogue values through every page.
   - Search input is length-limited and validated like the tool inputs.
   - Rate limiting is extended to storefront requests, using the per-client
     key from PR #14. Static assets get long cache lifetimes.
