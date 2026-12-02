@@ -566,7 +566,7 @@ h1 {
   font-size: 15px;
   max-width: 40ch;
 }
-.season-grid .intro a {
+.season-grid .intro > a {
   display: inline-block;
   margin-top: 10px;
   font-size: 15px;
@@ -621,7 +621,6 @@ h1 {
   display: grid;
   gap: 32px;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  max-width: calc(1240px + 10vw);
   border-top: 1px solid var(--rule);
 }
 .range h2 {
