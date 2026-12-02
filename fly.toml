@@ -1,0 +1,38 @@
+# Fly.io config for the demo server. See docs/deploy.md.
+# `app` is the existing demo app; to deploy your own copy, change it to a name
+# that is unique across Fly.io (see docs/deploy.md).
+app = "dry-water-8759"
+primary_region = "cdg"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  # Fly's proxy sets Fly-Client-IP to the caller. Its X-Forwarded-For ends in the
+  # app's own IP, so keying on that would put every caller in one bucket.
+  TRUST_PROXY = "true"
+  CLIENT_IP_HEADER = "fly-client-ip"
+  # Claude reaches connectors from Anthropic's shared egress range, so many
+  # Claude users can arrive from few addresses. Larger buckets than the local
+  # default (30 burst, 1/s); untuned demo values, revisit with real traffic.
+  RATE_LIMIT_CAPACITY = "120"
+  RATE_LIMIT_REFILL_PER_SEC = "4"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Scale to zero when idle; the first request after that starts a machine.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthz"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

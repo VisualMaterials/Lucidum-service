@@ -1,0 +1,143 @@
+# Deploy to Fly.io and test in Claude
+
+This guide deploys the public, read-only demo server (no sign-in), adds it to
+Claude as a custom connector, and checks each tool by hand. It doesn't submit
+anything to the Claude directory: see
+[`claude-directory-pack.md`](claude-directory-pack.md) for that, once it exists.
+
+Platform facts link to their source and were checked on **2 Dec 2026**.
+Fly.io and Claude change their products, so check again if something doesn't
+match.
+
+## What gets deployed
+
+- `Dockerfile` builds the `ui://` resources, then runs `apps/server` on Node 22
+  with production dependencies only, as the non-root `node` user, on port 8080.
+- `fly.toml` sets:
+  - HTTPS only;
+  - scale to zero when idle (`auto_stop_machines = "stop"`);
+  - a `/healthz` check;
+  - the proxy settings the rate limiter needs on Fly (`TRUST_PROXY`, `CLIENT_IP_HEADER`). [Fly's docs](https://docs.fly.io/networking/request-headers) say the rightmost `X-Forwarded-For` entry is the app's own IP, so the server reads the client from `Fly-Client-IP` instead;
+  - larger rate-limit buckets than the local default, because Claude reaches connectors from [Anthropic's shared range `160.79.104.0/21`](https://claude.com/docs/connectors/building/authentication.md). These values are untuned.
+- `AUTH_MODE` stays `none`. Anthropic lists authless servers as ["Supported by default"](https://claude.com/docs/connectors/building/authentication.md) and requires OAuth only ["if your tools act on a user's account"](https://claude.com/docs/connectors/building/submission.md).
+
+## Cost
+
+From [Fly.io pricing](https://docs.fly.io/about/pricing) and the [free plan page](https://docs.fly.io/about/free-plan):
+
+| | |
+| --- | --- |
+| `shared-cpu-1x`, 512 MB, while running | $3.69/month, billed per second |
+| Stopped machine | $0.15/GB/month of root filesystem only |
+| Free plan with a card | $5 of usage every month |
+| Free plan without a card | $1 of credit, which expires after 7 days |
+
+Deploy with `--ha=false` (below). By default `fly deploy` creates 2 machines per
+app. The rate limiter keeps its counts in memory, so two machines would also
+mean two separate limits.
+
+## 1. Install flyctl and log in
+
+```sh
+brew install flyctl          # or: curl -L https://fly.io/install.sh | sh
+fly auth login               # new account: fly auth signup
+```
+
+Source: [install](https://docs.fly.io/flyctl/install.md),
+[launch](https://docs.fly.io/getting-started/launch.md).
+
+## 2. Create the app (no deploy yet)
+
+App names are unique across Fly.io. Choose one, put it on the `app = ...` line
+of `fly.toml`, then run from the repository root:
+
+```sh
+fly launch --no-deploy --copy-config --name <your-app-name>
+```
+
+`--copy-config` keeps this repo's `fly.toml`. Don't add `--yes`: under `--yes`
+a name that's taken gets a generated suffix instead of a question
+([launch](https://docs.fly.io/flyctl/launch)).
+
+## 3. Deploy
+
+```sh
+fly deploy --ha=false
+```
+
+Watch it come up:
+
+```sh
+fly status        # machines and health checks
+fly logs          # streams until Ctrl-C; one JSON line per request, no personal data
+```
+
+## 4. Check it from your machine
+
+Replace `<app>` with your app name.
+
+```sh
+curl -s https://<app>.fly.dev/healthz
+# {"status":"ok","name":"agent-ready-catalogue","version":"0.1.0","items":20}
+
+npx @modelcontextprotocol/inspector --cli https://<app>.fly.dev/mcp --transport http --method tools/list
+```
+
+The second command should list four tools, each with a title and
+`readOnlyHint: true`. That's spec 02 done criterion 2. If the machine was
+stopped, the first request starts it, so allow a few seconds.
+
+## 5. Add it to Claude as a custom connector
+
+From [Add a connector by URL](https://claude.com/docs/connectors/custom/add-unlisted.md):
+
+- **Free, Pro, Max or Ultra:**
+  1. Go to [claude.ai/customize/connectors](https://claude.ai/customize/connectors) → **Add** → **Add custom connector**.
+  2. Enter a name and `https://<app>.fly.dev/mcp`, then **Continue**.
+  3. Choose **No sign-in**, then **Add**.
+
+  The Free plan allows one custom connector.
+- **Team or Enterprise:** an Owner adds it under Organization settings → Connectors → **Add** → **Custom**, and chooses **Web** if asked.
+
+Open the connector's page and check **Tool permissions**: all four tools
+should be listed with their names and descriptions
+([testing](https://claude.com/docs/connectors/building/testing.md)).
+
+## 6. Run each tool by hand
+
+In a new chat, click **+** and turn the connector on under **Connectors**.
+Then try these prompts. The products are from the fictional Northfield
+catalogue.
+
+| Prompt | Should call | Expect |
+| --- | --- | --- |
+| "Search the Northfield store for a 2-person backpacking tent." | `search_products` | The Bothy 2 Tent first. Hosts that support MCP Apps show the product list. |
+| "Show me the full details for product nf-001." | `get_product` | The Fellside Waterproof Jacket, with the product card. |
+| "Is SKU NF-001-M in stock for delivery to the UK?" | `check_availability` | Out of stock, given as an answer, not an error. |
+| "What are the shipping options for NF-017-STD to Germany?" | `get_shipping_options` | A clear "does not ship to DE" message. |
+| (on the product card) **Check availability** | `check_availability` | The card asks Claude to run the check. |
+
+Write down the date and what happened for each prompt in the PR. These are spec
+02 done criterion 3, and spec 04 criteria 1 and 3.
+
+Things you may see:
+
+- **"Unverified"**: Claude can mark a connector Unverified while an MCP App
+  is open ([testing](https://claude.com/docs/connectors/building/testing.md)).
+  This is expected for a custom connector.
+- **No product images:** fixture images point at `northfield.example`, which
+  never resolves, so the UI shows its fallback.
+- **"Too many requests":** the shared rate limit was reached. Wait a moment,
+  or raise `RATE_LIMIT_CAPACITY` in `fly.toml` and redeploy.
+- **Claude can't connect:** the server must be reachable from the public
+  internet on port 443, and a firewall must not block Anthropic's range
+  ([add-unlisted](https://claude.com/docs/connectors/custom/add-unlisted.md),
+  [testing](https://claude.com/docs/connectors/building/testing.md)). Run
+  `fly logs` while connecting to see the requests arrive.
+
+## Update or remove
+
+```sh
+fly deploy --ha=false          # after pulling new code
+fly apps destroy <your-app-name>   # remove the app and stop all billing
+```

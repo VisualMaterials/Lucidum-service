@@ -21,7 +21,7 @@ product cards in hosts that support MCP Apps.
 | Evals harness: prompts, runner, grading, budget guard    | Built                     | [03](specs/03-evals.md)       |
 | Tested as a Claude custom connector                      | **Not done yet**          | 02, 04                        |
 | Tested in ChatGPT developer mode                         | **Not done yet**          | 04                            |
-| Hosting / public deployment                              | **Not done yet**          | 02 (open question 2)          |
+| Hosting / public deployment                              | Fly.io config ready ([guide](docs/deploy.md)); **not deployed yet** | 02 (open question 2)          |
 | Real model eval run (Opus 5.5, Sonnet 5.5)               | Done, see Eval results    | 03                            |
 
 So far everything has been checked locally, through tests and a local preview
