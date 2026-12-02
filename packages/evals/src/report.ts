@@ -70,9 +70,24 @@ export interface ConditionStats {
   any_error_rate: number | null;
 }
 
+export interface Incomplete {
+  /** Runs that failed with an API error (not refusals), by condition. */
+  failed_runs: number;
+  total_runs: number;
+  by_condition: Partial<Record<Condition, number>>;
+  /** Error messages and how often each occurred. */
+  errors: Record<string, number>;
+  message: string;
+}
+
 export interface Report {
   /** Present on pipeline checks: says the numbers are from a scripted baseline, not a model. */
   notice?: string;
+  /**
+   * Set when any run failed with an API error. Those runs count as failed
+   * selections in the rates, so the rates are not valid results.
+   */
+  incomplete: Incomplete | null;
   meta: ReportMeta;
   /** How the tool-call error rate is defined. */
   definitions: { tool_call_error_rate: string };
@@ -116,8 +131,29 @@ function groupStats(runs: GradedRun[], repeats: number[]): GroupStats {
 }
 
 /** Throws when there are no runs: an empty report would look like a result. */
-export function buildReport(meta: ReportMeta, runs: GradedRun[]): Report {
+export function buildReport(meta: ReportMeta, runs: GradedRun[], runErrors: string[] = []): Report {
   if (runs.length === 0) throw new Error("No runs to report. Nothing was written.");
+  const failed = runs.filter((g) => g.grade.api_error);
+  const byCondition: Partial<Record<Condition, number>> = {};
+  for (const g of failed) byCondition[g.condition] = (byCondition[g.condition] ?? 0) + 1;
+  const errorCounts: Record<string, number> = {};
+  for (const e of runErrors) if (e !== "refusal") errorCounts[e] = (errorCounts[e] ?? 0) + 1;
+  const incomplete: Incomplete | null =
+    failed.length === 0
+      ? null
+      : {
+          failed_runs: failed.length,
+          total_runs: runs.length,
+          by_condition: byCondition,
+          errors: errorCounts,
+          message:
+            `INCOMPLETE: ${failed.length} of ${runs.length} runs failed with an API error (` +
+            Object.entries(byCondition)
+              .map(([c, n]) => `${c}: ${n}`)
+              .join(", ") +
+            "). Those runs count as failed selections below, so these rates are not valid results. " +
+            "Fix the cause (network, sleep, rate limits) and rerun before citing any number.",
+        };
   const results: Partial<Record<Condition, ConditionStats>> = {};
   for (const c of meta.conditions) {
     const rs = runs.filter((g) => g.condition === c);
@@ -160,6 +196,7 @@ export function buildReport(meta: ReportMeta, runs: GradedRun[]): Report {
         }
       : null;
   const report: Report = {
+    incomplete,
     meta,
     definitions: { tool_call_error_rate: TOOL_CALL_ERROR_RATE_DEFINITION },
     results,
@@ -245,6 +282,13 @@ export function renderMarkdown(r: Report): string {
     out.push(`> **${r.notice ?? PIPELINE_NOTICE}**`);
   } else {
     out.push(`# Eval report: ${m.model}, ${m.date}`);
+  }
+  if (r.incomplete) {
+    out.push(`> **${r.incomplete.message}**`);
+    const errs = Object.entries(r.incomplete.errors)
+      .map(([e, n]) => `${n} x \`${e}\``)
+      .join("; ");
+    if (errs) out.push(`> Errors: ${errs}`);
   }
   if (m.stopped_early) out.push(`> **Stopped early.** ${m.stopped_early}`);
   const urls = m.server_urls

@@ -86,6 +86,12 @@ export interface Grade {
   /** null when the prompt has no answer_patterns. */
   answer_patterns_pass: boolean | null;
   run_error: boolean;
+  /**
+   * The run failed for a reason outside the model's answer (connection error,
+   * timeout, API error). A refusal is the model's own answer and does not count.
+   * Any such run makes the report INCOMPLETE.
+   */
+  api_error: boolean;
 }
 
 export interface GradedRun {

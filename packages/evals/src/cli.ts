@@ -212,10 +212,14 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
     stopped_early: out.stopped_early,
   };
   if (out.stopped_early) io.log(`Stopped early: ${out.stopped_early}`);
-  const report = buildReport(meta, out.graded);
+  const report = buildReport(meta, out.graded, out.runErrors);
   const paths = writeReport(report, io.reportsDir ?? join(REPO_ROOT, scripted ? PIPELINE_DIR : "evals/reports"));
   io.log(`Report: ${paths.md}`);
   io.log(`        ${paths.json}`);
+  if (report.incomplete) {
+    io.log(report.incomplete.message);
+    return 3;
+  }
   return 0;
 }
 

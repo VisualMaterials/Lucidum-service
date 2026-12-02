@@ -208,4 +208,31 @@ describe("pnpm evals:run", () => {
     );
     expect(md).toMatch(/Stopped early/);
   });
+
+  it("exits with code 3 and flags the report when runs fail with an API error", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "evals-"));
+    const offline: ModelProvider = {
+      name: "fake",
+      model: "claude-opus-5-5",
+      run: async () => Promise.reject(new Error("APIConnectionError: Connection error.")),
+    };
+    const log: string[] = [];
+    const code = await main(
+      ["--transport", "local", "--budget-usd", "10", "--max-tokens", "1", "--repeats", "1", "--limit", "2"],
+      {
+        env: { ANTHROPIC_API_KEY: "x" },
+        log: (l) => log.push(l),
+        makeProvider: () => ({ ...offline }),
+        reportsDir: join(dir, "reports"),
+        transcriptsDir: join(dir, "transcripts"),
+      },
+    );
+    expect(code).toBe(3);
+    expect(log.at(-1)).toMatch(/^INCOMPLETE: 4 of 4 runs failed with an API error/);
+    const md = readFileSync(
+      join(dir, "reports", readdirSync(join(dir, "reports")).find((f) => f.endsWith(".md")) ?? ""),
+      "utf8",
+    );
+    expect(md).toMatch(/INCOMPLETE/);
+  });
 });

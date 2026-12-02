@@ -80,5 +80,6 @@ export function gradeRun(prompt: EvalPrompt, t: Transcript): Grade {
     answer_patterns_pass:
       patterns.length === 0 ? null : !t.error && patterns.every((p) => new RegExp(p, "i").test(t.final_answer)),
     run_error: t.error !== null,
+    api_error: t.error !== null && t.error !== "refusal",
   };
 }
