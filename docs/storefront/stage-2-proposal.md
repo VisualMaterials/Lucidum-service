@@ -124,6 +124,54 @@ It has three parts:
 >   - on phones: fewer particles (about 4,000 rain streaks), DPR capped at
 >     1.5, and no scroll pinning longer than 2 viewport heights.
 
+### 1b-2. The store comes first (add to "Layout and space")
+
+The experience layer is the setting. The shop is still the point.
+
+**Rules for every page with a set piece:**
+
+- **The real header, always.**
+  - The stage 1 header (categories, search, currency and "Ask your
+    assistant") stays fixed and fully working over every set piece.
+  - The prototype's header was a mock-up and doesn't count.
+- **Products within one scroll on the home page.**
+  - On desktop, the pinned "weather comes in" section is at most 1.5
+    viewport heights, down from 3.8 in the prototype. On phones it isn't
+    pinned at all.
+  - The first products (the featured row) start no further down than one
+    screen below the hero.
+  - The lead product shown in the scene links to its product page, with its
+    price, stock and "See the jacket" in HTML.
+- **A way out of every set piece.**
+  - The hero carries "Shop jackets" (or the matching category) and "Search
+    all products" as ordinary links.
+  - Scrolling past the fell takes you straight to the range. There's no
+    scroll trap.
+- **Category pages keep the grid above the fold.**
+  - The 3D category header is at most 45% of the viewport height.
+  - The product grid, filters and counts start in the first screen, and
+    category headers aren't pinned.
+- **Product pages: the buy column is untouched.**
+  - "See it in conditions" lives only in the gallery slot. Price, sizes,
+    stock, delivery, the demo notice and the spec table are exactly as in
+    stage 1, and they render before any WebGL loads.
+  - On phones, the buy column comes straight after a still image. The 3D or
+    living version loads only when the visitor taps "See it in conditions".
+- **Search, connect and how-it-works pages** get the weather only as
+  ambient atmosphere in their header band. Their content isn't changed.
+- **Performance protects the shop.**
+  - The 3D chunk loads after the page is interactive, and never blocks
+    navigation, search or the size selector.
+  - If the frame rate drops below 30 fps for 2 seconds, the scene drops to
+    the reduced-motion still.
+- **Shop tests in CI** (with the stage 2 build). From the home page, a
+  shopper can reach a product, choose a size, see stock and delivery, and
+  reach Connect your assistant:
+  - with the keyboard only;
+  - with WebGL disabled;
+  - with reduced motion on;
+  - on a phone viewport.
+
 ### 1c. Changes to "Colour"
 
 Add the condition palette. These colours are used only inside WebGL scenes,
