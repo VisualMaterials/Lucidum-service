@@ -1,0 +1,5767 @@
+{
+  "meta": {
+    "kind": "model-run",
+    "model": "claude-sonnet-5-5",
+    "provider": "anthropic-local-tools",
+    "transport": "local-tools",
+    "server": "real (@agent-ready/server createServer, in process)",
+    "server_urls": null,
+    "date": "2026-11-30",
+    "run_id": "2026-11-30-claude-sonnet-5-5-mx3rtig6",
+    "prompt_count": 48,
+    "runs_per_prompt": 3,
+    "conditions": [
+      "full",
+      "degraded"
+    ],
+    "transcript_files": [
+      "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl",
+      "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl"
+    ],
+    "usage_total": {
+      "input_tokens": 3646370,
+      "output_tokens": 234797
+    },
+    "stopped_early": null
+  },
+  "definitions": {
+    "tool_call_error_rate": "Tool calls that returned INVALID_INPUT (arguments failing the input schema, or an unknown tool or category), divided by all tool calls. Other error codes are counted separately in tool_call_errors_by_code: UNSUPPORTED_COUNTRY is often the correct answer, and NOT_FOUND usually means a guessed id or SKU."
+  },
+  "results": {
+    "full": {
+      "overall": {
+        "runs": 144,
+        "selection_passes": 138,
+        "selection": {
+          "per_repeat": [
+            0.9375,
+            0.9583333333333334,
+            0.9791666666666666
+          ],
+          "mean": 0.9583333333333334,
+          "min": 0.9375,
+          "max": 0.9791666666666666,
+          "sd": 0.020833333333333315
+        },
+        "expected_tools_rate": 0.9791666666666666,
+        "answer_patterns_rate": 0.9523809523809523,
+        "run_errors": 0
+      },
+      "by_intent": {
+        "specific_item": {
+          "runs": 24,
+          "selection_passes": 21,
+          "selection": {
+            "per_repeat": [
+              0.875,
+              0.875,
+              0.875
+            ],
+            "mean": 0.875,
+            "min": 0.875,
+            "max": 0.875,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "budget": {
+          "runs": 24,
+          "selection_passes": 21,
+          "selection": {
+            "per_repeat": [
+              0.75,
+              0.875,
+              1
+            ],
+            "mean": 0.875,
+            "min": 0.75,
+            "max": 1,
+            "sd": 0.125
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "comparison": {
+          "runs": 24,
+          "selection_passes": 24,
+          "selection": {
+            "per_repeat": [
+              1,
+              1,
+              1
+            ],
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "availability": {
+          "runs": 24,
+          "selection_passes": 24,
+          "selection": {
+            "per_repeat": [
+              1,
+              1,
+              1
+            ],
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": 0.9333333333333333,
+          "run_errors": 0
+        },
+        "shipping_country": {
+          "runs": 24,
+          "selection_passes": 24,
+          "selection": {
+            "per_repeat": [
+              1,
+              1,
+              1
+            ],
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "sd": 0
+          },
+          "expected_tools_rate": 0.875,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "uk_vs_us": {
+          "runs": 24,
+          "selection_passes": 24,
+          "selection": {
+            "per_repeat": [
+              1,
+              1,
+              1
+            ],
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": 1,
+          "run_errors": 0
+        }
+      },
+      "tool_calls": 514,
+      "tool_call_error_rate": 0.005836575875486381,
+      "invalid_input_errors": 3,
+      "tool_call_errors_by_code": {
+        "INVALID_INPUT": 3,
+        "UNSUPPORTED_COUNTRY": 27
+      },
+      "any_error_rate": 0.058365758754863814
+    },
+    "degraded": {
+      "overall": {
+        "runs": 144,
+        "selection_passes": 46,
+        "selection": {
+          "per_repeat": [
+            0.3125,
+            0.3333333333333333,
+            0.3125
+          ],
+          "mean": 0.3194444444444444,
+          "min": 0.3125,
+          "max": 0.3333333333333333,
+          "sd": 0.012028130608117193
+        },
+        "expected_tools_rate": 0.9375,
+        "answer_patterns_rate": 0.8095238095238095,
+        "run_errors": 0
+      },
+      "by_intent": {
+        "specific_item": {
+          "runs": 24,
+          "selection_passes": 0,
+          "selection": {
+            "per_repeat": [
+              0,
+              0,
+              0
+            ],
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "budget": {
+          "runs": 24,
+          "selection_passes": 6,
+          "selection": {
+            "per_repeat": [
+              0.25,
+              0.25,
+              0.25
+            ],
+            "mean": 0.25,
+            "min": 0.25,
+            "max": 0.25,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "comparison": {
+          "runs": 24,
+          "selection_passes": 6,
+          "selection": {
+            "per_repeat": [
+              0.25,
+              0.375,
+              0.125
+            ],
+            "mean": 0.25,
+            "min": 0.125,
+            "max": 0.375,
+            "sd": 0.125
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "availability": {
+          "runs": 24,
+          "selection_passes": 18,
+          "selection": {
+            "per_repeat": [
+              0.75,
+              0.75,
+              0.75
+            ],
+            "mean": 0.75,
+            "min": 0.75,
+            "max": 0.75,
+            "sd": 0
+          },
+          "expected_tools_rate": 0.75,
+          "answer_patterns_rate": 0.7333333333333333,
+          "run_errors": 0
+        },
+        "shipping_country": {
+          "runs": 24,
+          "selection_passes": 9,
+          "selection": {
+            "per_repeat": [
+              0.375,
+              0.375,
+              0.375
+            ],
+            "mean": 0.375,
+            "min": 0.375,
+            "max": 0.375,
+            "sd": 0
+          },
+          "expected_tools_rate": 0.875,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "uk_vs_us": {
+          "runs": 24,
+          "selection_passes": 7,
+          "selection": {
+            "per_repeat": [
+              0.25,
+              0.25,
+              0.375
+            ],
+            "mean": 0.2916666666666667,
+            "min": 0.25,
+            "max": 0.375,
+            "sd": 0.07216878364870323
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": 1,
+          "run_errors": 0
+        }
+      },
+      "tool_calls": 1334,
+      "tool_call_error_rate": 0.013493253373313344,
+      "invalid_input_errors": 18,
+      "tool_call_errors_by_code": {
+        "INVALID_INPUT": 18,
+        "UNSUPPORTED_COUNTRY": 264
+      },
+      "any_error_rate": 0.21139430284857572
+    }
+  },
+  "difference_pp": {
+    "overall": 63.9,
+    "by_intent": {
+      "specific_item": 87.5,
+      "budget": 62.5,
+      "comparison": 75,
+      "availability": 25,
+      "shipping_country": 62.5,
+      "uk_vs_us": 70.8
+    }
+  },
+  "limitations": "Sample size is small: 48 prompts, 3 run(s) per prompt per condition, so a single prompt moves a per-intent rate by several points. There is one store, and it is fictional; results may not carry over to larger or messier catalogues. Results hold for claude-sonnet-5-5 as served on 2026-11-30; model versions and API behaviour change. Model output varies between runs; the spread columns show how much, and differences smaller than that spread should not be read as real. Selection is graded from the model's own RECOMMENDED line, which checks the product chosen, not the quality of the explanation. The degraded catalogue has no shipping data, so every product looks unshippable. That makes prompts whose correct answer is \"nothing ships there\" easier in the degraded condition, and can narrow or even reverse the gap on shipping and UK vs US prompts.",
+  "scope": "These evals measure this catalogue server, with the model(s) named above, on a fictional store's 20-product fixture. They make no claim about how ChatGPT shopping, Google AI Mode or any other assistant ranks products, and were not run against any real store.",
+  "runs": [
+    {
+      "prompt_id": "avail-01",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 8,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L2"
+    },
+    {
+      "prompt_id": "avail-02",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 10,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L1"
+    },
+    {
+      "prompt_id": "avail-03",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 10,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L4"
+    },
+    {
+      "prompt_id": "avail-04",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L3"
+    },
+    {
+      "prompt_id": "avail-05",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L5"
+    },
+    {
+      "prompt_id": "avail-06",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L6"
+    },
+    {
+      "prompt_id": "avail-07",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L8"
+    },
+    {
+      "prompt_id": "avail-08",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L7"
+    },
+    {
+      "prompt_id": "budg-01",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1,
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L9"
+    },
+    {
+      "prompt_id": "budg-02",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 14,
+        "tool_call_errors": 4,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L10"
+    },
+    {
+      "prompt_id": "budg-03",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L12"
+    },
+    {
+      "prompt_id": "budg-04",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 8,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L11"
+    },
+    {
+      "prompt_id": "budg-05",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 10,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L13"
+    },
+    {
+      "prompt_id": "budg-06",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L14"
+    },
+    {
+      "prompt_id": "budg-07",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 12,
+        "tool_call_errors": 4,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L15"
+    },
+    {
+      "prompt_id": "budg-08",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 7,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L16"
+    },
+    {
+      "prompt_id": "comp-01",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 12,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L17"
+    },
+    {
+      "prompt_id": "comp-02",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001",
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 14,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L18"
+    },
+    {
+      "prompt_id": "comp-03",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 17,
+        "tool_call_errors": 4,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L19"
+    },
+    {
+      "prompt_id": "comp-04",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 12,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L20"
+    },
+    {
+      "prompt_id": "comp-05",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 13,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L22"
+    },
+    {
+      "prompt_id": "comp-06",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 12,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L21"
+    },
+    {
+      "prompt_id": "comp-07",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L23"
+    },
+    {
+      "prompt_id": "comp-08",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 14,
+        "tool_call_errors": 4,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L25"
+    },
+    {
+      "prompt_id": "ship-01",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L24"
+    },
+    {
+      "prompt_id": "ship-02",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L26"
+    },
+    {
+      "prompt_id": "ship-03",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L27"
+    },
+    {
+      "prompt_id": "ship-04",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 7,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L28"
+    },
+    {
+      "prompt_id": "ship-05",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 13,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L29"
+    },
+    {
+      "prompt_id": "ship-06",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 10,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L30"
+    },
+    {
+      "prompt_id": "ship-07",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L31"
+    },
+    {
+      "prompt_id": "ship-08",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 8,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L32"
+    },
+    {
+      "prompt_id": "spec-01",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L34"
+    },
+    {
+      "prompt_id": "spec-02",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L33"
+    },
+    {
+      "prompt_id": "spec-03",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 9,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L35"
+    },
+    {
+      "prompt_id": "spec-04",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 13,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1,
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L36"
+    },
+    {
+      "prompt_id": "spec-05",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 13,
+        "tool_call_errors": 4,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L38"
+    },
+    {
+      "prompt_id": "spec-06",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 10,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L37"
+    },
+    {
+      "prompt_id": "spec-07",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 12,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L40"
+    },
+    {
+      "prompt_id": "spec-08",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 8,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L39"
+    },
+    {
+      "prompt_id": "ukus-01",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 9,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L41"
+    },
+    {
+      "prompt_id": "ukus-02",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 12,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L43"
+    },
+    {
+      "prompt_id": "ukus-03",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 9,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L42"
+    },
+    {
+      "prompt_id": "ukus-04",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 12,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L45"
+    },
+    {
+      "prompt_id": "ukus-05",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L44"
+    },
+    {
+      "prompt_id": "ukus-06",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L46"
+    },
+    {
+      "prompt_id": "ukus-07",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 7,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L47"
+    },
+    {
+      "prompt_id": "ukus-08",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 9,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1,
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L48"
+    },
+    {
+      "prompt_id": "avail-01",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 12,
+        "tool_call_errors": 4,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L50"
+    },
+    {
+      "prompt_id": "avail-02",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 10,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L49"
+    },
+    {
+      "prompt_id": "avail-03",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 11,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L52"
+    },
+    {
+      "prompt_id": "avail-04",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L51"
+    },
+    {
+      "prompt_id": "avail-05",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L53"
+    },
+    {
+      "prompt_id": "avail-06",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L54"
+    },
+    {
+      "prompt_id": "avail-07",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L55"
+    },
+    {
+      "prompt_id": "avail-08",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L56"
+    },
+    {
+      "prompt_id": "budg-01",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1,
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L58"
+    },
+    {
+      "prompt_id": "budg-02",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 13,
+        "tool_call_errors": 4,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L57"
+    },
+    {
+      "prompt_id": "budg-03",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L60"
+    },
+    {
+      "prompt_id": "budg-04",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 8,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L59"
+    },
+    {
+      "prompt_id": "budg-05",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 10,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L61"
+    },
+    {
+      "prompt_id": "budg-06",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1,
+          "UNSUPPORTED_COUNTRY": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L62"
+    },
+    {
+      "prompt_id": "budg-07",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 18,
+        "tool_call_errors": 5,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1,
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L64"
+    },
+    {
+      "prompt_id": "budg-08",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 6,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L63"
+    },
+    {
+      "prompt_id": "comp-01",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 7,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L65"
+    },
+    {
+      "prompt_id": "comp-02",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-001",
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 13,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L66"
+    },
+    {
+      "prompt_id": "comp-03",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 13,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L67"
+    },
+    {
+      "prompt_id": "comp-04",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 6,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L68"
+    },
+    {
+      "prompt_id": "comp-05",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L70"
+    },
+    {
+      "prompt_id": "comp-06",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L69"
+    },
+    {
+      "prompt_id": "comp-07",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L71"
+    },
+    {
+      "prompt_id": "comp-08",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 9,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L72"
+    },
+    {
+      "prompt_id": "ship-01",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L73"
+    },
+    {
+      "prompt_id": "ship-02",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L74"
+    },
+    {
+      "prompt_id": "ship-03",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L75"
+    },
+    {
+      "prompt_id": "ship-04",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 7,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L76"
+    },
+    {
+      "prompt_id": "ship-05",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 13,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L77"
+    },
+    {
+      "prompt_id": "ship-06",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 12,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L78"
+    },
+    {
+      "prompt_id": "ship-07",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 13,
+        "tool_call_errors": 5,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1,
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L79"
+    },
+    {
+      "prompt_id": "ship-08",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 9,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1,
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L80"
+    },
+    {
+      "prompt_id": "spec-01",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L81"
+    },
+    {
+      "prompt_id": "spec-02",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L82"
+    },
+    {
+      "prompt_id": "spec-03",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 9,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L84"
+    },
+    {
+      "prompt_id": "spec-04",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 10,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L83"
+    },
+    {
+      "prompt_id": "spec-05",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 13,
+        "tool_call_errors": 4,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L86"
+    },
+    {
+      "prompt_id": "spec-06",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 10,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L85"
+    },
+    {
+      "prompt_id": "spec-07",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 12,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L88"
+    },
+    {
+      "prompt_id": "spec-08",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 10,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L87"
+    },
+    {
+      "prompt_id": "ukus-01",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 8,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L89"
+    },
+    {
+      "prompt_id": "ukus-02",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L91"
+    },
+    {
+      "prompt_id": "ukus-03",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L90"
+    },
+    {
+      "prompt_id": "ukus-04",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L93"
+    },
+    {
+      "prompt_id": "ukus-05",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 8,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L92"
+    },
+    {
+      "prompt_id": "ukus-06",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 7,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L94"
+    },
+    {
+      "prompt_id": "ukus-07",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 7,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L95"
+    },
+    {
+      "prompt_id": "ukus-08",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 9,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1,
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L96"
+    },
+    {
+      "prompt_id": "avail-01",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 8,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L97"
+    },
+    {
+      "prompt_id": "avail-02",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 6,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 1
+        },
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L98"
+    },
+    {
+      "prompt_id": "avail-03",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 11,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L100"
+    },
+    {
+      "prompt_id": "avail-04",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L99"
+    },
+    {
+      "prompt_id": "avail-05",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L102"
+    },
+    {
+      "prompt_id": "avail-06",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L101"
+    },
+    {
+      "prompt_id": "avail-07",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L104"
+    },
+    {
+      "prompt_id": "avail-08",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L103"
+    },
+    {
+      "prompt_id": "budg-01",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 12,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1,
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L106"
+    },
+    {
+      "prompt_id": "budg-02",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 6,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L105"
+    },
+    {
+      "prompt_id": "budg-03",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L107"
+    },
+    {
+      "prompt_id": "budg-04",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 18,
+        "tool_call_errors": 5,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 5
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L108"
+    },
+    {
+      "prompt_id": "budg-05",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L109"
+    },
+    {
+      "prompt_id": "budg-06",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L110"
+    },
+    {
+      "prompt_id": "budg-07",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 12,
+        "tool_call_errors": 5,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1,
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L111"
+    },
+    {
+      "prompt_id": "budg-08",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 7,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L112"
+    },
+    {
+      "prompt_id": "comp-01",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 8,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L113"
+    },
+    {
+      "prompt_id": "comp-02",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 17,
+        "tool_call_errors": 4,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L115"
+    },
+    {
+      "prompt_id": "comp-03",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 17,
+        "tool_call_errors": 4,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L114"
+    },
+    {
+      "prompt_id": "comp-04",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 10,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L116"
+    },
+    {
+      "prompt_id": "comp-05",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L117"
+    },
+    {
+      "prompt_id": "comp-06",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 12,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L118"
+    },
+    {
+      "prompt_id": "comp-07",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L119"
+    },
+    {
+      "prompt_id": "comp-08",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 15,
+        "tool_call_errors": 4,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L121"
+    },
+    {
+      "prompt_id": "ship-01",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L120"
+    },
+    {
+      "prompt_id": "ship-02",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 7,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L123"
+    },
+    {
+      "prompt_id": "ship-03",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L122"
+    },
+    {
+      "prompt_id": "ship-04",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 9,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L124"
+    },
+    {
+      "prompt_id": "ship-05",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 13,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L125"
+    },
+    {
+      "prompt_id": "ship-06",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L126"
+    },
+    {
+      "prompt_id": "ship-07",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 13,
+        "tool_call_errors": 5,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1,
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L127"
+    },
+    {
+      "prompt_id": "ship-08",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 8,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L128"
+    },
+    {
+      "prompt_id": "spec-01",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L130"
+    },
+    {
+      "prompt_id": "spec-02",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L129"
+    },
+    {
+      "prompt_id": "spec-03",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 8,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L131"
+    },
+    {
+      "prompt_id": "spec-04",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L132"
+    },
+    {
+      "prompt_id": "spec-05",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 13,
+        "tool_call_errors": 4,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L133"
+    },
+    {
+      "prompt_id": "spec-06",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 4,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 4
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L134"
+    },
+    {
+      "prompt_id": "spec-07",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L136"
+    },
+    {
+      "prompt_id": "spec-08",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 8,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L135"
+    },
+    {
+      "prompt_id": "ukus-01",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 8,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L137"
+    },
+    {
+      "prompt_id": "ukus-02",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 8,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L138"
+    },
+    {
+      "prompt_id": "ukus-03",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 9,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L139"
+    },
+    {
+      "prompt_id": "ukus-04",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 11,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L141"
+    },
+    {
+      "prompt_id": "ukus-05",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L140"
+    },
+    {
+      "prompt_id": "ukus-06",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L142"
+    },
+    {
+      "prompt_id": "ukus-07",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 7,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L143"
+    },
+    {
+      "prompt_id": "ukus-08",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": false,
+        "tool_calls": 9,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1,
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/degraded.jsonl#L144"
+    },
+    {
+      "prompt_id": "avail-01",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L2"
+    },
+    {
+      "prompt_id": "avail-02",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L1"
+    },
+    {
+      "prompt_id": "avail-03",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L3"
+    },
+    {
+      "prompt_id": "avail-04",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": false,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L4"
+    },
+    {
+      "prompt_id": "avail-05",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L6"
+    },
+    {
+      "prompt_id": "avail-06",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L5"
+    },
+    {
+      "prompt_id": "avail-07",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L7"
+    },
+    {
+      "prompt_id": "avail-08",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L8"
+    },
+    {
+      "prompt_id": "budg-01",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-013"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L9"
+    },
+    {
+      "prompt_id": "budg-02",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001",
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L10"
+    },
+    {
+      "prompt_id": "budg-03",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "selection_pass": false,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L12"
+    },
+    {
+      "prompt_id": "budg-04",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-007",
+          "nf-018",
+          "nf-019"
+        ],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L11"
+    },
+    {
+      "prompt_id": "budg-05",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L13"
+    },
+    {
+      "prompt_id": "budg-06",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": false,
+        "tool_calls": 5,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L14"
+    },
+    {
+      "prompt_id": "budg-07",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-013"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L15"
+    },
+    {
+      "prompt_id": "budg-08",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-015"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L17"
+    },
+    {
+      "prompt_id": "comp-01",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L16"
+    },
+    {
+      "prompt_id": "comp-02",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001",
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L18"
+    },
+    {
+      "prompt_id": "comp-03",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L19"
+    },
+    {
+      "prompt_id": "comp-04",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L20"
+    },
+    {
+      "prompt_id": "comp-05",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-006"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L21"
+    },
+    {
+      "prompt_id": "comp-06",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L22"
+    },
+    {
+      "prompt_id": "comp-07",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L23"
+    },
+    {
+      "prompt_id": "comp-08",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L25"
+    },
+    {
+      "prompt_id": "ship-01",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L24"
+    },
+    {
+      "prompt_id": "ship-02",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L26"
+    },
+    {
+      "prompt_id": "ship-03",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L27"
+    },
+    {
+      "prompt_id": "ship-04",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L28"
+    },
+    {
+      "prompt_id": "ship-05",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L29"
+    },
+    {
+      "prompt_id": "ship-06",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L30"
+    },
+    {
+      "prompt_id": "ship-07",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L31"
+    },
+    {
+      "prompt_id": "ship-08",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L32"
+    },
+    {
+      "prompt_id": "spec-01",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L33"
+    },
+    {
+      "prompt_id": "spec-02",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L34"
+    },
+    {
+      "prompt_id": "spec-03",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L35"
+    },
+    {
+      "prompt_id": "spec-04",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-015"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L36"
+    },
+    {
+      "prompt_id": "spec-05",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016",
+          "nf-017"
+        ],
+        "selection_pass": false,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L37"
+    },
+    {
+      "prompt_id": "spec-06",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L38"
+    },
+    {
+      "prompt_id": "spec-07",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L39"
+    },
+    {
+      "prompt_id": "spec-08",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-014"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L40"
+    },
+    {
+      "prompt_id": "ukus-01",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L41"
+    },
+    {
+      "prompt_id": "ukus-02",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L42"
+    },
+    {
+      "prompt_id": "ukus-03",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L44"
+    },
+    {
+      "prompt_id": "ukus-04",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L43"
+    },
+    {
+      "prompt_id": "ukus-05",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L46"
+    },
+    {
+      "prompt_id": "ukus-06",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-017"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L45"
+    },
+    {
+      "prompt_id": "ukus-07",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L48"
+    },
+    {
+      "prompt_id": "ukus-08",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L47"
+    },
+    {
+      "prompt_id": "avail-01",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L50"
+    },
+    {
+      "prompt_id": "avail-02",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L49"
+    },
+    {
+      "prompt_id": "avail-03",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L52"
+    },
+    {
+      "prompt_id": "avail-04",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L51"
+    },
+    {
+      "prompt_id": "avail-05",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L54"
+    },
+    {
+      "prompt_id": "avail-06",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L53"
+    },
+    {
+      "prompt_id": "avail-07",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L55"
+    },
+    {
+      "prompt_id": "avail-08",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L56"
+    },
+    {
+      "prompt_id": "budg-01",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-013"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L57"
+    },
+    {
+      "prompt_id": "budg-02",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-001",
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L58"
+    },
+    {
+      "prompt_id": "budg-03",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "selection_pass": false,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L59"
+    },
+    {
+      "prompt_id": "budg-04",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-018",
+          "nf-007",
+          "nf-019"
+        ],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L60"
+    },
+    {
+      "prompt_id": "budg-05",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L61"
+    },
+    {
+      "prompt_id": "budg-06",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L62"
+    },
+    {
+      "prompt_id": "budg-07",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-013"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L63"
+    },
+    {
+      "prompt_id": "budg-08",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-015"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L64"
+    },
+    {
+      "prompt_id": "comp-01",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L65"
+    },
+    {
+      "prompt_id": "comp-02",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-001",
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L66"
+    },
+    {
+      "prompt_id": "comp-03",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L67"
+    },
+    {
+      "prompt_id": "comp-04",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L68"
+    },
+    {
+      "prompt_id": "comp-05",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-006"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L69"
+    },
+    {
+      "prompt_id": "comp-06",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L70"
+    },
+    {
+      "prompt_id": "comp-07",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L71"
+    },
+    {
+      "prompt_id": "comp-08",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L73"
+    },
+    {
+      "prompt_id": "ship-01",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L72"
+    },
+    {
+      "prompt_id": "ship-02",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L74"
+    },
+    {
+      "prompt_id": "ship-03",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L75"
+    },
+    {
+      "prompt_id": "ship-04",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L76"
+    },
+    {
+      "prompt_id": "ship-05",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L77"
+    },
+    {
+      "prompt_id": "ship-06",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L78"
+    },
+    {
+      "prompt_id": "ship-07",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L79"
+    },
+    {
+      "prompt_id": "ship-08",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L80"
+    },
+    {
+      "prompt_id": "spec-01",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L81"
+    },
+    {
+      "prompt_id": "spec-02",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L82"
+    },
+    {
+      "prompt_id": "spec-03",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L83"
+    },
+    {
+      "prompt_id": "spec-04",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-015"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L84"
+    },
+    {
+      "prompt_id": "spec-05",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-016",
+          "nf-017"
+        ],
+        "selection_pass": false,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L85"
+    },
+    {
+      "prompt_id": "spec-06",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L86"
+    },
+    {
+      "prompt_id": "spec-07",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L87"
+    },
+    {
+      "prompt_id": "spec-08",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-014"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L88"
+    },
+    {
+      "prompt_id": "ukus-01",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L89"
+    },
+    {
+      "prompt_id": "ukus-02",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L90"
+    },
+    {
+      "prompt_id": "ukus-03",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L91"
+    },
+    {
+      "prompt_id": "ukus-04",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L92"
+    },
+    {
+      "prompt_id": "ukus-05",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L94"
+    },
+    {
+      "prompt_id": "ukus-06",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-017"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L93"
+    },
+    {
+      "prompt_id": "ukus-07",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L96"
+    },
+    {
+      "prompt_id": "ukus-08",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 2,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L95"
+    },
+    {
+      "prompt_id": "avail-01",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L98"
+    },
+    {
+      "prompt_id": "avail-02",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L97"
+    },
+    {
+      "prompt_id": "avail-03",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L100"
+    },
+    {
+      "prompt_id": "avail-04",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L99"
+    },
+    {
+      "prompt_id": "avail-05",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L102"
+    },
+    {
+      "prompt_id": "avail-06",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L101"
+    },
+    {
+      "prompt_id": "avail-07",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L103"
+    },
+    {
+      "prompt_id": "avail-08",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L104"
+    },
+    {
+      "prompt_id": "budg-01",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-013"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L105"
+    },
+    {
+      "prompt_id": "budg-02",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-001",
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L106"
+    },
+    {
+      "prompt_id": "budg-03",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L107"
+    },
+    {
+      "prompt_id": "budg-04",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-018",
+          "nf-007",
+          "nf-019"
+        ],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L108"
+    },
+    {
+      "prompt_id": "budg-05",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L109"
+    },
+    {
+      "prompt_id": "budg-06",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 1,
+        "tool_call_errors_by_code": {
+          "INVALID_INPUT": 1
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L110"
+    },
+    {
+      "prompt_id": "budg-07",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-013"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L111"
+    },
+    {
+      "prompt_id": "budg-08",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-015"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L113"
+    },
+    {
+      "prompt_id": "comp-01",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L112"
+    },
+    {
+      "prompt_id": "comp-02",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-001",
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L114"
+    },
+    {
+      "prompt_id": "comp-03",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L115"
+    },
+    {
+      "prompt_id": "comp-04",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L116"
+    },
+    {
+      "prompt_id": "comp-05",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-006"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L117"
+    },
+    {
+      "prompt_id": "comp-06",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L119"
+    },
+    {
+      "prompt_id": "comp-07",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L118"
+    },
+    {
+      "prompt_id": "comp-08",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L121"
+    },
+    {
+      "prompt_id": "ship-01",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L120"
+    },
+    {
+      "prompt_id": "ship-02",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L122"
+    },
+    {
+      "prompt_id": "ship-03",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L123"
+    },
+    {
+      "prompt_id": "ship-04",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L124"
+    },
+    {
+      "prompt_id": "ship-05",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L125"
+    },
+    {
+      "prompt_id": "ship-06",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L126"
+    },
+    {
+      "prompt_id": "ship-07",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L127"
+    },
+    {
+      "prompt_id": "ship-08",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L128"
+    },
+    {
+      "prompt_id": "spec-01",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L129"
+    },
+    {
+      "prompt_id": "spec-02",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L130"
+    },
+    {
+      "prompt_id": "spec-03",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L132"
+    },
+    {
+      "prompt_id": "spec-04",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-015"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L131"
+    },
+    {
+      "prompt_id": "spec-05",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-016",
+          "nf-017"
+        ],
+        "selection_pass": false,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L133"
+    },
+    {
+      "prompt_id": "spec-06",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 5,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L134"
+    },
+    {
+      "prompt_id": "spec-07",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L136"
+    },
+    {
+      "prompt_id": "spec-08",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-014"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L135"
+    },
+    {
+      "prompt_id": "ukus-01",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L137"
+    },
+    {
+      "prompt_id": "ukus-02",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": true,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L138"
+    },
+    {
+      "prompt_id": "ukus-03",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 7,
+        "tool_call_errors": 3,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 3
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L139"
+    },
+    {
+      "prompt_id": "ukus-04",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L140"
+    },
+    {
+      "prompt_id": "ukus-05",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 6,
+        "tool_call_errors": 2,
+        "tool_call_errors_by_code": {
+          "UNSUPPORTED_COUNTRY": 2
+        },
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L142"
+    },
+    {
+      "prompt_id": "ukus-06",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-017"
+        ],
+        "selection_pass": true,
+        "tool_calls": 4,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L141"
+    },
+    {
+      "prompt_id": "ukus-07",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 3,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L144"
+    },
+    {
+      "prompt_id": "ukus-08",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 3,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 2,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false
+      },
+      "transcript_ref": "evals/transcripts/2026-11-30-claude-sonnet-5-5-mx3rtig6/full.jsonl#L143"
+    }
+  ]
+}

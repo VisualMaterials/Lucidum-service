@@ -22,11 +22,12 @@ product cards in hosts that support MCP Apps.
 | Tested as a Claude custom connector                      | **Not done yet**          | 02, 04                        |
 | Tested in ChatGPT developer mode                         | **Not done yet**          | 04                            |
 | Hosting / public deployment                              | **Not done yet**          | 02 (open question 2)          |
-| Real model eval run                                      | **Not done yet**          | 03                            |
+| Real model eval run (Opus 5.5, Sonnet 5.5)               | Done, see Eval results    | 03                            |
 
 So far everything has been checked locally, through tests and a local preview
-host. Nothing has been run against a real Claude or ChatGPT host, and no eval
-has run on a real model.
+host. Nothing has been run against a real Claude or ChatGPT host. Evals have
+run on real models through the API (see Eval results), with the server in
+process.
 
 ## Quick start
 
@@ -163,12 +164,34 @@ environment. Full options are in [`evals/README.md`](evals/README.md).
 
 ## Eval results
 
-> **PLACEHOLDER — fill from evals/reports/&lt;file&gt; only**
->
-> No real model run has been made. `evals/reports/` holds only `TEMPLATE.md`.
-> The report under `evals/examples/pipeline-check/` comes from a scripted
-> keyword baseline that checks the pipeline. It isn't a model result, so none
-> of its numbers belong here.
+Two runs, one report each. Every figure below is copied from those reports,
+not rounded, combined or extrapolated.
+
+|                                                        | Opus 5.5                                                   | Sonnet 5.5                                                   |
+| ------------------------------------------------------ | ---------------------------------------------------------- | ------------------------------------------------------------ |
+| Report                                                 | [`2026-12-02-claude-opus-5-5-mx60duys`](evals/reports/2026-12-02-claude-opus-5-5-mx60duys.md)     | [`2026-11-30-claude-sonnet-5-5-mx3rtig6`](evals/reports/2026-11-30-claude-sonnet-5-5-mx3rtig6.md)   |
+| Model ID                                               | `claude-opus-5-5`                                          | `claude-sonnet-5-5`                                          |
+| Date                                                   | 2026-12-02                                                 | 2026-11-30                                                   |
+| Selection rate, full catalogue (mean; range over 3 repeats) | 97.9% (97.9% – 97.9%)                                 | 95.8% (93.8% – 97.9%)                                        |
+| Selection rate, degraded catalogue                     | 27.1% (27.1% – 27.1%)                                      | 31.9% (31.3% – 33.3%)                                        |
+| Full minus degraded                                    | 70.8 pp                                                    | 63.9 pp                                                      |
+| Expected tool calls made, full catalogue               | 93.1%                                                      | 97.9%                                                        |
+| Tool-call error rate (INVALID_INPUT), full catalogue   | 1.3% (6 of 476 calls)                                      | 0.6% (3 of 514 calls)                                        |
+
+**Setup:**
+- 48 shopper prompts across six intents, 3 repeats each, on two versions of the catalogue: 288 runs per model.
+- The catalogue is a fictional 20-product store. The degraded version has no attributes or tags, vague titles and no shipping data.
+- Tools ran in process against the real server (`--transport local`).
+- Grading is deterministic, with no LLM judge.
+
+Per-intent tables, spread and definitions are in each report. Every graded run points at its transcript line.
+
+**Read with care:**
+
+- **The grading is strict about extra products.** For "Can you find me a small gas stove for camping?" (`spec-05`), both models recommend the stove and also the gas canister it needs, whose listing says gas is sold separately. Any product outside the expected set fails the prompt, so this one fails on every repeat. It accounts for all 3 of Opus's 144 full-catalogue misses and 3 of Sonnet's 6.
+- **The two runs are not a model comparison.** They ran on different dates, and on the full catalogue they differ by only a few runs out of 144.
+- **The degraded catalogue makes some prompts easier.** With no shipping data, every product looks unshippable, so prompts whose right answer is "nothing ships there" become easier. This narrows the gap for shipping and UK vs US prompts.
+- **What the reports' limitations sections say:** small sample, one fictional store, specific model versions, and variance between runs. These evals measure this server with these models only. They make no claim about how ChatGPT shopping, Google AI Mode or any other assistant ranks products.
 
 ## Architecture
 

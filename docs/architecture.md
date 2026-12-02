@@ -36,7 +36,7 @@ flowchart TB
   subgraph evals["packages/evals + evals/"]
     prompts["evals/prompts/*.jsonl"]
     runner["Runner + deterministic grader<br/>budget guard"]
-    reports["evals/reports/<br/>(no real runs yet)"]
+    reports["evals/reports/<br/>(Opus 5.5 and Sonnet 5.5 runs)"]
   end
 
   claude --> http
@@ -72,7 +72,7 @@ flowchart TB
 | Evals harness     | Built   | `packages/evals`, `evals/`                               | 48 prompts, full vs degraded catalogue, deterministic grading. Local runs and tests call the real server through `createServer`, in process. |
 | Host testing      | Not yet | n/a                                                      | Spec 02 and spec 04 done criteria. |
 | Hosting           | Not yet | n/a                                                      | Spec 02 open question 2. |
-| Real eval run     | Not yet | `evals/reports/`                                         | Needs a model choice, a budget and an API key (spec 03 open question 1). |
+| Real eval run     | Done    | `evals/reports/`                                         | Opus 5.5 (2026-12-02) and Sonnet 5.5 (2026-11-30), 288 runs each, local transport. |
 
 ## How a host gets the UI
 
