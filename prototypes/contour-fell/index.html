@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contour fell prototype</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="bar">
+  <span class="mark">Northfield</span>
+  <nav aria-label="Prototype"><span>Jackets</span><span>Footwear</span><span>Packs</span><span>Camping</span><span>Accessories</span></nav>
+  <span class="ask">Ask your assistant</span>
+</header>
+
+<section class="fell" id="fell" aria-label="A contour map of a fell that lifts into 3D, with changing weather">
+  <div class="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <div class="layer intro" id="intro">
+      <h1>Made for the wet side of the hill.</h1>
+      <p>Kit for fells, bothies and long days in British weather, described the way a map describes a hill: exactly.</p>
+    </div>
+
+    <p class="layer beat" id="beat">The weather comes in from the south-west. Everything we sell is built for this part.</p>
+
+    <aside class="layer product" id="product" aria-label="Featured product">
+      <img src="hero-1080.webp" width="864" height="1080" alt="Fellside Waterproof Jacket in slate green, three-quarter view">
+      <div class="p-body">
+        <p class="p-name">Fellside Waterproof Jacket</p>
+        <dl>
+          <div><dt>Waterproof rating</dt><dd>20,000 mm</dd></div>
+          <div><dt>Weight</dt><dd>380 g</dd></div>
+          <div><dt>From</dt><dd>140.00 GBP</dd></div>
+        </dl>
+        <a href="/products/nf-001" class="link">See the jacket</a>
+      </div>
+    </aside>
+
+    <div class="layer key">
+      <p class="ref">NY 2134 0721 <span>Contours every 25 m</span></p>
+      <fieldset class="conditions">
+        <legend class="sr-only">Conditions</legend>
+        <button type="button" data-c="auto" aria-pressed="true">With the scroll</button>
+        <button type="button" data-c="clear" aria-pressed="false">Clear</button>
+        <button type="button" data-c="rain" aria-pressed="false">Rain</button>
+        <button type="button" data-c="fog" aria-pressed="false">Hill fog</button>
+        <button type="button" data-c="snow" aria-pressed="false">Snow</button>
+      </fieldset>
+    </div>
+  </div>
+</section>
+
+<section class="after">
+  <p>The rest of the page continues as stage 1: calm, ruled, exact.</p>
+</section>
+</body>
+</html>

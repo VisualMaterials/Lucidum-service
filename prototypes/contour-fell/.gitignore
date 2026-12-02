@@ -1,0 +1,4 @@
+vendor/
+*.tgz
+package/
+hero-1080.webp
