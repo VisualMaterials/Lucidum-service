@@ -65,7 +65,7 @@ export default function ConnectPage() {
             ChatGPT
           </h2>
           <p className="mt-5 text-[17px]">
-            ChatGPT can connect to MCP servers in developer mode. We haven't tested this connector there yet, so we're
+            ChatGPT can add a remote MCP server as a custom plugin. We haven't tested this connector there yet, so we're
             not listing steps we haven't checked.
           </p>
           <p className="narrow text-xs text-ink-2 mt-4">Unverified as of 2 December 2026.</p>

@@ -182,6 +182,7 @@ async function run(demo) {
   $("try-raw").textContent = "";
   for (const b of document.querySelectorAll("#try-asks button"))
     b.setAttribute("aria-pressed", String(b.dataset.id === demo.id));
+  setPrompt(demo.ask);
 
   stops[0].classList.add("on");
   $("try-tool").textContent = demo.tool;
@@ -271,6 +272,7 @@ async function open(id) {
   );
   if (!dialog.open) dialog.showModal();
   contours();
+  demo(data);
   run(data.demos.find((d) => d.id === id) ?? data.demos[0]);
 }
 
@@ -284,6 +286,7 @@ dialog.addEventListener("click", (e) => {
 });
 dialog.addEventListener("close", () => {
   runId++;
+  demoRun++;
 });
 $("try-copy").addEventListener("click", async () => {
   const msg = $("try-copied");
@@ -295,3 +298,183 @@ $("try-copy").addEventListener("click", async () => {
   }
 });
 window.__try = open;
+
+// ---------- How it works: a looping, real-data demo of one question's journey ----------
+let demoRun = 0;
+let paused = false;
+const sleep = async (ms, me) => {
+  const end = performance.now() + (reduced ? 0 : ms);
+  while (performance.now() < end) {
+    if (me !== demoRun) throw new Error("stopped");
+    await new Promise((r) => setTimeout(r, 40));
+    while (paused && me === demoRun) await new Promise((r) => setTimeout(r, 120));
+  }
+  if (me !== demoRun) throw new Error("stopped");
+};
+const stn = (s) => document.querySelector(`#route2 .stn[data-s="${s}"]`);
+const steps = () => [...document.querySelectorAll("#demo-steps li")];
+function step(n) {
+  for (const [i, li] of steps().entries()) li.classList.toggle("now", i === n);
+}
+function light(...names) {
+  for (const s of document.querySelectorAll("#route2 .stn")) s.classList.toggle("lit", names.includes(s.dataset.s));
+}
+async function fly(from, to, _label, back, me) {
+  const pk = $("packet");
+  const box = $("route2").getBoundingClientRect();
+  const c = (s) => {
+    const r = stn(s).querySelector(".ico").getBoundingClientRect();
+    return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2];
+  };
+  pk.classList.toggle("back", back);
+  const [x1, y1] = c(from);
+  const [x2, y2] = c(to);
+  const off = [-6, -6];
+  if (reduced) return;
+  const a = pk.animate(
+    [
+      { transform: `translate(${x1 + off[0]}px, ${y1 + off[1]}px)`, opacity: 0 },
+      { opacity: 1, offset: 0.15 },
+      { opacity: 1, offset: 0.85 },
+      { transform: `translate(${x2 + off[0]}px, ${y2 + off[1]}px)`, opacity: 0 },
+    ],
+    { duration: 820, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" },
+  );
+  await a.finished;
+  if (me !== demoRun) throw new Error("stopped");
+}
+function miniCard(p) {
+  const photo = PHOTOS.has(p.id);
+  return el(
+    "div",
+    { class: `mini${photo ? "" : " noimg"}` },
+    photo ? el("img", { src: `photos/${p.id}-640.webp`, alt: "", width: "34", height: "42" }) : null,
+    el(
+      "div",
+      {},
+      el("b", { text: p.title }),
+      el("span", { class: p.in_stock ? "in" : "out-s", text: p.in_stock ? "In stock" : "Out of stock" }),
+    ),
+    el("p", { class: "pr", text: money(p.price_from) }),
+  );
+}
+function wire(dir, head, body) {
+  const pre = el("pre", { class: "json" });
+  for (const l of jsonLines(body)) pre.append(lineNode(l));
+  $("wire-log").append(
+    el("div", { class: `w ${dir}` }, el("p", { class: "w-h", text: `${dir === "out" ? "→" : "←"} ${head}` }), pre),
+  );
+}
+async function demo(data) {
+  const me = ++demoRun;
+  const d = data.demos.find((x) => x.id === "jacket");
+  const results = d.result.structuredContent.results;
+  const log = $("chat-log");
+  try {
+    for (;;) {
+      log.textContent = "";
+      $("wire-log").textContent = "";
+      light();
+      step(0);
+      const me1 = el("p", { class: "msg me" });
+      const caret = el("span", { class: "caret" });
+      me1.append("", caret);
+      log.append(me1);
+      for (const ch of d.ask) {
+        me1.firstChild.textContent += ch;
+        await sleep(26, me);
+      }
+      caret.remove();
+      await sleep(350, me);
+
+      step(1);
+      light("assistant");
+      const tool = el(
+        "p",
+        { class: "msg tool" },
+        el("i", { class: "spin" }),
+        "Using Northfield ",
+        el("code", { text: d.tool }),
+      );
+      log.append(tool);
+      await sleep(450, me);
+      wire("out", `tools/call  ${d.tool}`, d.arguments);
+      light("assistant", "mcp");
+      await fly("assistant", "mcp", `${d.tool}(…)`, false, me);
+      light("mcp", "server");
+      await fly("mcp", "server", `${d.tool}(…)`, false, me);
+
+      step(2);
+      light("server", "catalogue");
+      stn("catalogue").classList.add("scan");
+      await sleep(900, me);
+      stn("catalogue").classList.remove("scan");
+      light("server", "mcp");
+      await fly("server", "mcp", `${results.length} results`, true, me);
+      light("mcp", "assistant");
+      await fly("mcp", "assistant", `${results.length} results`, true, me);
+      wire(
+        "in",
+        `result  ${results.length} products`,
+        results.map((r) => ({ title: r.title, price_from: money(r.price_from), in_stock: r.in_stock })),
+      );
+      tool.classList.add("done");
+
+      step(3);
+      light("assistant");
+      const reply = el(
+        "div",
+        { class: "msg reply" },
+        el("p", { text: `${results.length} jackets under 150.00 GBP that ship to the UK:` }),
+      );
+      log.append(reply);
+      results.forEach((p, i) => {
+        const m = miniCard(p);
+        m.style.animationDelay = `${i * 140}ms`;
+        reply.append(m);
+      });
+      if (reduced) {
+        for (const li of steps()) li.classList.add("now");
+        light("assistant", "mcp", "server", "catalogue");
+        return;
+      }
+      await sleep(5200, me);
+    }
+  } catch {
+    // stopped: the panel closed or the demo restarted
+  }
+}
+$("demo-ctl").addEventListener("click", (e) => {
+  paused = !paused;
+  e.currentTarget.setAttribute("aria-pressed", String(paused));
+  e.currentTarget.textContent = paused ? "Play" : "Pause";
+});
+
+// ---------- Use it in your assistant: copy what's needed, open the right page ----------
+let prompt = "";
+function setPrompt(ask) {
+  prompt = `Use the Northfield connector to answer this: ${ask}`;
+  $("use-prompt").textContent = prompt;
+}
+const SAY = {
+  "claude-add":
+    "Address copied. In Claude, choose Add, then Add custom connector. Paste it, name it Northfield and choose No sign-in.",
+  "claude-chat":
+    "First message copied. Paste it into the new chat. If Northfield isn't on, click + and switch it on under Connectors.",
+  "gpt-add": "Address copied. In ChatGPT, use the plus button, Add custom MCP server, and paste it.",
+  "gpt-chat": "First message copied. Paste it into the new chat and pick Northfield with @.",
+};
+for (const a of document.querySelectorAll(".go[data-copy]")) {
+  a.addEventListener("click", async () => {
+    const said = $("use-said");
+    const text = a.dataset.copy === "url" ? MCP_URL : prompt;
+    try {
+      await navigator.clipboard.writeText(text);
+      said.className = "said ok";
+      said.textContent = SAY[a.dataset.say];
+    } catch {
+      said.className = "said";
+      said.textContent = `Couldn't copy automatically. Copy this: ${text}`;
+    }
+  });
+}

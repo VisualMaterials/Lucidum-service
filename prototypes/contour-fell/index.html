@@ -91,7 +91,7 @@
       <svg class="try-contours" id="try-contours" aria-hidden="true"></svg>
       <div class="try-title">
         <h2 id="try-h">Try the MCP</h2>
-        <p>See what an AI assistant does when someone asks about Northfield. Pick a question, then follow the call to Northfield's server and back.</p>
+        <p>Watch a shopper's question travel from an AI assistant to Northfield's server and back. Then ask it yourself, in Claude or ChatGPT.</p>
       </div>
       <button class="try-close" type="button" id="try-close" aria-label="Close">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.7"/></svg>
@@ -99,10 +99,73 @@
     </header>
 
     <div class="try-body">
-      <p class="mode" id="try-mode"></p>
+      <section class="demo" aria-labelledby="demo-h">
+        <div class="demo-head">
+          <h3 id="demo-h">How it works</h3>
+          <button type="button" class="demo-ctl" id="demo-ctl" aria-pressed="false">Pause</button>
+        </div>
+        <div class="demo-stage">
+          <div class="chat" aria-hidden="true">
+            <p class="chat-top"><span class="chat-dot"></span>Your assistant</p>
+            <div class="chat-log" id="chat-log"></div>
+          </div>
+          <div class="route2" id="route2" aria-hidden="true">
+            <div class="stn" data-s="assistant"><span class="ico"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="15" r="2" fill="currentColor"/><path d="M4 9a6 6 0 0 1 6 6M4 4a11 11 0 0 1 11 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><b>Your assistant</b><small>Claude, ChatGPT and others</small></div>
+            <div class="stn" data-s="mcp"><span class="ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2v5M13 2v5M5 7h10v3a5 5 0 0 1-10 0zM10 15v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><b>MCP</b><small>The open standard for tools</small></div>
+            <div class="stn" data-s="server"><span class="ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v4H3zM3 12h14v4H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="6" r="1" fill="currentColor"/><circle cx="6" cy="14" r="1" fill="currentColor"/></svg></span><b>Northfield's server</b><small>4 read-only tools</small></div>
+            <div class="stn" data-s="catalogue"><span class="ico rows"><i></i><i></i><i></i><i></i></span><b>The catalogue</b><small>Products, sizes, stock, delivery</small></div>
+            <div class="packet" id="packet"></div>
+          </div>
+          <div class="wire" aria-hidden="true">
+            <p class="wire-h">On the wire</p>
+            <div class="wire-log" id="wire-log"></div>
+          </div>
+        </div>
+        <ol class="demo-steps" id="demo-steps">
+          <li>You ask in your own words.</li>
+          <li>Your assistant picks one of Northfield's tools and calls it over MCP.</li>
+          <li>The server reads the catalogue and answers with facts: prices, sizes, stock, delivery.</li>
+          <li>Your assistant answers you with those facts.</li>
+        </ol>
+        <p class="demo-note">The question, the tool call and the products are real. The chat window stands in for your own assistant.</p>
+      </section>
 
+      <section class="use" aria-labelledby="use-h">
+        <h3 id="use-h">Use it in your assistant</h3>
+        <div class="first">
+          <p class="first-l">Your first message</p>
+          <p class="prompt" id="use-prompt"></p>
+        </div>
+        <div class="providers">
+          <div class="prov">
+            <p class="prov-n">Claude</p>
+            <a class="go primary" data-copy="url" data-say="claude-add" href="https://claude.ai/customize/connectors" target="_blank" rel="noopener"><span>1</span>Add Northfield to Claude</a>
+            <a class="go" data-copy="prompt" data-say="claude-chat" href="https://claude.ai/new" target="_blank" rel="noopener"><span>2</span>Start a chat</a>
+          </div>
+          <div class="prov">
+            <p class="prov-n">ChatGPT <small>Not yet tested with Northfield</small></p>
+            <a class="go" data-copy="url" data-say="gpt-add" href="https://chatgpt.com/plugins" target="_blank" rel="noopener"><span>1</span>Add as a custom MCP server</a>
+            <a class="go" data-copy="prompt" data-say="gpt-chat" href="https://chatgpt.com/" target="_blank" rel="noopener"><span>2</span>Start a chat</a>
+          </div>
+        </div>
+        <p class="said" id="use-said" aria-live="polite">Each button copies what you'll need, then opens the page in a new tab.</p>
+        <details class="byhand">
+          <summary>Add it by hand</summary>
+          <div class="url-row"><code id="try-url">https://dry-water-8759.fly.dev/mcp</code><button type="button" class="copy" id="try-copy">Copy address</button></div>
+          <p class="copied" id="try-copied" aria-live="polite"></p>
+          <ol class="steps">
+            <li>Open claude.ai, go to Customize, then Connectors.</li>
+            <li>Choose Add, then Add custom connector.</li>
+            <li>Name it Northfield and paste the address. Choose No sign-in, then Add.</li>
+            <li>In a new chat, click +, open Connectors and switch Northfield on.</li>
+          </ol>
+          <p class="fine">From Anthropic's guide "Add a connector by URL", checked 2 December 2026. In ChatGPT: Plugins, the plus button, Add custom MCP server, then the address with the /mcp path (from OpenAI's "Connect to ChatGPT" guide, checked 2 December 2026).</p>
+        </details>
+      </section>
+
+      <p class="mode" id="try-mode"></p>
       <section class="try-ask" aria-labelledby="ask-h">
-        <h3 id="ask-h">Ask</h3>
+        <h3 id="ask-h">See a real call</h3>
         <div class="asks" id="try-asks"></div>
       </section>
 
@@ -128,19 +191,6 @@
         </ol>
       </section>
 
-      <section class="try-own" aria-labelledby="own-h">
-        <h3 id="own-h">Now ask your own</h3>
-        <p>Connect Claude once, then ask anything in your own words. It reads the same products, sizes, stock and prices as this site.</p>
-        <div class="url-row"><code id="try-url">https://dry-water-8759.fly.dev/mcp</code><button type="button" class="copy" id="try-copy">Copy address</button></div>
-        <p class="copied" id="try-copied" aria-live="polite"></p>
-        <ol class="steps">
-          <li>Open claude.ai, go to Customize, then Connectors.</li>
-          <li>Choose Add, then Add custom connector.</li>
-          <li>Name it Northfield and paste the address. Choose No sign-in, then Add.</li>
-          <li>In a new chat, click +, open Connectors and switch Northfield on.</li>
-        </ol>
-        <p class="fine">Steps from Anthropic's guide "Add a connector by URL", checked 2 December 2026. ChatGPT supports MCP in developer mode, but we haven't tested this connector there yet.</p>
-      </section>
 
       <p class="try-foot">No AI runs on this page. Your assistant does the thinking; Northfield's server only answers its questions, and it can't buy anything.</p>
     </div>

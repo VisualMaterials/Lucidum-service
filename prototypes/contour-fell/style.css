@@ -1536,3 +1536,628 @@ h1 {
     max-height: 230px;
   }
 }
+
+/* ---------- How it works: the animated demo that leads the panel ---------- */
+.demo {
+  margin-bottom: 8px;
+}
+.demo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.demo-head h3 {
+  margin: 0;
+}
+.demo-ctl {
+  appearance: none;
+  background: none;
+  border: 1px solid var(--nr);
+  color: var(--t2);
+  font:
+    500 13px "Archivo Narrow",
+    sans-serif;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.demo-ctl:hover {
+  color: var(--t);
+  border-color: var(--t2);
+}
+.demo-stage {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.chat {
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 300px;
+}
+.chat-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--rule);
+  font:
+    600 13px "Archivo Narrow",
+    sans-serif;
+  color: var(--ink-2);
+}
+.chat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--moss);
+}
+.chat-log {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: flex-start;
+}
+.msg {
+  max-width: 92%;
+  font-size: 14px;
+  line-height: 1.4;
+  animation: pop 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.msg.me {
+  align-self: flex-end;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 11px;
+}
+.msg.me .caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  background: currentColor;
+  vertical-align: -2px;
+  margin-left: 1px;
+  animation: blink 900ms steps(1) infinite;
+}
+.msg.tool {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font:
+    600 12px "Archivo Narrow",
+    sans-serif;
+  color: var(--ink-2);
+  border: 1px solid var(--rule);
+  padding: 4px 8px;
+}
+.msg.tool code {
+  font:
+    600 12px ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--water);
+}
+.msg.tool .spin {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--rule);
+  border-top-color: var(--water);
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+.msg.tool.done .spin {
+  animation: none;
+  border-color: var(--moss);
+  background: var(--moss);
+}
+.msg.reply {
+  align-self: stretch;
+  max-width: 100%;
+  display: grid;
+  gap: 6px;
+}
+.msg.reply p {
+  font-size: 14px;
+}
+.mini {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  animation: pop 360ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.mini.noimg {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.mini img {
+  width: 34px;
+  height: 42px;
+  object-fit: cover;
+  background: var(--photo);
+}
+.mini b {
+  display: block;
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+.mini span {
+  font:
+    500 12px "Archivo Narrow",
+    sans-serif;
+}
+.mini .pr {
+  font:
+    600 13px "Archivo Narrow",
+    sans-serif;
+  white-space: nowrap;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.route2 {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding: 4px 0;
+}
+.stn {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  align-content: center;
+  padding: 6px 0;
+}
+.stn .ico {
+  grid-row: span 2;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--nr);
+  background: var(--n2);
+  color: var(--t2);
+  transition:
+    border-color 250ms,
+    color 250ms,
+    background 250ms,
+    box-shadow 250ms;
+  position: relative;
+  z-index: 1;
+}
+.stn .ico svg {
+  width: 24px;
+  height: 24px;
+}
+.stn b {
+  align-self: end;
+  font:
+    600 15px Archivo,
+    sans-serif;
+  color: var(--t);
+}
+.stn small {
+  align-self: start;
+  font:
+    500 13px "Archivo Narrow",
+    sans-serif;
+  color: var(--t2);
+}
+.stn + .stn::before {
+  content: "";
+  position: absolute;
+  left: 25.5px;
+  top: -50%;
+  height: 100%;
+  width: 1.5px;
+  background: var(--nr);
+}
+.stn.lit .ico {
+  border-color: var(--a);
+  color: var(--a);
+  background: var(--n3);
+  box-shadow: 0 0 0 4px rgb(157 187 232 / 0.12);
+}
+.rows {
+  grid-template-rows: repeat(4, 4px);
+  gap: 4px;
+  align-content: center;
+  justify-items: center;
+}
+.rows i {
+  display: block;
+  width: 26px;
+  height: 4px;
+  background: var(--nr);
+  transition: background 150ms;
+}
+.stn.scan .rows i {
+  animation: scan 700ms steps(1) infinite;
+}
+.stn.scan .rows i:nth-child(2) {
+  animation-delay: 175ms;
+}
+.stn.scan .rows i:nth-child(3) {
+  animation-delay: 350ms;
+}
+.stn.scan .rows i:nth-child(4) {
+  animation-delay: 525ms;
+}
+@keyframes scan {
+  0%,
+  24% {
+    background: var(--a);
+  }
+  25%,
+  100% {
+    background: var(--nr);
+  }
+}
+.packet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font:
+    600 12px ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--n);
+  background: var(--a);
+  padding: 4px 8px;
+  transform-origin: left center;
+}
+.packet.back {
+  background: var(--str);
+}
+.demo-steps {
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+  counter-reset: d;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.demo-steps li {
+  counter-increment: d;
+  font-size: 14px;
+  color: var(--t2);
+  padding-top: 8px;
+  border-top: 2px solid var(--nr);
+  transition:
+    color 250ms,
+    border-color 250ms;
+}
+.demo-steps li::before {
+  content: counter(d);
+  display: block;
+  font:
+    600 13px "Archivo Narrow",
+    sans-serif;
+  margin-bottom: 2px;
+}
+.demo-steps li.now {
+  color: var(--t);
+  border-color: var(--a);
+}
+.demo-note {
+  margin-top: 10px;
+  font:
+    500 13px "Archivo Narrow",
+    sans-serif;
+  color: var(--t2);
+}
+
+/* ---------- Use it in your assistant ---------- */
+.use {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--nr);
+}
+.first {
+  background: var(--n2);
+  border: 1px solid var(--nr);
+  padding: 12px 14px;
+}
+.first-l {
+  font:
+    500 13px "Archivo Narrow",
+    sans-serif;
+  color: var(--t2);
+}
+.prompt {
+  margin-top: 4px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.providers {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.prov {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.prov-n {
+  font:
+    800 21px Archivo,
+    sans-serif;
+  letter-spacing: -0.02em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.prov-n small {
+  font:
+    500 13px "Archivo Narrow",
+    sans-serif;
+  color: var(--t2);
+  letter-spacing: 0;
+}
+.go {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--nr);
+  background: var(--n2);
+  color: var(--t);
+  text-decoration: none;
+  font:
+    600 16px Archivo,
+    sans-serif;
+  transition:
+    border-color 150ms,
+    background 150ms,
+    transform 150ms;
+}
+.go span {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  font:
+    600 13px "Archivo Narrow",
+    sans-serif;
+  flex: none;
+}
+.go::after {
+  content: "";
+  margin-left: auto;
+  width: 10px;
+  height: 10px;
+  border-top: 1.6px solid currentColor;
+  border-right: 1.6px solid currentColor;
+  transform: rotate(45deg);
+  flex: none;
+}
+.go:hover {
+  border-color: var(--t2);
+  background: var(--n3);
+}
+.go:active {
+  transform: translateY(1px);
+}
+.go.primary {
+  background: var(--t);
+  color: var(--n);
+  border-color: var(--t);
+}
+.go.primary:hover {
+  background: #fff;
+}
+.said {
+  margin-top: 10px;
+  min-height: 22px;
+  font:
+    500 14px "Archivo Narrow",
+    sans-serif;
+  color: var(--t2);
+}
+.said.ok {
+  color: var(--ok);
+}
+.byhand {
+  margin-top: 10px;
+}
+.byhand summary {
+  cursor: pointer;
+  font:
+    600 14px "Archivo Narrow",
+    sans-serif;
+  color: var(--t2);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 1000px) {
+  .try-body {
+    grid-template-areas: "demo demo" "use use" "mode trace" "ask trace" "foot foot";
+    grid-template-rows: auto auto auto 1fr auto;
+  }
+  .demo {
+    grid-area: demo;
+  }
+  .use {
+    grid-area: use;
+    margin-bottom: 26px;
+  }
+  .use .first {
+    max-width: none;
+  }
+  .mode {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 999px) {
+  .demo-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chat {
+    min-height: 260px;
+  }
+  .route2 {
+    grid-template-rows: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .stn {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    row-gap: 6px;
+  }
+  .stn .ico {
+    grid-row: auto;
+    width: 46px;
+    height: 46px;
+  }
+  .stn small {
+    display: none;
+  }
+  .stn b {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .stn + .stn::before {
+    left: -50%;
+    top: 29px;
+    width: 100%;
+    height: 1.5px;
+  }
+  .demo-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .providers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .msg,
+  .mini {
+    animation: none;
+  }
+  .stn.scan .rows i,
+  .msg.me .caret,
+  .msg.tool .spin {
+    animation: none;
+  }
+}
+
+/* demo refinements: the packet is a diamond on the route line; the wire readout fills the third column */
+.packet {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  transform-origin: center;
+  background: var(--a);
+  box-shadow: 0 0 0 4px rgb(157 187 232 / 0.18);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.packet.back {
+  background: var(--str);
+  box-shadow: 0 0 0 4px rgb(217 168 119 / 0.2);
+}
+.wire {
+  background: var(--n2);
+  border: 1px solid var(--nr);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 0;
+}
+.wire-h {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--nr);
+  font:
+    600 13px "Archivo Narrow",
+    sans-serif;
+  color: var(--t2);
+}
+.wire-log {
+  padding: 4px 0;
+  overflow: hidden;
+}
+.w {
+  animation: pop 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.w + .w {
+  border-top: 1px dashed var(--nr);
+}
+.w-h {
+  padding: 8px 12px 0;
+  font:
+    600 12px ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--a);
+}
+.w.in .w-h {
+  color: var(--str);
+}
+.w .json {
+  font-size: 11.5px;
+  line-height: 1.5;
+  padding: 4px 12px 8px;
+  max-height: 150px;
+  overflow: hidden;
+}
+@media (min-width: 1000px) {
+  .demo-stage {
+    grid-template-columns: minmax(0, 1fr) 236px minmax(0, 1fr);
+  }
+}
+@media (max-width: 999px) {
+  .wire .json {
+    max-height: 96px;
+  }
+  .wire-log {
+    display: grid;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w {
+    animation: none;
+  }
+}
+.w .json {
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
