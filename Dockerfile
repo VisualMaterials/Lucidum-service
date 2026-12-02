@@ -21,13 +21,12 @@ RUN pnpm install --frozen-lockfile --prod --filter "@agent-ready/server..." \
  && rm -rf /root/.cache /root/.local/share/pnpm
 COPY --from=build /app/packages/ui/dist ./packages/ui/dist
 
-# Bind on all interfaces inside the container. The platform proxy appends the
-# client address as the rightmost X-Forwarded-For entry, which the rate limiter
-# keys on (see apps/server/src/server.ts).
+# Bind on all interfaces inside the container. How to find the client address
+# behind the platform's proxy (TRUST_PROXY, CLIENT_IP_HEADER) differs by host,
+# so the platform config sets it: see fly.toml.
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
-    PORT=8080 \
-    TRUST_PROXY=true
+    PORT=8080
 EXPOSE 8080
 USER node
 CMD ["node", "apps/server/src/main.ts"]

@@ -14,6 +14,8 @@ import type { ServerConfig } from "./server.ts";
  * | RATE_LIMIT_REFILL_PER_SEC  | 1           | Tokens refilled per second                                    |
  * | RATE_LIMIT_DISABLED        | false       | `true` turns the limiter off                                  |
  * | TRUST_PROXY                | false       | `true` keys clients by the rightmost X-Forwarded-For entry    |
+ * | CLIENT_IP_HEADER           | (none)      | With TRUST_PROXY: read the client IP from this header instead |
+ * |                            |             | (Fly.io: `fly-client-ip`; its X-Forwarded-For ends in the app IP) |
  * | CATALOG_FORMAT             | native      | `native`, `acp` or `shopify`                                  |
  * | CATALOG_PATH               | fixture     | Catalogue file (JSON, ACP JSONL, or Shopify CSV)              |
  * | CATALOG_STORE_PATH         | (none)      | Store sidecar JSON, required for `acp` and `shopify`          |
@@ -61,6 +63,7 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env): EnvConfig {
       catalog,
       auth: { mode: "none" },
       trustProxy: env.TRUST_PROXY === "true",
+      ...(env.CLIENT_IP_HEADER ? { clientIpHeader: env.CLIENT_IP_HEADER } : {}),
       rateLimit:
         env.RATE_LIMIT_DISABLED === "true"
           ? false

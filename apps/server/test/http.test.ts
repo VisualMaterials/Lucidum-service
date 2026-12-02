@@ -144,6 +144,43 @@ describe("TRUST_PROXY client key", () => {
     const other = await call("198.51.100.1, 203.0.113.10");
     expect(other.result.isError).toBeFalsy();
   });
+
+  it("with clientIpHeader, keys on that header and ignores X-Forwarded-For (Fly.io)", async () => {
+    const { base } = await start({
+      trustProxy: true,
+      clientIpHeader: "Fly-Client-IP",
+      rateLimit: { capacity: 2, refillPerSecond: 0.01 },
+    });
+    const call = (clientIp: string, xff: string) =>
+      fetch(`${base}/mcp`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          accept: "application/json, text/event-stream",
+          "fly-client-ip": clientIp,
+          "x-forwarded-for": xff,
+        },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "tools/call",
+          params: { name: "get_product", arguments: { id: "nf-001" } },
+        }),
+      }).then(async (r) => (await r.json()) as { result: { isError?: boolean } });
+    const code = async (ip: string, xff: string) => {
+      const r = await call(ip, xff);
+      return r.result.isError ? errorOf(r.result as never).code : "ok";
+    };
+    // On Fly the rightmost X-Forwarded-For entry is the app's own IP, the same for every caller.
+    // Keyed on it, two clients would share a bucket; keyed on Fly-Client-IP they don't.
+    const appIp = "203.0.113.50";
+    expect(await code("198.51.100.1", `198.51.100.1, ${appIp}`)).toBe("ok");
+    expect(await code("198.51.100.1", `198.51.100.1, ${appIp}`)).toBe("ok");
+    expect(await code("198.51.100.1", `198.51.100.1, ${appIp}`)).toBe("RATE_LIMITED");
+    expect(await code("198.51.100.2", `198.51.100.2, ${appIp}`)).toBe("ok");
+    // Spoofing X-Forwarded-For doesn't change the key.
+    expect(await code("198.51.100.1", `10.9.9.9, ${appIp}`)).toBe("RATE_LIMITED");
+  });
 });
 
 describe("auth mode switch", () => {

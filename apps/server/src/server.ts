@@ -46,6 +46,13 @@ export interface ServerConfig {
    * proxy in front of this server. Only enable behind such a proxy. Default false.
    */
   trustProxy?: boolean;
+  /**
+   * With trustProxy: read the client address from this request header instead of
+   * X-Forwarded-For, for platforms whose proxy sets a dedicated header and whose
+   * rightmost X-Forwarded-For entry is not the client (Fly.io: `fly-client-ip`).
+   * The header must be one the proxy always overwrites. Ignored without trustProxy.
+   */
+  clientIpHeader?: string;
   /** Log sink. Default: JSON lines on stdout. */
   logger?: Logger;
   /**
@@ -207,7 +214,11 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
 
   const clientKeyFor = (req: IncomingMessage, subject: string | undefined): string => {
     if (subject) return `sub:${subject}`;
-    if (config.trustProxy) {
+    if (config.trustProxy && config.clientIpHeader) {
+      const v = req.headers[config.clientIpHeader.toLowerCase()];
+      const ip = (Array.isArray(v) ? v[0] : v)?.trim();
+      if (ip) return `ip:${ip}`;
+    } else if (config.trustProxy) {
       // Use the rightmost entry: the one the trusted proxy appended. Entries to its left
       // come from the client and can be spoofed to dodge the rate limiter.
       const fwd = req.headers["x-forwarded-for"];

@@ -90,6 +90,7 @@ Currency comes from `filters.currency`, else the market currency for
 | `AUTH_MODE`                                      | `none`             |
 | `RATE_LIMIT_CAPACITY`, `RATE_LIMIT_REFILL_PER_SEC` | `30`, `1`          |
 | `RATE_LIMIT_DISABLED`, `TRUST_PROXY`             | `false`            |
+| `CLIENT_IP_HEADER` (with `TRUST_PROXY`)          | not set            |
 | `CATALOG_FORMAT` (`native`, `acp`, `shopify`)    | `native`           |
 | `CATALOG_PATH`, `CATALOG_STORE_PATH`             | Northfield fixture |
 
@@ -114,7 +115,14 @@ The client key is the bearer token's subject in `oauth` mode. Otherwise it is
 the socket address, or the rightmost `X-Forwarded-For` entry when
 `TRUST_PROXY=true`. That is the entry the proxy in front of the server
 appended; entries to its left come from the client and are ignored, so they
-cannot be used to get a fresh bucket. This assumes exactly one trusted proxy hop. Keys stay in memory and are never logged. The limiter runs
+cannot be used to get a fresh bucket. This assumes exactly one trusted proxy hop.
+
+Some platforms put something other than the client in that rightmost slot.
+On Fly.io it is the app's own IP, which would put every caller in one
+bucket. For those platforms, set `CLIENT_IP_HEADER` to the header the
+platform's proxy sets to the client address. On Fly.io that's
+`fly-client-ip`, and `fly.toml` sets it. Keys stay in memory and are never
+logged. The limiter runs
 in one process, so several replicas would each keep their own buckets.
 
 ### Auth
