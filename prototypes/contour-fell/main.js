@@ -712,7 +712,7 @@ const tgtV = new THREE.Vector3();
 const fwd = new THREE.Vector3();
 function frame(now) {
   if (!capture) requestAnimationFrame(frame);
-  if (!renderer || !visible || document.hidden) {
+  if (!renderer || !visible || document.hidden || document.getElementById("try")?.open) {
     last = now;
     return;
   }

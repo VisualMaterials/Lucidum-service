@@ -1,6 +1,8 @@
 // "Try the MCP": shows what an assistant does with Northfield's MCP server, with no AI on the page.
 // On the real site the page and the server share an origin, so calls go to the live server.
 // Anywhere else (this published preview), it plays real responses recorded from the same server code by record-mcp.ts.
+import { Orb } from "./mcp-orb.js";
+
 const MCP_URL = "https://dry-water-8759.fly.dev/mcp";
 const LIVE = location.origin === new URL(MCP_URL).origin;
 const PHOTOS = new Set(["nf-001", "nf-005", "nf-010"]);
@@ -287,6 +289,7 @@ dialog.addEventListener("click", (e) => {
 dialog.addEventListener("close", () => {
   runId++;
   demoRun++;
+  orb?.stop();
 });
 $("try-copy").addEventListener("click", async () => {
   const msg = $("try-copied");
@@ -299,9 +302,10 @@ $("try-copy").addEventListener("click", async () => {
 });
 window.__try = open;
 
-// ---------- How it works: a looping, real-data demo of one question's journey ----------
+// ---------- How it works: the MCP orb carries one real question there and back ----------
 let demoRun = 0;
 let paused = false;
+let orb = null;
 const sleep = async (ms, me) => {
   const end = performance.now() + (reduced ? 0 : ms);
   while (performance.now() < end) {
@@ -311,44 +315,26 @@ const sleep = async (ms, me) => {
   }
   if (me !== demoRun) throw new Error("stopped");
 };
-const stn = (s) => document.querySelector(`#route2 .stn[data-s="${s}"]`);
 const steps = () => [...document.querySelectorAll("#demo-steps li")];
 function step(n) {
   for (const [i, li] of steps().entries()) li.classList.toggle("now", i === n);
 }
-function light(...names) {
-  for (const s of document.querySelectorAll("#route2 .stn")) s.classList.toggle("lit", names.includes(s.dataset.s));
+function say(text, kind = "") {
+  const s = $("orb-say");
+  s.className = `orb-say${kind ? ` ${kind}` : ""}`;
+  s.textContent = text;
 }
-async function fly(from, to, _label, back, me) {
-  const pk = $("packet");
-  const box = $("route2").getBoundingClientRect();
-  const c = (s) => {
-    const r = stn(s).querySelector(".ico").getBoundingClientRect();
-    return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2];
-  };
-  pk.classList.toggle("back", back);
-  const [x1, y1] = c(from);
-  const [x2, y2] = c(to);
-  const off = [-6, -6];
-  if (reduced) return;
-  const a = pk.animate(
-    [
-      { transform: `translate(${x1 + off[0]}px, ${y1 + off[1]}px)`, opacity: 0 },
-      { opacity: 1, offset: 0.15 },
-      { opacity: 1, offset: 0.85 },
-      { transform: `translate(${x2 + off[0]}px, ${y2 + off[1]}px)`, opacity: 0 },
-    ],
-    { duration: 820, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" },
-  );
-  await a.finished;
-  if (me !== demoRun) throw new Error("stopped");
+function wire(dir, head, body) {
+  const pre = el("pre", { class: "json" });
+  for (const l of jsonLines(body)) pre.append(lineNode(l));
+  return el("div", { class: `w ${dir}` }, el("p", { class: "w-h", text: `${dir === "out" ? "→" : "←"} ${head}` }), pre);
 }
-function miniCard(p) {
+function prodCard(p, cls) {
   const photo = PHOTOS.has(p.id);
   return el(
     "div",
-    { class: `mini${photo ? "" : " noimg"}` },
-    photo ? el("img", { src: `photos/${p.id}-640.webp`, alt: "", width: "34", height: "42" }) : null,
+    { class: `${cls}${photo ? "" : " noimg"}` },
+    photo ? el("img", { src: `photos/${p.id}-640.webp`, alt: "", width: "44", height: "55" }) : null,
     el(
       "div",
       {},
@@ -358,37 +344,45 @@ function miniCard(p) {
     el("p", { class: "pr", text: money(p.price_from) }),
   );
 }
-function wire(dir, head, body) {
-  const pre = el("pre", { class: "json" });
-  for (const l of jsonLines(body)) pre.append(lineNode(l));
-  $("wire-log").append(
-    el("div", { class: `w ${dir}` }, el("p", { class: "w-h", text: `${dir === "out" ? "→" : "←"} ${head}` }), pre),
-  );
-}
 async function demo(data) {
   const me = ++demoRun;
   const d = data.demos.find((x) => x.id === "jacket");
   const results = d.result.structuredContent.results;
   const log = $("chat-log");
+  const srv = $("srv-log");
+  if (!orb) {
+    try {
+      orb = new Orb($("orb-canvas"), $("demo-stage"));
+      await orb.loadProduct(`photos/${results[0].id}-640.webp`);
+    } catch {
+      orb = null; // no WebGL: the panels and captions still tell the story
+    }
+  }
+  orb?.start();
+  window.__orb = orb;
+  const go = (from, to, kind, ms) => (orb ? orb.stream(from, to, kind, ms) : sleep(ms, me));
+  const chatEdge = () => (orb ? orb.edge("chat-panel", "far") : null);
+  const srvEdge = () => (orb ? orb.edge("srv-panel", "near") : null);
   try {
     for (;;) {
       log.textContent = "";
-      $("wire-log").textContent = "";
-      light();
+      srv.textContent = "";
+      orb?.morph("globe", 700);
+      say("Waiting for a question");
       step(0);
-      const me1 = el("p", { class: "msg me" });
+      await sleep(500, me);
+      const q = el("p", { class: "msg me" });
       const caret = el("span", { class: "caret" });
-      me1.append("", caret);
-      log.append(me1);
+      q.append("", caret);
+      log.append(q);
       for (const ch of d.ask) {
-        me1.firstChild.textContent += ch;
-        await sleep(26, me);
+        q.firstChild.textContent += ch;
+        await sleep(24, me);
       }
       caret.remove();
-      await sleep(350, me);
+      await sleep(300, me);
 
       step(1);
-      light("assistant");
       const tool = el(
         "p",
         { class: "msg tool" },
@@ -397,31 +391,36 @@ async function demo(data) {
         el("code", { text: d.tool }),
       );
       log.append(tool);
-      await sleep(450, me);
-      wire("out", `tools/call  ${d.tool}`, d.arguments);
-      light("assistant", "mcp");
-      await fly("assistant", "mcp", `${d.tool}(…)`, false, me);
-      light("mcp", "server");
-      await fly("mcp", "server", `${d.tool}(…)`, false, me);
+      say(`Request: ${d.tool}`, "req");
+      await go(chatEdge(), "orb", "out", 850);
+      orb?.morph("ring", 700);
+      await sleep(650, me);
+      await go("orb", srvEdge(), "out", 750);
+      srv.append(wire("out", `tools/call  ${d.tool}`, d.arguments));
 
       step(2);
-      light("server", "catalogue");
-      stn("catalogue").classList.add("scan");
-      await sleep(900, me);
-      stn("catalogue").classList.remove("scan");
-      light("server", "mcp");
-      await fly("server", "mcp", `${results.length} results`, true, me);
-      light("mcp", "assistant");
-      await fly("mcp", "assistant", `${results.length} results`, true, me);
-      wire(
-        "in",
-        `result  ${results.length} products`,
-        results.map((r) => ({ title: r.title, price_from: money(r.price_from), in_stock: r.in_stock })),
-      );
+      say("Reading the catalogue");
+      orb?.morph("rows", 800);
+      const busy = el("p", { class: "srv-busy" }, el("i", { class: "spin" }), "Reading the catalogue");
+      srv.append(busy);
+      await sleep(1500, me);
+      busy.remove();
+      srv.append(el("p", { class: "w-h in-h", text: `← ${results.length} products` }));
+      results.forEach((p, i) => {
+        const c = prodCard(p, "prod");
+        c.style.animationDelay = `${i * 120}ms`;
+        srv.append(c);
+      });
+      await sleep(400, me);
+      say(`Answer: ${results.length} products`, "res");
+      await go(srvEdge(), "orb", "back", 800);
+      orb?.morph("product", 1000);
+      await sleep(1300, me);
+      await go("orb", chatEdge(), "back", 850);
       tool.classList.add("done");
 
       step(3);
-      light("assistant");
+      say("Delivered to your assistant", "res");
       const reply = el(
         "div",
         { class: "msg reply" },
@@ -429,16 +428,15 @@ async function demo(data) {
       );
       log.append(reply);
       results.forEach((p, i) => {
-        const m = miniCard(p);
+        const m = prodCard(p, "mini");
         m.style.animationDelay = `${i * 140}ms`;
         reply.append(m);
       });
       if (reduced) {
         for (const li of steps()) li.classList.add("now");
-        light("assistant", "mcp", "server", "catalogue");
         return;
       }
-      await sleep(5200, me);
+      await sleep(4200, me);
     }
   } catch {
     // stopped: the panel closed or the demo restarted
@@ -448,6 +446,7 @@ $("demo-ctl").addEventListener("click", (e) => {
   paused = !paused;
   e.currentTarget.setAttribute("aria-pressed", String(paused));
   e.currentTarget.textContent = paused ? "Play" : "Pause";
+  if (orb) orb.paused = paused;
 });
 
 // ---------- Use it in your assistant: copy what's needed, open the right page ----------
