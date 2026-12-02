@@ -212,6 +212,18 @@ says (§0), where it and this spec or `CLAUDE.md` disagree, this spec and
 10. `docs/style.md` exists, the chosen direction is recorded, and each page's
     PR lists the de-default loop's findings and the critique-pass changes
     (brief §1, steps 7–8). No item from the banned list (brief §3) appears.
+11. **Security gate, blocking deployment:**
+    - No Next.js server runtime in production (static export only).
+    - The production image contains no dev dependencies.
+    - Package install scripts are allowed only for listed packages
+      (pnpm `onlyBuiltDependencies`).
+    - CI fails on high or critical advisories (`pnpm audit`).
+    - A browser test records zero CSP violations and zero requests to
+      other origins on every page type.
+    - The header test covers every route.
+    - A security review of the full change (the `security-review` skill
+      plus a human read of the findings) is attached to the PR, with every
+      finding fixed or explained.
 
 ## Decisions on the open questions (Taylor, 2 Dec 2026)
 
