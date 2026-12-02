@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* Tokens from docs/style.md (direction A, Survey). Light theme only: the paper is the brand. */
+@theme {
+  --color-paper: #eef1eb;
+  --color-card: #f7f8f4;
+  --color-photo: #dadfda; /* measured shoot backdrop, so product frames are seamless */
+  --color-ink: #17201c;
+  --color-ink-2: #4a544f;
+  --color-rule: #c9cfc6;
+  --color-contour: #9c6b3c;
+  --color-contour-deep: #7a512a;
+  --color-water: #1f4e8c;
+  --color-moss: #2f4a3c;
+  --color-alert: #a63a1f;
+
+  --font-sans: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-narrow: "Archivo Narrow", "Arial Narrow", Arial, sans-serif;
+
+  /* Perfect-fourth scale from 16px */
+  --text-xs: 0.8125rem;
+  --text-base: 1rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.375rem;
+  --text-3xl: 3.125rem;
+  --text-4xl: 4.1875rem;
+
+  --radius-control: 2px;
+  --ease-survey: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-water) 18%, transparent);
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-water);
+    outline-offset: 3px;
+    border-radius: var(--radius-control);
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: max(5vw, 16px);
+  }
+  .narrow {
+    font-family: var(--font-narrow);
+  }
+  .link {
+    color: var(--color-water);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .rule-t {
+    border-top: 1px solid var(--color-rule);
+  }
+  .rule-b {
+    border-bottom: 1px solid var(--color-rule);
+  }
+}
+
+/* The one orchestrated moment: contours draw in once. */
+@keyframes contour-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.contour-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: contour-draw 900ms var(--ease-survey) forwards;
+}
+.fade-swap {
+  transition: opacity 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contour-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .fade-swap,
+  * {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override Tailwind transition utilities */
+    transition: none !important;
+  }
+}

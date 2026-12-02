@@ -1,0 +1,28 @@
+{
+  "name": "@agent-ready/storefront",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "photos": "node scripts/photos.ts"
+  },
+  "dependencies": {
+    "@agent-ready/catalog-core": "workspace:*",
+    "@agent-ready/contracts": "workspace:*",
+    "@agent-ready/server": "workspace:*",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@fontsource/archivo": "5.3.0",
+    "@fontsource/archivo-narrow": "5.3.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5"
+  }
+}
