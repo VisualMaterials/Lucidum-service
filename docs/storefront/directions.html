@@ -1,0 +1,259 @@
+<title>Northfield Design Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@500;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Work+Sans:wght@400;500&family=Familjen+Grotesk:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design-direction sheet for the owner to pick from
+   IDEA a studio's pin-board of four comps, each a slice of the real shop
+   PICTURE each direction's own home hero and product panel, drawn at size
+   COLOUR neutral board; each comp carries its own palette
+   TYPE board in system sans; each comp uses its own pairing
+   LAYOUT stacked directions, comp left + product panel right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e9e9e6,#1a1a19);--ink:light-dark(#1c1c1b,#ececea);--mute:light-dark(#62625e,#a3a39e);--line:light-dark(#cfcfca,#383836)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.intro h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.intro p{max-width:70ch;margin:0 0 8px;color:var(--mute)}
+.dir{border-top:1px solid var(--line);padding-top:28px;margin-top:28px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:16px}
+.head h2{font-size:28px;margin:0;letter-spacing:-.01em}
+.head p{margin:4px 0 0;color:var(--mute);max-width:66ch}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chips span{display:grid;place-items:end start;width:54px;height:54px;padding:4px;font-size:10px;border:1px solid var(--line)}
+.comp{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
+.screen,.pdp{overflow:hidden;border:1px solid var(--line);position:relative}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px;font-size:14px;color:var(--mute)}
+.notes b{color:var(--ink);display:block}
+svg.prod{display:block;width:100%;height:100%}
+.sizes{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.sizes span{min-width:44px;padding:8px 10px;text-align:center;font-size:14px;border:1px solid currentColor}
+.sizes .out{opacity:.35;text-decoration:line-through}
+.stock{font-size:14px;margin:4px 0 12px}
+/* ---------- A: Survey ---------- */
+.a{--p:#eef1eb;--i:#17201c;--c:#9c6b3c;--w:#1f4e8c;font-family:Archivo,sans-serif;background:var(--p);color:var(--i)}
+.a .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:330px}
+.a .copy{padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between}
+.a h3{font-weight:800;font-size:clamp(28px,3.4vw,44px);line-height:.98;letter-spacing:-.03em;margin:0}
+.a .nav{display:flex;gap:16px;font-size:13px;font-weight:600}
+.a .grid{font-family:"Archivo Narrow",sans-serif;font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin-top:16px}
+.a .map{position:relative;border-left:1px solid #c9cfc6}
+.a .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #c9cfc6}
+.a .row div{padding:10px 12px;border-right:1px solid #c9cfc6;font-size:13px}
+.a .row div:last-child{border-right:0}
+.a .row b{display:block;font-size:14px}
+.a.pdp{padding:20px}
+.a.pdp h4{font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1.05;margin:0 0 4px}
+.a .price{font-size:22px;font-weight:600}
+.a .key{border:1.5px solid var(--i);padding:12px 14px;margin-top:6px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:14px}
+.a .key a{color:var(--w);font-weight:600}
+.a .spec{font-family:"Archivo Narrow",sans-serif;font-size:13px;margin-top:12px;border-top:1px solid #c9cfc6}
+.a .spec div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #c9cfc6}
+/* ---------- B: Bothy ---------- */
+.b{--p:#231d19;--s:#30271f;--t:#ede4d6;--r:#c2412d;--h:#9a8aa6;background:var(--p);color:var(--t);font-family:"Work Sans",sans-serif}
+.b .hero{position:relative;min-height:330px}
+.b .hero svg{position:absolute;inset:0;width:100%;height:100%}
+.b .over{position:absolute;left:24px;right:24px;bottom:22px}
+.b h3{font-family:Fraunces,serif;font-weight:400;font-size:clamp(30px,3.6vw,48px);line-height:1;letter-spacing:-.02em;margin:0;max-width:12ch}
+.b .nav{position:absolute;top:16px;left:24px;right:24px;display:flex;justify-content:space-between;font-size:13px}
+.b .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--p)}
+.b .strip div{background:var(--s);padding:12px 14px;font-size:13px}
+.b .strip b{font-family:Fraunces,serif;font-weight:400;font-size:17px;display:block}
+.b.pdp{padding:20px}
+.b.pdp h4{font-family:Fraunces,serif;font-weight:400;font-size:28px;line-height:1.05;margin:0 0 6px}
+.b .price{font-size:20px}
+.b .sizes .on{background:var(--t);color:var(--p)}
+.b .log{background:var(--s);border-left:3px solid var(--r);padding:14px 16px;font-size:14px}
+.b .log em{font-family:Fraunces,serif;font-size:18px;font-style:italic;display:block;margin-bottom:4px}
+.b .log a{color:var(--t)}
+/* ---------- C: Weather ---------- */
+.c{--top:#cfd7d9;--bot:#f3f5f4;--i:#2b363a;--m:#56662c;font-family:"Familjen Grotesk",sans-serif;color:var(--i);background:linear-gradient(#cfd7d9,#f3f5f4 70%)}
+.c .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.7fr);align-items:end;min-height:330px;padding:20px 22px 0;gap:14px}
+.c h3{font-weight:700;font-size:clamp(34px,4.2vw,58px);line-height:.92;letter-spacing:-.035em;margin:0 0 22px}
+.c .obj{height:290px}
+.c .wx{font-size:13px;padding-bottom:22px;display:grid;gap:10px}
+.c .wx b{font-size:26px;font-weight:500;letter-spacing:-.02em;display:block;line-height:1}
+.c .nav{position:absolute;top:14px;right:22px;font-size:13px;display:flex;gap:14px}
+.c .rail{display:flex;gap:12px;overflow-x:auto;padding:14px 22px 18px;scroll-snap-type:x mandatory;background:#f3f5f4}
+.c .rail div{flex:0 0 150px;scroll-snap-align:start;font-size:13px}
+.c .rail i{display:block;height:110px;background:#e2e7e7;margin-bottom:6px}
+.c.pdp{padding:20px;background:#f3f5f4}
+.c.pdp h4{font-weight:700;font-size:30px;line-height:.95;letter-spacing:-.03em;margin:0 0 8px}
+.c .price{font-size:22px;font-weight:500}
+.c .sizes span{border-radius:999px}
+.c .sizes .on{background:var(--i);color:#f3f5f4;border-color:var(--i)}
+.c .ask{background:var(--i);color:#f3f5f4;padding:16px 18px;border-radius:14px;font-size:15px}
+.c .ask b{display:block;font-size:19px;font-weight:500;margin-bottom:4px}
+.c .ask span{color:#c8d38f}
+/* ---------- D: Kit list ---------- */
+.d{--i:#000;--o:#e8590c;--g:#f2f2f0;background:#fff;color:var(--i);font-family:Barlow,sans-serif}
+.d .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:330px;border-bottom:2px solid var(--i)}
+.d .copy{padding:22px;border-right:2px solid var(--i)}
+.d h3{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:clamp(34px,4vw,56px);line-height:.9;letter-spacing:-.01em;margin:0 0 14px}
+.d .list{font-size:14px}
+.d .list div{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;padding:7px 0;border-bottom:1px solid #d6d6d2;align-items:center}
+.d .list i{width:14px;height:14px;border:2px solid var(--i);display:block}
+.d .list .on i{background:var(--o);border-color:var(--o)}
+.d .tot{font-family:"Barlow Semi Condensed";font-weight:700;font-size:15px;display:flex;justify-content:space-between;padding-top:8px}
+.d .obj{background:var(--g);position:relative}
+.d .tag{position:absolute;left:14px;bottom:14px;background:var(--o);color:#fff;font-family:"Barlow Semi Condensed";font-weight:700;padding:4px 8px;font-size:14px}
+.d.pdp{padding:20px}
+.d.pdp h4{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:30px;line-height:.95;margin:0 0 6px}
+.d .price{font-family:"Barlow Semi Condensed";font-weight:700;font-size:26px}
+.d .sizes span{border-width:2px}
+.d .sizes .on{background:var(--o);border-color:var(--o);color:#fff}
+.d .pack{border:2px solid var(--i);padding:12px 14px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:14px}
+.d .pack i{width:16px;height:16px;border:2px solid var(--o);display:block;margin-top:2px}
+.d .pack a{color:var(--i);font-weight:500}
+@media(max-width:900px){.comp{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}.chips{justify-content:flex-start}}
+@media(max-width:620px){.a .hero,.d .hero{grid-template-columns:minmax(0,1fr)}.a .map{min-height:220px;border-left:0;border-top:1px solid #c9cfc6}.d .copy{border-right:0;border-bottom:2px solid #000}.d .obj{min-height:220px}.c .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.c .obj{height:220px;grid-column:2;grid-row:1/3}.c .wx{grid-column:1}.a .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="jacket" viewBox="0 0 200 220"><path d="M70 18c10 8 50 8 60 0l38 22 22 70-26 8-10-40v140H46V78l-10 40-26-8 22-70z" fill="currentColor"/><path d="M100 26v180" stroke="rgba(255,255,255,.35)" stroke-width="3"/><path d="M78 20c6 16 38 16 44 0" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="4"/></symbol>
+ <symbol id="boot" viewBox="0 0 220 160"><path d="M60 10h60l6 70 70 26c14 5 20 16 20 30v8H16l6-40z" fill="currentColor"/><path d="M16 138h200v14H16z" fill="rgba(0,0,0,.55)"/><path d="M70 30h44M70 46h46M72 62h46" stroke="rgba(255,255,255,.45)" stroke-width="4"/></symbol>
+ <symbol id="tent" viewBox="0 0 240 140"><path d="M10 130L120 20l110 110z" fill="currentColor"/><path d="M120 20l-30 110h60z" fill="rgba(0,0,0,.35)"/><path d="M6 130h228" stroke="currentColor" stroke-width="3"/></symbol>
+</svg>
+
+<section class="band intro">
+ <div class="wrap">
+  <h1>Four ways Northfield could look</h1>
+  <p>Each one is a different answer to "a premium British uplands outdoor brand". Products, prices, sizes and stock are real catalogue data. Products are drawn stand-ins until the photo shoot, which will follow the direction you choose.</p>
+  <p>Pick one, or tell me what to take from each. Fonts are all open-licence and will be self-hosted in the build.</p>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+
+  <!-- A -->
+  <div class="dir" id="survey">
+   <div class="head">
+    <div><h2>A. Survey</h2><p>The brand as a survey of the hills. Contour lines, grid references and spec sheets set like map margins. Precise and calm, with technical detail as the luxury.</p></div>
+    <div class="chips"><span style="background:#eef1eb">paper</span><span style="background:#17201c;color:#fff">ink</span><span style="background:#9c6b3c;color:#fff">contour</span><span style="background:#1f4e8c;color:#fff">water</span></div>
+   </div>
+   <div class="comp">
+    <div class="screen a">
+     <div class="hero">
+      <div class="copy">
+       <div class="nav"><span>Northfield</span><span>Jackets</span><span>Footwear</span><span>Camping</span></div>
+       <div>
+        <h3>Made for the wet side of the hill.</h3>
+        <div class="grid"><span>Fellside</span><span>3-layer recycled nylon, 20,000 mm</span><span>Weight</span><span>380 g, women's</span></div>
+       </div>
+      </div>
+      <div class="map"><svg class="prod" viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice" aria-label="Contour map with the Fellside jacket"><g fill="none" stroke="#9c6b3c" stroke-width="1.2" id="contours"></g><use href="#jacket" x="150" y="70" width="140" height="160" style="color:#2f4a3c"/><text x="300" y="300" font-family="Archivo Narrow" font-size="12" fill="#17201c">NY 2134 0721</text></svg></div>
+     </div>
+     <div class="row"><div><b>Fellside</b>140.00 GBP</div><div><b>Scree Mid</b>155.00 GBP</div><div><b>Bothy 2</b>290.00 GBP</div><div><b>Cairn 28L</b>75.00 GBP</div></div>
+    </div>
+    <div class="pdp a">
+     <h4>Fellside Waterproof Jacket</h4>
+     <div class="price">140.00 GBP</div>
+     <div class="sizes"><span>S</span><span class="out">M</span><span>L</span></div>
+     <div class="stock">Size M is out of stock. S and L are in stock.</div>
+     <div class="key"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="#17201c" stroke-width="1.5"/><path d="M14 6v16M6 14h16" stroke="#17201c" stroke-width="1.5"/></svg><div>This is a demo store, so nothing is for sale. <a href="#survey">Ask your assistant about this jacket</a></div></div>
+     <div class="spec"><div><span>Waterproof rating</span><span>20,000 mm</span></div><div><span>Weight</span><span>380 g</span></div><div><span>Ships to</span><span>GB, US, DE, FR, IE</span></div></div>
+    </div>
+   </div>
+   <div class="notes"><div><b>Memorable thing</b>A live contour map behind every hero, with the product placed on its hill.</div><div><b>Type</b>Archivo for headlines and text, Archivo Narrow for specs.</div><div><b>Risk</b>It can feel cool and technical. The photography has to bring the warmth.</div></div>
+  </div>
+
+  <!-- B -->
+  <div class="dir" id="bothy">
+   <div class="head">
+    <div><h2>B. Bothy</h2><p>The shelter at dusk. Peat-dark and warm, lit like a stone hut with the door open. Quiet, intimate and story-led.</p></div>
+    <div class="chips"><span style="background:#231d19;color:#ede4d6">peat</span><span style="background:#30271f;color:#ede4d6">stone</span><span style="background:#ede4d6">wool</span><span style="background:#c2412d;color:#fff">rowan</span><span style="background:#9a8aa6">heather</span></div>
+   </div>
+   <div class="comp">
+    <div class="screen b">
+     <div class="hero">
+      <svg viewBox="0 0 600 330" preserveAspectRatio="xMidYMax slice" aria-label="A tent glowing on a hillside at dusk"><defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3140"/><stop offset="1" stop-color="#7d5a4f"/></linearGradient></defs><rect width="600" height="330" fill="url(#dusk)"/><path d="M0 210L140 120l120 70 110-90 230 140v130H0z" fill="#2b2420"/><path d="M0 260l200-50 180 40 220-30v110H0z" fill="#231d19"/><use href="#tent" x="330" y="196" width="150" height="88" style="color:#e9a35b"/></svg>
+      <div class="nav"><span>Northfield</span><span>Shop · Ask your assistant</span></div>
+      <div class="over"><h3>Somewhere to wait out the weather.</h3></div>
+     </div>
+     <div class="strip"><div><b>Bothy 2</b>290.00 GBP</div><div><b>Hearth −5</b>180.00 GBP</div><div><b>Lantern 400</b>45.00 GBP</div></div>
+    </div>
+    <div class="pdp b">
+     <h4>Scree Mid Hiking Boot</h4>
+     <div class="price">155.00 GBP</div>
+     <div class="sizes"><span>UK 7</span><span class="out">UK 8</span><span class="on">UK 9</span><span>UK 10</span></div>
+     <div class="stock">UK 9: in stock. UK 7 and UK 10: only a few left.</div>
+     <div class="log"><em>Not for sale. This is a demo store.</em>Your assistant can check sizes, stock and delivery to you. <a href="#bothy">Connect your assistant</a></div>
+    </div>
+   </div>
+   <div class="notes"><div><b>Memorable thing</b>Atmospheric dusk scenes, with products as the source of warmth.</div><div><b>Type</b>Fraunces for headlines, Work Sans for text.</div><div><b>Risk</b>A dark site hides product detail. The studio shots need a lighter frame.</div></div>
+  </div>
+
+  <!-- C -->
+  <div class="dir" id="weather">
+   <div class="head">
+    <div><h2>C. Weather</h2><p>Mist lifting off the fell. Airy and editorial, with the product huge and the conditions it's built for printed beside it like a forecast.</p></div>
+    <div class="chips"><span style="background:#cfd7d9">mist</span><span style="background:#f3f5f4">cloud</span><span style="background:#2b363a;color:#fff">slate</span><span style="background:#56662c;color:#fff">moss</span></div>
+   </div>
+   <div class="comp">
+    <div class="screen c">
+     <div class="nav"><span>Jackets</span><span>Footwear</span><span>Camping</span></div>
+     <div class="hero">
+      <h3>Rain from the west, all afternoon.</h3>
+      <div class="obj"><svg class="prod" viewBox="0 0 200 220" aria-label="Fellside jacket"><use href="#jacket" width="200" height="220" style="color:#3c5a6a"/></svg></div>
+      <div class="wx"><div><b>20,000 mm</b>waterproof</div><div><b>380 g</b>packed weight</div></div>
+     </div>
+     <div class="rail" aria-label="Products"><div><i></i>Fellside, 140.00 GBP</div><div><i></i>Ridgeway Softshell, 85.00 GBP</div><div><i></i>Drover Parka, 220.00 GBP</div><div><i></i>Scree Mid, 155.00 GBP</div></div>
+    </div>
+    <div class="pdp c">
+     <h4>Fellside Waterproof Jacket</h4>
+     <div class="price">140.00 GBP</div>
+     <div class="sizes"><span class="on">S</span><span class="out">M</span><span>L</span></div>
+     <div class="stock">Size S: in stock. Delivery to the UK in 2–4 days, 3.95 GBP.</div>
+     <div class="ask"><b>This is a demo store.</b>Ask your assistant: <span>"Is the Fellside in stock in medium?"</span></div>
+    </div>
+   </div>
+   <div class="notes"><div><b>Memorable thing</b>Each product's hero is set against the weather it's for: rain, wind or cold, as real figures.</div><div><b>Type</b>Familjen Grotesk only, from large to small.</div><div><b>Risk</b>Soft and light, it could drift toward generic minimal. The weather idea has to stay strong.</div></div>
+  </div>
+
+  <!-- D -->
+  <div class="dir" id="kit">
+   <div class="head">
+    <div><h2>D. Kit list</h2><p>The packing list before a big day. Gear as things you tick off, weights that add up, and one hi-vis orange for what matters. Bold, useful, unmistakable.</p></div>
+    <div class="chips"><span style="background:#fff">white</span><span style="background:#000;color:#fff">black</span><span style="background:#e8590c;color:#fff">hi-vis</span><span style="background:#f2f2f0">pale</span></div>
+   </div>
+   <div class="comp">
+    <div class="screen d">
+     <div class="hero">
+      <div class="copy">
+       <h3>Pack for the whole round.</h3>
+       <div class="list">
+        <div class="on"><i></i><span>Fellside Waterproof Jacket</span><span>380 g</span></div>
+        <div class="on"><i></i><span>Cairn 28L Daypack</span><span>820 g</span></div>
+        <div><i></i><span>Lantern 400 Headtorch</span><span>78 g</span></div>
+        <div><i></i><span>Gill 1L Insulated Bottle</span><span>—</span></div>
+        <div class="tot"><span>Packed so far</span><span>1,200 g</span></div>
+       </div>
+      </div>
+      <div class="obj"><svg class="prod" viewBox="0 0 220 160" style="position:absolute;inset:16% 10%;width:80%;height:68%" aria-label="Scree Mid boot"><use href="#boot" width="220" height="160" style="color:#5b4636"/></svg><span class="tag">Scree Mid, 155.00 GBP</span></div>
+     </div>
+    </div>
+    <div class="pdp d">
+     <h4>Scree Mid Hiking Boot</h4>
+     <div class="price">155.00 GBP</div>
+     <div class="sizes"><span>UK 7</span><span class="out">UK 8</span><span class="on">UK 9</span><span>UK 10</span></div>
+     <div class="stock">UK 9: in stock. UK 7: only 3 left. UK 10: only 2 left.</div>
+     <div class="pack"><i></i><div><b>Demo store, so nothing to buy.</b> Ask your assistant to add this to a kit list and check delivery to you. <a href="#kit">Connect your assistant</a></div></div>
+    </div>
+   </div>
+   <div class="notes"><div><b>Memorable thing</b>The kit list. Gear adds up as you browse, which is a natural thing to hand to an assistant.</div><div><b>Type</b>Barlow Semi Condensed for headlines, Barlow for text.</div><div><b>Risk</b>Loud and utilitarian. It reads less "premium" unless the photography is exceptional.</div></div>
+  </div>
+
+ </div>
+</section>
+
+<script>
+{
+ const g=document.getElementById("contours");
+ if(g){let s=7;const rnd=()=>((s=s*16807%2147483647)/2147483647);let out="";
+  for(let k=0;k<11;k++){const r=30+k*24;let d="";for(let a=0;a<=360;a+=12){const t=a*Math.PI/180;const j=1+(rnd()-.5)*.12;const x=230+Math.cos(t)*r*1.35*j;const y=170+Math.sin(t)*r*.85*j;d+=(a?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}out+=`<path d="${d}Z" opacity="${k%5===4?1:.55}" stroke-width="${k%5===4?2:1}"/>`}
+  g.innerHTML=out}
+}
+</script>
