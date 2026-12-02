@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+coverage
+.git
+.github
+.claude
+.env
+.env.*
+# Eval data is not needed to serve the catalogue.
+evals/reports
+evals/transcripts
+evals/examples
+# Docs and screenshots are not served.
+docs
+packages/ui/screenshots
