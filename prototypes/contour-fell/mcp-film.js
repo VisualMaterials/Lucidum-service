@@ -414,13 +414,13 @@ export class Film {
     put($("f-tag-a"), qx, qy - (L.qh / 2) * qs - 20, 1, out(seg(t, 0.3, 0.9)) * leave * fadeAll);
 
     // scene 2: the orb arrives; the request leaves the question as chips and enters the orb
-    const appear = out(seg(t, 3.9, 5.3)) * fadeAll;
+    const appear = out(seg(t, 4.45, 5.6)) * fadeAll;
     const orbC = { x: mix(C.x, top.x, finale), y: mix(C.y, top.y, finale) };
     const orbR = L.r * mix(1, L.wide ? 0.42 : 0.6, finale);
     const pulse =
       Math.exp(-Math.max(0, t - 5.75) * 3.2) * (t > 5.75 ? 1 : 0) +
       Math.exp(-Math.max(0, t - 11.65) * 3.2) * (t > 11.65 ? 1 : 0);
-    put($("f-tag-m"), orbC.x, orbC.y + orbR + 26, 1, out(seg(t, 4.6, 5.2)) * (1 - finale) * fadeAll);
+    put($("f-tag-m"), orbC.x, orbC.y + orbR + 26, 1, out(seg(t, 5.0, 5.6)) * (1 - finale) * fadeAll);
     const halo = $("f-halo");
     halo.style.width = halo.style.height = `${(orbR * 3.4).toFixed(0)}px`;
     put(halo, orbC.x, orbC.y, 1 + 0.08 * pulse, appear * (0.75 + 0.25 * pulse));
