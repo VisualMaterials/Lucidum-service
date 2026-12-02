@@ -1,59 +1,93 @@
-<!doctype html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contour fell prototype</title>
+<title>Northfield Fell Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Prototype: the Northfield contour map lifts into a real-time fell with weather, inside the working shop layout.">
 <link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script>
-</head>
-<body>
-<header class="bar">
-  <span class="mark">Northfield</span>
-  <nav aria-label="Prototype"><span>Jackets</span><span>Footwear</span><span>Packs</span><span>Camping</span><span>Accessories</span></nav>
-  <span class="ask">Ask your assistant</span>
-</header>
 
-<section class="fell" id="fell" aria-label="A contour map of a fell that lifts into 3D, with changing weather">
-  <div class="stage">
-    <canvas id="gl" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
 
-    <div class="layer intro" id="intro">
-      <h1>Made for the wet side of the hill.</h1>
-      <p>Kit for fells, bothies and long days in British weather, described the way a map describes a hill: exactly.</p>
-    </div>
-
-    <p class="layer beat" id="beat">The weather comes in from the south-west. Everything we sell is built for this part.</p>
-
-    <aside class="layer product" id="product" aria-label="Featured product">
-      <img src="hero-1080.webp" width="864" height="1080" alt="Fellside Waterproof Jacket in slate green, three-quarter view">
-      <div class="p-body">
-        <p class="p-name">Fellside Waterproof Jacket</p>
-        <dl>
-          <div><dt>Waterproof rating</dt><dd>20,000 mm</dd></div>
-          <div><dt>Weight</dt><dd>380 g</dd></div>
-          <div><dt>From</dt><dd>140.00 GBP</dd></div>
-        </dl>
-        <a href="/products/nf-001" class="link">See the jacket</a>
-      </div>
-    </aside>
-
-    <div class="layer key">
-      <p class="ref">NY 2134 0721 <span>Contours every 25 m</span></p>
-      <fieldset class="conditions">
-        <legend class="sr-only">Conditions</legend>
-        <button type="button" data-c="auto" aria-pressed="true">With the scroll</button>
-        <button type="button" data-c="clear" aria-pressed="false">Clear</button>
-        <button type="button" data-c="rain" aria-pressed="false">Rain</button>
-        <button type="button" data-c="fog" aria-pressed="false">Hill fog</button>
-        <button type="button" data-c="snow" aria-pressed="false">Snow</button>
-      </fieldset>
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#main" aria-label="Northfield Outdoor, home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="14.5" r="1.6" fill="currentColor"/></svg>
+      <span>Northfield</span>
+    </a>
+    <nav class="cats" aria-label="Categories" id="cats"></nav>
+    <div class="tools">
+      <a class="tool" href="#range"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.6"/></svg><span class="tool-l">Search</span></a>
+      <label class="market"><span class="sr">Deliver to</span>
+        <select id="market">
+          <option value="GB">United Kingdom, GBP</option>
+          <option value="IE">Ireland, EUR</option>
+          <option value="DE">Germany, EUR</option>
+          <option value="FR">France, EUR</option>
+          <option value="US">United States, USD</option>
+        </select>
+      </label>
+      <a class="ask" href="#assistant">Ask your assistant</a>
+      <button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="drawer">Menu</button>
     </div>
   </div>
-</section>
+  <div class="drawer" id="drawer" hidden></div>
+</header>
 
-<section class="after">
-  <p>The rest of the page continues as stage 1: calm, ruled, exact.</p>
-</section>
-</body>
-</html>
+<main id="main">
+  <section class="fell" id="fell" aria-labelledby="fell-h">
+    <div class="stage">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <svg class="leader" id="leader" aria-hidden="true"><line id="leader-l"/><path id="leader-m"/><text id="leader-t"></text></svg>
+
+      <div class="hero-text">
+        <h1 id="fell-h">Made for the wet side of the hill.</h1>
+        <p class="lede">Kit for fells, bothies and long days in British weather, described the way a map describes a hill: exactly.</p>
+        <nav class="key" id="key" aria-label="The range"></nav>
+      </div>
+
+      <figure class="inset" id="inset"></figure>
+
+      <div class="furniture">
+        <div class="mapkey" aria-hidden="true">
+          <svg class="north" viewBox="0 0 20 34" aria-hidden="true"><path d="M10 2 16 22 10 18 4 22Z" fill="currentColor"/><text x="10" y="32" text-anchor="middle">N</text></svg>
+          <div class="scale"><div class="bar"><i></i><i></i><i></i><i></i></div><div class="ticks"><span>0</span><span>250</span><span>500 m</span></div></div>
+          <p class="ref">NY 2134 0721<br><span>Contours every 25 m</span></p>
+        </div>
+        <fieldset class="conditions" id="conditions">
+          <legend>Conditions</legend>
+          <div class="seg">
+            <button type="button" data-c="auto" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14c3-6 6 2 9-3s4-3 5-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Forecast</button>
+            <button type="button" data-c="clear" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3M4 4l2 2M14 14l2 2M4 16l2-2M14 6l2-2" stroke="currentColor" stroke-width="1.5"/></svg>Clear</button>
+            <button type="button" data-c="rain" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3 4 9M11 3 9 9M16 3l-2 6M8 11l-2 6M13 11l-2 6" stroke="currentColor" stroke-width="1.5"/></svg>Rain</button>
+            <button type="button" data-c="fog" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h12M5 11h13M2 15h11" stroke="currentColor" stroke-width="1.5"/></svg>Hill fog</button>
+            <button type="button" data-c="snow" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M3 6l14 8M3 14l14-8" stroke="currentColor" stroke-width="1.5"/></svg>Snow</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="band season" id="season" aria-labelledby="season-h">
+    <div class="season-grid" id="season-grid"></div>
+  </section>
+
+  <section class="band range" id="range" aria-labelledby="range-h">
+    <div class="range-head">
+      <h2 id="range-h">The range</h2>
+      <p id="range-p"></p>
+    </div>
+    <ul class="range-list" id="range-list"></ul>
+  </section>
+
+  <section class="band assistant" id="assistant" aria-labelledby="assist-h">
+    <div class="assist-in">
+      <h2 id="assist-h">Your assistant can shop this store.</h2>
+      <p>Connect Claude or another assistant and ask it what to take: what fits a budget, what's in your size, what ships to you and how soon. It reads the same catalogue as these pages.</p>
+      <p class="assist-url"><span>MCP address</span> <code>https://dry-water-8759.fly.dev/mcp</code></p>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <p><strong>Northfield Outdoor</strong> is a fictional store, built to show how a retailer's catalogue can be shopped by AI assistants. Nothing here is for sale. Product photography is AI-generated and illustrative.</p>
+  <p class="proto">Prototype of the stage 2 home page. Product names, prices, stock and specs come from the project catalogue.</p>
+</footer>
+
+<script type="module" src="main.js"></script>

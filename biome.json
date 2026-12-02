@@ -59,6 +59,16 @@
           }
         }
       }
+    },
+    {
+      "includes": ["prototypes/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDescendingSpecificity": "off"
+          }
+        }
+      }
     }
   ]
 }
