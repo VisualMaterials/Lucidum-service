@@ -1,7 +1,7 @@
 # Spec 06: demo platform
 
 Project: Agent-ready catalogue server
-Status: draft for Taylor's review, 2 Dec 2026. Nothing built.
+Status: draft for Taylor's review, 2 Dec 2026. Open questions answered 2 Dec. Nothing built.
 Branch: `feat/demo-platform`
 
 ## Goal
@@ -22,8 +22,46 @@ Taylor's decisions, 2 Dec 2026:
 - **Images:** AI-generated product shots.
 - **Access:** public storefront and public read-only MCP.
 
+## Design direction
+
+**[`docs/design-brief.md`](../docs/design-brief.md) is the design direction
+for this build.** Read it in full before writing any code. As the brief itself
+says (§0), where it and this spec or `CLAUDE.md` disagree, this spec and
+`CLAUDE.md` win. Known differences, settled here:
+
+- **Skills (brief §2).** Third-party skills are instructions from outside
+  repos. Each one is installed only with Taylor's approval, recorded in the
+  PR. Use only Anthropic's `frontend-design` unless Taylor approves more.
+  Nothing is added to the runtime.
+- **Frameworks and component libraries (brief §4, §6).** No Next.js, React,
+  Tailwind or shadcn at runtime. Patterns and markup are ported into plain
+  server-rendered HTML and CSS, as the brief's §0 already says.
+- **Cart and checkout patterns (brief §5 mobbin, §7 "add to cart").** Out of
+  scope. Motion gives feedback on variant, currency and gallery changes
+  instead.
+- **Fonts and icons** are self-hosted under an open licence (for example
+  SIL OFL), with the licence file committed. The brief bans Inter and Lucide
+  by default (§3).
+- **Prices stay as they are (£7 to £360).** "Premium" has to come from
+  restraint, imagery, type and detail (brief §8), not from luxury prices.
+
 ## Scope
 
+- **Design process, before any page is built** (brief §1, steps 1–4). Each
+  step gets Taylor's reaction before the next:
+  1. A blind-spot list: what great e-commerce design does that a default
+     build misses. The questions that change the design go to Taylor.
+  2. Three concrete references from brief §5, each described in words
+     (space, type, contrast).
+  3. `docs/style.md`: colours, type scale, spacing, radius, shadows, motion
+     rules and a banned list (brief §3). Every page follows it.
+  4. One HTML file with 3–4 clearly different directions, for Taylor to
+     choose from.
+
+  Then build (brief §1, steps 5–8): port patterns and re-skin them to
+  `style.md`, screenshot every page, run the de-default loop until it's
+  empty, and finish with a critique and accessibility pass. The PR records
+  which reference drove each decision.
 - **Storefront (`apps/storefront`)**, server-rendered HTML from the same
   catalogue the MCP server uses (`loadCatalog()`), so the site and the
   assistant can never disagree.
@@ -66,8 +104,18 @@ Taylor's decisions, 2 Dec 2026:
     responsive sizes) and served from the same origin.
   - Each image has real alt text, and the site states once that the product
     photography is AI-generated and illustrative.
-  - Generation is a separate, budgeted step that Taylor approves before any
-    credits are spent.
+  - Art direction follows brief §8: one shoot and one look (the same
+    backdrop, light direction, lens and crop), a fixed shot list (a hero
+    on the backdrop, a detail or texture close-up, an optional in-use
+    shot), and no text or logos. Every image is checked against the
+    catalogue (colour, product type) before use. The reusable prompt
+    block goes in the image PR.
+  - **A test batch comes first:** 3 products of different kinds, the
+    Fellside Waterproof Jacket (`nf-001`), the Scree Mid Hiking Boot
+    (`nf-005`) and the Bothy 2 Tent (`nf-010`), with a hero and a detail
+    shot each, plus one in-use shot. Taylor reviews the batch and its cost,
+    then sets the budget for the other 17 products. Nothing is generated
+    without Taylor's go-ahead.
 - **Catalogue changes (a fixture change, not a contract change):**
   - `image_url` and `url` point at the deployed origin, replacing
     `northfield.example`.
@@ -140,16 +188,24 @@ Taylor's decisions, 2 Dec 2026:
    tests). If the selection-relevant data changed, the results are regraded
    and the README numbers updated from the new reports.
 9. The privacy policy draft and `docs/deploy.md` are updated for the site.
+10. `docs/style.md` exists, the chosen direction is recorded, and each page's
+    PR lists the de-default loop's findings and the critique-pass changes
+    (brief §1, steps 7–8). No item from the banned list (brief §3) appears.
+
+## Decisions on the open questions (Taylor, 2 Dec 2026)
+
+1. **Brand name:** keep "Northfield Outdoor". The eval prompts and
+   results are unchanged.
+2. **Prices:** keep the current prices. The eval results stay valid, and
+   the premium feel comes from the design (see Design direction).
+3. **Images:** a 3-product test batch first (see Product imagery), then
+   Taylor sets the budget for the rest.
+4. **Domain:** keep `dry-water-8759.fly.dev` for now.
 
 ## Open questions for Taylor
 
-1. **Brand name:** keep "Northfield Outdoor", or a new premium name? A new
-   name means updating the eval prompts that say "Northfield", with a rerun
-   only if wording changes affect results.
-2. **Price positioning:** today's GBP prices run from £7 to £360. Keep them
-   (results stay valid), or raise them to premium levels (budget prompts and
-   results would need redoing)?
-3. **Image budget and tool:** about 40–80 images. Which generator and what
-   spend limit? The images must be original, with no real brands or logos.
-4. **Custom domain** later, for example `northfield-demo.<your domain>`, or
-   keep `dry-water-8759.fly.dev`?
+1. **Image generator:** which tool, and the spend limit for the test
+   batch? Nothing is generated until this is answered.
+2. **Skills:** besides Anthropic's `frontend-design`, should any skill
+   from brief §2 be installed? (Each one is an outside repo's
+   instructions.)
