@@ -1,7 +1,8 @@
 # Fly.io config for the demo server. See docs/deploy.md.
-# `app` must be unique across Fly.io: set your own name before the first deploy.
-app = "agent-ready-catalogue-demo"
-primary_region = "lhr"
+# `app` is the existing demo app; to deploy your own copy, change it to a name
+# that is unique across Fly.io (see docs/deploy.md).
+app = "dry-water-8759"
+primary_region = "cdg"
 
 [build]
   dockerfile = "Dockerfile"
