@@ -36,5 +36,8 @@ from them runs on the site (spec 06).
 
 [`directions.html`](directions.html) shows four directions: A. Survey,
 B. Bothy, C. Weather, D. Kit list. Each uses real catalogue data and drawn
-product stand-ins. **Awaiting Taylor's pick.** `docs/style.md` gets written
-for the chosen direction, and the photo shoot's art direction follows it.
+product stand-ins.
+
+**Taylor chose A, Survey (2 Dec 2026).** The design system is
+[`../style.md`](../style.md), and the photography follows
+[`art-direction.md`](art-direction.md).
