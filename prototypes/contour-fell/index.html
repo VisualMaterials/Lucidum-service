@@ -99,34 +99,34 @@
     </header>
 
     <div class="try-body">
-      <section class="demo" aria-labelledby="demo-h">
-        <div class="demo-head">
-          <h3 id="demo-h">How it works</h3>
-          <button type="button" class="demo-ctl" id="demo-ctl" aria-pressed="false">Pause</button>
+      <section class="film" id="film" aria-labelledby="film-h">
+        <h3 id="film-h" class="sr">How MCP works</h3>
+        <div class="film-stage" id="film-stage" aria-hidden="true">
+          <div class="halo" id="f-halo"></div>
+          <canvas id="film-canvas"></canvas>
+          <p class="f-tag" id="f-tag-a"><svg class="ai" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6Z" fill="currentColor"/><path d="M16 13c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5Z" fill="currentColor"/></svg>Your assistant</p>
+          <p class="f-tag" id="f-tag-m">MCP</p>
+          <p class="f-tag" id="f-tag-n">Northfield's catalogue</p>
+          <div class="f-q" id="f-q"></div>
+          <div id="f-chips"></div>
+          <div class="f-cat" id="f-cat"></div>
+          <div id="f-fly"></div>
+          <div class="f-reply" id="f-reply"></div>
         </div>
-        <div class="demo-stage" id="demo-stage">
-          <canvas class="orb-canvas" id="orb-canvas" aria-hidden="true"></canvas>
-          <div class="chat" id="chat-panel" aria-hidden="true">
-            <p class="chat-top"><svg class="ai" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6Z" fill="currentColor"/><path d="M16 13c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5Z" fill="currentColor"/></svg><span>Your assistant</span><small>Claude, ChatGPT and others</small></p>
-            <div class="chat-log" id="chat-log"></div>
-          </div>
-          <div class="orb-col" aria-hidden="true">
-            <div class="orb-spot" id="orb-spot"></div>
-            <p class="orb-l">MCP</p>
-            <p class="orb-say" id="orb-say">Waiting for a question</p>
-          </div>
-          <div class="srv" id="srv-panel" aria-hidden="true">
-            <p class="srv-top"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v4H3zM3 12h14v4H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="6" r="1" fill="currentColor"/><circle cx="6" cy="14" r="1" fill="currentColor"/></svg><span>Northfield's server</span><small>4 read-only tools</small></p>
-            <div class="srv-log" id="srv-log"></div>
+        <div class="film-foot">
+          <div class="f-cap" aria-hidden="true"><p class="f-h" id="f-h"></p><p class="f-s" id="f-s"></p></div>
+          <div class="f-ctl">
+            <div class="f-bars" id="f-bars"></div>
+            <button type="button" class="f-btn" id="f-play" aria-pressed="false">Pause</button>
+            <a class="f-next" href="#use-h">Use it in your assistant</a>
           </div>
         </div>
-        <ol class="demo-steps" id="demo-steps">
-          <li>You ask in your own words.</li>
-          <li>Your assistant picks one of Northfield's tools and calls it over MCP.</li>
-          <li>The server reads the catalogue and answers with facts: prices, sizes, stock, delivery.</li>
-          <li>Your assistant answers you with those facts.</li>
+        <ol class="sr">
+          <li>It starts with a question, asked in your own words in any assistant that speaks MCP.</li>
+          <li>Your assistant makes it precise: it picks one of Northfield's tools and fills in the details. MCP carries the request.</li>
+          <li>Northfield's server checks its catalogue for live facts: price, stock, sizes and delivery.</li>
+          <li>Your assistant answers with real products that Northfield sells.</li>
         </ol>
-        <p class="demo-note">The question, the tool call and the products are real. The chat window stands in for your own assistant.</p>
       </section>
 
       <section class="use" aria-labelledby="use-h">

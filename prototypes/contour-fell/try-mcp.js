@@ -1,7 +1,7 @@
 // "Try the MCP": shows what an assistant does with Northfield's MCP server, with no AI on the page.
 // On the real site the page and the server share an origin, so calls go to the live server.
 // Anywhere else (this published preview), it plays real responses recorded from the same server code by record-mcp.ts.
-import { Orb } from "./mcp-orb.js";
+import { Film } from "./mcp-film.js";
 
 const MCP_URL = "https://dry-water-8759.fly.dev/mcp";
 const LIVE = location.origin === new URL(MCP_URL).origin;
@@ -159,6 +159,7 @@ async function callLive(tool, args) {
 
 // ---------- the overlay ----------
 const dialog = $("try");
+let film = null;
 let recorded = null;
 let runId = 0;
 async function load() {
@@ -274,7 +275,8 @@ async function open(id) {
   );
   if (!dialog.open) dialog.showModal();
   contours();
-  demo(data);
+  film ??= new Film(data);
+  film.play();
   run(data.demos.find((d) => d.id === id) ?? data.demos[0]);
 }
 
@@ -288,8 +290,7 @@ dialog.addEventListener("click", (e) => {
 });
 dialog.addEventListener("close", () => {
   runId++;
-  demoRun++;
-  orb?.stop();
+  film?.stop();
 });
 $("try-copy").addEventListener("click", async () => {
   const msg = $("try-copied");
@@ -301,153 +302,6 @@ $("try-copy").addEventListener("click", async () => {
   }
 });
 window.__try = open;
-
-// ---------- How it works: the MCP orb carries one real question there and back ----------
-let demoRun = 0;
-let paused = false;
-let orb = null;
-const sleep = async (ms, me) => {
-  const end = performance.now() + (reduced ? 0 : ms);
-  while (performance.now() < end) {
-    if (me !== demoRun) throw new Error("stopped");
-    await new Promise((r) => setTimeout(r, 40));
-    while (paused && me === demoRun) await new Promise((r) => setTimeout(r, 120));
-  }
-  if (me !== demoRun) throw new Error("stopped");
-};
-const steps = () => [...document.querySelectorAll("#demo-steps li")];
-function step(n) {
-  for (const [i, li] of steps().entries()) li.classList.toggle("now", i === n);
-}
-function say(text, kind = "") {
-  const s = $("orb-say");
-  s.className = `orb-say${kind ? ` ${kind}` : ""}`;
-  s.textContent = text;
-}
-function wire(dir, head, body) {
-  const pre = el("pre", { class: "json" });
-  for (const l of jsonLines(body)) pre.append(lineNode(l));
-  return el("div", { class: `w ${dir}` }, el("p", { class: "w-h", text: `${dir === "out" ? "→" : "←"} ${head}` }), pre);
-}
-function prodCard(p, cls) {
-  const photo = PHOTOS.has(p.id);
-  return el(
-    "div",
-    { class: `${cls}${photo ? "" : " noimg"}` },
-    photo ? el("img", { src: `photos/${p.id}-640.webp`, alt: "", width: "44", height: "55" }) : null,
-    el(
-      "div",
-      {},
-      el("b", { text: p.title }),
-      el("span", { class: p.in_stock ? "in" : "out-s", text: p.in_stock ? "In stock" : "Out of stock" }),
-    ),
-    el("p", { class: "pr", text: money(p.price_from) }),
-  );
-}
-async function demo(data) {
-  const me = ++demoRun;
-  const d = data.demos.find((x) => x.id === "jacket");
-  const results = d.result.structuredContent.results;
-  const log = $("chat-log");
-  const srv = $("srv-log");
-  if (!orb) {
-    try {
-      orb = new Orb($("orb-canvas"), $("demo-stage"));
-      await orb.loadProduct(`photos/${results[0].id}-640.webp`);
-    } catch {
-      orb = null; // no WebGL: the panels and captions still tell the story
-    }
-  }
-  orb?.start();
-  window.__orb = orb;
-  const go = (from, to, kind, ms) => (orb ? orb.stream(from, to, kind, ms) : sleep(ms, me));
-  const chatEdge = () => (orb ? orb.edge("chat-panel", "far") : null);
-  const srvEdge = () => (orb ? orb.edge("srv-panel", "near") : null);
-  try {
-    for (;;) {
-      log.textContent = "";
-      srv.textContent = "";
-      orb?.morph("globe", 700);
-      say("Waiting for a question");
-      step(0);
-      await sleep(500, me);
-      const q = el("p", { class: "msg me" });
-      const caret = el("span", { class: "caret" });
-      q.append("", caret);
-      log.append(q);
-      for (const ch of d.ask) {
-        q.firstChild.textContent += ch;
-        await sleep(24, me);
-      }
-      caret.remove();
-      await sleep(300, me);
-
-      step(1);
-      const tool = el(
-        "p",
-        { class: "msg tool" },
-        el("i", { class: "spin" }),
-        "Using Northfield ",
-        el("code", { text: d.tool }),
-      );
-      log.append(tool);
-      say(`Request: ${d.tool}`, "req");
-      await go(chatEdge(), "orb", "out", 850);
-      orb?.morph("ring", 700);
-      await sleep(650, me);
-      await go("orb", srvEdge(), "out", 750);
-      srv.append(wire("out", `tools/call  ${d.tool}`, d.arguments));
-
-      step(2);
-      say("Reading the catalogue");
-      orb?.morph("rows", 800);
-      const busy = el("p", { class: "srv-busy" }, el("i", { class: "spin" }), "Reading the catalogue");
-      srv.append(busy);
-      await sleep(1500, me);
-      busy.remove();
-      srv.append(el("p", { class: "w-h in-h", text: `← ${results.length} products` }));
-      results.forEach((p, i) => {
-        const c = prodCard(p, "prod");
-        c.style.animationDelay = `${i * 120}ms`;
-        srv.append(c);
-      });
-      await sleep(400, me);
-      say(`Answer: ${results.length} products`, "res");
-      await go(srvEdge(), "orb", "back", 800);
-      orb?.morph("product", 1000);
-      await sleep(1300, me);
-      await go("orb", chatEdge(), "back", 850);
-      tool.classList.add("done");
-
-      step(3);
-      say("Delivered to your assistant", "res");
-      const reply = el(
-        "div",
-        { class: "msg reply" },
-        el("p", { text: `${results.length} jackets under 150.00 GBP that ship to the UK:` }),
-      );
-      log.append(reply);
-      results.forEach((p, i) => {
-        const m = prodCard(p, "mini");
-        m.style.animationDelay = `${i * 140}ms`;
-        reply.append(m);
-      });
-      if (reduced) {
-        for (const li of steps()) li.classList.add("now");
-        return;
-      }
-      await sleep(4200, me);
-    }
-  } catch {
-    // stopped: the panel closed or the demo restarted
-  }
-}
-$("demo-ctl").addEventListener("click", (e) => {
-  paused = !paused;
-  e.currentTarget.setAttribute("aria-pressed", String(paused));
-  e.currentTarget.textContent = paused ? "Play" : "Pause";
-  if (orb) orb.paused = paused;
-});
 
 // ---------- Use it in your assistant: copy what's needed, open the right page ----------
 let prompt = "";
