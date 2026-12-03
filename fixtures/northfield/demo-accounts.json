@@ -1,0 +1,190 @@
+{
+  "schema_version": "1",
+  "note": "Fictional demo shoppers for the Northfield demo. Not real people; example.com addresses are reserved for documentation.",
+  "accounts": [
+    {
+      "id": "demo-alex",
+      "display_name": "Alex Demo",
+      "email": "alex.demo@example.com",
+      "saved_sizes": [
+        {
+          "size_chart": "womens-tops",
+          "size": "M"
+        },
+        {
+          "size_chart": "footwear",
+          "size": "UK 9"
+        },
+        {
+          "size_chart": "sleeping-bags",
+          "size": "Regular"
+        }
+      ],
+      "orders": [
+        {
+          "order_id": "NF-DEMO-1001",
+          "placed_on": "2026-11-20",
+          "delivered_on": "2026-11-24",
+          "status": "delivered",
+          "ship_to_country": "GB",
+          "lines": [
+            {
+              "sku": "NF-005-UK9",
+              "product_id": "nf-005",
+              "title": "Scree Mid Hiking Boot",
+              "variant_title": "UK 9",
+              "quantity": 1,
+              "unit_price": {
+                "amount": "155.00",
+                "currency": "GBP"
+              }
+            },
+            {
+              "sku": "NF-007-L",
+              "product_id": "nf-007",
+              "title": "Moss Merino Hiking Socks (2-pack)",
+              "variant_title": "UK 8-11",
+              "quantity": 1,
+              "unit_price": {
+                "amount": "22.00",
+                "currency": "GBP"
+              }
+            }
+          ],
+          "shipping": {
+            "service": "Standard",
+            "price": {
+              "amount": "3.95",
+              "currency": "GBP"
+            }
+          },
+          "total": {
+            "amount": "180.95",
+            "currency": "GBP"
+          }
+        },
+        {
+          "order_id": "NF-DEMO-0987",
+          "placed_on": "2026-09-14",
+          "delivered_on": "2026-09-17",
+          "status": "delivered",
+          "ship_to_country": "GB",
+          "lines": [
+            {
+              "sku": "NF-012-REG",
+              "product_id": "nf-012",
+              "title": "Hearth -5 Sleeping Bag",
+              "variant_title": "Regular",
+              "quantity": 1,
+              "unit_price": {
+                "amount": "180.00",
+                "currency": "GBP"
+              }
+            },
+            {
+              "sku": "NF-016-STD",
+              "product_id": "nf-016",
+              "title": "Brew Compact Gas Stove",
+              "variant_title": "Standard",
+              "quantity": 1,
+              "unit_price": {
+                "amount": "55.00",
+                "currency": "GBP"
+              }
+            }
+          ],
+          "shipping": {
+            "service": "Standard",
+            "price": {
+              "amount": "3.95",
+              "currency": "GBP"
+            }
+          },
+          "total": {
+            "amount": "238.95",
+            "currency": "GBP"
+          }
+        }
+      ]
+    },
+    {
+      "id": "demo-sam",
+      "display_name": "Sam Demo",
+      "email": "sam.demo@example.com",
+      "saved_sizes": [
+        {
+          "size_chart": "mens-tops",
+          "size": "L"
+        },
+        {
+          "size_chart": "footwear",
+          "size": "UK 8"
+        }
+      ],
+      "orders": [
+        {
+          "order_id": "NF-DEMO-1012",
+          "placed_on": "2026-11-28",
+          "delivered_on": "2026-12-01",
+          "status": "delivered",
+          "ship_to_country": "GB",
+          "lines": [
+            {
+              "sku": "NF-008-GRN",
+              "product_id": "nf-008",
+              "title": "Cairn 28L Daypack",
+              "variant_title": "Forest green",
+              "quantity": 1,
+              "unit_price": {
+                "amount": "75.00",
+                "currency": "GBP"
+              }
+            }
+          ],
+          "shipping": {
+            "service": "Standard",
+            "price": {
+              "amount": "3.95",
+              "currency": "GBP"
+            }
+          },
+          "total": {
+            "amount": "78.95",
+            "currency": "GBP"
+          }
+        },
+        {
+          "order_id": "NF-DEMO-0950",
+          "placed_on": "2026-10-02",
+          "delivered_on": "2026-10-06",
+          "status": "delivered",
+          "ship_to_country": "GB",
+          "lines": [
+            {
+              "sku": "NF-002-L",
+              "product_id": "nf-002",
+              "title": "Fellside Waterproof Jacket (Men's)",
+              "variant_title": "Large",
+              "quantity": 1,
+              "unit_price": {
+                "amount": "140.00",
+                "currency": "GBP"
+              }
+            }
+          ],
+          "shipping": {
+            "service": "Standard",
+            "price": {
+              "amount": "3.95",
+              "currency": "GBP"
+            }
+          },
+          "total": {
+            "amount": "143.95",
+            "currency": "GBP"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "get_my_sizes",
+  "title": "Get my saved sizes",
+  "description": "List the signed-in shopper's saved sizes, one per size chart. Needs sign-in.",
+  "annotations": {
+    "title": "Get my saved sizes",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {}
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["saved_sizes"],
+    "properties": {
+      "saved_sizes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["size_chart", "size"],
+          "properties": {
+            "size_chart": {
+              "type": "string"
+            },
+            "size": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

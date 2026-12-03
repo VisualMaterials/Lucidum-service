@@ -24,6 +24,330 @@
         "country": "IE",
         "currency": "EUR"
       }
+    ],
+    "dispatch": {
+      "timezone": "Europe/London",
+      "cutoff_local": "14:00",
+      "dispatch_weekdays": [1, 2, 3, 4, 5],
+      "holidays": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year's Day"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday"
+        },
+        {
+          "date": "2026-04-06",
+          "name": "Easter Monday"
+        },
+        {
+          "date": "2026-05-04",
+          "name": "Early May bank holiday"
+        },
+        {
+          "date": "2026-05-25",
+          "name": "Spring bank holiday"
+        },
+        {
+          "date": "2026-08-31",
+          "name": "Summer bank holiday"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day"
+        },
+        {
+          "date": "2026-12-28",
+          "name": "Boxing Day (substitute day)"
+        },
+        {
+          "date": "2027-01-01",
+          "name": "New Year's Day"
+        },
+        {
+          "date": "2027-03-26",
+          "name": "Good Friday"
+        },
+        {
+          "date": "2027-03-29",
+          "name": "Easter Monday"
+        },
+        {
+          "date": "2027-05-03",
+          "name": "Early May bank holiday"
+        },
+        {
+          "date": "2027-05-31",
+          "name": "Spring bank holiday"
+        },
+        {
+          "date": "2027-08-30",
+          "name": "Summer bank holiday"
+        },
+        {
+          "date": "2027-12-27",
+          "name": "Christmas Day (substitute day)"
+        },
+        {
+          "date": "2027-12-28",
+          "name": "Boxing Day (substitute day)"
+        }
+      ],
+      "holidays_source": "England and Wales bank holidays, https://www.gov.uk/bank-holidays.json, read 3 Dec 2026",
+      "note": "Delivery days are business days after dispatch. Only these GB holidays are applied, and only to GB deliveries; other countries skip weekends only."
+    },
+    "size_charts": [
+      {
+        "id": "womens-tops",
+        "title": "Women's jackets and tops",
+        "rows": [
+          {
+            "size": "S",
+            "uk_size": "8-10",
+            "measurements": {
+              "chest_cm": {
+                "min": 84,
+                "max": 89
+              }
+            }
+          },
+          {
+            "size": "M",
+            "uk_size": "12-14",
+            "measurements": {
+              "chest_cm": {
+                "min": 90,
+                "max": 95
+              }
+            }
+          },
+          {
+            "size": "L",
+            "uk_size": "16-18",
+            "measurements": {
+              "chest_cm": {
+                "min": 96,
+                "max": 101
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "mens-tops",
+        "title": "Men's jackets and tops",
+        "rows": [
+          {
+            "size": "M",
+            "uk_size": "38-40",
+            "measurements": {
+              "chest_cm": {
+                "min": 96,
+                "max": 101
+              }
+            }
+          },
+          {
+            "size": "L",
+            "uk_size": "42-44",
+            "measurements": {
+              "chest_cm": {
+                "min": 102,
+                "max": 107
+              }
+            }
+          },
+          {
+            "size": "XL",
+            "uk_size": "46-48",
+            "measurements": {
+              "chest_cm": {
+                "min": 108,
+                "max": 114
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "unisex-tops",
+        "title": "Unisex jackets",
+        "rows": [
+          {
+            "size": "S",
+            "measurements": {
+              "chest_cm": {
+                "min": 88,
+                "max": 93
+              }
+            }
+          },
+          {
+            "size": "M",
+            "measurements": {
+              "chest_cm": {
+                "min": 94,
+                "max": 100
+              }
+            }
+          },
+          {
+            "size": "L",
+            "measurements": {
+              "chest_cm": {
+                "min": 101,
+                "max": 107
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "footwear",
+        "title": "Boots and shoes (UK sizes)",
+        "rows": [
+          {
+            "size": "UK 7",
+            "uk_size": "7",
+            "measurements": {
+              "foot_length_mm": {
+                "min": 250,
+                "max": 256
+              }
+            }
+          },
+          {
+            "size": "UK 8",
+            "uk_size": "8",
+            "measurements": {
+              "foot_length_mm": {
+                "min": 257,
+                "max": 264
+              }
+            }
+          },
+          {
+            "size": "UK 9",
+            "uk_size": "9",
+            "measurements": {
+              "foot_length_mm": {
+                "min": 265,
+                "max": 272
+              }
+            }
+          },
+          {
+            "size": "UK 10",
+            "uk_size": "10",
+            "measurements": {
+              "foot_length_mm": {
+                "min": 273,
+                "max": 280
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "socks",
+        "title": "Socks (by UK shoe size)",
+        "rows": [
+          {
+            "size": "UK 4-7",
+            "uk_size": "4-7",
+            "measurements": {
+              "uk_shoe_size": {
+                "min": 4,
+                "max": 7
+              }
+            }
+          },
+          {
+            "size": "UK 8-11",
+            "uk_size": "8-11",
+            "measurements": {
+              "uk_shoe_size": {
+                "min": 8,
+                "max": 11
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "gloves",
+        "title": "Gloves (around the palm, below the knuckles)",
+        "rows": [
+          {
+            "size": "S/M",
+            "measurements": {
+              "hand_circumference_cm": {
+                "min": 17,
+                "max": 20
+              }
+            }
+          },
+          {
+            "size": "L/XL",
+            "measurements": {
+              "hand_circumference_cm": {
+                "min": 20.5,
+                "max": 24
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "pack-back-length",
+        "title": "Pack back length (base of neck to top of hips)",
+        "rows": [
+          {
+            "size": "S/M",
+            "measurements": {
+              "torso_cm": {
+                "min": 40,
+                "max": 47
+              }
+            }
+          },
+          {
+            "size": "M/L",
+            "measurements": {
+              "torso_cm": {
+                "min": 46,
+                "max": 53
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "sleeping-bags",
+        "title": "Sleeping bag length (your height)",
+        "rows": [
+          {
+            "size": "Regular",
+            "measurements": {
+              "height_cm": {
+                "min": 0,
+                "max": 180
+              }
+            }
+          },
+          {
+            "size": "Long",
+            "measurements": {
+              "height_cm": {
+                "min": 181,
+                "max": 198
+              }
+            }
+          }
+        ]
+      }
     ]
   },
   "items": [
@@ -173,7 +497,13 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "shell",
+      "fit": {
+        "size_chart": "womens-tops",
+        "fit": "regular",
+        "note": "True to size, with room for a light fleece underneath."
+      }
     },
     {
       "id": "nf-002",
@@ -321,7 +651,13 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "shell",
+      "fit": {
+        "size_chart": "mens-tops",
+        "fit": "regular",
+        "note": "True to size, with room for a light fleece underneath."
+      }
     },
     {
       "id": "nf-003",
@@ -436,7 +772,13 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "insulation",
+      "fit": {
+        "size_chart": "unisex-tops",
+        "fit": "relaxed",
+        "note": "Roomy cut; if you're between sizes, take the smaller one."
+      }
     },
     {
       "id": "nf-004",
@@ -582,7 +924,13 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "midlayer",
+      "fit": {
+        "size_chart": "unisex-tops",
+        "fit": "slim",
+        "note": "Close-fitting; size up if you want to layer underneath."
+      }
     },
     {
       "id": "nf-005",
@@ -751,7 +1099,13 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "footwear",
+      "fit": {
+        "size_chart": "footwear",
+        "fit": "slim",
+        "note": "Runs about half a size small; most people go up one size."
+      }
     },
     {
       "id": "nf-006",
@@ -898,7 +1252,13 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "footwear",
+      "fit": {
+        "size_chart": "footwear",
+        "fit": "regular",
+        "note": "True to size."
+      }
     },
     {
       "id": "nf-007",
@@ -1022,7 +1382,13 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "socks",
+      "fit": {
+        "size_chart": "socks",
+        "fit": "regular",
+        "note": "Pick the range that covers your shoe size."
+      }
     },
     {
       "id": "nf-008",
@@ -1147,7 +1513,8 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "carry"
     },
     {
       "id": "nf-009",
@@ -1272,7 +1639,13 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "carry",
+      "fit": {
+        "size_chart": "pack-back-length",
+        "fit": "regular",
+        "note": "Measure from the bony bump at the base of your neck to the top of your hips."
+      }
     },
     {
       "id": "nf-010",
@@ -1373,7 +1746,8 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "shelter"
     },
     {
       "id": "nf-011",
@@ -1474,7 +1848,8 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "shelter"
     },
     {
       "id": "nf-012",
@@ -1600,7 +1975,13 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "sleep",
+      "fit": {
+        "size_chart": "sleeping-bags",
+        "fit": "regular",
+        "note": "Regular fits people up to 180 cm; Long fits up to 198 cm."
+      }
     },
     {
       "id": "nf-013",
@@ -1704,7 +2085,13 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "sleep",
+      "fit": {
+        "size_chart": "sleeping-bags",
+        "fit": "regular",
+        "note": "Comes in Regular only, which fits people up to 180 cm."
+      }
     },
     {
       "id": "nf-014",
@@ -1828,7 +2215,8 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "hydration"
     },
     {
       "id": "nf-015",
@@ -1929,7 +2317,8 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "light"
     },
     {
       "id": "nf-016",
@@ -2019,7 +2408,12 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "cooking",
+      "compatibility": {
+        "provides": [],
+        "requires": ["gas:screw-thread"]
+      }
     },
     {
       "id": "nf-017",
@@ -2078,7 +2472,12 @@
           "max_days": 1
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "fuel",
+      "compatibility": {
+        "provides": ["gas:screw-thread"],
+        "requires": []
+      }
     },
     {
       "id": "nf-018",
@@ -2201,7 +2600,8 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "headwear"
     },
     {
       "id": "nf-019",
@@ -2324,7 +2724,13 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "gloves",
+      "fit": {
+        "size_chart": "gloves",
+        "fit": "regular",
+        "note": "True to size; measure around your palm below the knuckles."
+      }
     },
     {
       "id": "nf-020",
@@ -2425,7 +2831,8 @@
           "max_days": 7
         }
       ],
-      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK."
+      "returns_policy": "Unused items can be returned within 30 days of delivery for a full refund. Return postage is free in the UK.",
+      "kit_role": "poles"
     }
   ]
 }

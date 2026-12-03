@@ -1,0 +1,114 @@
+{
+  "name": "recommend_size",
+  "title": "Recommend a size",
+  "description": "Recommend a size for one product from the store's size chart and fit note, using the shopper's usual UK size or measurements. Lists any measurement still needed.",
+  "annotations": {
+    "title": "Recommend a size",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["product_id"],
+    "properties": {
+      "product_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "usual_uk_size": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16,
+        "description": "The shopper's usual UK size, e.g. 12 or 9."
+      },
+      "measurements": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "chest_cm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "foot_length_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "height_cm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "hand_circumference_cm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "torso_cm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "uk_shoe_size": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    }
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["product_id", "size_chart", "recommended", "confidence", "reason", "needs"],
+    "properties": {
+      "product_id": {
+        "type": "string"
+      },
+      "size_chart": {
+        "type": ["string", "null"]
+      },
+      "recommended": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sku", "size", "in_stock"],
+            "properties": {
+              "sku": {
+                "type": "string"
+              },
+              "size": {
+                "type": "string"
+              },
+              "in_stock": {
+                "type": "boolean"
+              }
+            }
+          }
+        ]
+      },
+      "confidence": {
+        "type": "string",
+        "enum": ["high", "medium", "low"]
+      },
+      "reason": {
+        "type": "string",
+        "description": "One line citing the size chart and fit note."
+      },
+      "needs": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Measurements still needed, by name. Empty when none."
+      }
+    }
+  }
+}

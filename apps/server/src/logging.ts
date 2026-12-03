@@ -7,6 +7,8 @@
  * the complete set; a test fails if any other field appears. Spec 05's privacy
  * policy lists these fields.
  */
+import type { ToolErrorCode } from "@agent-ready/contracts";
+
 export interface HttpLogEntry {
   ts: string;
   event: "http_request";
@@ -23,7 +25,7 @@ export interface ToolLogEntry {
   event: "tool_call";
   request_id: string;
   tool: string;
-  outcome: "ok" | "INVALID_INPUT" | "NOT_FOUND" | "UNSUPPORTED_COUNTRY" | "RATE_LIMITED" | "UNAUTHORIZED" | "INTERNAL";
+  outcome: "ok" | ToolErrorCode;
   duration_ms: number;
   result_bytes: number;
 }

@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { TOOL_NAMES, type ToolDefinition } from "./browser.ts";
+import { PLANNED_TOOL_NAMES, type PlannedToolName, TOOL_NAMES, type ToolDefinition } from "./browser.ts";
 
 export * from "./browser.ts";
 
@@ -23,4 +23,16 @@ export function loadCatalogSchema(): Record<string, unknown> {
 
 export function loadErrorSchema(): Record<string, unknown> {
   return readJson("error.schema.json") as Record<string, unknown>;
+}
+
+/**
+ * Phase 2 tool definitions agreed in spec 01 but not yet served. The server keeps
+ * registering loadToolDefinitions() only; specs 03 to 05 promote these as they land.
+ */
+export function loadPlannedToolDefinitions(): ToolDefinition<PlannedToolName>[] {
+  return PLANNED_TOOL_NAMES.map((name) => readJson(`tools/${name}.json`) as ToolDefinition<PlannedToolName>);
+}
+
+export function loadDemoAccountsSchema(): Record<string, unknown> {
+  return readJson("demo-accounts.schema.json") as Record<string, unknown>;
 }
