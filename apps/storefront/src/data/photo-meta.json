@@ -1,0 +1,81 @@
+{
+  "backdrops": ["#dde2dc", "#dce1dd", "#d6dcd6", "#d5dbd6", "#dbe0d9", "#dbdfdb"],
+  "photos": {
+    "nf-001": [
+      {
+        "kind": "hero",
+        "alt": "Fellside Waterproof Jacket in deep slate blue-green, front three-quarter view with the hood up",
+        "w": 1600,
+        "h": 2000,
+        "widths": [640, 1080, 1600]
+      },
+      {
+        "kind": "angle",
+        "alt": "Fellside Waterproof Jacket from the back, showing the hood adjuster and dropped hem",
+        "w": 1600,
+        "h": 2000,
+        "widths": [640, 1080, 1600]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the Fellside's front zip, storm flap and hood toggle, with rain beading on the fabric",
+        "w": 1600,
+        "h": 2000,
+        "widths": [640, 1080, 1600]
+      }
+    ],
+    "nf-005": [
+      {
+        "kind": "hero",
+        "alt": "Scree Mid Hiking Boot in brown nubuck, three-quarter view",
+        "w": 1600,
+        "h": 2000,
+        "widths": [640, 1080, 1600]
+      },
+      {
+        "kind": "angle",
+        "alt": "Scree Mid Hiking Boot in side profile",
+        "w": 1600,
+        "h": 2000,
+        "widths": [640, 1080, 1600]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the Scree Mid's toe, lacing hooks and lugged sole",
+        "w": 1600,
+        "h": 2000,
+        "widths": [640, 1080, 1600]
+      }
+    ],
+    "nf-010": [
+      {
+        "kind": "hero",
+        "alt": "Bothy 2 Tent pitched, with a moss-green flysheet and crossing poles, front three-quarter view",
+        "w": 1600,
+        "h": 2000,
+        "widths": [640, 1080, 1600]
+      },
+      {
+        "kind": "angle",
+        "alt": "Bothy 2 Tent from the side, showing its low profile",
+        "w": 1600,
+        "h": 2000,
+        "widths": [640, 1080, 1600]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the Bothy 2's guy line tensioner, pole clip and taped seam",
+        "w": 1600,
+        "h": 2000,
+        "widths": [640, 1080, 1600]
+      },
+      {
+        "kind": "scene",
+        "alt": "The Bothy 2 pitched on a grassy fell shoulder under low cloud, with bracken and scree around it",
+        "w": 2048,
+        "h": 1365,
+        "widths": [960, 1440, 2048]
+      }
+    ]
+  }
+}

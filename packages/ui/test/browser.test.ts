@@ -28,7 +28,7 @@ afterAll(async () => {
 async function openPreview(query = ""): Promise<Page> {
   const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } });
   // The fixture's image host never resolves; fail fast instead of waiting on DNS.
-  await page.route("https://northfield.example/**", (route) => route.abort("namenotresolved"));
+  await page.route("https://dry-water-8759.fly.dev/**", (route) => route.abort("namenotresolved"));
   await page.goto(`${baseUrl}/preview/?${query}`);
   await page.locator('#list-slot[data-ready="true"]').waitFor();
   await page.locator('#card-slot[data-ready="true"]').waitFor();
@@ -90,7 +90,7 @@ describe("preview page in Chromium", () => {
       }
       requests.push({ url: req.url(), type: req.resourceType(), frame });
     });
-    await page.route("https://northfield.example/**", (route) => route.abort("namenotresolved"));
+    await page.route("https://dry-water-8759.fly.dev/**", (route) => route.abort("namenotresolved"));
     await page.goto(`${baseUrl}/preview/`);
     for (const slot of ["#list-slot", "#card-slot"]) {
       await page.locator(`${slot}[data-ready="true"]`).waitFor();
@@ -140,7 +140,7 @@ describe("preview page in Chromium", () => {
       .press("Enter");
     await expect
       .poll(() => page.locator("#bridge-log").textContent())
-      .toContain("openLink → https://northfield.example/products/nf-001");
+      .toContain("openLink → https://dry-water-8759.fly.dev/products/nf-001");
     await page.close();
   }, 60_000);
 
@@ -148,7 +148,7 @@ describe("preview page in Chromium", () => {
     const durations = async (reducedMotion: "reduce" | "no-preference") => {
       const page = await browser.newPage();
       await page.emulateMedia({ reducedMotion });
-      await page.route("https://northfield.example/**", (route) => route.abort("namenotresolved"));
+      await page.route("https://dry-water-8759.fly.dev/**", (route) => route.abort("namenotresolved"));
       await page.goto(`${baseUrl}/preview/?view=card`);
       const card = page.frameLocator("#card-slot iframe");
       await card.locator("#app:not([aria-busy])").waitFor();
@@ -166,7 +166,7 @@ describe("preview page in Chromium", () => {
 
   it("shows a tool error sent as JSON text content", async () => {
     const page = await browser.newPage();
-    await page.route("https://northfield.example/**", (route) => route.abort("namenotresolved"));
+    await page.route("https://dry-water-8759.fly.dev/**", (route) => route.abort("namenotresolved"));
     await page.goto(`${baseUrl}/preview/?view=card&product=nf-999`);
     const card = page.frameLocator("#card-slot iframe");
     await expect.poll(() => card.getByRole("alert").textContent()).toBe("No product with id nf-999.");

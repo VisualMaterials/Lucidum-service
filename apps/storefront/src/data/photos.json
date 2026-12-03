@@ -1,0 +1,62 @@
+{
+  "_about": "Approved product photography (docs/storefront/art-direction.md). AI-generated with Higgsfield gpt_image_2_6; illustrative. Run `pnpm --filter @agent-ready/storefront photos` to (re)build public/photos from these sources.",
+  "base": "https://d8j0ntlcm91z4.cloudfront.net/user_316wbslol7vICsz3IHwrgwLYqaB/",
+  "products": {
+    "nf-001": [
+      {
+        "kind": "hero",
+        "file": "hf_20261202_155310_e022a72b-1adf-4681-a7b0-ef010fe618f7.png",
+        "alt": "Fellside Waterproof Jacket in deep slate blue-green, front three-quarter view with the hood up"
+      },
+      {
+        "kind": "angle",
+        "file": "hf_20261202_155508_8bd60e33-9b99-41d1-b63e-d711a3f47b47.png",
+        "alt": "Fellside Waterproof Jacket from the back, showing the hood adjuster and dropped hem"
+      },
+      {
+        "kind": "detail",
+        "file": "hf_20261202_154158_64d42e95-383a-4b72-a7c5-6f9c9945f832.png",
+        "alt": "Close-up of the Fellside's front zip, storm flap and hood toggle, with rain beading on the fabric"
+      }
+    ],
+    "nf-005": [
+      {
+        "kind": "hero",
+        "file": "hf_20261202_155311_86e1be00-0517-4f33-b15e-39a40b2600b9.png",
+        "alt": "Scree Mid Hiking Boot in brown nubuck, three-quarter view"
+      },
+      {
+        "kind": "angle",
+        "file": "hf_20261202_155637_edb53e65-3347-44a9-89d0-d68e08f056ea.png",
+        "alt": "Scree Mid Hiking Boot in side profile"
+      },
+      {
+        "kind": "detail",
+        "file": "hf_20261202_155738_5bf5fc41-f08e-40b2-8642-0be602392db4.png",
+        "alt": "Close-up of the Scree Mid's toe, lacing hooks and lugged sole"
+      }
+    ],
+    "nf-010": [
+      {
+        "kind": "hero",
+        "file": "hf_20261202_155313_d71a4bee-b1b4-48f5-956c-f2e4e4bc1448.png",
+        "alt": "Bothy 2 Tent pitched, with a moss-green flysheet and crossing poles, front three-quarter view"
+      },
+      {
+        "kind": "angle",
+        "file": "hf_20261202_155510_b4de6ea7-9c7d-466a-abef-567898a71bf2.png",
+        "alt": "Bothy 2 Tent from the side, showing its low profile"
+      },
+      {
+        "kind": "detail",
+        "file": "hf_20261202_154158_c459293c-ca3e-4a70-9d19-3225f32ff872.png",
+        "alt": "Close-up of the Bothy 2's guy line tensioner, pole clip and taped seam"
+      },
+      {
+        "kind": "scene",
+        "file": "hf_20261202_155507_19635c0d-1f60-40db-bfea-9cdcb4b6da21.png",
+        "alt": "The Bothy 2 pitched on a grassy fell shoulder under low cloud, with bracken and scree around it"
+      }
+    ]
+  }
+}

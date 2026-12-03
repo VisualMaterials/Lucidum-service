@@ -41,7 +41,7 @@ describe("MCP Apps UI resources", () => {
       uri: UI_RESOURCE_URIS.productList,
       mimeType: MCP_APP_MIME_TYPE,
       text: "<!doctype html><title>list</title>",
-      _meta: { ui: { csp: { resourceDomains: ["https://northfield.example"] } } },
+      _meta: { ui: { csp: { resourceDomains: ["https://dry-water-8759.fly.dev"] } } },
     });
   });
 
@@ -67,13 +67,13 @@ describe("MCP Apps UI resources", () => {
 
   it("imageOrigins collects distinct http(s) origins and ignores the rest", () => {
     const catalog = loadCatalog();
-    expect(imageOrigins(catalog)).toEqual(["https://northfield.example"]);
+    expect(imageOrigins(catalog)).toEqual(["https://dry-water-8759.fly.dev"]);
     const mixed = structuredClone(catalog);
     const [a, b, c] = mixed.items;
     if (!a || !b || !c) throw new Error("fixture too small");
     a.image_url = "https://cdn.example/x.jpg";
     b.image_url = "javascript:alert(1)";
     c.image_url = "/relative.jpg";
-    expect(imageOrigins(mixed)).toEqual(["https://cdn.example", "https://northfield.example"]);
+    expect(imageOrigins(mixed)).toEqual(["https://cdn.example", "https://dry-water-8759.fly.dev"]);
   });
 });

@@ -1,0 +1,6 @@
+vendor/
+*.tgz
+package/
+photos/
+data.json
+hero-1080.webp

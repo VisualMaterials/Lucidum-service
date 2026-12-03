@@ -26,6 +26,7 @@ import { type AuthConfig, authenticate } from "./auth.ts";
 import { errorResult, INTERNAL_MESSAGE, ToolFailure } from "./errors.ts";
 import { type Logger, stdoutLogger } from "./logging.ts";
 import { DEFAULT_RATE_LIMIT, type RateLimitConfig, TokenBucketLimiter } from "./rate-limit.ts";
+import { loadSite, SECURITY_HEADERS } from "./site.ts";
 import { CatalogTools } from "./tools.ts";
 import { createInputValidators } from "./validation.ts";
 
@@ -63,7 +64,15 @@ export interface ServerConfig {
   ui?: { imageDomains?: string[]; distDir?: string } | false;
   /** Clock in ms, for tests. */
   now?: () => number;
+  /**
+   * The storefront's static export, served from this origin (spec 06). `root` is apps/storefront/out.
+   * Storefront requests have their own token bucket (pages pull in many assets); `false` turns it off.
+   */
+  site?: { root: string; rateLimit?: Partial<RateLimitConfig> | false };
 }
+
+/** Defaults for storefront requests: a page load fetches its HTML, scripts, fonts and images. */
+export const SITE_RATE_LIMIT: RateLimitConfig = { capacity: 400, refillPerSecond: 20, maxClients: 10_000 };
 
 export interface CallContext {
   /** Who the rate limiter counts this call against. Never logged. */
@@ -117,6 +126,12 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     config.ui === false
       ? undefined
       : { imageDomains: config.ui?.imageDomains ?? imageOrigins(catalog), distDir: config.ui?.distDir };
+
+  const site = config.site ? loadSite(config.site.root) : undefined;
+  const siteLimiter =
+    config.site && config.site.rateLimit !== false
+      ? new TokenBucketLimiter({ ...SITE_RATE_LIMIT, ...config.site.rateLimit }, now)
+      : undefined;
 
   const definitions = loadToolDefinitions();
   const validate = createInputValidators(definitions);
@@ -237,18 +252,54 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     res.end(JSON.stringify(body));
   };
 
+  /** Serves a storefront file. Returns the canonical path served, for the log. */
+  const serveSite = (req: IncomingMessage, res: ServerResponse, path: string): string | undefined => {
+    if (!site) return undefined;
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      res.writeHead(405, { allow: "GET, HEAD", "content-type": "text/plain; charset=utf-8" });
+      res.end("Method not allowed.");
+      return undefined;
+    }
+    const take = siteLimiter?.take(clientKeyFor(req, undefined));
+    if (take && !take.allowed) {
+      res.writeHead(429, {
+        "retry-after": String(take.retryAfterSeconds),
+        "content-type": "text/plain; charset=utf-8",
+      });
+      res.end("Too many requests. Try again shortly.");
+      return undefined;
+    }
+    const hit = site.lookup(path);
+    const entry = hit?.entry ?? site.notFound;
+    if (!entry) {
+      res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+      res.end("Not found.");
+      return undefined;
+    }
+    res.writeHead(hit ? 200 : 404, {
+      "content-type": entry.type,
+      "content-length": String(entry.body.length),
+      "cache-control": hit ? entry.cacheControl : "no-cache",
+      ...(entry.csp ? { "content-security-policy": entry.csp } : {}),
+    });
+    res.end(req.method === "HEAD" ? undefined : entry.body);
+    return hit?.path;
+  };
+
   const handleHttp = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     const started = now();
     const requestId = randomUUID();
     const path = (req.url ?? "/").split("?")[0] ?? "/";
+    // Only known paths are logged verbatim; anything else could carry arbitrary text.
+    let logPath = path === MCP_PATH || path === HEALTH_PATH ? path : "other";
+    for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.setHeader(k, v);
     res.on("finish", () =>
       log({
         ts: new Date(now()).toISOString(),
         event: "http_request",
         request_id: requestId,
         method: req.method ?? "UNKNOWN",
-        // Only known paths are logged verbatim; anything else could carry arbitrary text.
-        path: path === MCP_PATH || path === HEALTH_PATH ? path : "other",
+        path: logPath,
         status: res.statusCode,
         duration_ms: Math.max(0, now() - started),
         auth_mode: auth.mode,
@@ -258,6 +309,11 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     try {
       if (path === HEALTH_PATH && req.method === "GET") {
         return sendJson(res, 200, { status: "ok", name: SERVER_NAME, version: SERVER_VERSION, items: tools.itemCount });
+      }
+      if (path !== MCP_PATH && site) {
+        const served = serveSite(req, res, path);
+        if (served) logPath = served;
+        return;
       }
       if (path !== MCP_PATH) {
         return sendJson(res, 404, {

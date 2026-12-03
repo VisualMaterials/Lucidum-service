@@ -1,0 +1,6 @@
+.next
+out
+next-env.d.ts
+scripts/.cache
+*.tsbuildinfo
+test-out

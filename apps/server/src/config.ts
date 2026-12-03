@@ -15,6 +15,8 @@ import type { ServerConfig } from "./server.ts";
  * | RATE_LIMIT_DISABLED        | false       | `true` turns the limiter off                                  |
  * | TRUST_PROXY                | false       | `true` keys clients by the rightmost X-Forwarded-For entry    |
  * | CLIENT_IP_HEADER           | (none)      | With TRUST_PROXY: read the client IP from this header instead |
+ * | SITE_DIR                   | (none)      | Serve the storefront's static export from this directory      |
+ * | SITE_RATE_LIMIT_DISABLED   | false       | `true` turns the storefront's limiter off                     |
  * |                            |             | (Fly.io: `fly-client-ip`; its X-Forwarded-For ends in the app IP) |
  * | CATALOG_FORMAT             | native      | `native`, `acp` or `shopify`                                  |
  * | CATALOG_PATH               | fixture     | Catalogue file (JSON, ACP JSONL, or Shopify CSV)              |
@@ -64,6 +66,14 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env): EnvConfig {
       auth: { mode: "none" },
       trustProxy: env.TRUST_PROXY === "true",
       ...(env.CLIENT_IP_HEADER ? { clientIpHeader: env.CLIENT_IP_HEADER } : {}),
+      ...(env.SITE_DIR
+        ? {
+            site: {
+              root: env.SITE_DIR,
+              ...(env.SITE_RATE_LIMIT_DISABLED === "true" ? { rateLimit: false as const } : {}),
+            },
+          }
+        : {}),
       rateLimit:
         env.RATE_LIMIT_DISABLED === "true"
           ? false

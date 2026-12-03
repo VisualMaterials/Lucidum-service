@@ -1,6 +1,6 @@
 # Privacy policy (DRAFT)
 
-> **Draft, not legal advice.** Written from what the code does on 2 Dec 2026,
+> **Draft, not legal advice.** Written from what the code does on 3 Dec 2026,
 > for review before use. Items in **[brackets]** must be filled in or
 > confirmed by the owner. It covers the five areas Anthropic's
 > [submission guide](https://claude.com/docs/connectors/building/submission.md)
@@ -8,8 +8,10 @@
 > and contact. It names the actual log fields from
 > [`apps/server/README.md`](../apps/server/README.md#request-log-fields).
 
-**Service:** Northfield catalogue demo, a read-only catalogue server for AI
-assistants (an MCP server) at `https://dry-water-8759.fly.dev/mcp`.
+**Service:** Northfield catalogue demo: a demo storefront website at
+`https://dry-water-8759.fly.dev`, and a read-only catalogue server for AI
+assistants (an MCP server) at `https://dry-water-8759.fly.dev/mcp`. Both are
+served by the same app.
 **Operator:** [operator name]. **Last updated:** [date of publication].
 
 The catalogue is for **Northfield Outdoor, a fictional store**. No real
@@ -18,7 +20,18 @@ create accounts.
 
 ## 1. What we collect
 
-The service has no accounts and no sign-in. When an assistant such as Claude
+The service has no accounts and no sign-in. **The website sets no cookies,
+stores nothing in your browser, and loads nothing from any other site** (no
+analytics, trackers, ads, or third-party fonts or scripts). The country you
+choose for prices is kept in the page address (for example `?m=US`), not
+stored. Site search runs entirely in your browser: your search text is never
+sent to the server.
+
+The "Try the MCP" panel on the website sends one of four fixed example
+questions to the catalogue server when you pick one; it sends nothing you
+type. Its "Use it in your assistant" buttons copy text to your clipboard and
+open Claude's or ChatGPT's own page in a new tab; what happens there is
+covered by that provider's policy. When an assistant such as Claude
 calls one of its tools, the request includes the tool's arguments: search
 text, a product id or SKU, a quantity, and a country code. The service uses
 these only to answer that request.
@@ -31,7 +44,7 @@ these fields and no others:
 | `ts` | Time of the request |
 | `event` | `http_request` or `tool_call` |
 | `request_id` | A random ID generated per request, to link its log lines |
-| `method`, `path`, `status` | HTTP method, `/mcp` or `/healthz` (anything else is logged as `other`), and the response code |
+| `method`, `path`, `status` | HTTP method; the path (`/mcp`, `/healthz`, or a page or file the website actually serves, such as `/products/nf-001`; anything else is logged as `other`, and query strings are never logged); and the response code |
 | `duration_ms` | How long the request took |
 | `auth_mode` | Always `none` for this service |
 | `tool`, `outcome` | Which tool was called, and `ok` or an error code |
@@ -41,7 +54,8 @@ these fields and no others:
 search text, product IDs or countries), or any account or session identifier.
 A test in the codebase fails if any other field appears.
 
-To limit request rates, the service keeps the caller's IP address in memory.
+To limit request rates (for tool calls and for website requests separately),
+the service keeps the caller's IP address in memory.
 It's never written to the log or to disk. All of it is dropped when the server
 stops, which happens whenever the service is idle. Once more than 10,000
 callers are being tracked, the least recently seen ones are dropped.

@@ -1,7 +1,8 @@
 # Deploy to Fly.io and test in Claude
 
-This guide deploys the public, read-only demo server (no sign-in), adds it to
-Claude as a custom connector, and checks each tool by hand. It doesn't submit
+This guide deploys the public, read-only demo (no sign-in): the Northfield
+storefront website and the MCP server, from one app on one origin. It then
+adds the server to Claude as a custom connector, and checks each tool by hand. It doesn't submit
 anything to the Claude directory: see
 [`claude-directory-pack.md`](claude-directory-pack.md) for that, once it exists.
 
@@ -11,8 +12,16 @@ match.
 
 ## What gets deployed
 
-- `Dockerfile` builds the `ui://` resources, then runs `apps/server` on Node 22
-  with production dependencies only, as the non-root `node` user, on port 8080.
+- `Dockerfile` builds the `ui://` resources and the storefront's static export
+  (`apps/storefront/out`), then runs `apps/server` on Node 22 with the
+  server's production dependencies only (no Next.js, React or three.js at
+  runtime), as the non-root `node` user, on port 8080. `SITE_DIR` points the
+  server at the export, so `/` is the shop and `/mcp` is the MCP endpoint.
+- Every response carries the security headers (HSTS, nosniff, a strict
+  referrer policy, a Permissions-Policy with everything off, framing denied),
+  and every page a Content-Security-Policy that allows only this origin and
+  the page's own build-time script hashes. CI checks all of this, and builds
+  and inspects the image, on every pull request.
 - `fly.toml` sets:
   - HTTPS only;
   - scale to zero when idle (`auto_stop_machines = "stop"`);
@@ -83,7 +92,22 @@ curl -s https://<app>.fly.dev/healthz
 npx @modelcontextprotocol/inspector --cli https://<app>.fly.dev/mcp --transport http --method tools/list
 ```
 
-The second command should list four tools, each with a title and
+Then the website:
+
+```sh
+curl -sI https://<app>.fly.dev/ | grep -iE "content-security-policy|strict-transport"
+# content-security-policy: default-src 'self'; script-src 'self' 'sha256-…'; …
+# strict-transport-security: max-age=63072000; includeSubDomains
+curl -s -o /dev/null -w "%{http_code}\n" https://<app>.fly.dev/products/nf-001   # 200
+```
+
+Open `https://<app>.fly.dev/` in a browser: the shop loads, the fell lifts
+(on a machine with graphics acceleration; otherwise the contour map stays
+flat, by design), and "Try the MCP" opens the film. Its "See a real call"
+section should say **Answered live**, because the page and the server share
+an origin.
+
+The inspector command should list four tools, each with a title and
 `readOnlyHint: true`. That's spec 02 done criterion 2. If the machine was
 stopped, the first request starts it, so allow a few seconds.
 
@@ -125,8 +149,9 @@ Things you may see:
 - **"Unverified"**: Claude can mark a connector Unverified while an MCP App
   is open ([testing](https://claude.com/docs/connectors/building/testing.md)).
   This is expected for a custom connector.
-- **No product images:** fixture images point at `northfield.example`, which
-  never resolves, so the UI shows its fallback.
+- **No product images:** the images are served by this same app from
+  `/photos/`. If cards show the fallback, check the deploy included the
+  storefront build (`curl -I https://<app>.fly.dev/photos/nf-001/hero-1080.webp`).
 - **"Too many requests":** the shared rate limit was reached. Wait a moment,
   or raise `RATE_LIMIT_CAPACITY` in `fly.toml` and redeploy.
 - **Claude can't connect:** the server must be reachable from the public

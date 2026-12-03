@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./ranking": "./src/ranking.ts"
   },
   "scripts": {
     "dev": "pnpm --filter @agent-ready/ui build && node src/main.ts"

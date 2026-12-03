@@ -7,7 +7,17 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!**/*.md", "!evals/reports", "!evals/transcripts", "!evals/examples"]
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!evals/reports",
+      "!evals/transcripts",
+      "!evals/examples",
+      "!docs/**/*.html",
+      "!apps/storefront/.next",
+      "!apps/storefront/out",
+      "!apps/storefront/next-env.d.ts"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -33,5 +43,32 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["apps/storefront/**"],
+      "linter": {
+        "rules": {
+          "performance": {
+            "noImgElement": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["prototypes/**", "apps/storefront/src/styles/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDescendingSpecificity": "off"
+          }
+        }
+      }
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "schema_version": "1",
   "store": {
     "name": "Northfield Outdoor (fictional)",
-    "base_url": "https://northfield.example",
+    "base_url": "https://dry-water-8759.fly.dev",
     "markets": [
       {
         "country": "GB",
@@ -40,8 +40,8 @@
         "weight_g": "380",
         "material": "3-layer recycled nylon"
       },
-      "url": "https://northfield.example/products/nf-001",
-      "image_url": "https://northfield.example/images/nf-001.jpg",
+      "url": "https://dry-water-8759.fly.dev/products/nf-001",
+      "image_url": "https://dry-water-8759.fly.dev/photos/nf-001/hero-1080.webp",
       "image_alt": "Fellside Waterproof Jacket",
       "variants": [
         {
@@ -188,9 +188,9 @@
         "weight_g": "420",
         "material": "3-layer recycled nylon"
       },
-      "url": "https://northfield.example/products/nf-002",
-      "image_url": "https://northfield.example/images/nf-002.jpg",
-      "image_alt": "Fellside Waterproof Jacket (Men's)",
+      "url": "https://dry-water-8759.fly.dev/products/nf-002",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/jackets.webp",
+      "image_alt": "Fellside Waterproof Jacket (Men's): photography to come",
       "variants": [
         {
           "sku": "NF-002-M",
@@ -335,9 +335,9 @@
         "fill": "650 fill-power responsibly sourced down",
         "weight_g": "910"
       },
-      "url": "https://northfield.example/products/nf-003",
-      "image_url": "https://northfield.example/images/nf-003.jpg",
-      "image_alt": "Drover Insulated Parka",
+      "url": "https://dry-water-8759.fly.dev/products/nf-003",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/jackets.webp",
+      "image_alt": "Drover Insulated Parka: photography to come",
       "variants": [
         {
           "sku": "NF-003-M",
@@ -449,9 +449,9 @@
         "gender": "unisex",
         "weight_g": "310"
       },
-      "url": "https://northfield.example/products/nf-004",
-      "image_url": "https://northfield.example/images/nf-004.jpg",
-      "image_alt": "Ridgeway Softshell",
+      "url": "https://dry-water-8759.fly.dev/products/nf-004",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/jackets.webp",
+      "image_alt": "Ridgeway Softshell: photography to come",
       "variants": [
         {
           "sku": "NF-004-S",
@@ -596,8 +596,8 @@
         "membrane": "waterproof breathable",
         "weight_g_pair": "1180"
       },
-      "url": "https://northfield.example/products/nf-005",
-      "image_url": "https://northfield.example/images/nf-005.jpg",
+      "url": "https://dry-water-8759.fly.dev/products/nf-005",
+      "image_url": "https://dry-water-8759.fly.dev/photos/nf-005/hero-1080.webp",
       "image_alt": "Scree Mid Hiking Boot",
       "variants": [
         {
@@ -765,9 +765,9 @@
         "weight_g_pair": "560",
         "waterproof": "no"
       },
-      "url": "https://northfield.example/products/nf-006",
-      "image_url": "https://northfield.example/images/nf-006.jpg",
-      "image_alt": "Beck Trail Running Shoe",
+      "url": "https://dry-water-8759.fly.dev/products/nf-006",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/footwear.webp",
+      "image_alt": "Beck Trail Running Shoe: photography to come",
       "variants": [
         {
           "sku": "NF-006-UK7",
@@ -911,9 +911,9 @@
         "material": "70% merino wool",
         "cushioning": "medium"
       },
-      "url": "https://northfield.example/products/nf-007",
-      "image_url": "https://northfield.example/images/nf-007.jpg",
-      "image_alt": "Moss Merino Hiking Socks (2-pack)",
+      "url": "https://dry-water-8759.fly.dev/products/nf-007",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/accessories.webp",
+      "image_alt": "Moss Merino Hiking Socks (2-pack): photography to come",
       "variants": [
         {
           "sku": "NF-007-M",
@@ -1036,9 +1036,9 @@
         "weight_g": "820",
         "rain_cover": "included"
       },
-      "url": "https://northfield.example/products/nf-008",
-      "image_url": "https://northfield.example/images/nf-008.jpg",
-      "image_alt": "Cairn 28L Daypack",
+      "url": "https://dry-water-8759.fly.dev/products/nf-008",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/bags.webp",
+      "image_alt": "Cairn 28L Daypack: photography to come",
       "variants": [
         {
           "sku": "NF-008-GRN",
@@ -1161,9 +1161,9 @@
         "weight_g": "1450",
         "rain_cover": "included"
       },
-      "url": "https://northfield.example/products/nf-009",
-      "image_url": "https://northfield.example/images/nf-009.jpg",
-      "image_alt": "Cairn 45L Trekking Pack",
+      "url": "https://dry-water-8759.fly.dev/products/nf-009",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/bags.webp",
+      "image_alt": "Cairn 45L Trekking Pack: photography to come",
       "variants": [
         {
           "sku": "NF-009-SM",
@@ -1286,8 +1286,8 @@
         "weight_g": "1900",
         "seasons": "3"
       },
-      "url": "https://northfield.example/products/nf-010",
-      "image_url": "https://northfield.example/images/nf-010.jpg",
+      "url": "https://dry-water-8759.fly.dev/products/nf-010",
+      "image_url": "https://dry-water-8759.fly.dev/photos/nf-010/hero-1080.webp",
       "image_alt": "Bothy 2 Tent",
       "variants": [
         {
@@ -1387,9 +1387,9 @@
         "weight_g": "2600",
         "seasons": "3"
       },
-      "url": "https://northfield.example/products/nf-011",
-      "image_url": "https://northfield.example/images/nf-011.jpg",
-      "image_alt": "Bothy 3 Tent",
+      "url": "https://dry-water-8759.fly.dev/products/nf-011",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/camping.webp",
+      "image_alt": "Bothy 3 Tent: photography to come",
       "variants": [
         {
           "sku": "NF-011-STD",
@@ -1489,9 +1489,9 @@
         "weight_g": "1100",
         "fill": "duck down"
       },
-      "url": "https://northfield.example/products/nf-012",
-      "image_url": "https://northfield.example/images/nf-012.jpg",
-      "image_alt": "Hearth -5 Sleeping Bag",
+      "url": "https://dry-water-8759.fly.dev/products/nf-012",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/camping.webp",
+      "image_alt": "Hearth -5 Sleeping Bag: photography to come",
       "variants": [
         {
           "sku": "NF-012-REG",
@@ -1615,9 +1615,9 @@
         "weight_g": "1400",
         "fill": "synthetic"
       },
-      "url": "https://northfield.example/products/nf-013",
-      "image_url": "https://northfield.example/images/nf-013.jpg",
-      "image_alt": "Hearth Synthetic Sleeping Bag",
+      "url": "https://dry-water-8759.fly.dev/products/nf-013",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/camping.webp",
+      "image_alt": "Hearth Synthetic Sleeping Bag: photography to come",
       "variants": [
         {
           "sku": "NF-013-REG",
@@ -1717,9 +1717,9 @@
         "volume_ml": "1000",
         "keeps_hot_hours": "12"
       },
-      "url": "https://northfield.example/products/nf-014",
-      "image_url": "https://northfield.example/images/nf-014.jpg",
-      "image_alt": "Gill 1L Insulated Bottle",
+      "url": "https://dry-water-8759.fly.dev/products/nf-014",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/accessories.webp",
+      "image_alt": "Gill 1L Insulated Bottle: photography to come",
       "variants": [
         {
           "sku": "NF-014-SLV",
@@ -1842,9 +1842,9 @@
         "battery": "USB-C rechargeable",
         "weight_g": "78"
       },
-      "url": "https://northfield.example/products/nf-015",
-      "image_url": "https://northfield.example/images/nf-015.jpg",
-      "image_alt": "Lantern 400 Headtorch",
+      "url": "https://dry-water-8759.fly.dev/products/nf-015",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/accessories.webp",
+      "image_alt": "Lantern 400 Headtorch: photography to come",
       "variants": [
         {
           "sku": "NF-015-STD",
@@ -1942,9 +1942,9 @@
         "weight_g": "95",
         "fuel": "screw-thread gas canister (not included)"
       },
-      "url": "https://northfield.example/products/nf-016",
-      "image_url": "https://northfield.example/images/nf-016.jpg",
-      "image_alt": "Brew Compact Gas Stove",
+      "url": "https://dry-water-8759.fly.dev/products/nf-016",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/camping.webp",
+      "image_alt": "Brew Compact Gas Stove: photography to come",
       "variants": [
         {
           "sku": "NF-016-STD",
@@ -2031,9 +2031,9 @@
       "attributes": {
         "net_weight_g": "230"
       },
-      "url": "https://northfield.example/products/nf-017",
-      "image_url": "https://northfield.example/images/nf-017.jpg",
-      "image_alt": "Brew Gas Canister 230g",
+      "url": "https://dry-water-8759.fly.dev/products/nf-017",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/camping.webp",
+      "image_alt": "Brew Gas Canister 230g: photography to come",
       "variants": [
         {
           "sku": "NF-017-STD",
@@ -2090,9 +2090,9 @@
       "attributes": {
         "material": "recycled polyester fleece"
       },
-      "url": "https://northfield.example/products/nf-018",
-      "image_url": "https://northfield.example/images/nf-018.jpg",
-      "image_alt": "Tarn Fleece Beanie",
+      "url": "https://dry-water-8759.fly.dev/products/nf-018",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/accessories.webp",
+      "image_alt": "Tarn Fleece Beanie: photography to come",
       "variants": [
         {
           "sku": "NF-018-GRY",
@@ -2213,9 +2213,9 @@
       "attributes": {
         "material": "merino blend"
       },
-      "url": "https://northfield.example/products/nf-019",
-      "image_url": "https://northfield.example/images/nf-019.jpg",
-      "image_alt": "Grip Touchscreen Gloves",
+      "url": "https://dry-water-8759.fly.dev/products/nf-019",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/accessories.webp",
+      "image_alt": "Grip Touchscreen Gloves: photography to come",
       "variants": [
         {
           "sku": "NF-019-SM",
@@ -2338,9 +2338,9 @@
         "folded_cm": "62",
         "weight_g_pair": "520"
       },
-      "url": "https://northfield.example/products/nf-020",
-      "image_url": "https://northfield.example/images/nf-020.jpg",
-      "image_alt": "Wainwright Walking Poles (pair)",
+      "url": "https://dry-water-8759.fly.dev/products/nf-020",
+      "image_url": "https://dry-water-8759.fly.dev/photos/pending/accessories.webp",
+      "image_alt": "Wainwright Walking Poles (pair): photography to come",
       "variants": [
         {
           "sku": "NF-020-STD",

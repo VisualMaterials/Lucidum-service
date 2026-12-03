@@ -6,10 +6,15 @@ coverage
 .claude
 .env
 .env.*
-# Eval data is not needed to serve the catalogue.
-evals/reports
+# Eval transcripts are not needed. evals/reports stays: the storefront's
+# "How it works" page reads its figures from there at build time.
 evals/transcripts
 evals/examples
 # Docs and screenshots are not served.
 docs
 packages/ui/screenshots
+# Local builds and the design prototype.
+**/.next
+apps/storefront/out
+apps/storefront/scripts/.cache
+prototypes
