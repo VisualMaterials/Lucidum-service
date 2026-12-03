@@ -93,11 +93,8 @@ function Answer({ demo, data, photographed }: { demo: Demo; data: unknown; photo
     const { results } = data as { results: SearchHit[] };
     return (
       <>
-        {results.map((p, i) => (
-          <div
-            key={p.id}
-            className={`card${photographed.has(p.id) ? "" : " noimg"}`}
-          >
+        {results.map((p) => (
+          <div key={p.id} className={`card${photographed.has(p.id) ? "" : " noimg"}`}>
             {photographed.has(p.id) && <img src={photo(p.id)} alt="" width={56} height={70} />}
             <div>
               <p className="ct">{p.title}</p>
