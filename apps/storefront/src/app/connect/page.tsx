@@ -65,10 +65,27 @@ export default function ConnectPage() {
             ChatGPT
           </h2>
           <p className="mt-5 text-[17px]">
-            ChatGPT can add a remote MCP server as a custom plugin. We haven't tested this connector there yet, so we're
-            not listing steps we haven't checked.
+            ChatGPT has no install link that fills the form in, so this takes a minute by hand. Copy the address first:{" "}
+            <code className="break-all">{MCP_URL}</code>
           </p>
-          <p className="narrow text-xs text-ink-2 mt-4">Unverified as of 2 December 2026.</p>
+          <a className="connect-add" href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">
+            Open ChatGPT Plugins
+          </a>
+          <ol className="mt-5 grid gap-2 text-[15px] list-decimal pl-5">
+            <li>Select the plus button, then Add custom MCP server.</li>
+            <li>Name it Northfield, paste the address and choose No authentication.</li>
+            <li>Read the risk warning, select I understand and want to continue, then Create as a plugin.</li>
+            <li>Open it under your personal plugins and select the plus button to install it.</li>
+            <li>On the ChatGPT home page, switch from Chat to Work, type @ and pick Northfield.</li>
+          </ol>
+          <p className="narrow text-xs text-ink-2 mt-4">
+            From OpenAI's{" "}
+            <a className="link" href="https://developers.openai.com/plugins/quickstart">
+              plugin quickstart
+            </a>
+            , checked 3 December 2026. Your account or workspace policy decides whether custom MCP servers are allowed.
+            We haven't yet tested Northfield in ChatGPT ourselves.
+          </p>
         </section>
       </div>
 

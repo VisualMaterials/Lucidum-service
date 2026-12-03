@@ -312,9 +312,10 @@ const SAY = {
     "Claude opens its Add custom connector form with Northfield's name and address filled in. Check them, choose No sign-in, then Add. (The address is copied too.)",
   "claude-chat":
     "A new Claude chat opens with your first message in the box. If Northfield isn't on, click + and switch it on under Connectors, then send. (The message is copied too.)",
-  "gpt-add": "Address copied. In ChatGPT, use the plus button, Add custom MCP server, and paste it.",
+  "gpt-add":
+    "Address copied. In ChatGPT Plugins: the plus button, Add custom MCP server, paste it, choose No authentication, then Create as a plugin and install it.",
   "gpt-chat":
-    "A new ChatGPT chat opens with your first message in the box. Pick Northfield with @ if it isn't already on, then send. (The message is copied too.)",
+    "A new ChatGPT chat opens with your first message in the box. Plugins run in Work: switch from Chat to Work, type @ and pick Northfield, then paste the message and send. (It's copied.)",
 } as const;
 type Say = keyof typeof SAY;
 
@@ -700,8 +701,8 @@ export function TryMcp({ data }: { data: DemoData }) {
               </ol>
               <p className="fine">
                 From Anthropic's guide "Add a connector by URL", checked 2 December 2026. In ChatGPT: Plugins, the plus
-                button, Add custom MCP server, then the address with the /mcp path (from OpenAI's "Connect to ChatGPT"
-                guide, checked 2 December 2026).
+                button, Add custom MCP server, the address, No authentication, then Create as a plugin; install it and
+                pick it with @ in a Work chat (OpenAI's plugin quickstart, checked 3 December 2026).
               </p>
             </details>
           </section>
