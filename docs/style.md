@@ -1,23 +1,29 @@
 # Northfield Outdoor: style guide (direction A, Survey)
 
 Chosen by Taylor on 2 Dec 2026 from [`storefront/directions.html`](storefront/directions.html).
+Amended on 3 Dec 2026 for stage 2, the experience layer, from
+[`storefront/stage-2-proposal.md`](storefront/stage-2-proposal.md).
 This is the design system for spec 06. Every page and component follows it.
 The rationale is in [`design-brief.md`](design-brief.md) and
 [`storefront/decisions.md`](storefront/decisions.md).
 
 ## The idea
 
-**The brand as a survey of the hills.** Northfield gear is described the way an
-Ordnance Survey sheet describes a fell: precisely, calmly, with the detail
-that matters set in the margins. The luxury is in the precision. There are no
-superlatives, just exact figures and well-made objects shown properly.
+**The brand as a survey of the hills, and the hills have weather.** Northfield
+describes its kit the way an Ordnance Survey sheet describes a fell: precisely
+and calmly. On the home page the map comes alive: the contour lines lift off
+the paper into a real-time 3D fell and the weather comes in over it. The
+product is the thing that cuts through the weather.
 
-- **One memorable element:** the contour map. It sits behind the home hero and
-  each category hero, generated from a seed so every page has its own hill,
-  and it appears as a faint watermark on product pages. It's used nowhere
-  else, so it stays special.
-- **Everything else is quiet:** hairline rules, aligned columns and generous
-  margins, so the product photography carries the page.
+- **One memorable element: the contour map.** It's the stage. It lifts into
+  terrain on the home page, sets each category's hill, and carries the weather.
+  It isn't general decoration.
+- **Two registers that never mix:**
+  - **The experience is loud:** WebGL terrain, weather, layered imagery and
+    the "Try the MCP" film.
+  - **The buy path is calm:** price, sizes, stock, delivery and the demo
+    notice. Always plain HTML, legible from the first paint, never animated
+    beyond the feedback below, and never over moving WebGL or video.
 
 ## Colour
 
@@ -37,6 +43,19 @@ are measured on paper.
 | `water` | `#1F4E8C` | **The one accent:** links, focus rings, the selected size, the demo notice's link | 7.3:1 |
 | `moss` | `#2F4A3C` | "In stock" | 8.5:1 |
 | `alert` | `#A63A1F` | "Only N left" and "Out of stock" | 5.7:1 |
+
+**Condition palette** (WebGL only, as fog and sky; never UI fills):
+
+| Condition | Fog and horizon | Notes |
+| --- | --- | --- |
+| Clear | `#EEF1EB` (the paper) | The fell dissolves into the page at its edges |
+| Rain | `#C4CCC8` | The sky darkens towards the zenith; the ground is wet |
+| Hill fog | `#D8DDD8` | The cloud layer sits below the summit |
+| Snow | `#E5E8E4` | Snow above about 350 m, on gentle slopes only |
+
+**The MCP film** is the one dark surface: `#0F1512` with paper-coloured type,
+request light `#8FB4FF` and answer light `#E6B98A`. It's a projection screen,
+not a second theme.
 
 Accent discipline: `water` means "you can act here". It's never used for
 decoration, headings or backgrounds.
@@ -83,11 +102,26 @@ Labels are in sentence case. Numbers in spec tables use tabular figures.
 - Mobile first. Every control is at least 44px. The product page's price,
   sizes and notice stack above the specs on a phone, within thumb reach.
 
+### The store comes first
+
+- **The real header, always:** categories, search, market and "Try the MCP"
+  stay fixed and working over every set piece.
+- **Products within one scroll** of the home hero. Every set piece has a way
+  out (category links, search) and no scroll trap.
+- **Category pages** keep the grid in the first screen; any 3D header is at
+  most 45% of the viewport and never pinned.
+- **Product pages: the buy column is untouched** by the experience layer.
+
 ## Components (patterns ported, re-skinned to this file)
 
-- **Header:** wordmark on the left, then Jackets, Footwear, Bags, Camping
-  and Accessories, then search, the currency selector and "Ask your
-  assistant", in `water`. There's no cart icon.
+- **Header:** wordmark on the left, then Jackets, Footwear, Packs, Camping
+  and Accessories, then search, the market selector and "Try the MCP", a
+  solid `ink` button with a small signal mark. There's no cart icon.
+- **Try the MCP:** the full-screen film (see Motion), then "Use it in your
+  assistant": a first message built from the question, and buttons that copy
+  what's needed and open the documented Claude or ChatGPT page in a new tab.
+  Then "See a real call": the exact tool call and the answer. It calls the live
+  server when the site and server share an origin. No AI runs on the page.
 - **Product list:** a ruled table-like grid, not cards. Each item has the
   4:5 image, then the name (21, 600), the price in `price_from`, and the
   stock in words.
@@ -114,23 +148,62 @@ Labels are in sentence case. Numbers in spec tables use tabular figures.
 - **Icons:** a small custom set drawn as map symbols (survey mark, contour,
   path, shelter and so on). No Lucide, no emoji.
 
-## Motion
+## Motion and the experience layer
 
-Motion is feedback only, except for one orchestrated moment.
+**Weather is the motion system.** The conditions are Clear, Rain, Hill fog and
+Snow. Each sets fog density and colour, valley mist, the cloud layer, cloud
+shadows, precipitation, wet or snow-covered ground and the light. Changing
+condition eases every value over about 1.5 s (exponential approach, never a
+cut).
 
-- **The one moment:** on home and category heroes, the contour lines draw
-  in once (about 900ms, ease-out, staggered by line). They don't loop or
-  replay.
-- **Feedback:**
-  - choosing a size moves the selected border (120ms) and updates the stock
-    line with a 150ms cross-fade;
-  - changing the currency cross-fades the prices (150ms);
-  - the gallery cross-fades its images (200ms).
-- No fade-up on scroll, no parallax, no hover lifts.
-- `prefers-reduced-motion: reduce` turns every animation off, and the
-  contours appear fully drawn.
+**Set pieces:**
+
+1. **The fell hero (home).** The contours draw in from the valley up (1.1 s),
+   then the map lifts into a 3D fell (2.5 s, ease-in-out cubic) as the camera
+   tilts from plan view to oblique. The headline, the range key and the lead
+   product (a map inset with a leader line to the summit) are HTML over it.
+   The forecast brings rain in with the scroll, or by itself after a few
+   seconds. A Conditions control (a real button group with `aria-pressed`)
+   lets the visitor choose. The section is pinned for at most 1.5 screens on
+   desktop and not pinned on phones.
+2. **Try the MCP (everywhere).** A full-screen film in four captioned scenes on
+   one master timeline: every position, scale and opacity is a pure function
+   of time, so it pauses, scrubs and captures exactly. One idea on screen at a
+   time; captions in plain words; the question, the tool call and the products
+   are real.
+3. **Later stages:** seeded fells for category headers, layered product heroes
+   ("See it in conditions"), cross-document View Transitions and sound (off by
+   default). Each needs its own review before it ships.
+
+**Feedback motion is unchanged:** the size border (120 ms), the stock line
+cross-fade (150 ms), the currency cross-fade (150 ms) and the gallery
+cross-fade (200 ms).
+
+**Timing tokens:**
+
+| Token | Value |
+| --- | --- |
+| `instant` | 120 ms |
+| `quick` | 150–200 ms |
+| `move` | 240 ms, cubic-bezier(.2, .7, .2, 1) |
+| `weather` | about 1.5 s, exponential |
+| `arrival` | under 3.5 s in total |
+
+**Rules:**
+
+- **Text is never drawn in a canvas.** Headlines, captions, prices and labels
+  are HTML over it.
+- **The page works as plain HTML first.** three.js loads in its own chunk after
+  the page is interactive and never blocks navigation, search or the size
+  selector.
+- **WebGL pauses** when off-screen, in a background tab, or while another
+  scene (the MCP film) is open. If frames run long it lowers its resolution.
+- **`prefers-reduced-motion: reduce`** gets a designed still: the fell fully
+  lifted, no particles or camera moves, and the film's scenes as stills you
+  step through.
+- **No WebGL** falls back to the stage 1 SVG contours.
 - No layout shift: images have fixed dimensions, and fonts use
-  `font-display: swap` with matched fallback metrics.
+  `font-display: swap`.
 
 ## Writing
 
@@ -147,7 +220,7 @@ The voice is calm, exact and British English. It states facts, never hype.
 ## Banned (brief §3 and the frontend-design skill)
 
 - Inter, Lucide, emoji used as icons.
-- Gradient heroes, glassmorphism, glowing blobs, scroll-shader backgrounds.
+- Gradient heroes, glassmorphism, glowing blobs. Gradients exist only as light inside WebGL scenes and the film's stage.
 - Identical rounded card grids. A hero with a headline and two buttons.
 - One radius and one soft shadow on everything. Any drop shadow.
 - Centred layouts with even spacing everywhere.
@@ -155,7 +228,10 @@ The voice is calm, exact and British English. It states facts, never hype.
 - ALL-CAPS labels, an eyebrow label above every heading, "01 / 02 / 03"
   numbering (except a real sequence, such as the connect steps), meta joined
   with " · ", "→" on links and buttons, a highlighted word in a headline.
-- Fade-up-on-scroll on every section.
+- Fade-up-on-scroll on every section. Scroll-jacking. Parallax outside a set piece.
+- Motion of any kind in the buy column beyond the feedback above.
+- Text drawn in a canvas. Sound that plays without a choice.
+- People in imagery (product-only photography). Provider logos inside our own animation.
 - Cream with a serif and terracotta. Near-black with an acid accent.
 - Any product data written into a template instead of read from the
   catalogue.

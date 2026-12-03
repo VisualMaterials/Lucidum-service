@@ -1,0 +1,256 @@
+// GLSL for the fell: terrain with contour lines, a sky that shares the weather volume, and precipitation.
+import * as THREE from "three";
+import { TERRAIN } from "./terrain";
+
+const NOISE = /* glsl */ `
+float h12(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.-2.*f);
+  return mix(mix(h12(i), h12(i+vec2(1,0)), u.x), mix(h12(i+vec2(0,1)), h12(i+vec2(1,1)), u.x), u.y); }
+float fbm(vec2 p){ float f = 0., a = .5; for (int i = 0; i < 5; i++){ f += a*vn(p); p = p*2.03 + 17.1; a *= .5; } return f; }
+float h13(vec3 p){ p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.-2.*f);
+  return mix(mix(mix(h13(i), h13(i+vec3(1,0,0)), f.x), mix(h13(i+vec3(0,1,0)), h13(i+vec3(1,1,0)), f.x), f.y),
+             mix(mix(h13(i+vec3(0,0,1)), h13(i+vec3(1,0,1)), f.x), mix(h13(i+vec3(0,1,1)), h13(i+vec3(1,1,1)), f.x), f.y), f.z); }
+float fbm3(vec3 p){ return .55*vn3(p) + .3*vn3(p*2.07 + 17.) + .15*vn3(p*4.11 + 31.); }
+float ign(vec2 c){ return fract(52.9829189 * fract(dot(c, vec2(.06711056, .00583715)))); }`;
+
+// Haze is exact (uniform density); cloud, valley mist and rain shafts are marched only inside the slab they live in.
+const VOLUME = /* glsl */ `
+uniform vec3 uFog, uSun; uniform vec2 uWind;
+uniform float uTime, uLift, uHaze, uCloudDen, uCloudBase, uCloudTop, uMist, uShaft;
+float density(vec3 p){
+  vec3 drift = vec3(uWind.x, 0., uWind.y) * uTime;
+  vec3 q = p * .016 + drift * .03;
+  float band = smoothstep(uCloudBase, uCloudBase + 9., p.y) * (1. - smoothstep(uCloudTop - 12., uCloudTop, p.y));
+  float cloud = band * smoothstep(.38, .7, fbm3(q)) * uCloudDen;
+  float mist = uMist * exp(-max(p.y - 1., 0.) / 5.5) * smoothstep(.3, .72, fbm3(q * 2.4 + 5.));
+  float below = 1. - smoothstep(uCloudBase - 6., uCloudBase + 4., p.y);
+  float shaft = uShaft * below * smoothstep(.48, .78, vn3(vec3(p.x * .011, p.y * .0015, p.z * .011) + drift * .012));
+  return uHaze + cloud + mist + shaft;
+}
+vec4 weather(vec3 ro, vec3 rd, float tmax, float jitter){
+  float Th = exp(-uHaze * tmax * uLift);
+  vec3 L = uFog * (1. - Th);
+  float top = max(uCloudTop, 34.);
+  float ta = (-2. - ro.y) / rd.y, tb = (top - ro.y) / rd.y;
+  float t0 = max(min(ta, tb), 0.), t1 = min(max(ta, tb), tmax);
+  if (abs(rd.y) < 1e-4) { t0 = 0.; t1 = (ro.y < top) ? tmax : 0.; }
+  float T = 1.;
+  if (t1 > t0 && uLift > .01) {
+    const int N = 20;
+    float dt = (t1 - t0) / float(N);
+    float t = t0 + dt * jitter;
+    vec3 sun = normalize(uSun);
+    float glow = pow(max(dot(rd, sun), 0.), 6.);
+    vec3 acc = vec3(0.);
+    for (int i = 0; i < N; i++){
+      vec3 p = ro + rd * t;
+      float d = (density(p) - uHaze) * dt * uLift;
+      float hgt = clamp((p.y - uCloudBase) / max(uCloudTop - uCloudBase, 1.), 0., 1.);
+      vec3 sc = mix(uFog * .9, vec3(.965, .97, .965), hgt * .7) + vec3(.06 * glow);
+      float a = 1. - exp(-d);
+      acc += T * a * sc; T *= 1. - a;
+      t += dt;
+      if (T < .02) break;
+    }
+    L = L * T + acc * sqrt(Th);
+  }
+  return vec4(L, T * Th);
+}`;
+
+export function weatherUniforms() {
+  return {
+    uFog: { value: new THREE.Color("#EEF1EB") },
+    uSun: { value: new THREE.Vector3(0.55, 0.75, 0.35) },
+    uWind: { value: new THREE.Vector2(1, 0.4) },
+    uTime: { value: 0 },
+    uLift: { value: 0 },
+    uHaze: { value: 0.0008 },
+    uCloudDen: { value: 0 },
+    uCloudBase: { value: 70 },
+    uCloudTop: { value: 100 },
+    uMist: { value: 0 },
+    uShaft: { value: 0 },
+  };
+}
+export type WeatherUniforms = ReturnType<typeof weatherUniforms>;
+
+export function terrainUniforms(vu: WeatherUniforms) {
+  return {
+    ...vu,
+    uDraw: { value: 0 },
+    uPaper: { value: new THREE.Color("#EEF1EB") },
+    uContour: { value: new THREE.Color("#9C6B3C") },
+    uSnowCol: { value: new THREE.Color("#F7F8F4") },
+    uLight: { value: 1 },
+    uWet: { value: 0 },
+    uSnow: { value: 0 },
+    uShadow: { value: 0.3 },
+  };
+}
+
+const R = TERRAIN.relief.toFixed(1);
+const HW = (TERRAIN.width / 2).toFixed(1);
+const HD = (TERRAIN.depth / 2).toFixed(1);
+
+export function terrainMaterial(uniforms: ReturnType<typeof terrainUniforms>) {
+  return new THREE.ShaderMaterial({
+    uniforms,
+    vertexShader: /* glsl */ `
+      attribute float aH; attribute vec2 aG; attribute float aAO;
+      uniform float uLift;
+      varying float vH; varying float vAO; varying vec3 vN; varying vec3 vW;
+      void main(){
+        vec3 p = position; p.y = aH * ${R} * uLift;
+        vN = normalize(vec3(-aG.x * ${R} * uLift, 1., -aG.y * ${R} * uLift));
+        vec4 w = modelMatrix * vec4(p, 1.); vW = w.xyz; vH = aH; vAO = aAO;
+        gl_Position = projectionMatrix * viewMatrix * w;
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform float uDraw, uLight, uWet, uSnow, uShadow;
+      uniform vec3 uPaper, uContour, uSnowCol;
+      varying float vH; varying float vAO; varying vec3 vN; varying vec3 vW;
+      ${NOISE}
+      ${VOLUME}
+      void main(){
+        float elev = vH * 640. + 80.;
+        // contour lines: 25 m interval, a heavier index line every 125 m, drawn in from the valley up
+        float f = elev / 25.;
+        float d = abs(fract(f - .5) - .5) / max(fwidth(f), 1e-4);
+        float isIndex = 1. - step(.5, abs(mod(floor(f + .5), 5.)));
+        float lw = mix(.55, 1.25, isIndex);
+        float line = (1. - smoothstep(lw - .5, lw + .6, d)) * (1. - smoothstep(uDraw * 800. - 70., uDraw * 800., elev));
+
+        vec3 n0 = normalize(vN);
+        float steep = smoothstep(.22, .62, 1. - n0.y);
+        vec2 q = vW.xz * .42;
+        float d0 = fbm(q), dX = fbm(q + vec2(.22, 0.)), dZ = fbm(q + vec2(0., .22));
+        vec3 n = normalize(n0 + vec3(d0 - dX, 0., d0 - dZ) * mix(.7, 2.6, steep) * uLift);
+
+        float hn = fbm(vW.xz * .045);
+        vec3 grass = vec3(.80, .835, .765), heath = vec3(.815, .79, .76), rock = vec3(.765, .775, .77);
+        vec3 terr = mix(grass, heath, smoothstep(.42, .66, vH + (hn - .5) * .35));
+        terr = mix(terr, rock * (.92 + .16 * d0), steep);
+        vec3 alb = mix(uPaper, terr, .72);
+
+        vec3 sun = normalize(uSun);
+        float dif = max(dot(n, sun), 0.);
+        vec3 amb = mix(vec3(.6, .62, .6), vec3(.8, .84, .86), n.y * .5 + .5);
+        float cs = smoothstep(.45, .7, fbm(vW.xz * .016 + uWind * uTime * .03));
+        vec3 lit = alb * (amb * .62 + dif * .58 * uLight * (1. - cs * uShadow)) * mix(1., vAO, .9) * 1.1;
+        lit *= mix(1., .82, uWet);
+        vec3 v = normalize(cameraPosition - vW);
+        float spec = pow(max(dot(n, normalize(v + sun)), 0.), 48.) * (.04 + .96 * pow(1. - max(dot(n, v), 0.), 5.));
+        lit += spec * uWet * .35;
+        float sn = smoothstep(330., 400., elev + (fbm(vW.xz * .09) - .5) * 120.) * smoothstep(.45, .8, n0.y) * uSnow;
+        lit = mix(lit, uSnowCol * (.82 + .2 * dif), sn);
+
+        vec3 col = mix(uPaper, lit, uLift);
+        col = mix(col, uContour * mix(1., .86, uWet), line * mix(.92, .5, sn));
+
+        float dist = length(vW - cameraPosition);
+        vec4 wv = weather(cameraPosition, (vW - cameraPosition) / dist, dist, ign(gl_FragCoord.xy));
+        col = col * wv.a + wv.rgb;
+        float edge = smoothstep(.78, 1., max(abs(vW.x) / ${HW}, abs(vW.z) / ${HD}));
+        col = mix(col, uFog, edge);
+        col += (ign(gl_FragCoord.xy + 7.) - .5) / 255.;
+        gl_FragColor = vec4(col, 1.);
+      }`,
+  });
+}
+
+export function skyMaterial(uniforms: WeatherUniforms & { uDark: { value: number } }) {
+  return new THREE.ShaderMaterial({
+    uniforms,
+    side: THREE.BackSide,
+    depthWrite: false,
+    vertexShader:
+      "varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.); }",
+    fragmentShader: /* glsl */ `
+      uniform float uDark; varying vec3 vD;
+      ${NOISE}
+      ${VOLUME}
+      void main(){
+        vec3 rd = normalize(vD);
+        float up = smoothstep(-.02, .5, rd.y);
+        vec3 col = mix(uFog, uFog * vec3(.7, .75, .77), up * uDark);
+        col += vec3(.05) * pow(max(dot(rd, normalize(uSun)), 0.), 12.) * (1. - uDark);
+        vec4 wv = weather(cameraPosition, rd, 520., ign(gl_FragCoord.xy));
+        col = col * wv.a + wv.rgb;
+        col += (ign(gl_FragCoord.xy + 3.) - .5) / 255.;
+        gl_FragColor = vec4(col, 1.);
+      }`,
+  });
+}
+
+export interface Precip {
+  mesh: THREE.Mesh<THREE.InstancedBufferGeometry, THREE.ShaderMaterial>;
+  amount: { value: number };
+  centre: { value: THREE.Vector3 };
+}
+
+/** Camera-facing rain streaks or snowflakes in a box that follows the camera. Double-sided: streak winding varies. */
+export function precipitation(count: number, snow: boolean, time: { value: number }): Precip {
+  const g = new THREE.InstancedBufferGeometry();
+  g.setAttribute(
+    "position",
+    new THREE.BufferAttribute(new Float32Array([-0.5, 0, 0, 0.5, 0, 0, -0.5, 1, 0, 0.5, 1, 0]), 3),
+  );
+  g.setIndex([0, 1, 2, 2, 1, 3]);
+  const seed = new Float32Array(count * 3);
+  for (let i = 0; i < seed.length; i++) seed[i] = Math.random();
+  g.setAttribute("aSeed", new THREE.InstancedBufferAttribute(seed, 3));
+  g.instanceCount = count;
+  const amount = { value: 0 };
+  const centre = { value: new THREE.Vector3() };
+  const m = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: time,
+      uAmount: amount,
+      uCenter: centre,
+      uBox: { value: new THREE.Vector3(110, 80, 110) },
+      uWindV: { value: new THREE.Vector3(-14, 0, 6) },
+    },
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    vertexShader: /* glsl */ `
+      attribute vec3 aSeed;
+      uniform float uTime, uAmount; uniform vec3 uCenter, uBox, uWindV;
+      varying vec2 vUv; varying float vA; varying float vNear;
+      void main(){
+        float sp = ${snow ? ".7 + .6" : ".85 + .3"} * fract(aSeed.y * 7.13);
+        vec3 vel = ${snow ? "vec3(uWindV.x * .3, -6.5, uWindV.z * .3)" : "vec3(uWindV.x, -58., uWindV.z)"} * sp;
+        vec3 p = mod(aSeed * uBox + vel * uTime, uBox) - uBox * .5 + uCenter;
+        ${
+          snow
+            ? `p.x += sin(uTime * 1.2 + aSeed.z * 40.) * 1.2; p.z += cos(uTime * .9 + aSeed.x * 40.) * 1.2;
+               vec3 right = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
+               vec3 up = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
+               float size = .08 + .16 * fract(aSeed.z * 9.1);
+               vec3 wp = p + (right * position.x + up * (position.y - .5)) * size;`
+            : `vec3 dir = normalize(vel);
+               vec3 side = normalize(cross(dir, normalize(cameraPosition - p)));
+               float len = length(vel) * .045;
+               float wid = .05 + .06 * fract(aSeed.z * 5.3);
+               vec3 wp = p - dir * len * position.y + side * wid * position.x;`
+        }
+        vec4 mv = viewMatrix * vec4(wp, 1.);
+        vNear = smoothstep(-24., -4., mv.z);
+        vA = step(fract(aSeed.x * 13.7 + aSeed.z * 3.1), uAmount) * (1. - smoothstep(-9., -2.5, mv.z)) * (1. - smoothstep(90., 200., -mv.z));
+        vUv = position.xy;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: snow
+      ? /* glsl */ `varying vec2 vUv; varying float vA; varying float vNear;
+        void main(){ float r = length(vec2(vUv.x, vUv.y - .5)) * 2.; float e = mix(.25, .75, vNear);
+          gl_FragColor = vec4(vec3(.985), vA * (1. - smoothstep(1. - e, 1., r)) * mix(.95, .5, vNear)); }`
+      : /* glsl */ `varying vec2 vUv; varying float vA; varying float vNear;
+        void main(){ float across = 1. - pow(abs(vUv.x * 2.), 2.); float along = pow(1. - vUv.y, .7) * smoothstep(0., .1, vUv.y);
+          gl_FragColor = vec4(mix(vec3(.26, .32, .34), vec3(.9, .93, .94), vNear), vA * across * along * mix(.66, .45, vNear)); }`,
+  });
+  const mesh = new THREE.Mesh(g, m);
+  mesh.frustumCulled = false;
+  mesh.renderOrder = 2;
+  return { mesh, amount, centre };
+}

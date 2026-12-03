@@ -25,6 +25,25 @@ export const PathMark = ({ className }: P) => (
   </svg>
 );
 
+/** A signal: the mark for "Try the MCP". The arcs pulse gently (CSS, off under reduced motion). */
+export const SignalMark = ({ className }: P) => (
+  <svg viewBox="0 0 20 20" className={`sig ${className ?? ""}`} aria-hidden="true">
+    <circle cx="4" cy="15" r="2" fill="currentColor" />
+    <path d="M4 9a6 6 0 0 1 6 6M4 4a11 11 0 0 1 11 11" fill="none" stroke="currentColor" strokeWidth="1.7" />
+  </svg>
+);
+
+/** A generic assistant mark (no provider logos inside our own animation). */
+export const AssistantMark = ({ className }: P) => (
+  <svg viewBox="0 0 20 20" className={className} aria-hidden="true">
+    <path d="M10 2c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6Z" fill="currentColor" />
+    <path
+      d="M16 13c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
 /** Category glyphs for photo placeholders. */
 export const CategoryGlyph = ({ category, className }: { category: string; className?: string }) => {
   const d: Record<string, string> = {

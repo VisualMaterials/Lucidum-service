@@ -2,10 +2,11 @@ import { categories } from "@/lib/catalog";
 import { categoryName } from "@/lib/format";
 import { SearchMark, SurveyMark } from "./icons";
 import { MarketLink, MarketSelect } from "./market";
+import { TryMcpButton } from "./try-mcp-button";
 
 export function Header() {
   return (
-    <header className="rule-b bg-paper">
+    <header className="rule-b bg-paper lg:sticky lg:top-0 z-30">
       <div className="wrap flex flex-wrap items-center gap-x-8 gap-y-2 py-4">
         <MarketLink href="/" className="flex items-center gap-2 text-lg font-extrabold tracking-tight mr-auto">
           <SurveyMark className="w-6 h-6 text-ink" />
@@ -28,9 +29,7 @@ export function Header() {
             <span className="sr-only md:not-sr-only">Search</span>
           </MarketLink>
           <MarketSelect />
-          <a href="/connect" className="link text-[15px] hidden sm:inline">
-            Ask your assistant
-          </a>
+          <TryMcpButton />
         </div>
       </div>
     </header>

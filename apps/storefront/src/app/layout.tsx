@@ -4,6 +4,7 @@ import "@fontsource/archivo/800.css";
 import "@fontsource/archivo-narrow/500.css";
 import "@fontsource/archivo-narrow/600.css";
 import "./globals.css";
+import "@/styles/fell.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/footer";

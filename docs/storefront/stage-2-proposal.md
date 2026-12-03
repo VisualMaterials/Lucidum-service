@@ -1,7 +1,8 @@
 # Stage 2 proposal: the experience layer
 
-**Status: proposed, 2 December 2026. Nothing here is approved yet.** This
-proposal changes `docs/style.md` to meet §8b of the updated
+**Status: adopted 3 December 2026.** Part 1 is now in `docs/style.md`. GSAP and Lenis turned out not to be needed and weren't added; three.js 0.187.0 is the only new dependency. The proposal below is kept as written, for the record.
+
+This proposal changes `docs/style.md` to meet §8b of the updated
 [`design-brief.md`](../design-brief.md). It keeps direction A, Survey. Stage 1
 (PR #16) stays as the foundation.
 

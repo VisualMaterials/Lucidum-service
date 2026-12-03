@@ -61,7 +61,7 @@
       }
     },
     {
-      "includes": ["prototypes/**"],
+      "includes": ["prototypes/**", "apps/storefront/src/styles/**"],
       "linter": {
         "rules": {
           "style": {

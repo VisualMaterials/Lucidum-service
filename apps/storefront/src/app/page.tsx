@@ -1,10 +1,20 @@
 import type { CatalogItem } from "@agent-ready/contracts";
-import { Contours } from "@/components/contours";
+import { FellHero } from "@/components/fell-hero";
 import { PathMark } from "@/components/icons";
 import { MarketLink, PriceFrom } from "@/components/market";
 import { ProductPhoto } from "@/components/product-image";
-import { categories, getItem, heroPhoto, inCategory, photographed, productPath, scenePhoto } from "@/lib/catalog";
-import { categoryName, itemStock, specRow } from "@/lib/format";
+import { TryMcpButton } from "@/components/try-mcp-button";
+import {
+  categories,
+  getItem,
+  heroPhoto,
+  inCategory,
+  items,
+  photographed,
+  productPath,
+  scenePhoto,
+} from "@/lib/catalog";
+import { categoryName, itemStock } from "@/lib/format";
 
 export default function Home() {
   const lead = getItem("nf-001");
@@ -13,58 +23,18 @@ export default function Home() {
   const scene = sceneItem ? scenePhoto(sceneItem.id) : undefined;
   const featured = getItem("nf-005") ?? photographed[0];
   const others = photographed.filter((i) => i.id !== featured?.id);
-  const leadSpecs = lead
-    ? ["waterproof_rating_mm", "weight_g", "material"]
-        .filter((k) => lead.attributes[k])
-        .map((k) => specRow(k, lead.attributes[k] ?? ""))
-    : [];
 
   return (
     <>
-      {/* First screen: the survey sheet. Headline and map-margin specs left, the product on its hill right. */}
-      <section className="wrap grid gap-8 pt-8 md:pt-12 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:gap-12 items-end">
-        <div className="min-w-0 md:pb-10">
-          <h1 className="text-[2.5rem] sm:text-[3.125rem] lg:text-[4.1875rem] max-w-[11ch]">
-            Made for the wet side of the hill.
-          </h1>
-          <p className="mt-5 text-[17px] max-w-[44ch] text-ink-2">
-            Kit for fells, bothies and long days in British weather, described the way a map describes a hill: exactly.
-          </p>
-          {lead && (
-            <dl className="narrow mt-8 max-w-sm rule-t text-[15px]">
-              <div className="flex justify-between gap-4 py-2 rule-b">
-                <dt className="text-ink-2">Shown</dt>
-                <dd>
-                  <MarketLink href={productPath(lead)} className="link">
-                    {lead.title}
-                  </MarketLink>
-                </dd>
-              </div>
-              {leadSpecs.map((s) => (
-                <div key={s.label} className="flex justify-between gap-4 py-2 rule-b">
-                  <dt className="text-ink-2">{s.label}</dt>
-                  <dd className="text-right">{s.value}</dd>
-                </div>
-              ))}
-              <div className="flex justify-between gap-4 py-2 rule-b">
-                <dt className="text-ink-2">From</dt>
-                <dd>
-                  <PriceFrom item={lead} />
-                </dd>
-              </div>
-            </dl>
-          )}
-        </div>
-        <div className="min-w-0 relative">
-          <Contours seed="home-fellside" className="absolute inset-0 w-full h-full" label="Contour map of a fell" />
-          {lead && leadPhoto && (
-            <MarketLink href={productPath(lead)} className="relative block w-[62%] ml-[22%] mt-[8%] mb-[6%]">
-              <ProductPhoto item={lead} photo={leadPhoto} sizes="(min-width: 768px) 32vw, 62vw" priority />
-            </MarketLink>
-          )}
-          <p className="narrow text-xs text-contour-deep absolute right-0 bottom-0">NY 2134 0721</p>
-        </div>
-      </section>
+      {lead && leadPhoto && (
+        <FellHero
+          categories={categories.map((c) => ({ id: c, name: categoryName(c), count: inCategory(c).length }))}
+          total={items.length}
+          lead={lead}
+          leadPhoto={leadPhoto}
+          leadPath={productPath(lead)}
+        />
+      )}
 
       {/* Photographed this season: one lead piece large, the rest smaller and offset, not three equal tiles. */}
       {featured && (
@@ -151,13 +121,11 @@ export default function Home() {
               ships to you and how soon. It reads the same catalogue as these pages.
             </p>
           </div>
-          <div className="grid gap-3 md:justify-items-end">
-            <a href="/connect" className="link inline-flex items-center gap-2 text-lg">
-              <PathMark className="w-6 h-6" />
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:justify-end">
+            <TryMcpButton />
+            <a href="/connect" className="link inline-flex items-center gap-2 text-[17px]">
+              <PathMark className="w-5 h-5" />
               Connect your assistant
-            </a>
-            <a href="/how-it-works" className="text-[15px] text-ink-2 hover:text-water">
-              How it works
             </a>
           </div>
         </div>
