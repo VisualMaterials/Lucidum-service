@@ -19,15 +19,14 @@ product cards in hosts that support MCP Apps.
 | Rate limiting (per-client token bucket)                  | Built, defaults not tuned | [02](specs/02-server-core.md) |
 | `ui://` product list and product card                    | Built                     | [04](specs/04-ui.md)          |
 | Evals harness: prompts, runner, grading, budget guard    | Built                     | [03](specs/03-evals.md)       |
-| Tested as a Claude custom connector                      | **Not done yet**          | 02, 04                        |
+| Tested as a Claude custom connector                      | Connected: the live demo answered tool calls as a Claude connector on 3 Dec 2026. A by-hand run of each tool is not recorded yet | 02, 04                        |
 | Tested in ChatGPT developer mode                         | **Not done yet**          | 04                            |
-| Hosting / public deployment                              | Fly.io config ready ([guide](docs/deploy.md)); **not deployed yet** | 02 (open question 2)          |
+| Hosting / public deployment                              | Live on Fly.io at [`dry-water-8759.fly.dev`](https://dry-water-8759.fly.dev/) ([guide](docs/deploy.md)) | 02 (open question 2)          |
 | Real model eval run (Opus 5.5, Sonnet 5.5)               | Done, see Eval results    | 03                            |
 
-So far everything has been checked locally, through tests and a local preview
-host. Nothing has been run against a real Claude or ChatGPT host. Evals have
-run on real models through the API (see Eval results), with the server in
-process.
+The server is hosted on Fly.io and has answered tool calls as a Claude
+connector (3 Dec 2026). It has not been run in ChatGPT. Evals have run on real
+models through the API (see Eval results), with the server in process.
 
 ## Quick start
 
@@ -147,7 +146,8 @@ no LLM judge.
 
 Two ways to attach the server:
 - **Default (`mcp`):** a real run attaches a server URL that the internet can
-  reach as Claude's MCP connector. Nothing is deployed yet (see Status).
+  reach as Claude's MCP connector, such as the live demo at
+  `https://dry-water-8759.fly.dev/` (see Status).
 - **`--transport local`:** the tools run against the real server in process
   (`createServer` from `apps/server`),
   and the deterministic tests use the same setup.
@@ -199,7 +199,7 @@ Notes on each part are in [`docs/architecture.md`](docs/architecture.md).
 
 ```mermaid
 flowchart LR
-  host["MCP host<br/>(Claude, ChatGPT)<br/>not yet tested"]
+  host["MCP host<br/>(Claude: connected<br/>ChatGPT: not yet tested)"]
   server["apps/server<br/>MCP server"]
   ui["packages/ui<br/>ui://catalog/product-list<br/>ui://catalog/product-card"]
   core["packages/catalog-core<br/>loadCatalog + adapters"]
