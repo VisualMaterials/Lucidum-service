@@ -3,7 +3,7 @@
 // answers can't drift from the catalogue. On the deployed site the panel calls the live server instead.
 import { createServer, silentLogger } from "@agent-ready/server";
 import type { DemoId } from "@/components/try-mcp-button";
-import { photographed } from "./catalog";
+import { catalog, photographed } from "./catalog";
 
 export interface Demo {
   id: DemoId;
@@ -52,7 +52,7 @@ export interface DemoData {
 }
 
 export async function getDemoData(): Promise<DemoData> {
-  const server = createServer({ rateLimit: false, ui: false, logger: silentLogger });
+  const server = createServer({ catalog, rateLimit: false, ui: false, logger: silentLogger });
   const demos: Demo[] = [];
   for (const q of QUESTIONS) {
     const res = await server.callTool(q.tool, q.arguments);

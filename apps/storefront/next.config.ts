@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 // apps/server from the same origin as /mcp. No Next.js server runs in production (spec 06).
 const config: NextConfig = {
   output: "export",
+  // Tests only: the hostile-catalogue test builds into its own directory (see test/hostile.test.ts).
+  ...(process.env.STOREFRONT_DIST ? { distDir: process.env.STOREFRONT_DIST } : {}),
   trailingSlash: false,
   images: { unoptimized: true },
   poweredByHeader: false,

@@ -13,9 +13,39 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+      # strictDepBuilds (pnpm-workspace.yaml) fails here if a dependency adds an unreviewed install script.
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
-      # Browser tests in packages/ui (axe + network checks) need Chromium.
+      # Spec 06 security gate: fail on high or critical advisories.
+      - run: pnpm audit --audit-level high
+      # Browser tests in packages/ui and apps/storefront need Chromium.
       - run: pnpm --filter @agent-ready/ui exec playwright install --with-deps chromium
       - run: pnpm test
+      # The storefront's tests run against its build, served by the real server: headers on every
+      # route, zero CSP violations and zero third-party requests per page type, axe, and the
+      # hostile-catalogue build.
+      - run: pnpm --filter @agent-ready/storefront build
+      - run: pnpm test:site
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t demo .
+      # The production image must hold the server's production dependencies only (spec 06).
+      - name: No dev dependencies or front-end toolchain in the image
+        run: |
+          found=$(docker run --rm --entrypoint sh demo -c 'ls node_modules/.pnpm' \
+            | sed -E 's/@[0-9].*//' | sort -u \
+            | grep -E -i '^(next|react|react-dom|three|sharp|vitest|typescript|@types\+|@biomejs\+|playwright|tailwindcss|esbuild|vite)(\+|$)' || true)
+          if [ -n "$found" ]; then echo "Unexpected packages in the image:"; echo "$found"; exit 1; fi
+      - name: The image serves the site and MCP with the security headers
+        run: |
+          docker run -d --name demo -p 8080:8080 demo
+          for i in $(seq 1 30); do curl -sf localhost:8080/healthz >/dev/null && break; sleep 1; done
+          curl -sf localhost:8080/products/nf-001 >/dev/null
+          curl -sI localhost:8080/ | grep -i "content-security-policy: default-src 'self'; script-src 'self' 'sha256-"
+          curl -sI localhost:8080/ | grep -i "strict-transport-security"
+          curl -sf -X POST localhost:8080/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -q search_products

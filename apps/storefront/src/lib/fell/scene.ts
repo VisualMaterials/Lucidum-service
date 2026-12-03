@@ -166,6 +166,8 @@ export class FellScene {
   /** Called once the map has lifted, so the page can reveal the inset. */
   onLifted?: () => void;
   private lifted = false;
+  /** With reduced motion the scene is a still: render only when something it depends on changes. */
+  private stillKey = "";
 
   constructor(private readonly el: FellElements) {
     this.renderer = new THREE.WebGLRenderer({
@@ -274,6 +276,14 @@ export class FellScene {
     if (!captured && (!this.visible || this.paused || document.hidden)) {
       this.last = now;
       return;
+    }
+    if (this.reduced && !captured) {
+      const key = `${this.mode}|${this.scroll.toFixed(3)}|${this.el.canvas.clientWidth}x${this.el.canvas.clientHeight}`;
+      if (key === this.stillKey) {
+        this.last = now;
+        return;
+      }
+      this.stillKey = key;
     }
     const dt = captured ? (now - this.last) / 1000 : Math.min(0.05, Math.max(0, (now - this.last) / 1000));
     this.last = now;

@@ -12,7 +12,9 @@
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit && tsc --noEmit -p apps/storefront",
     "test": "vitest run",
-    "evals:run": "node packages/evals/src/cli.ts"
+    "evals:run": "node packages/evals/src/cli.ts",
+    "test:site": "vitest run --config vitest.site.config.ts",
+    "audit": "pnpm audit --audit-level high"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

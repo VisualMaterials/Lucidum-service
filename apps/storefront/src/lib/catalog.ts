@@ -3,7 +3,8 @@ import { loadCatalog } from "@agent-ready/catalog-core";
 import type { CatalogItem } from "@agent-ready/contracts";
 import photoMeta from "../data/photo-meta.json";
 
-export const catalog = loadCatalog();
+// STOREFRONT_CATALOG is for tests only: the hostile-catalogue test builds the site from injected values.
+export const catalog = loadCatalog(process.env.STOREFRONT_CATALOG || undefined);
 export const items: CatalogItem[] = catalog.items;
 export const CATEGORY_ORDER = ["jackets", "footwear", "bags", "camping", "accessories"] as const;
 
