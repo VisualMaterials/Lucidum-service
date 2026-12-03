@@ -63,19 +63,23 @@ export function FellHero({ categories, total, lead, leadPhoto, leadPath }: FellH
       const { FellScene } = await import("@/lib/fell/scene");
       if (cancelled || !canvas.current || !section.current || !stage.current || !inset.current) return;
       if (!svg.current || !line.current || !mark.current || !label.current) return;
+      const capturing = new URLSearchParams(location.search).has("capture");
       try {
-        const s = new FellScene({
-          canvas: canvas.current,
-          section: section.current,
-          stage: stage.current,
-          inset: inset.current,
-          leader: { svg: svg.current, line: line.current, mark: mark.current, label: label.current },
-        });
+        const s = new FellScene(
+          {
+            canvas: canvas.current,
+            section: section.current,
+            stage: stage.current,
+            inset: inset.current,
+            leader: { svg: svg.current, line: line.current, mark: mark.current, label: label.current },
+          },
+          capturing,
+        );
         const st = stage.current;
         s.onFog = (hex) => st.style.setProperty("--fog", hex);
         s.onLifted = () => setLifted(true);
         scene.current = s;
-        if (new URLSearchParams(location.search).has("capture")) {
+        if (capturing) {
           (window as unknown as { __fell: typeof s }).__fell = s; // frame-by-frame capture on machines without a GPU
         } else s.startLoop();
         setLive(true);

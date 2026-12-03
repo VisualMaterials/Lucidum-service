@@ -417,6 +417,7 @@ export function TryMcp({ data }: { data: DemoData }) {
             ...lists.current,
           },
           filmPhoto.current,
+          new URLSearchParams(location.search).has("capture"),
         );
         f.onScene = setScene;
         film.current = f;

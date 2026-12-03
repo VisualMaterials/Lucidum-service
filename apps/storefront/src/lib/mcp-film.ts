@@ -2,6 +2,7 @@
 // React renders the elements; this class only animates them. Every position, scale and opacity is a pure
 // function of time, so the film pauses, scrubs and captures exactly.
 import * as THREE from "three";
+import { createRenderer } from "@/lib/webgl";
 
 export const SCENES = [0, 3.6, 7.0, 10.8, 17.2] as const;
 export const END = 17.8;
@@ -174,6 +175,8 @@ export class Film {
   constructor(
     private readonly el: FilmElements,
     productPhoto: string | null,
+    /** Allow software WebGL (frame-by-frame capture only). Without a GPU the film runs without the orb. */
+    private readonly allowSoftware = false,
   ) {
     this.t = this.reduced ? 16 : 0;
     this.gl(productPhoto);
@@ -186,7 +189,14 @@ export class Film {
 
   private gl(productPhoto: string | null) {
     try {
-      this.renderer = new THREE.WebGLRenderer({ canvas: this.el.canvas, antialias: true, alpha: true });
+      this.renderer = createRenderer(
+        {
+          canvas: this.el.canvas,
+          antialias: true,
+          alpha: true,
+        },
+        this.allowSoftware,
+      );
     } catch {
       this.renderer = null; // the captions and cards still tell the story
       return;

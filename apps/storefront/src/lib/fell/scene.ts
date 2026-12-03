@@ -1,6 +1,7 @@
 // The fell scene: the stage 1 contour map lifts into a real-time fell, and the weather comes in.
 // Loaded on demand (its own chunk) by the FellHero component, after the page is interactive.
 import * as THREE from "three";
+import { createRenderer } from "@/lib/webgl";
 import { type Precip, precipitation, skyMaterial, terrainMaterial, terrainUniforms, weatherUniforms } from "./shaders";
 import { buildTerrain, TERRAIN, toMetres } from "./terrain";
 
@@ -169,12 +170,22 @@ export class FellScene {
   /** With reduced motion the scene is a still: render only when something it depends on changes. */
   private stillKey = "";
 
-  constructor(private readonly el: FellElements) {
-    this.renderer = new THREE.WebGLRenderer({
-      canvas: el.canvas,
-      antialias: true,
-      powerPreference: "high-performance",
-    });
+  /**
+   * Throws when only software WebGL is available (no GPU): the fell would saturate the main thread, so the
+   * hero keeps its SVG contours instead. `allowSoftware` is for frame-by-frame capture only.
+   */
+  constructor(
+    private readonly el: FellElements,
+    allowSoftware = false,
+  ) {
+    this.renderer = createRenderer(
+      {
+        canvas: el.canvas,
+        antialias: true,
+        powerPreference: "high-performance",
+      },
+      allowSoftware,
+    );
     const phone = innerWidth < 760;
     this.maxDpr = phone ? 1.5 : 2;
     this.dpr = Math.min(devicePixelRatio, this.maxDpr);
