@@ -1,4 +1,6 @@
-# Contour fell prototype (stage 2, not part of the site)
+# Contour fell prototype (stage 2)
+
+**Now integrated.** The fell hero and the Try the MCP panel are in `apps/storefront` (`src/lib/fell/`, `src/lib/mcp-film.ts`, `src/components/fell-hero.tsx`, `src/components/try-mcp.tsx`). This folder is kept as the standalone reference the design was approved from.
 
 A standalone page: the stage 1 contour map lifts into a real-time 3D fell, and the weather comes in. It was built to judge the idea before anything touches `apps/storefront`. The proposal is in [`docs/storefront/stage-2-proposal.md`](../../docs/storefront/stage-2-proposal.md).
 

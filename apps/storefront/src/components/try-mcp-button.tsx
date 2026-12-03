@@ -4,20 +4,27 @@ import type { ReactNode } from "react";
 import { SignalMark } from "./icons";
 
 export type DemoId = "jacket" | "size" | "ship" | "boot";
-export const openTryMcp = (demo: DemoId = "jacket") =>
-  window.dispatchEvent(new CustomEvent<DemoId>("try-mcp:open", { detail: demo }));
+export interface TryMcpOpen {
+  demo: DemoId;
+  /** A first message about something specific (a product page), instead of the demo's question. */
+  ask?: string;
+}
+export const openTryMcp = (demo: DemoId = "jacket", ask?: string) =>
+  window.dispatchEvent(new CustomEvent<TryMcpOpen>("try-mcp:open", { detail: { demo, ask } }));
 
 export function TryMcpButton({
   demo = "jacket",
+  ask,
   className = "try-btn",
   children = "Try the MCP",
 }: {
   demo?: DemoId;
+  ask?: string;
   className?: string;
   children?: ReactNode;
 }) {
   return (
-    <button type="button" className={className} onClick={() => openTryMcp(demo)} aria-haspopup="dialog">
+    <button type="button" className={className} onClick={() => openTryMcp(demo, ask)} aria-haspopup="dialog">
       <SignalMark />
       <span>{children}</span>
     </button>

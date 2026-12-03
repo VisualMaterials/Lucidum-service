@@ -500,3 +500,26 @@
     animation: none;
   }
 }
+
+/* the product page's demo notice: opens Try the MCP */
+.notice-ask {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  text-align: left;
+  color: var(--color-water);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.notice-ask .sig {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}

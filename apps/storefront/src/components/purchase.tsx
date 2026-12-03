@@ -4,8 +4,9 @@
 import type { CatalogItem } from "@agent-ready/contracts/browser";
 import { useState } from "react";
 import { countryLabel, currencyFor, formatMoney, priceIn, stockLabel, stockState, variantLabel } from "@/lib/format";
-import { PathMark, SurveyMark } from "./icons";
+import { SurveyMark } from "./icons";
 import { useMarket } from "./market";
+import { TryMcpButton } from "./try-mcp-button";
 
 const STATE_CLASS = { in: "text-moss", low: "text-alert", out: "text-alert" } as const;
 
@@ -70,10 +71,15 @@ export function Purchase({ item }: { item: CatalogItem }) {
         <SurveyMark className="w-7 h-7 text-ink" />
         <div className="grid gap-2">
           <p className="font-semibold leading-snug">This is a demo store, so nothing is for sale.</p>
-          <a href="/connect" className="link inline-flex items-center gap-2 w-fit">
-            <PathMark className="w-5 h-5 shrink-0" />
+          <TryMcpButton
+            demo={
+              item.id === "nf-001" ? "size" : item.id === "nf-005" ? "boot" : item.id === "nf-010" ? "ship" : "jacket"
+            }
+            ask={`Tell me about the ${item.title}: sizes, stock, and delivery to me.`}
+            className="notice-ask"
+          >
             Ask your assistant about the {item.title}
-          </a>
+          </TryMcpButton>
           <p className="narrow text-xs text-ink-2">It sees the same sizes, stock and prices as this page.</p>
         </div>
       </div>

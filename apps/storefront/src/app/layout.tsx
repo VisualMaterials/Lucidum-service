@@ -5,10 +5,13 @@ import "@fontsource/archivo-narrow/500.css";
 import "@fontsource/archivo-narrow/600.css";
 import "./globals.css";
 import "@/styles/fell.css";
+import "@/styles/try-mcp.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { TryMcp } from "@/components/try-mcp";
+import { getDemoData } from "@/lib/mcp-demos";
 
 export const metadata: Metadata = {
   title: { default: "Northfield Outdoor", template: "%s | Northfield Outdoor" },
@@ -19,7 +22,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#eef1eb", colorScheme: "light" };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const demos = await getDemoData();
   return (
     <html lang="en-GB">
       <body className="min-h-screen flex flex-col">
@@ -34,6 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <Footer />
+        <TryMcp data={demos} />
       </body>
     </html>
   );
