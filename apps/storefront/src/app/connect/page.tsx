@@ -1,20 +1,9 @@
 import type { Metadata } from "next";
 import { Contours } from "@/components/contours";
 import { CopyUrl } from "@/components/copy-url";
+import { CLAUDE_INSTALL, chatUrl, EXAMPLES, MCP_URL, withTool } from "@/lib/prompts";
 
 export const metadata: Metadata = { title: "Connect your assistant" };
-
-const MCP_URL = "https://dry-water-8759.fly.dev/mcp";
-
-const PROMPTS = [
-  { ask: "Find me a waterproof jacket for the Lake District under £150.", see: "A shortlist with prices and stock" },
-  { ask: "Is the Fellside jacket in stock in medium, delivered to the UK?", see: "Its stock and price for that size" },
-  {
-    ask: "Which 2-person tent do you have, and how fast can it reach Ireland?",
-    see: "The tent and its delivery options",
-  },
-  { ask: "Compare the two sleeping bags for a spring trip.", see: "Both bags' ratings, weights and prices" },
-];
 
 export default function ConnectPage() {
   return (
@@ -39,6 +28,13 @@ export default function ConnectPage() {
           <h2 id="claude-h" className="text-xl">
             Claude
           </h2>
+          <a className="connect-add" href={CLAUDE_INSTALL} target="_blank" rel="noopener noreferrer">
+            Add Northfield to Claude
+          </a>
+          <p className="mt-3 text-[15px] text-ink-2 max-w-[46ch]">
+            Opens Claude's Add custom connector form with Northfield's name and address filled in. Check them, choose No
+            sign-in, then Add. Or do it by hand:
+          </p>
           <ol className="mt-5 grid gap-4 text-[17px]">
             {[
               "Open claude.ai, go to Customize, then Connectors.",
@@ -57,7 +53,11 @@ export default function ConnectPage() {
             <a className="link" href="https://claude.com/docs/connectors/custom/add-unlisted.md">
               Add a connector by URL
             </a>
-            , checked 2 December 2026. On Team and Enterprise plans an owner adds it for the organisation.
+            , and the install link from{" "}
+            <a className="link" href="https://claude.com/docs/connectors/building/directory-vs-custom.md">
+              Directory listings and custom connectors
+            </a>
+            , checked 3 December 2026. On Team and Enterprise plans an owner adds it for the organisation.
           </p>
         </section>
         <section aria-labelledby="chatgpt-h">
@@ -76,11 +76,32 @@ export default function ConnectPage() {
         <h2 id="ask-h" className="text-xl">
           Things to ask
         </h2>
+        <p className="mt-3 text-[15px] text-ink-2 max-w-[60ch]">
+          Each opens a new chat with the message ready to send. Connect Northfield first.
+        </p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {PROMPTS.map((p) => (
-            <li key={p.ask} className="bg-card p-5 rule-t border-t-ink border-t-[1.5px]">
-              <p className="text-lg leading-snug">"{p.ask}"</p>
-              <p className="narrow text-[15px] text-ink-2 mt-3">You'll get back: {p.see.toLowerCase()}.</p>
+          {EXAMPLES.map((p) => (
+            <li key={p.body} className="bg-card p-5 rule-t border-t-ink border-t-[1.5px] grid gap-3 content-start">
+              <p className="text-lg leading-snug">"{p.body}"</p>
+              <p className="narrow text-[15px] text-ink-2">You'll get back: {p.see.toLowerCase()}.</p>
+              <p className="flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
+                <a
+                  className="link"
+                  href={chatUrl("claude", withTool(p.body, "claude"))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ask in Claude
+                </a>
+                <a
+                  className="link"
+                  href={chatUrl("chatgpt", withTool(p.body, "chatgpt"))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ask in ChatGPT
+                </a>
+              </p>
             </li>
           ))}
         </ul>

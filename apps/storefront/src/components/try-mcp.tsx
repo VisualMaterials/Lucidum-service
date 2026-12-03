@@ -3,12 +3,14 @@
 // No AI runs on the page. On the deployed site the page and the MCP server share an origin, so "See a real call"
 // goes to the live server; anywhere else it shows the answers computed at build from the same tools.
 import { useCallback, useEffect, useRef, useState } from "react";
+import { countryLabel, currencyFor } from "@/lib/format";
 import type { Demo, DemoData } from "@/lib/mcp-demos";
 import { CAPTIONS, type Film, type FilmElements, MATCHED_TILES, TILE_COUNT } from "@/lib/mcp-film";
+import { CLAUDE_INSTALL, chatUrl, demoPrompt, MCP_URL, type Provider, productPrompt } from "@/lib/prompts";
 import { AssistantMark } from "./icons";
+import { useMarket } from "./market";
 import type { DemoId, TryMcpOpen } from "./try-mcp-button";
 
-export const MCP_URL = "https://dry-water-8759.fly.dev/mcp";
 const COUNTRY: Record<string, string> = { GB: "the UK", IE: "Ireland", DE: "Germany", FR: "France", US: "the US" };
 const photo = (id: string) => `/photos/${id}/hero-640.webp`;
 
@@ -307,11 +309,12 @@ function Trace({ demo, live, photographed }: { demo: Demo; live: boolean; photog
 // ---------- the panel ----------
 const SAY = {
   "claude-add":
-    "Address copied. In Claude, choose Add, then Add custom connector. Paste it, name it Northfield and choose No sign-in.",
+    "Claude opens its Add custom connector form with Northfield's name and address filled in. Check them, choose No sign-in, then Add. (The address is copied too.)",
   "claude-chat":
-    "First message copied. Paste it into the new chat. If Northfield isn't on, click + and switch it on under Connectors.",
+    "A new Claude chat opens with your first message in the box. If Northfield isn't on, click + and switch it on under Connectors, then send. (The message is copied too.)",
   "gpt-add": "Address copied. In ChatGPT, use the plus button, Add custom MCP server, and paste it.",
-  "gpt-chat": "First message copied. Paste it into the new chat and pick Northfield with @.",
+  "gpt-chat":
+    "A new ChatGPT chat opens with your first message in the box. Pick Northfield with @ if it isn't already on, then send. (The message is copied too.)",
 } as const;
 type Say = keyof typeof SAY;
 
@@ -326,13 +329,17 @@ export function TryMcp({ data }: { data: DemoData }) {
   const [said, setSaid] = useState<{ text: string; ok: boolean } | null>(null);
   const [copied, setCopied] = useState("");
   const [live, setLive] = useState(false);
-  const [customAsk, setCustomAsk] = useState<string | null>(null);
+  const [product, setProduct] = useState<TryMcpOpen["product"] | null>(null);
+  const country = useMarket();
   const photographed = new Set(data.photographed);
   const demo = data.demos.find((d) => d.id === demoId) ?? data.demos[0];
   const filmDemo = data.demos.find((d) => d.id === "jacket");
   const results = ((filmDemo?.result as { results?: SearchHit[] } | undefined)?.results ?? []).slice(0, 3);
   const filmPhoto = useRef(results[0] && photographed.has(results[0].id) ? photo(results[0].id) : null);
-  const prompt = `Use the Northfield connector to answer this: ${customAsk ?? demo?.ask ?? ""}`;
+  const market = { country: countryLabel(country), currency: currencyFor(country) };
+  const promptFor = (provider: Provider) =>
+    product ? productPrompt(product, market, provider) : demoPrompt(demo?.id ?? "jacket", provider);
+  const prompt = promptFor("claude");
 
   // the film's elements
   type Single = Exclude<keyof FilmElements, "words" | "chips" | "tiles" | "flyers" | "cards" | "bars">;
@@ -356,9 +363,9 @@ export function TryMcp({ data }: { data: DemoData }) {
 
   useEffect(() => setLive(location.origin === new URL(MCP_URL).origin), []);
 
-  const openPanel = useCallback(({ demo: id, ask }: TryMcpOpen) => {
+  const openPanel = useCallback(({ demo: id, product: p }: TryMcpOpen) => {
     setDemoId(id);
-    setCustomAsk(ask ?? null);
+    setProduct(p ?? null);
     setRun((n) => n + 1);
     setOpen(true);
   }, []);
@@ -618,7 +625,7 @@ export function TryMcp({ data }: { data: DemoData }) {
                 <p className="prov-n">Claude</p>
                 <a
                   className="go primary"
-                  href="https://claude.ai/customize/connectors"
+                  href={CLAUDE_INSTALL}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => copy(MCP_URL, "claude-add")}
@@ -627,10 +634,10 @@ export function TryMcp({ data }: { data: DemoData }) {
                 </a>
                 <a
                   className="go"
-                  href="https://claude.ai/new"
+                  href={chatUrl("claude", promptFor("claude"))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => copy(prompt, "claude-chat")}
+                  onClick={() => copy(promptFor("claude"), "claude-chat")}
                 >
                   <span>2</span>Start a chat
                 </a>
@@ -650,17 +657,18 @@ export function TryMcp({ data }: { data: DemoData }) {
                 </a>
                 <a
                   className="go"
-                  href="https://chatgpt.com/"
+                  href={chatUrl("chatgpt", promptFor("chatgpt"))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => copy(prompt, "gpt-chat")}
+                  onClick={() => copy(promptFor("chatgpt"), "gpt-chat")}
                 >
                   <span>2</span>Start a chat
                 </a>
               </div>
             </div>
             <p className={`said${said?.ok ? " ok" : ""}`} aria-live="polite">
-              {said?.text ?? "Each button copies what you'll need, then opens the page in a new tab."}
+              {said?.text ??
+                "Claude's buttons open the connector form already filled in, and a new chat with your first message ready to send."}
             </p>
             <details className="byhand">
               <summary>Add it by hand</summary>
@@ -712,7 +720,7 @@ export function TryMcp({ data }: { data: DemoData }) {
                   aria-pressed={d.id === demoId}
                   onClick={() => {
                     setDemoId(d.id);
-                    setCustomAsk(null);
+                    setProduct(null);
                     setRun((n) => n + 1);
                   }}
                 >

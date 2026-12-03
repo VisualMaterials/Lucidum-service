@@ -113,6 +113,16 @@ stopped, the first request starts it, so allow a few seconds.
 
 ## 5. Add it to Claude as a custom connector
 
+**Quickest:** open Claude's documented install link, which fills in the Add
+custom connector form; check the values, choose No sign-in, then Add
+([source](https://claude.com/docs/connectors/building/directory-vs-custom.md), checked 3 Dec 2026):
+
+```text
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Northfield&connectorUrl=https%3A%2F%2Fdry-water-8759.fly.dev%2Fmcp
+```
+
+The site's Connect page and Try the MCP panel use the same link. Or by hand:
+
 From [Add a connector by URL](https://claude.com/docs/connectors/custom/add-unlisted.md):
 
 - **Free, Pro, Max or Ultra:**

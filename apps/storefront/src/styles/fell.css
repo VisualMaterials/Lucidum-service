@@ -523,3 +523,20 @@
   height: 18px;
   flex: none;
 }
+
+/* Connect page: the one-step Claude install link */
+.connect-add {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 20px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 2px;
+}
+.connect-add:hover {
+  background: #26322c;
+}
