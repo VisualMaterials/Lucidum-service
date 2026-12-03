@@ -66,7 +66,6 @@ export function Contours({
             className="contour-line"
             strokeWidth={i % 5 === 4 ? 1.8 : 0.9}
             opacity={i % 5 === 4 ? 0.9 : 0.5}
-            style={{ animationDelay: `${i * 45}ms` }}
           />
         ))}
       </g>

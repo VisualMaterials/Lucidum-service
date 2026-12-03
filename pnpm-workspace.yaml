@@ -1,3 +1,12 @@
 packages:
   - "packages/*"
   - "apps/*"
+
+# Dependency install scripts (spec 06, security gate). None run: no package is allowed one.
+# esbuild (via Vitest) ships a postinstall that only checks its binary; it is reviewed and ignored,
+# and everything works without it. strictDepBuilds fails any install that meets a new, unreviewed
+# install script, so adding one needs a human decision here.
+onlyBuiltDependencies: []
+ignoredBuiltDependencies:
+  - esbuild
+strictDepBuilds: true

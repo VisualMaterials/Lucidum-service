@@ -6,8 +6,8 @@ product cards in hosts that support MCP Apps.
 
 > **Fictional store.** All product data is for Northfield Outdoor, a store
 > invented for this project. No real store, products or prices are involved.
-> Image URLs point at `northfield.example`, a reserved domain that never
-> resolves. USD and EUR prices are GBP times a fixed multiplier, not real rates.
+> Product and image URLs point at the demo store on `dry-water-8759.fly.dev`;
+> products not yet photographed show a "Photography to come" image. USD and EUR prices are GBP times a fixed multiplier, not real rates.
 
 ## Status
 

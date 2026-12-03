@@ -125,8 +125,9 @@ Things you may see:
 - **"Unverified"**: Claude can mark a connector Unverified while an MCP App
   is open ([testing](https://claude.com/docs/connectors/building/testing.md)).
   This is expected for a custom connector.
-- **No product images:** fixture images point at `northfield.example`, which
-  never resolves, so the UI shows its fallback.
+- **No product images:** the images are served by this same app from
+  `/photos/`. If cards show the fallback, check the deploy included the
+  storefront build (`curl -I https://<app>.fly.dev/photos/nf-001/hero-1080.webp`).
 - **"Too many requests":** the shared rate limit was reached. Wait a moment,
   or raise `RATE_LIMIT_CAPACITY` in `fly.toml` and redeploy.
 - **Claude can't connect:** the server must be reachable from the public

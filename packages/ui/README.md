@@ -53,9 +53,11 @@ Preview query options: `?theme=dark`, `?product=nf-017`, `?currency=USD`,
   all prices if the product doesn't ship there.
 - **Country on the card.** Defaults to the host locale's region (`en-US` → US)
   if the product ships there, else the first country listed in `shipping`.
-- **Images.** Fixture `image_url`s point at `northfield.example`, which never
-  resolves, and hosts may block image origins by CSP. A broken image is
-  replaced with a neutral placeholder that keeps the same accessible name.
+- **Images.** Fixture `image_url`s point at the store's own origin
+  (`dry-water-8759.fly.dev/photos/...`): studio photos for photographed
+  products, a "Photography to come" image for the rest. Hosts may still block
+  image origins by CSP, so a broken image is replaced with a neutral
+  placeholder that keeps the same accessible name.
 
 ## Wiring into the server
 
@@ -74,7 +76,7 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { ListResourcesRequestSchema, ReadResourceRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { listUiResources, readUiResource } from "@agent-ready/ui";
 
-const imageDomains = ["https://northfield.example"]; // the store's image origin(s)
+const imageDomains = ["https://dry-water-8759.fly.dev"]; // the store's image origin(s)
 const server = new Server(info, { capabilities: { tools: {}, resources: {} } });
 
 server.setRequestHandler(ListResourcesRequestSchema, () => ({ resources: listUiResources({ imageDomains }) }));

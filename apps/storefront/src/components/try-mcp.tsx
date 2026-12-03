@@ -97,7 +97,6 @@ function Answer({ demo, data, photographed }: { demo: Demo; data: unknown; photo
           <div
             key={p.id}
             className={`card${photographed.has(p.id) ? "" : " noimg"}`}
-            style={{ animationDelay: `${i * 70}ms` }}
           >
             {photographed.has(p.id) && <img src={photo(p.id)} alt="" width={56} height={70} />}
             <div>

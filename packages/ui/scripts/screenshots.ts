@@ -23,7 +23,7 @@ try {
   for (const shot of SHOTS) {
     // 1040px CSS wide slot at 2x → over 1000px in the PNG even if a host scales it down.
     const page = await browser.newPage({ viewport: { width: 1100, height: 1200 }, deviceScaleFactor: 2 });
-    await page.route("https://northfield.example/**", (route) => route.abort());
+    await page.route("https://dry-water-8759.fly.dev/**", (route) => route.abort());
     await page.goto(`${url}/preview/?${shot.query}&layout=single&view=${shot.slot === "#list-slot" ? "list" : "card"}`);
     await page.locator(`${shot.slot}[data-ready="true"]`).waitFor();
     const frame = page.frameLocator(`${shot.slot} iframe`);
