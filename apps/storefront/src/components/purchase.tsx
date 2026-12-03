@@ -75,7 +75,7 @@ export function Purchase({ item }: { item: CatalogItem }) {
             demo={
               item.id === "nf-001" ? "size" : item.id === "nf-005" ? "boot" : item.id === "nf-010" ? "ship" : "jacket"
             }
-            ask={`Tell me about the ${item.title}: sizes, stock, and delivery to me.`}
+            product={{ title: item.title, category: item.category }}
             className="notice-ask"
           >
             Ask your assistant about the {item.title}

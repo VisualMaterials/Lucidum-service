@@ -113,6 +113,16 @@ stopped, the first request starts it, so allow a few seconds.
 
 ## 5. Add it to Claude as a custom connector
 
+**Quickest:** open Claude's documented install link, which fills in the Add
+custom connector form; check the values, choose No sign-in, then Add
+([source](https://claude.com/docs/connectors/building/directory-vs-custom.md), checked 3 Dec 2026):
+
+```text
+https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Northfield&connectorUrl=https%3A%2F%2Fdry-water-8759.fly.dev%2Fmcp
+```
+
+The site's Connect page and Try the MCP panel use the same link. Or by hand:
+
 From [Add a connector by URL](https://claude.com/docs/connectors/custom/add-unlisted.md):
 
 - **Free, Pro, Max or Ultra:**
@@ -126,6 +136,31 @@ From [Add a connector by URL](https://claude.com/docs/connectors/custom/add-unli
 Open the connector's page and check **Tool permissions**: all four tools
 should be listed with their names and descriptions
 ([testing](https://claude.com/docs/connectors/building/testing.md)).
+
+## 5b. Add it to ChatGPT as a custom plugin
+
+ChatGPT has no documented link that fills in the form. From OpenAI's
+[plugin quickstart](https://developers.openai.com/plugins/quickstart.md) and
+[Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt.md),
+checked 3 Dec 2026:
+
+1. Go to [chatgpt.com/plugins](https://chatgpt.com/plugins) → the plus button → **Add custom MCP server**.
+2. Enter a name and `https://<app>.fly.dev/mcp`; choose **No authentication**.
+3. Review the risk warning → **I understand and want to continue** → **Create as a plugin**.
+4. Open it under [personal plugins](https://chatgpt.com/plugins?view=personal) and select the plus button to install it.
+5. On the ChatGPT home page switch from **Chat** to **Work**, start a chat, type `@` and pick it.
+
+"Account and workspace policies apply to adding and using custom MCP
+servers"; the pages don't say which plans allow it. After changing tools,
+open the plugin at chatgpt.com/plugins and select **Refresh**.
+
+**The public ChatGPT directory is not an option for this demo.** OpenAI's
+[plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines.md)
+say "Trial or demo plugins will not be accepted", and a listing must be
+accurate, so it can't hide that the shop is fictional. Submission would also
+need individual verification, domain verification on a hostname we control
+(not `fly.dev`, and the origin can't change after publishing), and public
+website, support, privacy and terms URLs.
 
 ## 6. Run each tool by hand
 
