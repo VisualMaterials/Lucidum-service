@@ -1,5 +1,6 @@
 import { loadCatalog } from "@agent-ready/catalog-core";
 import {
+  BASKET_TOOL_NAMES,
   isAccountTool,
   loadToolDefinitions,
   parseToolError,
@@ -32,7 +33,10 @@ describe("tools/list", () => {
       expect(listed?.title).toBe(def.title);
       expect(listed?.description).toBe(def.description);
       expect(listed?.annotations).toEqual(def.annotations);
-      expect(listed?.annotations?.readOnlyHint).toBe(true);
+      // Only the basket tools that change a basket are not read-only.
+      expect(listed?.annotations?.readOnlyHint).toBe(
+        !BASKET_TOOL_NAMES.includes(def.name) || def.name === "get_basket",
+      );
       expect(listed?.inputSchema).toEqual(def.inputSchema);
       expect(listed?.outputSchema).toEqual(def.outputSchema);
       expect(listed?._meta).toEqual(def._meta);

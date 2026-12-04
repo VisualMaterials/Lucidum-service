@@ -9,6 +9,15 @@ export {
   resourceMetadataUrl,
   type TokenVerifier,
 } from "./auth.ts";
+export { BasketTools, CHECKOUT_NOTE, CHECKOUT_PATH, DEFAULT_DISPATCH } from "./basket.ts";
+export {
+  BASKET_MAX_HANDLE_LENGTH,
+  BASKET_MAX_LINES,
+  BASKET_MAX_QUANTITY,
+  BASKET_SECRET_MIN_LENGTH,
+  BASKET_TTL_MS,
+  BasketSigner,
+} from "./basket-token.ts";
 export { configFromEnv, type DemoAuthEnv, type EnvConfig } from "./config.ts";
 export { serverConfig, withDemoAuth } from "./demo-auth.ts";
 export {
@@ -23,6 +32,7 @@ export { FIELD_WEIGHTS, rank, score, terms } from "./ranking.ts";
 export { DEFAULT_RATE_LIMIT, type RateLimitConfig, TokenBucketLimiter } from "./rate-limit.ts";
 export {
   type AgentReadyServer,
+  BASKET_API_PATH,
   type CallContext,
   createServer,
   HEALTH_PATH,

@@ -2,6 +2,9 @@ import { loadCatalog } from "@agent-ready/catalog-core";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
 import {
+  ACCOUNT_TOOL_NAMES,
+  BASKET_TOOL_NAMES,
+  CATALOG_TOOL_NAMES,
   type CheckAvailabilityOutput,
   type GetShippingOptionsOutput,
   loadCatalogSchema,
@@ -19,19 +22,25 @@ const byName = Object.fromEntries(tools.map((t) => [t.name, t]));
 const catalog = loadCatalog();
 
 describe("tool definitions", () => {
-  it("defines exactly the served tools", () => {
+  it("defines exactly the served tools: catalogue, recommend_size, the basket tools, then the account tools", () => {
     expect(tools.map((t) => t.name)).toEqual([...TOOL_NAMES]);
+    expect([...CATALOG_TOOL_NAMES, "recommend_size", ...BASKET_TOOL_NAMES, ...ACCOUNT_TOOL_NAMES]).toEqual([
+      ...TOOL_NAMES,
+    ]);
   });
 
-  // request_exchange is the one served tool that is not read-only: it asks for a (simulated) change.
-  it.each(tools)("$name has a title, the right read-only hint, and compilable schemas", (t) => {
-    expect(t.title.length).toBeGreaterThan(0);
-    expect(t.annotations.title).toBe(t.title);
-    expect(t.annotations.readOnlyHint).toBe(t.name !== "request_exchange");
-    expect(t.annotations.destructiveHint).toBe(false);
-    expect(() => ajv.compile(t.inputSchema)).not.toThrow();
-    expect(() => ajv.compile(t.outputSchema)).not.toThrow();
-  });
+  // Basket tools write demo state (spec 04); request_exchange asks for a simulated change (spec 05).
+  it.each(tools.filter((t) => !BASKET_TOOL_NAMES.includes(t.name)))(
+    "$name has a title, the right read-only hint, and compilable schemas",
+    (t) => {
+      expect(t.title.length).toBeGreaterThan(0);
+      expect(t.annotations.title).toBe(t.title);
+      expect(t.annotations.readOnlyHint).toBe(t.name !== "request_exchange");
+      expect(t.annotations.destructiveHint).toBe(false);
+      expect(() => ajv.compile(t.inputSchema)).not.toThrow();
+      expect(() => ajv.compile(t.outputSchema)).not.toThrow();
+    },
+  );
 
   it("reserves the UI resource URIs from spec 04", () => {
     expect(byName.search_products?._meta?.ui?.resourceUri).toBe(UI_RESOURCE_URIS.productList);

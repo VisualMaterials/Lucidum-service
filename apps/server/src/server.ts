@@ -39,6 +39,8 @@ import {
   protectedResourceMetadata,
   resourceMetadataUrl,
 } from "./auth.ts";
+import { BasketTools } from "./basket.ts";
+import { BasketSigner, ephemeralBasketSecret } from "./basket-token.ts";
 import { errorResult, INTERNAL_MESSAGE, ToolFailure } from "./errors.ts";
 import { GUIDE_TEMPLATES, guideDocs } from "./guides.ts";
 import { type Logger, stdoutLogger } from "./logging.ts";
@@ -77,6 +79,8 @@ async function readJsonBody(req: IncomingMessage, limit: number): Promise<BodyRe
     return { ok: false, status: 400, message: "Parse error: the body is not valid JSON." };
   }
 }
+/** Read-only basket lookup for the storefront's checkout page (spec 04). */
+export const BASKET_API_PATH = "/api/basket";
 
 export interface ServerConfig {
   /** Catalogue to serve. Default: the Northfield fixture. */
@@ -138,6 +142,13 @@ export interface ServerConfig {
    * Storefront requests have their own token bucket (pages pull in many assets); `false` turns it off.
    */
   site?: { root: string; rateLimit?: Partial<RateLimitConfig> | false };
+  /**
+   * Basket handles (spec 04). `secret` signs them (HMAC-SHA256); without one the server makes a random
+   * secret at startup, so baskets stop working when it restarts. `allowedOrigin` is the one other origin
+   * whose pages may read GET /api/basket, for a storefront served apart from this server (the deployed
+   * storefront is same-origin and needs none).
+   */
+  basket?: { secret?: string; allowedOrigin?: string };
 }
 
 /** Sign-in requests per client address: a sign-in takes about six; untuned demo values. */
@@ -159,8 +170,8 @@ export interface CallContext {
 
 export interface AgentReadyServer {
   /**
-   * A fresh MCP server with the tools, prompts, resources and skill (and the account tools with
-   * auth `mixed`). Connect it to any transport, e.g. InMemoryTransport in tests.
+   * A fresh MCP server with the tools (catalogue, sizing, basket, and account with auth `mixed`),
+   * prompts, resources and skill. Connect it to any transport, e.g. InMemoryTransport in tests.
    */
   createMcpServer(ctx?: CallContext): Server;
   /**
@@ -243,6 +254,12 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
       : isAccountTool(name)
         ? [{ type: "oauth2", scopes: [auth.resource.scope] }]
         : [{ type: "noauth" }];
+  const baskets = new BasketTools(
+    catalog,
+    new BasketSigner(config.basket?.secret ?? ephemeralBasketSecret()),
+    config.clock?.now ?? now,
+  );
+  const basketOrigin = config.basket?.allowedOrigin;
 
   const guides = guideDocs(catalog);
   const skills = SKILL_NAMES.map((n) => loadSkill(n));
@@ -314,6 +331,16 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
         return { structured: tools.getShippingOptions(args as Parameters<CatalogTools["getShippingOptions"]>[0]) };
       case "recommend_size":
         return { structured: await runRecommendSize(args as Parameters<typeof recommendSize>[1], ctx) };
+      case "create_basket":
+        return { structured: baskets.createBasket(args as Parameters<BasketTools["createBasket"]>[0]) };
+      case "add_to_basket":
+        return { structured: baskets.addToBasket(args as Parameters<BasketTools["addToBasket"]>[0]) };
+      case "update_basket_line":
+        return { structured: baskets.updateBasketLine(args as Parameters<BasketTools["updateBasketLine"]>[0]) };
+      case "get_basket":
+        return { structured: baskets.getBasket(args as Parameters<BasketTools["getBasket"]>[0]) };
+      case "start_checkout":
+        return { structured: baskets.startCheckout(args as Parameters<BasketTools["startCheckout"]>[0]) };
       case "get_my_orders":
         return { structured: account?.getMyOrders(subject, args as Parameters<AccountTools["getMyOrders"]>[1]) };
       case "get_my_sizes":
@@ -384,8 +411,10 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
           extensions: { [SKILLS_EXTENSION]: {} },
         },
         instructions:
-          `Read-only catalogue for ${catalog.store.name}. Search products, get details, check stock and price ` +
-          "for a country, and list shipping options. Prices are decimal strings; show them as returned." +
+          `Catalogue and demo basket for ${catalog.store.name}. Search products, get details, check stock and ` +
+          "price for a country, and list shipping options. Build a basket and get a link to the store's own " +
+          "checkout page; no order is placed and no payment is taken. Prices are decimal strings; show them " +
+          "as returned." +
           (accountsEnabled
             ? " Signed-in shoppers (fictional demo accounts) can also see their orders and saved sizes and request a" +
               " simulated exchange; those tools ask the shopper to sign in when needed."
@@ -535,12 +564,52 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     return hit?.path;
   };
 
+  /**
+   * GET /api/basket?basket=<basket_id>: the basket, rebuilt from the catalogue, for the checkout page.
+   * Read-only, no cookies, never cached. Returns only the Basket object (the same as get_basket), or 400
+   * for a bad or expired handle. The handle is never logged (the log has the path only).
+   */
+  const serveBasket = (req: IncomingMessage, res: ServerResponse) => {
+    const origin = req.headers.origin;
+    const cors: Record<string, string> =
+      basketOrigin && origin === basketOrigin ? { "access-control-allow-origin": basketOrigin, vary: "Origin" } : {};
+    const headers = { "cache-control": "no-store", ...cors };
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      return sendJson(
+        res,
+        405,
+        { error: { code: "INVALID_INPUT", message: "Method not allowed. Use GET." } },
+        { allow: "GET, HEAD", ...headers },
+      );
+    }
+    const take = limiter?.take(clientKeyFor(req, undefined));
+    if (take && !take.allowed) {
+      return sendJson(
+        res,
+        429,
+        { error: { code: "RATE_LIMITED", message: "Too many requests. Try again shortly." } },
+        { "retry-after": String(take.retryAfterSeconds), ...headers },
+      );
+    }
+    const id = new URL(req.url ?? "/", "http://localhost").searchParams.get("basket") ?? "";
+    try {
+      if (id.length === 0) throw new ToolFailure("INVALID_INPUT", "Add ?basket=<basket_id> to the address.");
+      const { basket } = baskets.getBasket({ basket_id: id });
+      return sendJson(res, 200, { basket }, headers);
+    } catch (err) {
+      if (err instanceof ToolFailure) {
+        return sendJson(res, 400, { error: { code: err.code, message: err.message } }, headers);
+      }
+      throw err;
+    }
+  };
+
   const handleHttp = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     const started = now();
     const requestId = randomUUID();
     const path = (req.url ?? "/").split("?")[0] ?? "/";
     // Only known paths are logged verbatim; anything else could carry arbitrary text.
-    let logPath = path === MCP_PATH || path === HEALTH_PATH ? path : "other";
+    let logPath = path === MCP_PATH || path === HEALTH_PATH || path === BASKET_API_PATH ? path : "other";
     for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.setHeader(k, v);
     res.on("finish", () =>
       log({
@@ -586,6 +655,7 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
           "cache-control": "public, max-age=300",
         });
       }
+      if (path === BASKET_API_PATH) return serveBasket(req, res);
       if (path !== MCP_PATH && site) {
         const served = serveSite(req, res, path);
         if (served) logPath = served;

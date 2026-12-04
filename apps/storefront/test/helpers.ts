@@ -17,13 +17,14 @@ export function requireBuild(dir = OUT) {
 
 /** Serve a built site exactly as production does (same headers, same CSP), without rate limits. */
 export async function serveSite(root = OUT) {
-  const { url, close } = await createServer({
+  const app = createServer({
     rateLimit: false,
     ui: false,
     site: { root, rateLimit: false },
     logger: silentLogger,
-  }).listen(0);
-  return { base: url.replace(/\/mcp$/, ""), close };
+  });
+  const { url, close } = await app.listen(0);
+  return { base: url.replace(/\/mcp$/, ""), close, callTool: app.callTool };
 }
 
 /** Every URL path the site serves: clean URLs for pages, file paths for everything else. */

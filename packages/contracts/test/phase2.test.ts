@@ -4,6 +4,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
 import {
   ACCOUNT_TOOL_NAMES,
+  BASKET_TOOL_NAMES,
   type Basket,
   type BasketOutput,
   KIT_ROLES,
@@ -23,7 +24,11 @@ import {
 const ajv = new Ajv2020({ strict: true, allErrors: true });
 const catalog = loadCatalog();
 const accounts = loadDemoAccounts();
-const planned = loadPlannedToolDefinitions();
+// Phase 2 tools still planned, plus the basket tools served since spec 04 (recommend_size: see `served`).
+const planned = [
+  ...loadPlannedToolDefinitions(),
+  ...loadToolDefinitions().filter((t) => BASKET_TOOL_NAMES.includes(t.name)),
+];
 const plannedByName = Object.fromEntries(planned.map((t) => [t.name, t]));
 const served = Object.fromEntries(loadToolDefinitions().map((t) => [t.name, t]));
 const variantsBySku = new Map(catalog.items.flatMap((i) => i.variants.map((v) => [v.sku, { item: i, variant: v }])));
@@ -31,8 +36,8 @@ const gbp = (amount: string) => ({ amount, currency: "GBP" as const });
 const pence = (amount: string) => Math.round(Number(amount) * 100);
 
 describe("planned tool definitions", () => {
-  it("are the phase 2 tools not served yet (recommend_size since spec 03, account tools since spec 05)", () => {
-    expect(planned.map((t) => t.name)).toEqual([...PLANNED_TOOL_NAMES]);
+  it("are the phase 2 tools still planned (none since spec 05), plus the basket tools served since spec 04", () => {
+    expect(planned.map((t) => t.name)).toEqual([...PLANNED_TOOL_NAMES, ...BASKET_TOOL_NAMES]);
     for (const name of PLANNED_TOOL_NAMES) expect((TOOL_NAMES as readonly string[]).includes(name)).toBe(false);
   });
 

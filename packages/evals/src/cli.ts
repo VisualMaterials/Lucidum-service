@@ -22,7 +22,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { loadCatalog } from "@agent-ready/catalog-core";
-import { isAccountTool, loadToolDefinitions } from "@agent-ready/contracts";
+import { BASKET_TOOL_NAMES, isAccountTool, loadToolDefinitions } from "@agent-ready/contracts";
 import { EVAL_CLOCK, estimateArrivalDates } from "./arrival.ts";
 import { budgetRefusal, costUsd, DEFAULT_MAX_TOKENS, defaultAssumptions, formatPlan, planRun } from "./budget.ts";
 import { degradeCatalog } from "./degrade.ts";
@@ -116,8 +116,8 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
     repeats,
     conditions,
     systemPrompt: SYSTEM_PROMPT,
-    // The catalogue evals run signed out, so the account tools (spec 05) are not offered.
-    tools: loadToolDefinitions().filter((t) => !isAccountTool(t.name)),
+    // No eval prompt uses the basket tools yet, and the evals run signed out, so the account tools (spec 05) are left out.
+    tools: loadToolDefinitions().filter((t) => !BASKET_TOOL_NAMES.includes(t.name) && !isAccountTool(t.name)),
     assumptions: defaultAssumptions(maxTokens, assumedOutputTokens),
   });
   const budgetRaw = v["budget-usd"] ?? io.env.EVALS_BUDGET_USD;

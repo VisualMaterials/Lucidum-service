@@ -1,5 +1,10 @@
 // Spec 05: the account tools over the fictional demo accounts, called in-process.
-import { ACCOUNT_TOOL_NAMES, type GetMyOrdersOutput, type RequestExchangeOutput } from "@agent-ready/contracts";
+import {
+  ACCOUNT_TOOL_NAMES,
+  type GetMyOrdersOutput,
+  type RequestExchangeOutput,
+  TOOL_NAMES,
+} from "@agent-ready/contracts";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { describe, expect, it } from "vitest";
 import { createServer, type ServerConfig } from "../src/index.ts";
@@ -32,14 +37,7 @@ describe("tools/list with sign-in configured", () => {
   it("lists the account tools with per-tool auth policy; catalogue tools stay public", async () => {
     const { client } = await connect(mixed());
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name)).toEqual([
-      "search_products",
-      "get_product",
-      "check_availability",
-      "get_shipping_options",
-      "recommend_size",
-      ...ACCOUNT_TOOL_NAMES,
-    ]);
+    expect(tools.map((t) => t.name)).toEqual([...TOOL_NAMES]); // every served tool, account tools last
     for (const t of tools) {
       const expected = (ACCOUNT_TOOL_NAMES as readonly string[]).includes(t.name)
         ? [{ type: "oauth2", scopes: ["account"] }]

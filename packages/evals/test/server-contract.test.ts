@@ -3,6 +3,7 @@
 // through createEvalServer, which is spec 02's real server (see src/server.ts).
 import { loadCatalog } from "@agent-ready/catalog-core";
 import {
+  BASKET_TOOL_NAMES,
   isAccountTool,
   loadErrorSchema,
   loadToolDefinitions,
@@ -45,8 +46,10 @@ describe("error shape (contracts/README.md)", () => {
 });
 
 describe("tool list", () => {
-  it("lists the four catalogue tools, not the account tools", () => {
-    expect(server.listTools().map((t) => t.name)).toEqual(TOOL_NAMES.filter((n) => !isAccountTool(n)));
+  it("lists the served tools except the basket tools (no eval prompt uses them yet) and the account tools", () => {
+    expect(server.listTools().map((t) => t.name)).toEqual(
+      TOOL_NAMES.filter((n) => !BASKET_TOOL_NAMES.includes(n) && !isAccountTool(n)),
+    );
   });
 });
 
