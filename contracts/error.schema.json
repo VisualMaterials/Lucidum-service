@@ -14,7 +14,16 @@
       "properties": {
         "code": {
           "type": "string",
-          "enum": ["INVALID_INPUT", "NOT_FOUND", "UNSUPPORTED_COUNTRY", "RATE_LIMITED", "UNAUTHORIZED", "INTERNAL"]
+          "enum": [
+            "INVALID_INPUT",
+            "NOT_FOUND",
+            "UNSUPPORTED_COUNTRY",
+            "RATE_LIMITED",
+            "UNAUTHORIZED",
+            "AUTH_REQUIRED",
+            "BASKET_EXPIRED",
+            "INTERNAL"
+          ]
         },
         "message": {
           "type": "string",

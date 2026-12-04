@@ -1,0 +1,252 @@
+{
+  "name": "add_to_basket",
+  "title": "Add to basket",
+  "description": "Add a quantity of one SKU to a basket and return the updated basket.",
+  "annotations": {
+    "title": "Add to basket",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  },
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["basket_id", "sku"],
+    "properties": {
+      "basket_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "description": "The latest basket_id returned by a basket tool."
+      },
+      "sku": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "quantity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 1
+      }
+    }
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["basket"],
+    "properties": {
+      "basket": {
+        "$ref": "#/$defs/Basket"
+      }
+    },
+    "$defs": {
+      "Country": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$",
+        "description": "ISO 3166-1 alpha-2 country code, upper case, e.g. GB, US, DE."
+      },
+      "Currency": {
+        "type": "string",
+        "enum": ["GBP", "USD", "EUR"]
+      },
+      "Money": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["amount", "currency"],
+        "properties": {
+          "amount": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d{2}$",
+            "description": "Decimal amount in major units, two places, e.g. \"49.00\". A string so it is shown exactly as returned."
+          },
+          "currency": {
+            "$ref": "#/$defs/Currency"
+          }
+        }
+      },
+      "Date": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "ISO 8601 calendar date, e.g. 2026-12-11."
+      },
+      "DateTime": {
+        "type": "string",
+        "description": "ISO 8601 date-time with offset.",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2})$"
+      },
+      "Arrival": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["earliest", "latest"],
+        "properties": {
+          "earliest": {
+            "$ref": "#/$defs/Date"
+          },
+          "latest": {
+            "$ref": "#/$defs/Date"
+          }
+        },
+        "description": "Estimated delivery dates for an order placed now, in the store's timezone."
+      },
+      "KitRole": {
+        "type": "string",
+        "enum": [
+          "shelter",
+          "sleep",
+          "cooking",
+          "fuel",
+          "light",
+          "hydration",
+          "carry",
+          "shell",
+          "midlayer",
+          "insulation",
+          "footwear",
+          "socks",
+          "headwear",
+          "gloves",
+          "poles"
+        ],
+        "description": "What job the item does in a kit list."
+      },
+      "Basket": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "basket_id",
+          "ship_to_country",
+          "currency",
+          "lines",
+          "subtotal",
+          "shipping",
+          "total",
+          "warnings",
+          "expires_at"
+        ],
+        "properties": {
+          "basket_id": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Opaque handle. Every change returns a new one; pass the latest."
+          },
+          "ship_to_country": {
+            "$ref": "#/$defs/Country"
+          },
+          "currency": {
+            "$ref": "#/$defs/Currency"
+          },
+          "arrive_by": {
+            "$ref": "#/$defs/Date"
+          },
+          "lines": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sku",
+                "product_id",
+                "title",
+                "variant_title",
+                "quantity",
+                "unit_price",
+                "line_total",
+                "in_stock"
+              ],
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "product_id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "variant_title": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "unit_price": {
+                  "$ref": "#/$defs/Money"
+                },
+                "line_total": {
+                  "$ref": "#/$defs/Money"
+                },
+                "in_stock": {
+                  "type": "boolean"
+                },
+                "kit_role": {
+                  "$ref": "#/$defs/KitRole"
+                }
+              }
+            }
+          },
+          "subtotal": {
+            "$ref": "#/$defs/Money"
+          },
+          "shipping": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["service", "price", "estimated_arrival"],
+                "properties": {
+                  "service": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "$ref": "#/$defs/Money"
+                  },
+                  "estimated_arrival": {
+                    "$ref": "#/$defs/Arrival"
+                  }
+                }
+              }
+            ],
+            "description": "Cheapest option that delivers every line; null when there is none."
+          },
+          "total": {
+            "$ref": "#/$defs/Money"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code", "message"],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": ["OUT_OF_STOCK", "INSUFFICIENT_STOCK", "UNSUPPORTED_COUNTRY", "MISSES_ARRIVE_BY"]
+                },
+                "sku": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "expires_at": {
+            "$ref": "#/$defs/DateTime"
+          }
+        }
+      }
+    }
+  }
+}

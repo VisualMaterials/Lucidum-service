@@ -1,0 +1,74 @@
+{
+  "name": "request_exchange",
+  "title": "Request an exchange",
+  "description": "Ask to exchange one item from the signed-in shopper's order for another variant. Demo store: the request is simulated and nothing is sent. Needs sign-in.",
+  "annotations": {
+    "title": "Request an exchange",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  },
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["order_id", "sku", "new_sku", "reason"],
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "sku": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "new_sku": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "reason": {
+        "type": "string",
+        "enum": ["too_small", "too_big", "not_as_expected", "other"]
+      },
+      "note": {
+        "type": "string",
+        "maxLength": 500
+      }
+    }
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["accepted", "reference", "order_id", "sku", "new_sku", "reason_code", "message"],
+    "properties": {
+      "accepted": {
+        "type": "boolean"
+      },
+      "reference": {
+        "type": ["string", "null"],
+        "description": "Simulated reference, e.g. DEMO-EXCH-1001, when accepted."
+      },
+      "order_id": {
+        "type": "string"
+      },
+      "sku": {
+        "type": "string"
+      },
+      "new_sku": {
+        "type": "string"
+      },
+      "reason_code": {
+        "type": "string",
+        "enum": ["ACCEPTED", "NOT_IN_ORDER", "OUTSIDE_RETURNS_WINDOW", "NEW_SKU_OUT_OF_STOCK", "DIFFERENT_PRODUCT"]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}

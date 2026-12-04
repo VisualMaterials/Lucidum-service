@@ -1,7 +1,7 @@
 {
   "name": "get_product",
   "title": "Get product details",
-  "description": "Get one product's full details: variants, prices, stock, shipping countries and returns policy.",
+  "description": "Get one product's full details: variants, prices, stock, shipping countries, returns policy, fit advice, what it is compatible with and its role in a kit.",
   "annotations": {
     "title": "Get product details",
     "readOnlyHint": true,
@@ -192,8 +192,82 @@
           },
           "returns_policy": {
             "type": "string"
+          },
+          "kit_role": {
+            "$ref": "#/$defs/KitRole"
+          },
+          "fit": {
+            "$ref": "#/$defs/Fit"
+          },
+          "compatibility": {
+            "$ref": "#/$defs/Compatibility"
           }
         }
+      },
+      "KitRole": {
+        "type": "string",
+        "enum": [
+          "shelter",
+          "sleep",
+          "cooking",
+          "fuel",
+          "light",
+          "hydration",
+          "carry",
+          "shell",
+          "midlayer",
+          "insulation",
+          "footwear",
+          "socks",
+          "headwear",
+          "gloves",
+          "poles"
+        ],
+        "description": "What job the item does in a kit list."
+      },
+      "CompatToken": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+:[a-z0-9-]+$",
+        "description": "Compatibility token, e.g. gas:screw-thread."
+      },
+      "Fit": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["size_chart", "fit", "note"],
+        "properties": {
+          "size_chart": {
+            "type": "string",
+            "description": "Id of a chart in store.size_charts."
+          },
+          "fit": {
+            "type": "string",
+            "enum": ["slim", "regular", "relaxed"]
+          },
+          "note": {
+            "type": "string",
+            "description": "One line of fit advice from the store."
+          }
+        }
+      },
+      "Compatibility": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["provides", "requires"],
+        "properties": {
+          "provides": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/CompatToken"
+            }
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/CompatToken"
+            }
+          }
+        },
+        "description": "An item that requires a token works with any item that provides it."
       }
     }
   }
