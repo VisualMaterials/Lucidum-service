@@ -67,3 +67,53 @@ export function getRoot(): HTMLElement {
   if (!root) throw new Error("#app missing");
   return root;
 }
+
+/** A tool result as the views read it. */
+export interface ToolResult {
+  isError?: boolean | undefined;
+  content?: unknown[] | undefined;
+  structuredContent?: Record<string, unknown> | undefined;
+}
+
+/**
+ * Call an MCP server tool through the host. A thrown error (host refused,
+ * transport closed) becomes an INTERNAL tool error so views have one path.
+ */
+export async function callTool(app: App, name: string, args: Record<string, unknown>): Promise<ToolResult> {
+  try {
+    return (await app.callServerTool({ name, arguments: args })) as ToolResult;
+  } catch {
+    return {
+      isError: true,
+      content: [
+        {
+          type: "text",
+          text: JSON.stringify({ error: { code: "INTERNAL", message: "The request didn't go through. Try again." } }),
+        },
+      ],
+    };
+  }
+}
+
+/**
+ * Tell the assistant what changed in the view (ui/update-model-context), so a
+ * later turn can use it, for example the latest basket_id. Skipped quietly if
+ * the host doesn't accept context updates.
+ */
+export async function tellModel(app: App, text: string, structured?: Record<string, unknown>): Promise<void> {
+  if (!app.getHostCapabilities()?.updateModelContext) return;
+  try {
+    await app.updateModelContext({
+      content: [{ type: "text", text }],
+      ...(structured ? { structuredContent: structured } : {}),
+    });
+  } catch {
+    // Context updates are a courtesy to the model; the view works without them.
+  }
+}
+
+/** Put focus back on the element with this id after a re-render, if it still exists. */
+export function refocus(id: string | undefined, fallback?: string): void {
+  const el = (id && document.getElementById(id)) || (fallback && document.getElementById(fallback));
+  if (el instanceof HTMLElement) el.focus();
+}

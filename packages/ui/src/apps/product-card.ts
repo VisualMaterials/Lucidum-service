@@ -1,17 +1,28 @@
 /// <reference lib="dom" />
-import type { CatalogItem, CheckAvailabilityInput, GetProductOutput } from "@agent-ready/contracts";
+import type {
+  BasketOutput,
+  CatalogItem,
+  CheckAvailabilityInput,
+  GetProductOutput,
+  GetShippingOptionsOutput,
+  RecommendSizeInput,
+} from "@agent-ready/contracts";
 import { parseToolError } from "@agent-ready/contracts/browser";
 import { defaultCountry, defaultVariant } from "../lib/view-model";
 import { renderStatus, renderToolError } from "../views/common";
 import {
   type CardState,
+  isMeasurementName,
   renderAvailability,
+  renderBasketAdded,
   renderProductCard,
   renderSelected,
   renderShipping,
+  renderSizeResult,
   renderVariants,
+  shippingKey,
 } from "../views/product-card";
-import { applyHostContext, createApp, getRoot, mount, routeLinksThroughHost } from "./shared";
+import { applyHostContext, callTool, createApp, getRoot, mount, routeLinksThroughHost, tellModel } from "./shared";
 
 const root = getRoot();
 const app = createApp("catalog-product-card");
@@ -32,17 +43,42 @@ function show(product: CatalogItem): void {
     country: defaultCountry(product, app.getHostContext()?.locale),
     quantity: 1,
     canCallTools: Boolean(app.getHostCapabilities()?.serverTools),
+    shippingBySku: {},
   };
   mount(root, renderProductCard(product, state).value);
+
+  const renderShippingNow = (): void => {
+    const shipping = byId("shipping");
+    if (shipping) shipping.innerHTML = renderShipping(product, state.country, { ...state, now: new Date() }).value;
+  };
+
+  /** Arrival dates and cut-off for the selected SKU and country, from get_shipping_options. */
+  const loadArrival = async (): Promise<void> => {
+    const { sku, country } = state;
+    if (!state.canCallTools || !country) return;
+    const key = shippingKey(sku, country);
+    if (state.shippingBySku?.[key]) return;
+    const result = await callTool(app, "get_shipping_options", { sku, ship_to_country: country });
+    if (signal.aborted || result.isError) return; // keep the product's own day ranges
+    const out = result.structuredContent as unknown as GetShippingOptionsOutput;
+    state.shippingBySku = { ...state.shippingBySku, [key]: out.options };
+    if (state.sku === sku && state.country === country) renderShippingNow();
+  };
 
   const refresh = (): void => {
     const selected = byId("selected");
     if (selected) selected.innerHTML = renderSelected(product, state).value;
-    const shipping = byId("shipping");
-    if (shipping) shipping.innerHTML = renderShipping(product, state.country).value;
+    renderShippingNow();
     const result = byId("availability-result");
     if (result) result.textContent = "";
+    const basket = byId("basket-result");
+    if (basket) basket.textContent = "";
+    void loadArrival();
   };
+  void loadArrival();
+  // Keep the "Order within…" countdown current while the card is open.
+  const timer = setInterval(() => byId("cutoff") && renderShippingNow(), 60_000);
+  signal.addEventListener("abort", () => clearInterval(timer));
 
   root.addEventListener(
     "change",
@@ -66,6 +102,36 @@ function show(product: CatalogItem): void {
   // No <form>: hosts sandbox the iframe, often without allow-forms, which
   // blocks submit events entirely. A button plus Enter in the field instead.
   byId("check-availability")?.addEventListener("click", () => void checkAvailability(state), { signal });
+  byId("add-to-basket")?.addEventListener("click", () => void addToBasket(product, state), { signal });
+  byId("find-size")?.addEventListener("click", () => void findSize(product), { signal });
+  byId("usual-size")?.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        void findSize(product);
+      }
+    },
+    { signal },
+  );
+  // Buttons inside the size result are re-rendered, so delegate.
+  root.addEventListener(
+    "click",
+    (event) => {
+      const button = (event.target as Element | null)?.closest("button");
+      if (button?.id === "send-measurements") void findSize(product, true);
+      if (button?.id === "choose-size" && button.dataset.sku) {
+        const radio = byId<HTMLInputElement>(`variant-${button.dataset.sku}`);
+        if (radio) {
+          radio.checked = true;
+          state.sku = button.dataset.sku;
+          refresh();
+          radio.focus();
+        }
+      }
+    },
+    { signal },
+  );
   byId("quantity")?.addEventListener(
     "keydown",
     (event) => {
@@ -101,6 +167,81 @@ async function checkAvailability(state: CardState): Promise<void> {
     out.innerHTML = renderToolError(undefined).value;
   } finally {
     out.removeAttribute("aria-busy");
+    if (button) button.disabled = false;
+  }
+}
+
+/** "Find my size": recommend_size with the usual UK size, or with the measurements it asked for. */
+async function findSize(product: CatalogItem, withMeasurements = false): Promise<void> {
+  const out = byId("size-result");
+  const usual = byId<HTMLInputElement>("usual-size");
+  if (!out || !usual) return;
+  const args: RecommendSizeInput = { product_id: product.id };
+  if (usual.value.trim()) args.usual_uk_size = usual.value.trim().slice(0, 16);
+  if (withMeasurements) {
+    const measurements: NonNullable<RecommendSizeInput["measurements"]> = {};
+    for (const field of root.querySelectorAll<HTMLInputElement>("input[data-measurement]")) {
+      if (!field.checkValidity()) {
+        field.reportValidity();
+        return;
+      }
+      if (isMeasurementName(field.name)) measurements[field.name] = Number(field.value);
+    }
+    if (Object.keys(measurements).length > 0) args.measurements = measurements;
+  }
+  out.textContent = "Finding your size…";
+  out.setAttribute("aria-busy", "true");
+  const result = await callTool(app, "recommend_size", { ...args });
+  out.removeAttribute("aria-busy");
+  out.innerHTML = renderSizeResult(result, product).value;
+  // First measurement field, if any, takes focus so the shopper can answer.
+  root.querySelector<HTMLInputElement>("input[data-measurement]")?.focus();
+}
+
+/** Basket this card created, so repeated adds go to the same basket. */
+let basketId: string | undefined;
+
+/** "Add to basket": create_basket first if needed, then add_to_basket, then tell the assistant the basket id. */
+async function addToBasket(product: CatalogItem, state: CardState, retried = false): Promise<void> {
+  const out = byId("basket-result");
+  const button = byId<HTMLButtonElement>("add-to-basket");
+  if (!out || !state.country) return;
+  const quantityInput = byId<HTMLInputElement>("quantity");
+  const quantity = quantityInput?.checkValidity() ? Number(quantityInput.value) : 1;
+  out.textContent = "Adding…";
+  if (button) button.disabled = true;
+  try {
+    if (!basketId) {
+      const created = await callTool(app, "create_basket", { ship_to_country: state.country });
+      if (created.isError) {
+        out.innerHTML = renderToolError(parseToolError(created)).value;
+        return;
+      }
+      basketId = (created.structuredContent as unknown as BasketOutput).basket.basket_id;
+    }
+    const result = await callTool(app, "add_to_basket", { basket_id: basketId, sku: state.sku, quantity });
+    if (result.isError) {
+      const error = parseToolError(result);
+      if (error?.error.code === "BASKET_EXPIRED" && !retried) {
+        basketId = undefined;
+        await addToBasket(product, state, true);
+        return;
+      }
+      out.innerHTML = renderToolError(error).value;
+      return;
+    }
+    const { basket } = result.structuredContent as unknown as BasketOutput;
+    basketId = basket.basket_id;
+    out.innerHTML = renderBasketAdded(basket, state.sku).value;
+    const line = basket.lines.find((l) => l.sku === state.sku);
+    await tellModel(
+      app,
+      `The shopper added ${quantity} × ${product.title}${line ? `, ${line.variant_title}` : ""} (${state.sku}) to a basket from the product card. ` +
+        `Latest basket_id: ${basket.basket_id}. The basket has ${basket.lines.length} line(s), total ${basket.total.amount} ${basket.total.currency}. ` +
+        "Use this basket_id for further basket changes.",
+      { basket_id: basket.basket_id, added_sku: state.sku, quantity },
+    );
+  } finally {
     if (button) button.disabled = false;
   }
 }

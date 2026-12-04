@@ -12,6 +12,7 @@ export const DIST_DIR = join(PKG_DIR, "dist");
 export const RESOURCE_ENTRIES = [
   { file: "product-list.html", entry: "src/apps/product-list.ts", title: "Product results" },
   { file: "product-card.html", entry: "src/apps/product-card.ts", title: "Product details" },
+  { file: "basket.html", entry: "src/apps/basket.ts", title: "Basket" },
 ] as const;
 
 const COMMON = {
