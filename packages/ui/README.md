@@ -1,12 +1,45 @@
-# @agent-ready/ui (spec 04)
+# @agent-ready/ui (spec 04, phase 2 spec 06)
 
-Two MCP Apps resources, built with the official
+Three MCP Apps resources, built with the official
 [`@modelcontextprotocol/ext-apps`](https://github.com/modelcontextprotocol/ext-apps) SDK:
 
 | Resource                    | Tool              | Shows                                                                                   |
 | --------------------------- | ----------------- | --------------------------------------------------------------------------------------- |
 | `ui://catalog/product-list` | `search_products` | Vertical list of up to 20 results: image, title, price, stock, "View on store".         |
 | `ui://catalog/product-card` | `get_product`     | Variant picker (display only), price per variant, stock, shipping for a country, returns, "View on store", and a "Check availability" button. |
+| `ui://catalog/basket`       | basket tools (pending, see below) | Basket lines grouped by kit role, editable quantities, warnings, delivery date, total against an optional budget with cheaper swaps, and "Go to checkout". |
+
+### Phase 2 additions (spec 06)
+
+| Where        | What the shopper can do                       | Bridge calls (tool name and arguments are tested)                         |
+| ------------ | --------------------------------------------- | ------------------------------------------------------------------------- |
+| Product list | Tick 2 or 3 results and press Compare         | `get_product` per id, `get_shipping_options` per default SKU, full-screen request where offered |
+| Compare      | "Ask about these"                             | `ui/message` ("Compare A (id) and B (id). Which suits me best, and why?") |
+| Compare      | Assistant opens it                            | App tool `show_compare({ ids })`, registered with `app.registerTool`      |
+| Product card | Arrival dates and "Order within 3 h 20 min for Tue 8 Dec with Next day" | `get_shipping_options({ sku, ship_to_country })`          |
+| Product card | "Find my size"                                | `recommend_size({ product_id, usual_uk_size })`, then `measurements` if it asks |
+| Product card | "Add to basket"                               | `create_basket` (first time), `add_to_basket`, then `ui/update-model-context` with the new `basket_id` |
+| Basket       | Change or remove a line                       | `update_basket_line` (0 removes)                                          |
+| Basket       | Budget, over: cheaper in-stock swaps for the dearest kit role | `get_product`, `search_products` with `kit_role`, `in_stock_only`, `max_price`; swap = `add_to_basket` then `update_basket_line` 0 |
+| Basket       | "Go to checkout"                              | `start_checkout`, then `openLink(checkout_url)`                           |
+
+Everything degrades: without `serverTools` the ticks, size, basket and
+budget controls are hidden; without `message` there is no "Ask about these";
+without full screen the table stays inline and scrolls sideways; if
+`get_shipping_options` returns no dates (before spec 02 lands) the card and
+table show day ranges.
+
+**Basket view: pending contract change.** The frozen contracts don't yet point
+any basket tool at `ui://catalog/basket`, and `UI_RESOURCE_URIS` has no basket
+entry. So the resource is built and readable (`PLANNED_UI_RESOURCES`,
+`readUiResource`) but not listed. Once `_meta.ui.resourceUri:
+"ui://catalog/basket"` is added to `get_basket`, `create_basket`,
+`add_to_basket` and `update_basket_line` (and `basket` to `UI_RESOURCE_URIS`),
+move the entry into `UI_RESOURCES`; a test fails on purpose when that happens.
+
+**Prices** are still shown exactly as returned. The only amounts the views
+work out are the gap between the basket total and the shopper's own budget
+("over by", "to spare"), done in whole pence so nothing is rounded.
 
 Each resource is one self-contained HTML file (script and CSS inlined). It
 reads only the tool result's `structuredContent` and makes no network requests
@@ -21,7 +54,14 @@ pnpm --filter @agent-ready/ui screenshots  # → packages/ui/screenshots/*.png
 ```
 
 Preview query options: `?theme=dark`, `?product=nf-017`, `?currency=USD`,
-`?locale=en-US`, `?view=list|card`.
+`?locale=en-US`, `?view=list|card|basket`, `?compare=nf-010,nf-011` (host calls
+the `show_compare` app tool), `?basket=kit|warnings|empty|expired`,
+`?host=basic` (no messages, context updates or full screen).
+
+The phase 2 tools in the preview (sizes, delivery dates, baskets, checkout)
+are simplified mocks in `src/mock/northfield.ts`, not the server's logic
+(specs 02 to 04 own that). Their outputs are checked against the spec 01
+output schemas.
 
 ## How it works
 
