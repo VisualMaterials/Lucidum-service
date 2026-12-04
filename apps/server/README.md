@@ -65,8 +65,8 @@ Shipping is a demo rule: the basket ships as one parcel, by a service every
 line's product offers to the country, at the highest of their prices for it,
 arriving when the slowest would. The basket shows the cheapest such service;
 with `arrive_by`, the cheapest that arrives in time, or the cheapest overall
-plus a `MISSES_ARRIVE_BY` warning. Dates come from `estimateArrival` in
-`src/arrival.ts`, a stand-in for spec 02's function until it merges.
+plus a `MISSES_ARRIVE_BY` warning. Dates come from spec 02's `estimateArrival`
+(`@agent-ready/catalog-core`) on the server's clock, so `CLOCK_FIXED` pins them.
 
 `start_checkout` returns `<store base_url>/checkout?basket=<basket_id>` and a
 note that no order is placed and no payment is taken. The storefront's
@@ -111,12 +111,43 @@ field weights are in [`src/ranking.ts`](src/ranking.ts):
   dropped, and a plural "s" is stripped.
 - Items that score 0 are not returned. Ties break by product id.
 - Filters only include or exclude items: `category`, `max_price` (compared
-  with the lowest variant price), `in_stock_only` and `ship_to_country`.
+  with the lowest variant price), `in_stock_only`, `ship_to_country`,
+  `arrive_by`, `compatible_with` and `kit_role` (see below).
 - Stock never changes the score. Whether it should is an open question for
   Taylor.
 
 Currency comes from `filters.currency`, else the market currency for
 `ship_to_country`, else GBP, as the contract says.
+
+## Delivery dates and compatibility (phase 2, spec 02)
+
+`estimateArrival()` in
+[`packages/catalog-core/src/arrival.ts`](../../packages/catalog-core/src/arrival.ts)
+turns a shipping option's `min_days`/`max_days` into dates, using the store's
+`dispatch` rules and built-in `Intl` for the Europe/London time zone:
+
+- Orders before the cut-off (14:00 UK time for Northfield) on a dispatch day
+  ship that day, otherwise on the next dispatch day. Weekends and the listed
+  England and Wales bank holidays are not dispatch days.
+- Delivery days are business days after dispatch. They skip weekends for every
+  country, and the bank holidays for GB deliveries only.
+- `get_shipping_options` adds `estimated_arrival` and `order_within` (the
+  cut-off for that dispatch day, with its UTC offset) to every option.
+
+`search_products` filters:
+
+- `arrive_by` (needs `ship_to_country`): keeps a product only if it has an
+  in-stock variant and a shipping option whose `latest` date is on or before
+  the date. Each result's `delivery` names the fastest such option. A date in
+  the past is `INVALID_INPUT`. A date nothing can meet is an empty result plus
+  a second text block saying the soonest date a match could arrive.
+- `compatible_with`: products whose `compatibility.provides` meets a
+  `requires` of the given product, or the reverse. Never the product itself.
+- `kit_role`: exact match.
+
+`CLOCK_FIXED=2026-12-07T10:00:00Z` (any ISO instant) pins "now" for tests and
+evals, and only then does `get_shipping_options` honour `order_date`. Off by
+default.
 
 ## Configuration
 
@@ -132,6 +163,7 @@ Currency comes from `filters.currency`, else the market currency for
 | `CLIENT_IP_HEADER` (with `TRUST_PROXY`)          | not set            |
 | `CATALOG_FORMAT` (`native`, `acp`, `shopify`)    | `native`           |
 | `CATALOG_PATH`, `CATALOG_STORE_PATH`             | Northfield fixture |
+| `CLOCK_FIXED` (tests and evals only)             | not set            |
 | `BASKET_SECRET` (secret, 32+ characters)         | random per process |
 | `STOREFRONT_ORIGIN`                              | not set            |
 

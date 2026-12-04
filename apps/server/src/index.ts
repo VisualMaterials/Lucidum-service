@@ -1,6 +1,5 @@
-export { estimateArrival } from "./arrival.ts";
 export type { AuthConfig, AuthMode, TokenVerifier } from "./auth.ts";
-export { BasketTools, CHECKOUT_NOTE, CHECKOUT_PATH } from "./basket.ts";
+export { BasketTools, CHECKOUT_NOTE, CHECKOUT_PATH, DEFAULT_DISPATCH } from "./basket.ts";
 export {
   BASKET_MAX_HANDLE_LENGTH,
   BASKET_MAX_LINES,
@@ -34,4 +33,12 @@ export {
   SITE_RATE_LIMIT,
 } from "./server.ts";
 export { inlineScriptHashes, loadSite, pageCsp, SECURITY_HEADERS, type StaticSite } from "./site.ts";
-export { DEFAULT_CURRENCY, DEFAULT_SEARCH_LIMIT } from "./tools.ts";
+export {
+  type Clock,
+  DEFAULT_CURRENCY,
+  DEFAULT_SEARCH_LIMIT,
+  fixedClock,
+  type SearchAnswer,
+  SYSTEM_CLOCK,
+  worksWith,
+} from "./tools.ts";

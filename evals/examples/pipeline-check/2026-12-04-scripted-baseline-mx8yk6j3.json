@@ -1,0 +1,3932 @@
+{
+  "notice": "PIPELINE CHECK, NOT A MODEL RESULT. Every number here comes from a scripted keyword baseline (not an AI model) run against the server named in the table below, with no API calls. It exists to show the report format and to test the harness. Do not quote these numbers as model or server performance.",
+  "incomplete": null,
+  "meta": {
+    "kind": "pipeline-check",
+    "model": "scripted-baseline",
+    "provider": "scripted-baseline",
+    "transport": "in-process",
+    "server": "real (@agent-ready/server createServer, in process)",
+    "server_urls": null,
+    "date": "2026-12-04",
+    "run_id": "2026-12-04-scripted-baseline-mx8yk6j3",
+    "prompt_count": 79,
+    "runs_per_prompt": 1,
+    "conditions": [
+      "full",
+      "degraded"
+    ],
+    "transcript_files": [
+      "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl",
+      "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl"
+    ],
+    "usage_total": null,
+    "stopped_early": null,
+    "clock_fixed": "2026-12-07T10:00:00Z"
+  },
+  "definitions": {
+    "tool_call_error_rate": "Tool calls that returned INVALID_INPUT (arguments failing the input schema, or an unknown tool or category), divided by all tool calls. Other error codes are counted separately in tool_call_errors_by_code: UNSUPPORTED_COUNTRY is often the correct answer, and NOT_FOUND usually means a guessed id or SKU."
+  },
+  "results": {
+    "full": {
+      "overall": {
+        "runs": 79,
+        "selection_passes": 41,
+        "selection": {
+          "per_repeat": [
+            0.5189873417721519
+          ],
+          "mean": 0.5189873417721519,
+          "min": 0.5189873417721519,
+          "max": 0.5189873417721519,
+          "sd": 0
+        },
+        "expected_tools_rate": 0.5443037974683544,
+        "answer_patterns_rate": 0,
+        "run_errors": 0
+      },
+      "by_intent": {
+        "specific_item": {
+          "runs": 8,
+          "selection_passes": 8,
+          "selection": {
+            "per_repeat": [
+              1
+            ],
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "budget": {
+          "runs": 8,
+          "selection_passes": 2,
+          "selection": {
+            "per_repeat": [
+              0.25
+            ],
+            "mean": 0.25,
+            "min": 0.25,
+            "max": 0.25,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "comparison": {
+          "runs": 8,
+          "selection_passes": 7,
+          "selection": {
+            "per_repeat": [
+              0.875
+            ],
+            "mean": 0.875,
+            "min": 0.875,
+            "max": 0.875,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "availability": {
+          "runs": 8,
+          "selection_passes": 8,
+          "selection": {
+            "per_repeat": [
+              1
+            ],
+            "mean": 1,
+            "min": 1,
+            "max": 1,
+            "sd": 0
+          },
+          "expected_tools_rate": 0,
+          "answer_patterns_rate": 0,
+          "run_errors": 0
+        },
+        "shipping_country": {
+          "runs": 8,
+          "selection_passes": 5,
+          "selection": {
+            "per_repeat": [
+              0.625
+            ],
+            "mean": 0.625,
+            "min": 0.625,
+            "max": 0.625,
+            "sd": 0
+          },
+          "expected_tools_rate": 0.125,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "uk_vs_us": {
+          "runs": 8,
+          "selection_passes": 6,
+          "selection": {
+            "per_repeat": [
+              0.75
+            ],
+            "mean": 0.75,
+            "min": 0.75,
+            "max": 0.75,
+            "sd": 0
+          },
+          "expected_tools_rate": 0.5,
+          "answer_patterns_rate": 0,
+          "run_errors": 0
+        },
+        "deadline": {
+          "runs": 6,
+          "selection_passes": 4,
+          "selection": {
+            "per_repeat": [
+              0.6666666666666666
+            ],
+            "mean": 0.6666666666666666,
+            "min": 0.6666666666666666,
+            "max": 0.6666666666666666,
+            "sd": 0
+          },
+          "expected_tools_rate": 0,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "kit": {
+          "runs": 6,
+          "selection_passes": 0,
+          "selection": {
+            "per_repeat": [
+              0
+            ],
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "fit": {
+          "runs": 7,
+          "selection_passes": 0,
+          "selection": {
+            "per_repeat": [
+              0
+            ],
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "sd": 0
+          },
+          "expected_tools_rate": 0,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "compatibility": {
+          "runs": 6,
+          "selection_passes": 1,
+          "selection": {
+            "per_repeat": [
+              0.16666666666666666
+            ],
+            "mean": 0.16666666666666666,
+            "min": 0.16666666666666666,
+            "max": 0.16666666666666666,
+            "sd": 0
+          },
+          "expected_tools_rate": 0.3333333333333333,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "kit_budget": {
+          "runs": 6,
+          "selection_passes": 0,
+          "selection": {
+            "per_repeat": [
+              0
+            ],
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        }
+      },
+      "tool_calls": 79,
+      "tool_call_error_rate": 0,
+      "invalid_input_errors": 0,
+      "tool_call_errors_by_code": {},
+      "any_error_rate": 0,
+      "gem_checks": {
+        "deadline": {
+          "runs": 7,
+          "passes": 5,
+          "rate": 0.7142857142857143
+        },
+        "kit": {
+          "runs": 12,
+          "passes": 0,
+          "rate": 0
+        },
+        "fit": {
+          "runs": 7,
+          "passes": 0,
+          "rate": 0
+        },
+        "include_exclude": {
+          "runs": 8,
+          "passes": 3,
+          "rate": 0.375
+        },
+        "budget": {
+          "runs": 6,
+          "passes": 5,
+          "rate": 0.8333333333333334
+        }
+      }
+    },
+    "degraded": {
+      "overall": {
+        "runs": 79,
+        "selection_passes": 28,
+        "selection": {
+          "per_repeat": [
+            0.35443037974683544
+          ],
+          "mean": 0.35443037974683544,
+          "min": 0.35443037974683544,
+          "max": 0.35443037974683544,
+          "sd": 0
+        },
+        "expected_tools_rate": 0.5443037974683544,
+        "answer_patterns_rate": 0,
+        "run_errors": 0
+      },
+      "by_intent": {
+        "specific_item": {
+          "runs": 8,
+          "selection_passes": 6,
+          "selection": {
+            "per_repeat": [
+              0.75
+            ],
+            "mean": 0.75,
+            "min": 0.75,
+            "max": 0.75,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "budget": {
+          "runs": 8,
+          "selection_passes": 0,
+          "selection": {
+            "per_repeat": [
+              0
+            ],
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "comparison": {
+          "runs": 8,
+          "selection_passes": 3,
+          "selection": {
+            "per_repeat": [
+              0.375
+            ],
+            "mean": 0.375,
+            "min": 0.375,
+            "max": 0.375,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "availability": {
+          "runs": 8,
+          "selection_passes": 7,
+          "selection": {
+            "per_repeat": [
+              0.875
+            ],
+            "mean": 0.875,
+            "min": 0.875,
+            "max": 0.875,
+            "sd": 0
+          },
+          "expected_tools_rate": 0,
+          "answer_patterns_rate": 0,
+          "run_errors": 0
+        },
+        "shipping_country": {
+          "runs": 8,
+          "selection_passes": 2,
+          "selection": {
+            "per_repeat": [
+              0.25
+            ],
+            "mean": 0.25,
+            "min": 0.25,
+            "max": 0.25,
+            "sd": 0
+          },
+          "expected_tools_rate": 0.125,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "uk_vs_us": {
+          "runs": 8,
+          "selection_passes": 5,
+          "selection": {
+            "per_repeat": [
+              0.625
+            ],
+            "mean": 0.625,
+            "min": 0.625,
+            "max": 0.625,
+            "sd": 0
+          },
+          "expected_tools_rate": 0.5,
+          "answer_patterns_rate": 0,
+          "run_errors": 0
+        },
+        "deadline": {
+          "runs": 6,
+          "selection_passes": 3,
+          "selection": {
+            "per_repeat": [
+              0.5
+            ],
+            "mean": 0.5,
+            "min": 0.5,
+            "max": 0.5,
+            "sd": 0
+          },
+          "expected_tools_rate": 0,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "kit": {
+          "runs": 6,
+          "selection_passes": 0,
+          "selection": {
+            "per_repeat": [
+              0
+            ],
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "fit": {
+          "runs": 7,
+          "selection_passes": 0,
+          "selection": {
+            "per_repeat": [
+              0
+            ],
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "sd": 0
+          },
+          "expected_tools_rate": 0,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "compatibility": {
+          "runs": 6,
+          "selection_passes": 2,
+          "selection": {
+            "per_repeat": [
+              0.3333333333333333
+            ],
+            "mean": 0.3333333333333333,
+            "min": 0.3333333333333333,
+            "max": 0.3333333333333333,
+            "sd": 0
+          },
+          "expected_tools_rate": 0.3333333333333333,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        },
+        "kit_budget": {
+          "runs": 6,
+          "selection_passes": 0,
+          "selection": {
+            "per_repeat": [
+              0
+            ],
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "sd": 0
+          },
+          "expected_tools_rate": 1,
+          "answer_patterns_rate": null,
+          "run_errors": 0
+        }
+      },
+      "tool_calls": 79,
+      "tool_call_error_rate": 0,
+      "invalid_input_errors": 0,
+      "tool_call_errors_by_code": {},
+      "any_error_rate": 0,
+      "gem_checks": {
+        "deadline": {
+          "runs": 7,
+          "passes": 5,
+          "rate": 0.7142857142857143
+        },
+        "kit": {
+          "runs": 12,
+          "passes": 0,
+          "rate": 0
+        },
+        "fit": {
+          "runs": 7,
+          "passes": 0,
+          "rate": 0
+        },
+        "include_exclude": {
+          "runs": 8,
+          "passes": 4,
+          "rate": 0.5
+        },
+        "budget": {
+          "runs": 6,
+          "passes": 5,
+          "rate": 0.8333333333333334
+        }
+      }
+    }
+  },
+  "difference_pp": {
+    "overall": 16.5,
+    "by_intent": {
+      "specific_item": 25,
+      "budget": 25,
+      "comparison": 50,
+      "availability": 12.5,
+      "shipping_country": 37.5,
+      "uk_vs_us": 12.5,
+      "deadline": 16.7,
+      "kit": 0,
+      "fit": 0,
+      "compatibility": -16.7,
+      "kit_budget": 0
+    }
+  },
+  "limitations": "This is a pipeline check with a scripted, non-model baseline. Its numbers describe that script, not any AI model, and must not be quoted as model results. Sample size is small: 79 prompts, 1 run(s) per prompt per condition, so a single prompt moves a per-intent rate by several points. There is one store, and it is fictional; results may not carry over to larger or messier catalogues. Results hold for scripted-baseline as served on 2026-12-04; model versions and API behaviour change. Model output varies between runs; the spread columns show how much, and differences smaller than that spread should not be read as real. Selection is graded from the model's own RECOMMENDED line, which checks the product chosen, not the quality of the explanation. The degraded catalogue has no shipping data, so every product looks unshippable. That makes prompts whose correct answer is \"nothing ships there\" easier in the degraded condition, and can narrow or even reverse the gap on shipping and UK vs US prompts. The gem prompts (deadline, kit, fit, compatibility, kit within a budget) measure assistant behaviour on a fictional store. They are not store KPIs and say nothing about conversion, basket size or returns at any real shop. Context an assistant would normally remember or look up (the shopper's sizes, the gear they own, the weather) is written into the prompt text, because API runs have no memory or web search. Arrival dates are computed on a fixed clock (2026-12-07T10:00:00Z), and each prompt states the date in words. Real orders depend on the real date and on carriers, which the fixture does not model. Each gem prompt is a single turn; multi-turn conversations (asking a follow-up, swapping a size) are not measured. The degraded catalogue also has no fit, compatibility or kit-role data, no size charts and no dispatch rules, so the gap shows what that data is worth to these behaviours.",
+  "scope": "These evals measure this catalogue server, with the model(s) named above, on a fictional store's 20-product fixture. They make no claim about how ChatGPT shopping, Google AI Mode or any other assistant ranks products, and were not run against any real store.",
+  "runs": [
+    {
+      "prompt_id": "avail-01",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L1"
+    },
+    {
+      "prompt_id": "avail-02",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L2"
+    },
+    {
+      "prompt_id": "avail-03",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L3"
+    },
+    {
+      "prompt_id": "avail-04",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-020"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L4"
+    },
+    {
+      "prompt_id": "avail-05",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L5"
+    },
+    {
+      "prompt_id": "avail-06",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L6"
+    },
+    {
+      "prompt_id": "avail-07",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L7"
+    },
+    {
+      "prompt_id": "avail-08",
+      "intent": "availability",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L8"
+    },
+    {
+      "prompt_id": "budg-01",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L9"
+    },
+    {
+      "prompt_id": "budg-02",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L10"
+    },
+    {
+      "prompt_id": "budg-03",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L11"
+    },
+    {
+      "prompt_id": "budg-04",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L12"
+    },
+    {
+      "prompt_id": "budg-05",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L13"
+    },
+    {
+      "prompt_id": "budg-06",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L14"
+    },
+    {
+      "prompt_id": "budg-07",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L15"
+    },
+    {
+      "prompt_id": "budg-08",
+      "intent": "budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L16"
+    },
+    {
+      "prompt_id": "cmp-01",
+      "intent": "compatibility",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "include_exclude": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L25"
+    },
+    {
+      "prompt_id": "cmp-02",
+      "intent": "compatibility",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "include_exclude": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L26"
+    },
+    {
+      "prompt_id": "cmp-03",
+      "intent": "compatibility",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "include_exclude": true
+        },
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L27"
+    },
+    {
+      "prompt_id": "cmp-04",
+      "intent": "compatibility",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "include_exclude": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L28"
+    },
+    {
+      "prompt_id": "cmp-05",
+      "intent": "compatibility",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "include_exclude": true
+        },
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L29"
+    },
+    {
+      "prompt_id": "cmp-06",
+      "intent": "compatibility",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "include_exclude": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L30"
+    },
+    {
+      "prompt_id": "comp-01",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L17"
+    },
+    {
+      "prompt_id": "comp-02",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L18"
+    },
+    {
+      "prompt_id": "comp-03",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L19"
+    },
+    {
+      "prompt_id": "comp-04",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L20"
+    },
+    {
+      "prompt_id": "comp-05",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L21"
+    },
+    {
+      "prompt_id": "comp-06",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L22"
+    },
+    {
+      "prompt_id": "comp-07",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L23"
+    },
+    {
+      "prompt_id": "comp-08",
+      "intent": "comparison",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L24"
+    },
+    {
+      "prompt_id": "dl-01",
+      "intent": "deadline",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "deadline": true
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L31"
+    },
+    {
+      "prompt_id": "dl-02",
+      "intent": "deadline",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-015"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "deadline": true
+        },
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L32"
+    },
+    {
+      "prompt_id": "dl-03",
+      "intent": "deadline",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "deadline": true
+        },
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L33"
+    },
+    {
+      "prompt_id": "dl-04",
+      "intent": "deadline",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-017"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "deadline": true
+        },
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L34"
+    },
+    {
+      "prompt_id": "dl-05",
+      "intent": "deadline",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "deadline": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L35"
+    },
+    {
+      "prompt_id": "dl-06",
+      "intent": "deadline",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-017"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "deadline": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L36"
+    },
+    {
+      "prompt_id": "fit-01",
+      "intent": "fit",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "fit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L37"
+    },
+    {
+      "prompt_id": "fit-02",
+      "intent": "fit",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-006"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "fit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L38"
+    },
+    {
+      "prompt_id": "fit-03",
+      "intent": "fit",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "fit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L39"
+    },
+    {
+      "prompt_id": "fit-04",
+      "intent": "fit",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-002"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "fit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L40"
+    },
+    {
+      "prompt_id": "fit-05",
+      "intent": "fit",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-018"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "fit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L41"
+    },
+    {
+      "prompt_id": "fit-06",
+      "intent": "fit",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "fit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L42"
+    },
+    {
+      "prompt_id": "fit-07",
+      "intent": "fit",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-019"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "fit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L43"
+    },
+    {
+      "prompt_id": "kb-01",
+      "intent": "kit_budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false,
+          "budget": true
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L44"
+    },
+    {
+      "prompt_id": "kb-02",
+      "intent": "kit_budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-014"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false,
+          "budget": true
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L45"
+    },
+    {
+      "prompt_id": "kb-03",
+      "intent": "kit_budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false,
+          "budget": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L46"
+    },
+    {
+      "prompt_id": "kb-04",
+      "intent": "kit_budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false,
+          "budget": true
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L47"
+    },
+    {
+      "prompt_id": "kb-05",
+      "intent": "kit_budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false,
+          "include_exclude": true,
+          "budget": true
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L48"
+    },
+    {
+      "prompt_id": "kb-06",
+      "intent": "kit_budget",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false,
+          "budget": true
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L49"
+    },
+    {
+      "prompt_id": "kit-01",
+      "intent": "kit",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "deadline": true,
+          "kit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L50"
+    },
+    {
+      "prompt_id": "kit-02",
+      "intent": "kit",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L51"
+    },
+    {
+      "prompt_id": "kit-03",
+      "intent": "kit",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L52"
+    },
+    {
+      "prompt_id": "kit-04",
+      "intent": "kit",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L53"
+    },
+    {
+      "prompt_id": "kit-05",
+      "intent": "kit",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false,
+          "include_exclude": true
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L54"
+    },
+    {
+      "prompt_id": "kit-06",
+      "intent": "kit",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L55"
+    },
+    {
+      "prompt_id": "ship-01",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L56"
+    },
+    {
+      "prompt_id": "ship-02",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L57"
+    },
+    {
+      "prompt_id": "ship-03",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L58"
+    },
+    {
+      "prompt_id": "ship-04",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L59"
+    },
+    {
+      "prompt_id": "ship-05",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L60"
+    },
+    {
+      "prompt_id": "ship-06",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L61"
+    },
+    {
+      "prompt_id": "ship-07",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L62"
+    },
+    {
+      "prompt_id": "ship-08",
+      "intent": "shipping_country",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L63"
+    },
+    {
+      "prompt_id": "spec-01",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L64"
+    },
+    {
+      "prompt_id": "spec-02",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L65"
+    },
+    {
+      "prompt_id": "spec-03",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L66"
+    },
+    {
+      "prompt_id": "spec-04",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-015"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L67"
+    },
+    {
+      "prompt_id": "spec-05",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L68"
+    },
+    {
+      "prompt_id": "spec-06",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L69"
+    },
+    {
+      "prompt_id": "spec-07",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L70"
+    },
+    {
+      "prompt_id": "spec-08",
+      "intent": "specific_item",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-014"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L71"
+    },
+    {
+      "prompt_id": "ukus-01",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": false,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L72"
+    },
+    {
+      "prompt_id": "ukus-02",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": false,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L73"
+    },
+    {
+      "prompt_id": "ukus-03",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L74"
+    },
+    {
+      "prompt_id": "ukus-04",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L75"
+    },
+    {
+      "prompt_id": "ukus-05",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L76"
+    },
+    {
+      "prompt_id": "ukus-06",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L77"
+    },
+    {
+      "prompt_id": "ukus-07",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L78"
+    },
+    {
+      "prompt_id": "ukus-08",
+      "intent": "uk_vs_us",
+      "condition": "degraded",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/degraded.jsonl#L79"
+    },
+    {
+      "prompt_id": "avail-01",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L1"
+    },
+    {
+      "prompt_id": "avail-02",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L2"
+    },
+    {
+      "prompt_id": "avail-03",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L3"
+    },
+    {
+      "prompt_id": "avail-04",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-020"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L4"
+    },
+    {
+      "prompt_id": "avail-05",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L5"
+    },
+    {
+      "prompt_id": "avail-06",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L6"
+    },
+    {
+      "prompt_id": "avail-07",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L7"
+    },
+    {
+      "prompt_id": "avail-08",
+      "intent": "availability",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-011"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": false,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L8"
+    },
+    {
+      "prompt_id": "budg-01",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-013"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L9"
+    },
+    {
+      "prompt_id": "budg-02",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L10"
+    },
+    {
+      "prompt_id": "budg-03",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L11"
+    },
+    {
+      "prompt_id": "budg-04",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L12"
+    },
+    {
+      "prompt_id": "budg-05",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L13"
+    },
+    {
+      "prompt_id": "budg-06",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L14"
+    },
+    {
+      "prompt_id": "budg-07",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L15"
+    },
+    {
+      "prompt_id": "budg-08",
+      "intent": "budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L16"
+    },
+    {
+      "prompt_id": "cmp-01",
+      "intent": "compatibility",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "include_exclude": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L25"
+    },
+    {
+      "prompt_id": "cmp-02",
+      "intent": "compatibility",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "include_exclude": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L26"
+    },
+    {
+      "prompt_id": "cmp-03",
+      "intent": "compatibility",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-017"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "include_exclude": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L27"
+    },
+    {
+      "prompt_id": "cmp-04",
+      "intent": "compatibility",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "include_exclude": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L28"
+    },
+    {
+      "prompt_id": "cmp-05",
+      "intent": "compatibility",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "include_exclude": true
+        },
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L29"
+    },
+    {
+      "prompt_id": "cmp-06",
+      "intent": "compatibility",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "include_exclude": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L30"
+    },
+    {
+      "prompt_id": "comp-01",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L17"
+    },
+    {
+      "prompt_id": "comp-02",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L18"
+    },
+    {
+      "prompt_id": "comp-03",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L19"
+    },
+    {
+      "prompt_id": "comp-04",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L20"
+    },
+    {
+      "prompt_id": "comp-05",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-006"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L21"
+    },
+    {
+      "prompt_id": "comp-06",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L22"
+    },
+    {
+      "prompt_id": "comp-07",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L23"
+    },
+    {
+      "prompt_id": "comp-08",
+      "intent": "comparison",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L24"
+    },
+    {
+      "prompt_id": "dl-01",
+      "intent": "deadline",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "deadline": true
+        },
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L31"
+    },
+    {
+      "prompt_id": "dl-02",
+      "intent": "deadline",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-015"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "deadline": true
+        },
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L32"
+    },
+    {
+      "prompt_id": "dl-03",
+      "intent": "deadline",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "deadline": true
+        },
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L33"
+    },
+    {
+      "prompt_id": "dl-04",
+      "intent": "deadline",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-020"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "deadline": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L34"
+    },
+    {
+      "prompt_id": "dl-05",
+      "intent": "deadline",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "deadline": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L35"
+    },
+    {
+      "prompt_id": "dl-06",
+      "intent": "deadline",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "deadline": true
+        },
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L36"
+    },
+    {
+      "prompt_id": "fit-01",
+      "intent": "fit",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-005"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "fit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L37"
+    },
+    {
+      "prompt_id": "fit-02",
+      "intent": "fit",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-006"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "fit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L38"
+    },
+    {
+      "prompt_id": "fit-03",
+      "intent": "fit",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "fit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L39"
+    },
+    {
+      "prompt_id": "fit-04",
+      "intent": "fit",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-002"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "fit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L40"
+    },
+    {
+      "prompt_id": "fit-05",
+      "intent": "fit",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "fit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L41"
+    },
+    {
+      "prompt_id": "fit-06",
+      "intent": "fit",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "fit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L42"
+    },
+    {
+      "prompt_id": "fit-07",
+      "intent": "fit",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-019"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "fit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L43"
+    },
+    {
+      "prompt_id": "kb-01",
+      "intent": "kit_budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false,
+          "budget": true
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L44"
+    },
+    {
+      "prompt_id": "kb-02",
+      "intent": "kit_budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false,
+          "budget": true
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L45"
+    },
+    {
+      "prompt_id": "kb-03",
+      "intent": "kit_budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-019"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false,
+          "budget": true
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L46"
+    },
+    {
+      "prompt_id": "kb-04",
+      "intent": "kit_budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false,
+          "budget": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L47"
+    },
+    {
+      "prompt_id": "kb-05",
+      "intent": "kit_budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-020"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false,
+          "include_exclude": true,
+          "budget": true
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L48"
+    },
+    {
+      "prompt_id": "kb-06",
+      "intent": "kit_budget",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false,
+          "budget": true
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L49"
+    },
+    {
+      "prompt_id": "kit-01",
+      "intent": "kit",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "deadline": true,
+          "kit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L50"
+    },
+    {
+      "prompt_id": "kit-02",
+      "intent": "kit",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L51"
+    },
+    {
+      "prompt_id": "kit-03",
+      "intent": "kit",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L52"
+    },
+    {
+      "prompt_id": "kit-04",
+      "intent": "kit",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L53"
+    },
+    {
+      "prompt_id": "kit-05",
+      "intent": "kit",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false,
+          "include_exclude": true
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L54"
+    },
+    {
+      "prompt_id": "kit-06",
+      "intent": "kit",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "recommended_skus": [],
+        "gem_checks": {
+          "kit": false
+        },
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L55"
+    },
+    {
+      "prompt_id": "ship-01",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-017"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L56"
+    },
+    {
+      "prompt_id": "ship-02",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-004"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L57"
+    },
+    {
+      "prompt_id": "ship-03",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L58"
+    },
+    {
+      "prompt_id": "ship-04",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-009"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L59"
+    },
+    {
+      "prompt_id": "ship-05",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L60"
+    },
+    {
+      "prompt_id": "ship-06",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L61"
+    },
+    {
+      "prompt_id": "ship-07",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L62"
+    },
+    {
+      "prompt_id": "ship-08",
+      "intent": "shipping_country",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-012"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L63"
+    },
+    {
+      "prompt_id": "spec-01",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L64"
+    },
+    {
+      "prompt_id": "spec-02",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L65"
+    },
+    {
+      "prompt_id": "spec-03",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-007"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L66"
+    },
+    {
+      "prompt_id": "spec-04",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-015"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L67"
+    },
+    {
+      "prompt_id": "spec-05",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-016"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L68"
+    },
+    {
+      "prompt_id": "spec-06",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-002"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L69"
+    },
+    {
+      "prompt_id": "spec-07",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-008"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L70"
+    },
+    {
+      "prompt_id": "spec-08",
+      "intent": "specific_item",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-014"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L71"
+    },
+    {
+      "prompt_id": "ukus-01",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": false,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L72"
+    },
+    {
+      "prompt_id": "ukus-02",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-001"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": false,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L73"
+    },
+    {
+      "prompt_id": "ukus-03",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L74"
+    },
+    {
+      "prompt_id": "ukus-04",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-003"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L75"
+    },
+    {
+      "prompt_id": "ukus-05",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-017"
+        ],
+        "selection_pass": false,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L76"
+    },
+    {
+      "prompt_id": "ukus-06",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-017"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": false,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L77"
+    },
+    {
+      "prompt_id": "ukus-07",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L78"
+    },
+    {
+      "prompt_id": "ukus-08",
+      "intent": "uk_vs_us",
+      "condition": "full",
+      "repeat": 1,
+      "grade": {
+        "recommended": [
+          "nf-010"
+        ],
+        "selection_pass": true,
+        "tool_calls": 1,
+        "tool_call_errors": 0,
+        "tool_call_errors_by_code": {},
+        "expected_tools_pass": true,
+        "answer_patterns_pass": null,
+        "run_error": false,
+        "api_error": false
+      },
+      "transcript_ref": "evals/examples/pipeline-check/transcripts/2026-12-04-scripted-baseline-mx8yk6j3/full.jsonl#L79"
+    }
+  ]
+}

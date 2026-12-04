@@ -12,6 +12,7 @@
  * the slowest of them would. The basket shows the cheapest such service, or with
  * `arrive_by`, the cheapest one that arrives in time when there is one.
  */
+import { estimateArrival, localDate } from "@agent-ready/catalog-core";
 import type {
   AddToBasketInput,
   Arrival,
@@ -24,12 +25,12 @@ import type {
   Country,
   CreateBasketInput,
   Currency,
+  Dispatch,
   Money,
   StartCheckoutOutput,
   UpdateBasketLineInput,
   Variant,
 } from "@agent-ready/contracts";
-import { DEFAULT_DISPATCH, estimateArrival, localParts } from "./arrival.ts";
 import {
   BASKET_MAX_LINES,
   BASKET_MAX_QUANTITY,
@@ -40,6 +41,17 @@ import {
 import { ToolFailure } from "./errors.ts";
 
 export const CHECKOUT_PATH = "/checkout";
+
+/**
+ * Dispatch rules for a catalogue without `store.dispatch` (the ACP and Shopify samples):
+ * weekdays, 14:00 London cut-off, no holidays. Fictional, like the fixture's.
+ */
+export const DEFAULT_DISPATCH: Dispatch = {
+  timezone: "Europe/London",
+  cutoff_local: "14:00",
+  dispatch_weekdays: [1, 2, 3, 4, 5],
+  holidays: [],
+};
 export const CHECKOUT_NOTE =
   "Demo store: the checkout page shows the basket only. No order is placed and no payment is taken.";
 
@@ -87,7 +99,7 @@ export class BasketTools {
 
   private today(): string {
     const tz = this.catalog.store.dispatch?.timezone ?? DEFAULT_DISPATCH.timezone;
-    return localParts(new Date(this.now()), tz).date;
+    return localDate(this.now(), tz);
   }
 
   private read(basketId: string): BasketState {
@@ -271,13 +283,13 @@ export class BasketTools {
     arriveBy: string | undefined,
   ): Basket["shipping"] {
     const orderInstant = new Date(this.now());
-    const dispatch = this.catalog.store.dispatch;
+    const dispatch = this.catalog.store.dispatch ?? DEFAULT_DISPATCH;
     const unique = [...new Map(items.map((i) => [i.id, i])).values()];
     const services = new Map<string, { price: number; arrival: Arrival; offeredBy: number }>();
     for (const item of unique) {
       for (const option of item.shipping) {
         if (option.country !== country || option.price.currency !== currency) continue;
-        const arrival = estimateArrival(option, orderInstant, dispatch);
+        const arrival = estimateArrival(option, orderInstant, dispatch).estimated_arrival;
         const seen = services.get(option.service);
         services.set(option.service, {
           price: Math.max(seen?.price ?? 0, pence(option.price.amount)),

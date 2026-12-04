@@ -1,6 +1,7 @@
 import { loadAcpFeed, loadCatalog, loadShopifyExport } from "@agent-ready/catalog-core";
 import { BASKET_SECRET_MIN_LENGTH } from "./basket-token.ts";
 import type { ServerConfig } from "./server.ts";
+import { fixedClock } from "./tools.ts";
 
 /**
  * Environment variables read by `pnpm dev` (src/main.ts). BASKET_SECRET is the
@@ -27,6 +28,8 @@ import type { ServerConfig } from "./server.ts";
  * |                            |             | secret per process, so baskets break on restart               |
  * | STOREFRONT_ORIGIN          | (none)      | Another origin allowed to read /api/basket (local storefront  |
  * |                            |             | dev server, e.g. http://localhost:3001)                       |
+ * | CLOCK_FIXED                | (none)      | ISO instant, e.g. 2026-12-07T10:00:00Z. Pins the clock for    |
+ * |                            |             | delivery dates and honours `order_date`. Tests and evals only |
  */
 export interface EnvConfig {
   port: number;
@@ -82,6 +85,7 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env): EnvConfig {
     server: {
       catalog,
       auth: { mode: "none" },
+      ...(env.CLOCK_FIXED ? { clock: fixedClock(env.CLOCK_FIXED) } : {}),
       trustProxy: env.TRUST_PROXY === "true",
       basket: {
         ...(basketSecret ? { secret: basketSecret } : {}),

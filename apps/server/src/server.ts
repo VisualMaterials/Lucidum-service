@@ -29,7 +29,7 @@ import { errorResult, INTERNAL_MESSAGE, ToolFailure } from "./errors.ts";
 import { type Logger, stdoutLogger } from "./logging.ts";
 import { DEFAULT_RATE_LIMIT, type RateLimitConfig, TokenBucketLimiter } from "./rate-limit.ts";
 import { loadSite, SECURITY_HEADERS } from "./site.ts";
-import { CatalogTools } from "./tools.ts";
+import { CatalogTools, type Clock } from "./tools.ts";
 import { createInputValidators } from "./validation.ts";
 
 export const SERVER_NAME = "agent-ready-catalogue";
@@ -68,6 +68,11 @@ export interface ServerConfig {
   ui?: { imageDomains?: string[]; distDir?: string } | false;
   /** Clock in ms, for tests. */
   now?: () => number;
+  /**
+   * Clock for delivery dates (spec 02). Default: the system clock, or `now` if given.
+   * A fixed clock (CLOCK_FIXED) also makes get_shipping_options honour `order_date`.
+   */
+  clock?: Clock;
   /**
    * The storefront's static export, served from this origin (spec 06). `root` is apps/storefront/out.
    * Storefront requests have their own token bucket (pages pull in many assets); `false` turns it off.
@@ -146,32 +151,39 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
 
   const definitions = loadToolDefinitions();
   const validate = createInputValidators(definitions);
-  const tools = new CatalogTools(catalog);
-  const baskets = new BasketTools(catalog, new BasketSigner(config.basket?.secret ?? ephemeralBasketSecret()), now);
+  const tools = new CatalogTools(catalog, config.clock ?? { now, fixed: false });
+  const baskets = new BasketTools(
+    catalog,
+    new BasketSigner(config.basket?.secret ?? ephemeralBasketSecret()),
+    config.clock?.now ?? now,
+  );
   const basketOrigin = config.basket?.allowedOrigin;
   const isToolName = (n: string): n is ToolName => (TOOL_NAMES as readonly string[]).includes(n);
 
-  const run = (name: ToolName, args: unknown): unknown => {
+  /** The structured result, plus an optional note sent as an extra text block. */
+  const run = (name: ToolName, args: unknown): { structured: unknown; note?: string | undefined } => {
     validate(name, args);
     switch (name) {
-      case "search_products":
-        return tools.searchProducts(args as Parameters<CatalogTools["searchProducts"]>[0]);
+      case "search_products": {
+        const { output, note } = tools.searchProducts(args as Parameters<CatalogTools["searchProducts"]>[0]);
+        return { structured: output, note };
+      }
       case "get_product":
-        return tools.getProduct(args as Parameters<CatalogTools["getProduct"]>[0]);
+        return { structured: tools.getProduct(args as Parameters<CatalogTools["getProduct"]>[0]) };
       case "check_availability":
-        return tools.checkAvailability(args as Parameters<CatalogTools["checkAvailability"]>[0]);
+        return { structured: tools.checkAvailability(args as Parameters<CatalogTools["checkAvailability"]>[0]) };
       case "get_shipping_options":
-        return tools.getShippingOptions(args as Parameters<CatalogTools["getShippingOptions"]>[0]);
+        return { structured: tools.getShippingOptions(args as Parameters<CatalogTools["getShippingOptions"]>[0]) };
       case "create_basket":
-        return baskets.createBasket(args as Parameters<BasketTools["createBasket"]>[0]);
+        return { structured: baskets.createBasket(args as Parameters<BasketTools["createBasket"]>[0]) };
       case "add_to_basket":
-        return baskets.addToBasket(args as Parameters<BasketTools["addToBasket"]>[0]);
+        return { structured: baskets.addToBasket(args as Parameters<BasketTools["addToBasket"]>[0]) };
       case "update_basket_line":
-        return baskets.updateBasketLine(args as Parameters<BasketTools["updateBasketLine"]>[0]);
+        return { structured: baskets.updateBasketLine(args as Parameters<BasketTools["updateBasketLine"]>[0]) };
       case "get_basket":
-        return baskets.getBasket(args as Parameters<BasketTools["getBasket"]>[0]);
+        return { structured: baskets.getBasket(args as Parameters<BasketTools["getBasket"]>[0]) };
       case "start_checkout":
-        return baskets.startCheckout(args as Parameters<BasketTools["startCheckout"]>[0]);
+        return { structured: baskets.startCheckout(args as Parameters<BasketTools["startCheckout"]>[0]) };
     }
   };
 
@@ -188,8 +200,15 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
           { retry_after_seconds: take.retryAfterSeconds },
         );
       }
-      const structured = run(name, args) as Record<string, unknown>;
-      result = { content: [{ type: "text", text: JSON.stringify(structured) }], structuredContent: structured };
+      const answer = run(name, args);
+      const structured = answer.structured as Record<string, unknown>;
+      result = {
+        content: [
+          { type: "text", text: JSON.stringify(structured) },
+          ...(answer.note === undefined ? [] : [{ type: "text" as const, text: answer.note }]),
+        ],
+        structuredContent: structured,
+      };
     } catch (err) {
       result =
         err instanceof ToolFailure

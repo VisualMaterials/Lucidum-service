@@ -4,13 +4,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  CATALOG_TOOL_NAMES,
-  PLANNED_TOOL_NAMES,
-  type PlannedToolName,
-  TOOL_NAMES,
-  type ToolDefinition,
-} from "./browser.ts";
+import { PLANNED_TOOL_NAMES, type PlannedToolName, TOOL_NAMES, type ToolDefinition } from "./browser.ts";
 
 export * from "./browser.ts";
 
@@ -21,11 +15,6 @@ const readJson = (rel: string): unknown => JSON.parse(readFileSync(join(CONTRACT
 
 export function loadToolDefinitions(): ToolDefinition[] {
   return TOOL_NAMES.map((name) => readJson(`tools/${name}.json`) as ToolDefinition);
-}
-
-/** The four read-only catalogue tools only. The phase 1 evals offer these, so their results stay comparable. */
-export function loadCatalogToolDefinitions(): ToolDefinition[] {
-  return CATALOG_TOOL_NAMES.map((name) => readJson(`tools/${name}.json`) as ToolDefinition);
 }
 
 export function loadCatalogSchema(): Record<string, unknown> {

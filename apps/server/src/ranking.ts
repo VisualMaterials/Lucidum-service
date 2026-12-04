@@ -25,8 +25,8 @@ import type { CatalogItem } from "@agent-ready/contracts";
  * Items scoring 0 are not matches. Results sort by score, highest first; ties
  * break by product id ascending so output is deterministic.
  *
- * Filters (category, price, stock, ship-to country) only include or exclude an
- * item. They never change its score. Stock does not affect ranking: whether
+ * Filters (category, price, stock, ship-to country, arrive_by, compatible_with,
+ * kit_role) only include or exclude an item. They never change its score. Stock does not affect ranking: whether
  * in-stock items should rank higher is an open question for Taylor (spec 02,
  * open question 1), so ranking stays purely by relevance until that is decided.
  */

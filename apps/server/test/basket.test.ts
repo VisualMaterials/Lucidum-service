@@ -1,5 +1,5 @@
 // Phase 2, spec 04: basket tools, signed handles and the checkout handoff.
-import { loadCatalog } from "@agent-ready/catalog-core";
+import { estimateArrival, loadCatalog } from "@agent-ready/catalog-core";
 import type { Basket, Catalog, StartCheckoutOutput } from "@agent-ready/contracts";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { afterEach, describe, expect, it } from "vitest";
@@ -9,7 +9,6 @@ import {
   BasketSigner,
   CHECKOUT_NOTE,
   createServer,
-  estimateArrival,
   type LogEntry,
   type ServerConfig,
 } from "../src/index.ts";
@@ -257,24 +256,24 @@ describe("start_checkout", () => {
   });
 });
 
-describe("estimateArrival (stub of spec 02's function)", () => {
+describe("basket dates agree with spec 02's estimateArrival", () => {
   const gb = fixture.items[0]?.shipping.find((s) => s.country === "GB" && s.service === "Standard");
   const dispatch = fixture.store.dispatch;
   if (!gb || !dispatch) throw new Error("fixture changed");
   it("ships today before the cut-off and on the next dispatch day after it", () => {
-    expect(estimateArrival(gb, new Date("2026-12-07T10:00:00Z"), dispatch)).toEqual({
+    expect(estimateArrival(gb, new Date("2026-12-07T10:00:00Z"), dispatch).estimated_arrival).toEqual({
       earliest: "2026-12-09",
       latest: "2026-12-11",
     });
     // Friday after the cut-off: dispatched Monday.
-    expect(estimateArrival(gb, new Date("2026-12-11T15:00:00Z"), dispatch)).toEqual({
+    expect(estimateArrival(gb, new Date("2026-12-11T15:00:00Z"), dispatch).estimated_arrival).toEqual({
       earliest: "2026-12-16",
       latest: "2026-12-18",
     });
   });
   it("skips GB bank holidays over Christmas", () => {
     // Dispatched Wed 23 Dec; Fri 25 and Mon 28 Dec are holidays.
-    expect(estimateArrival(gb, new Date("2026-12-23T09:00:00Z"), dispatch)).toEqual({
+    expect(estimateArrival(gb, new Date("2026-12-23T09:00:00Z"), dispatch).estimated_arrival).toEqual({
       earliest: "2026-12-29",
       latest: "2026-12-31",
     });
