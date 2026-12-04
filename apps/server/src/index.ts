@@ -1,4 +1,14 @@
-export type { AuthConfig, AuthMode, TokenVerifier } from "./auth.ts";
+export { AccountTools, localDate, returnsWindowDays, suggestFitSwap } from "./account-tools.ts";
+export {
+  type AuthConfig,
+  type AuthMode,
+  bearerChallenge,
+  type MixedAuthConfig,
+  type ProtectedResource,
+  protectedResourceMetadata,
+  resourceMetadataUrl,
+  type TokenVerifier,
+} from "./auth.ts";
 export { BasketTools, CHECKOUT_NOTE, CHECKOUT_PATH, DEFAULT_DISPATCH } from "./basket.ts";
 export {
   BASKET_MAX_HANDLE_LENGTH,
@@ -8,7 +18,8 @@ export {
   BASKET_TTL_MS,
   BasketSigner,
 } from "./basket-token.ts";
-export { configFromEnv, type EnvConfig } from "./config.ts";
+export { configFromEnv, type DemoAuthEnv, type EnvConfig } from "./config.ts";
+export { serverConfig, withDemoAuth } from "./demo-auth.ts";
 export {
   type HttpLogEntry,
   LOG_FIELDS,
@@ -27,6 +38,7 @@ export {
   HEALTH_PATH,
   imageOrigins,
   MCP_PATH,
+  PRM_PATH,
   SERVER_NAME,
   SERVER_VERSION,
   type ServerConfig,

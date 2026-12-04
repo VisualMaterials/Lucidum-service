@@ -1,6 +1,7 @@
 import { loadCatalog } from "@agent-ready/catalog-core";
 import {
   BASKET_TOOL_NAMES,
+  isAccountTool,
   loadToolDefinitions,
   parseToolError,
   TOOL_NAMES,
@@ -24,10 +25,10 @@ afterAll(() => {
 const out = <T>(r: { structuredContent?: unknown }) => r.structuredContent as T;
 
 describe("tools/list", () => {
-  it("lists the contract tools exactly as defined in /contracts", async () => {
+  it("lists the contract tools exactly as defined in /contracts, and no account tools without sign-in", async () => {
     const { tools } = await ctx.client.listTools();
-    expect(tools.map((t) => t.name)).toEqual([...TOOL_NAMES]);
-    for (const def of loadToolDefinitions()) {
+    expect(tools.map((t) => t.name)).toEqual(TOOL_NAMES.filter((n) => !isAccountTool(n)));
+    for (const def of loadToolDefinitions().filter((d) => !isAccountTool(d.name))) {
       const listed = tools.find((t) => t.name === def.name);
       expect(listed?.title).toBe(def.title);
       expect(listed?.description).toBe(def.description);

@@ -17,7 +17,7 @@ export interface HttpLogEntry {
   path: string;
   status: number;
   duration_ms: number;
-  auth_mode: "none" | "oauth";
+  auth_mode: "none" | "oauth" | "mixed";
 }
 
 export interface ToolLogEntry {

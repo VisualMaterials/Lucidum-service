@@ -3,6 +3,7 @@ import { loadCatalog, loadDemoAccounts } from "@agent-ready/catalog-core";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
 import {
+  ACCOUNT_TOOL_NAMES,
   BASKET_TOOL_NAMES,
   type Basket,
   type BasketOutput,
@@ -35,7 +36,7 @@ const gbp = (amount: string) => ({ amount, currency: "GBP" as const });
 const pence = (amount: string) => Math.round(Number(amount) * 100);
 
 describe("planned tool definitions", () => {
-  it("are the phase 2 tools still planned, plus the basket tools served since spec 04", () => {
+  it("are the phase 2 tools still planned (none since spec 05), plus the basket tools served since spec 04", () => {
     expect(planned.map((t) => t.name)).toEqual([...PLANNED_TOOL_NAMES, ...BASKET_TOOL_NAMES]);
     for (const name of PLANNED_TOOL_NAMES) expect((TOOL_NAMES as readonly string[]).includes(name)).toBe(false);
   });
@@ -51,9 +52,18 @@ describe("planned tool definitions", () => {
   it("marks only lookups read-only and only line updates destructive", () => {
     const readOnly = planned.filter((t) => t.annotations.readOnlyHint).map((t) => t.name);
     const destructive = planned.filter((t) => t.annotations.destructiveHint).map((t) => t.name);
-    expect(readOnly.sort()).toEqual(["get_basket", "get_my_orders", "get_my_sizes"]);
+    expect(readOnly.sort()).toEqual(["get_basket"]);
     expect(served.recommend_size?.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false });
     expect(destructive).toEqual(["update_basket_line"]);
+  });
+
+  it("account tools (served since spec 05) read only, except the simulated exchange", () => {
+    const account = ACCOUNT_TOOL_NAMES.map((n) => served[n]);
+    expect(account.map((t) => [t?.name, t?.annotations.readOnlyHint, t?.annotations.destructiveHint])).toEqual([
+      ["get_my_orders", true, false],
+      ["get_my_sizes", true, false],
+      ["request_exchange", false, false],
+    ]);
   });
 
   it("bounds basket handles, quantities and line counts", () => {

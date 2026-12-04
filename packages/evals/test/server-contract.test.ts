@@ -4,6 +4,7 @@
 import { loadCatalog } from "@agent-ready/catalog-core";
 import {
   BASKET_TOOL_NAMES,
+  isAccountTool,
   loadErrorSchema,
   loadToolDefinitions,
   parseToolError,
@@ -45,8 +46,10 @@ describe("error shape (contracts/README.md)", () => {
 });
 
 describe("tool list", () => {
-  it("lists the served tools except the basket tools, which no eval prompt uses yet", () => {
-    expect(server.listTools().map((t) => t.name)).toEqual(TOOL_NAMES.filter((n) => !BASKET_TOOL_NAMES.includes(n)));
+  it("lists the served tools except the basket tools (no eval prompt uses them yet) and the account tools", () => {
+    expect(server.listTools().map((t) => t.name)).toEqual(
+      TOOL_NAMES.filter((n) => !BASKET_TOOL_NAMES.includes(n) && !isAccountTool(n)),
+    );
   });
 });
 

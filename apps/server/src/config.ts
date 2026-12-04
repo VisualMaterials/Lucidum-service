@@ -4,15 +4,19 @@ import type { ServerConfig } from "./server.ts";
 import { fixedClock } from "./tools.ts";
 
 /**
- * Environment variables read by `pnpm dev` (src/main.ts). BASKET_SECRET is the
- * only secret: set it with the host's secret store (e.g. `fly secrets set`), never
- * in fly.toml. An OAuth deployment would add its own verifier config.
+ * Environment variables read by `pnpm dev` (src/main.ts). The secrets are BASKET_SECRET and the
+ * two DEMO_AUTH_* keys: set them with the host's secret store (e.g. `fly secrets set`), never in
+ * fly.toml or the repo.
  *
  * | Variable                   | Default     | Meaning                                                       |
  * | -------------------------- | ----------- | ------------------------------------------------------------- |
  * | PORT                       | 3000        | HTTP port                                                     |
  * | HOST                       | 127.0.0.1   | Bind address. Use 0.0.0.0 in a container                      |
- * | AUTH_MODE                  | none        | `none` or `oauth`. `oauth` needs a TokenVerifier in code      |
+ * | AUTH_MODE                  | none        | `none`, `demo` (spec 05 demo sign-in) or `oauth` (code only)  |
+ * | PUBLIC_URL                 | (none)      | With `demo`: public origin, e.g. https://example.fly.dev      |
+ * | AUTH_CHALLENGE             | auto        | With `demo`: `auto`, `http` or `tool` (see auth.ts)           |
+ * | DEMO_AUTH_SIGNING_JWK      | (generated) | Secret. Private EC P-256 JWK; keeps tokens valid on restart   |
+ * | DEMO_AUTH_COOKIE_KEYS      | (generated) | Secret. Comma-separated keys for the sign-in cookies          |
  * | RATE_LIMIT_CAPACITY        | 30          | Token bucket size per client                                  |
  * | RATE_LIMIT_REFILL_PER_SEC  | 1           | Tokens refilled per second                                    |
  * | RATE_LIMIT_DISABLED        | false       | `true` turns the limiter off                                  |
@@ -37,6 +41,15 @@ export interface EnvConfig {
   basketSecretSet: boolean;
   host: string;
   server: ServerConfig;
+  /** AUTH_MODE=demo: settings for the demo sign-in, wired up by withDemoAuth (demo-auth.ts). */
+  demoAuth?: DemoAuthEnv;
+}
+
+export interface DemoAuthEnv {
+  publicUrl: string;
+  challenge: "auto" | "http" | "tool";
+  signingJwk?: Record<string, unknown>;
+  cookieKeys?: string[];
 }
 
 const num = (v: string | undefined, name: string, fallback: number): number => {
@@ -54,7 +67,10 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env): EnvConfig {
         "No OAuth provider ships with this server.",
     );
   }
-  if (authMode !== "none") throw new Error(`AUTH_MODE must be 'none' or 'oauth', got '${authMode}'`);
+  if (authMode !== "none" && authMode !== "demo") {
+    throw new Error(`AUTH_MODE must be 'none', 'demo' or 'oauth', got '${authMode}'`);
+  }
+  const demoAuth = authMode === "demo" ? demoAuthFromEnv(env) : undefined;
 
   const format = env.CATALOG_FORMAT ?? "native";
   const path = env.CATALOG_PATH;
@@ -79,6 +95,7 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env): EnvConfig {
   }
 
   return {
+    ...(demoAuth ? { demoAuth } : {}),
     port: num(env.PORT, "PORT", 3000),
     basketSecretSet: basketSecret !== undefined,
     host: env.HOST ?? "127.0.0.1",
@@ -108,5 +125,38 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env): EnvConfig {
               refillPerSecond: num(env.RATE_LIMIT_REFILL_PER_SEC, "RATE_LIMIT_REFILL_PER_SEC", 1),
             },
     },
+  };
+}
+
+function demoAuthFromEnv(env: NodeJS.ProcessEnv): DemoAuthEnv {
+  const raw = env.PUBLIC_URL;
+  const url = raw ? URL.parse(raw) : null;
+  if (!url || (url.protocol !== "https:" && url.hostname !== "localhost" && url.hostname !== "127.0.0.1")) {
+    throw new Error(
+      "AUTH_MODE=demo needs PUBLIC_URL: an https origin, or http://localhost / http://127.0.0.1 for local runs",
+    );
+  }
+  if (url.pathname !== "/" || url.search || url.hash) throw new Error("PUBLIC_URL must be an origin with no path");
+  const challenge = env.AUTH_CHALLENGE ?? "auto";
+  if (challenge !== "auto" && challenge !== "http" && challenge !== "tool") {
+    throw new Error(`AUTH_CHALLENGE must be auto, http or tool, got '${challenge}'`);
+  }
+  let signingJwk: Record<string, unknown> | undefined;
+  if (env.DEMO_AUTH_SIGNING_JWK) {
+    try {
+      signingJwk = JSON.parse(env.DEMO_AUTH_SIGNING_JWK) as Record<string, unknown>;
+    } catch {
+      // Do not echo the value: it is a private key.
+      throw new Error("DEMO_AUTH_SIGNING_JWK is not valid JSON");
+    }
+  }
+  const cookieKeys = env.DEMO_AUTH_COOKIE_KEYS?.split(",")
+    .map((k) => k.trim())
+    .filter(Boolean);
+  return {
+    publicUrl: url.origin,
+    challenge,
+    ...(signingJwk ? { signingJwk } : {}),
+    ...(cookieKeys?.length ? { cookieKeys } : {}),
   };
 }

@@ -2,7 +2,7 @@
 // CatalogServer interface. Tool calls go through the server's own callTool:
 // the same input validation, ranking, errors and size limits as MCP traffic.
 import type { Catalog } from "@agent-ready/contracts";
-import { BASKET_TOOL_NAMES, loadToolDefinitions } from "@agent-ready/contracts";
+import { BASKET_TOOL_NAMES, isAccountTool, loadToolDefinitions } from "@agent-ready/contracts";
 import { createServer, fixedClock, silentLogger } from "@agent-ready/server";
 import type { CatalogServer, ToolCallResult } from "./server.ts";
 
@@ -21,8 +21,11 @@ export function createRealServer(catalog: Catalog): CatalogServer {
   });
   // The served tools, verbatim as the server lists them, minus the basket tools (spec 04): no eval
   // prompt uses them yet, and offering them would add cost and change behaviour against the
-  // recorded baselines. Drop the filter when a prompt needs a basket.
-  const definitions = loadToolDefinitions().filter((t) => !BASKET_TOOL_NAMES.includes(t.name));
+  // recorded baselines. Drop the filter when a prompt needs a basket. The account tools (spec 05)
+  // are not listed without sign-in, and the evals run signed out.
+  const definitions = loadToolDefinitions().filter(
+    (t) => !BASKET_TOOL_NAMES.includes(t.name) && !isAccountTool(t.name),
+  );
   return {
     listTools: () => definitions,
     callTool: async (name, args): Promise<ToolCallResult> => {

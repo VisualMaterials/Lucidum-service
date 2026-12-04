@@ -5,6 +5,8 @@ and a demo basket (phase 2 spec 04). It uses Streamable HTTP, runs stateless,
 and exposes five read-only tools and five basket tools defined by the frozen
 schemas in `/contracts/tools`, plus prompts, guide resources and a skill
 (spec 03).
+With the demo sign-in on (`AUTH_MODE=demo`, spec 05) it also serves three
+account tools for fictional shoppers.
 
 ```sh
 pnpm dev                       # http://127.0.0.1:3000/mcp, health at /healthz
@@ -25,6 +27,16 @@ PORT=8080 HOST=0.0.0.0 pnpm dev
 | `update_basket_line`   | Change or remove a basket line | false (destructive) |              |
 | `get_basket`           | Get basket           | true         |                             |
 | `start_checkout`       | Start checkout       | false        |                             |
+| `get_my_orders`        | Get my orders        | true         | sign-in only                |
+| `get_my_sizes`         | Get my saved sizes   | true         | sign-in only                |
+| `request_exchange`     | Request an exchange  | false        | sign-in only, simulated     |
+
+The account tools are listed only when sign-in is configured. Each tool then
+carries `securitySchemes` (`noauth` or `oauth2` with scope `account`), at the
+top level and in `_meta`, for ChatGPT. `request_exchange` checks the order,
+the returns window (from the product's returns policy, on the shop's
+Europe/London date) and stock, then returns a `DEMO-EXCH-…` reference derived
+from the request. Nothing is stored or sent.
 
 `tools/list` returns the contract files as they are: name, title, description,
 annotations, `_meta`, input and output schema. Arguments are checked with Ajv
@@ -42,7 +54,8 @@ object as JSON. Read it with `parseToolError()` from `@agent-ready/contracts`:
 | `UNSUPPORTED_COUNTRY` | Store has no market for the country, or the product does not ship there   |
 | `RATE_LIMITED`        | Client's token bucket is empty. `details.retry_after_seconds`              |
 | `BASKET_EXPIRED`      | The basket handle is more than 24 hours old                                |
-| `UNAUTHORIZED`        | `oauth` mode only: HTTP 401 with a `WWW-Authenticate: Bearer` challenge    |
+| `UNAUTHORIZED`        | HTTP 401 body for a missing (`oauth`) or invalid (`oauth`, `mixed`) token |
+| `AUTH_REQUIRED`       | Account tool called signed out, in-band (see Auth); carries `_meta["mcp/www_authenticate"]` |
 | `INTERNAL`            | Anything unexpected. A fixed message is returned; nothing about the cause |
 
 Out of stock is an answer, not an error: `check_availability` returns
@@ -205,7 +218,9 @@ default.
 | Variable                                         | Default            |
 | ------------------------------------------------ | ------------------ |
 | `PORT`, `HOST`                                   | `3000`, `127.0.0.1` |
-| `AUTH_MODE`                                      | `none`             |
+| `AUTH_MODE` (`none`, `demo`)                     | `none`             |
+| `PUBLIC_URL`, `AUTH_CHALLENGE` (with `demo`)     | none, `auto`       |
+| `DEMO_AUTH_SIGNING_JWK`, `DEMO_AUTH_COOKIE_KEYS` (secrets) | generated at start |
 | `RATE_LIMIT_CAPACITY`, `RATE_LIMIT_REFILL_PER_SEC` | `30`, `1`          |
 | `RATE_LIMIT_DISABLED`, `TRUST_PROXY`             | `false`            |
 | `CLIENT_IP_HEADER` (with `TRUST_PROXY`)          | not set            |
@@ -237,7 +252,11 @@ of 30 calls and then 1 call per second, and up to 10,000 clients are tracked
 in memory. These defaults are starting values for a demo and have not been
 tuned against real traffic.
 
-The client key is the bearer token's subject in `oauth` mode. Otherwise it is
+With the demo sign-in on, requests to `/oauth/…` and the authorization
+server's discovery documents have their own bucket per client address (60,
+then one every two seconds; also untuned).
+
+The client key is the bearer token's subject in `oauth` and `mixed` mode. Otherwise it is
 the socket address, or the rightmost `X-Forwarded-For` entry when
 `TRUST_PROXY=true`. That is the entry the proxy in front of the server
 appended; entries to its left come from the client and are ignored, so they
@@ -254,6 +273,19 @@ in one process, so several replicas would each keep their own buckets.
 ### Auth
 
 - `none` (default): a public catalogue with no credentials.
+- `mixed` (`AUTH_MODE=demo`, spec 05): lazy sign-in. Anyone can connect, list
+  tools and call the catalogue tools. A `tools/call` for an account tool with
+  no token gets HTTP 401 before the MCP SDK runs, with
+  `WWW-Authenticate: Bearer resource_metadata="<origin>/.well-known/oauth-protected-resource/mcp", scope="account", error="invalid_token"`.
+  That is what starts Claude's Connect card. For requests whose User-Agent
+  starts with `openai-mcp/` (ChatGPT; `AUTH_CHALLENGE` overrides the guess)
+  the call instead returns an `AUTH_REQUIRED` tool error carrying
+  `_meta["mcp/www_authenticate"]`, which OpenAI documents for its linking UI.
+  A request that carries a token always has it checked (signature, issuer,
+  audience, expiry, scope), even for catalogue tools, so a stale token gets a
+  401 and the client refreshes it. The server serves its protected resource
+  metadata at `/.well-known/oauth-protected-resource` and `…/mcp`; the
+  authorization server is `apps/auth`, on the same origin.
 - `oauth`: an interface stub. Pass `auth: { mode: "oauth", verifier }` to
   `createServer`, where `verifier.verify(token)` resolves to `{ subject }` or
   `null`. Requests without a valid `Authorization: Bearer` token get a 401
@@ -274,10 +306,10 @@ appears.
 | `event`        | both         | `http_request` or `tool_call`                              |
 | `request_id`   | both         | Random UUID per HTTP request; links its tool-call lines    |
 | `method`       | http_request | HTTP method                                                |
-| `path`         | http_request | `/mcp`, `/healthz`, or `other` (other paths are not logged as typed) |
+| `path`         | http_request | `/mcp`, `/healthz`, a discovery or `/oauth/…` route with ids removed, or `other` (other paths are not logged as typed) |
 | `status`       | http_request | HTTP status code                                           |
 | `duration_ms`  | both         | Time taken                                                 |
-| `auth_mode`    | http_request | `none` or `oauth`                                          |
+| `auth_mode`    | http_request | `none`, `oauth` or `mixed`                                 |
 | `tool`         | tool_call    | Tool name, or `unknown`                                    |
 | `outcome`      | tool_call    | `ok` or an error code                                      |
 | `result_bytes` | tool_call    | Size of the serialized result                              |

@@ -1,5 +1,5 @@
 import { SAMPLE_FEEDS } from "@agent-ready/catalog-core";
-import { TOOL_NAMES } from "@agent-ready/contracts";
+import { ACCOUNT_TOOL_NAMES, TOOL_NAMES } from "@agent-ready/contracts";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
@@ -10,6 +10,7 @@ import {
   LOG_FIELDS,
   type LogEntry,
   type ServerConfig,
+  serverConfig,
   TokenBucketLimiter,
 } from "../src/index.ts";
 import { checkResult, errorOf } from "./helpers.ts";
@@ -227,13 +228,58 @@ describe("auth mode switch", () => {
     expect(bad.headers.get("www-authenticate")).toMatch(/error="invalid_token"/);
 
     const client = await mcpClient(url, { authorization: "Bearer good" });
-    expect((await client.listTools()).tools).toHaveLength(TOOL_NAMES.length);
+    expect((await client.listTools()).tools).toHaveLength(TOOL_NAMES.length - ACCOUNT_TOOL_NAMES.length); // account tools need auth `mixed`
     expect(JSON.stringify(logs)).not.toMatch(/user-1|good/);
   });
 
   it("oauth without a verifier fails at startup", () => {
     expect(() => createServer({ auth: { mode: "oauth" } as never })).toThrow(/needs a TokenVerifier/);
     expect(() => configFromEnv({ AUTH_MODE: "oauth" })).toThrow(/interface stub/);
+  });
+
+  it("AUTH_MODE=demo needs a PUBLIC_URL origin and checks its settings", () => {
+    expect(() => configFromEnv({ AUTH_MODE: "demo" })).toThrow(/needs PUBLIC_URL/);
+    expect(() => configFromEnv({ AUTH_MODE: "demo", PUBLIC_URL: "http://shop.example" })).toThrow(/needs PUBLIC_URL/);
+    expect(() => configFromEnv({ AUTH_MODE: "demo", PUBLIC_URL: "https://shop.example/mcp" })).toThrow(/no path/);
+    expect(() =>
+      configFromEnv({ AUTH_MODE: "demo", PUBLIC_URL: "https://shop.example", AUTH_CHALLENGE: "maybe" }),
+    ).toThrow(/AUTH_CHALLENGE/);
+    expect(() =>
+      configFromEnv({ AUTH_MODE: "demo", PUBLIC_URL: "https://shop.example", DEMO_AUTH_SIGNING_JWK: "{oops secret" }),
+    ).toThrow(/^DEMO_AUTH_SIGNING_JWK is not valid JSON$/);
+    expect(configFromEnv({ AUTH_MODE: "demo", PUBLIC_URL: "https://shop.example/" }).demoAuth).toEqual({
+      publicUrl: "https://shop.example",
+      challenge: "auto",
+    });
+    expect(configFromEnv({}).demoAuth).toBeUndefined();
+  });
+
+  it("AUTH_MODE=demo wires the demo sign-in into the server", async () => {
+    const env = configFromEnv({ AUTH_MODE: "demo", PUBLIC_URL: "http://127.0.0.1:3000", RATE_LIMIT_DISABLED: "true" });
+    const server = await serverConfig(env);
+    expect(server.auth?.mode).toBe("mixed");
+    const { base } = await start(server);
+    const prm = await fetch(`${base}/.well-known/oauth-protected-resource/mcp`);
+    expect(await prm.json()).toMatchObject({
+      resource: "http://127.0.0.1:3000/mcp",
+      authorization_servers: ["http://127.0.0.1:3000"],
+    });
+    const meta = await fetch(`${base}/.well-known/oauth-authorization-server`);
+    expect(((await meta.json()) as { issuer: string }).issuer).toBe("http://127.0.0.1:3000");
+  });
+
+  it("rate-limits sign-in requests per client, separately from tool calls", async () => {
+    const authServer = {
+      handles: (p: string) => p.startsWith("/oauth/"),
+      logPath: () => "/oauth/token",
+      handle: async (_req: unknown, res: import("node:http").ServerResponse) => void res.end("ok"),
+    };
+    const { base } = await start({ authServer, now: () => 0 });
+    const statuses: number[] = [];
+    for (let i = 0; i < 61; i++) statuses.push((await fetch(`${base}/oauth/token`, { method: "POST" })).status);
+    expect(statuses.slice(0, 60).every((s) => s === 200)).toBe(true);
+    expect(statuses[60]).toBe(429);
+    expect((await fetch(`${base}/healthz`)).status).toBe(200);
   });
 });
 

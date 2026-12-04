@@ -400,7 +400,7 @@ export function parseToolError(result: {
   return { error: { code: error.code as ToolErrorCode, message: error.message, ...(details ? { details } : {}) } };
 }
 
-/** Tools the server implements today: the catalogue tools, recommend_size (spec 03) and the basket tools (spec 04). */
+/** Tools the server implements today: the catalogue tools, recommend_size (spec 03), the basket tools (spec 04) and the account tools (spec 05). */
 export const TOOL_NAMES = [
   "search_products",
   "get_product",
@@ -414,6 +414,10 @@ export const TOOL_NAMES = [
   "update_basket_line",
   "get_basket",
   "start_checkout",
+  // Phase 2, spec 05: need sign-in (ACCOUNT_TOOL_NAMES).
+  "get_my_orders",
+  "get_my_sizes",
+  "request_exchange",
 ] as const;
 /** The four read-only catalogue tools of phase 1. */
 export const CATALOG_TOOL_NAMES = TOOL_NAMES.slice(0, 4) as readonly ToolName[];
@@ -428,10 +432,25 @@ export const BASKET_TOOL_NAMES: readonly ToolName[] = [
 export type ToolName = (typeof TOOL_NAMES)[number];
 
 /**
+ * Tools that act on the signed-in shopper's demo account (spec 05). They need a bearer
+ * token; the server only lists and serves them when sign-in is configured.
+ */
+export const ACCOUNT_TOOL_NAMES = [
+  "get_my_orders",
+  "get_my_sizes",
+  "request_exchange",
+] as const satisfies readonly ToolName[];
+export type AccountToolName = (typeof ACCOUNT_TOOL_NAMES)[number];
+
+/** True for tools that need sign-in. */
+export const isAccountTool = (name: string): name is AccountToolName =>
+  (ACCOUNT_TOOL_NAMES as readonly string[]).includes(name);
+
+/**
  * Phase 2 tools whose contracts are agreed (spec 01) but which no server registers yet.
  * Specs 03 to 05 move each one into TOOL_NAMES when they implement it.
  */
-export const PLANNED_TOOL_NAMES = ["get_my_orders", "get_my_sizes", "request_exchange"] as const;
+export const PLANNED_TOOL_NAMES = [] as const;
 export type PlannedToolName = (typeof PLANNED_TOOL_NAMES)[number];
 
 export const UI_RESOURCE_URIS = {
