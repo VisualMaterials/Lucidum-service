@@ -36,7 +36,7 @@ import { DEFAULT_RATE_LIMIT, type RateLimitConfig, TokenBucketLimiter } from "./
 import { loadSite, SECURITY_HEADERS } from "./site.ts";
 import { MEASUREMENTS, neededMeasurement, recommendSize } from "./sizing.ts";
 import { getSkillResult, listSkillsResult, loadSkill, SKILL_NAMES, SKILLS_EXTENSION } from "./skills.ts";
-import { CatalogTools } from "./tools.ts";
+import { CatalogTools, type Clock } from "./tools.ts";
 import { createInputValidators } from "./validation.ts";
 
 export const SERVER_NAME = "agent-ready-catalogue";
@@ -82,6 +82,11 @@ export interface ServerConfig {
   elicitation?: boolean;
   /** How long recommend_size waits for an elicitation answer before returning `needs`. Default 120 s. */
   elicitationTimeoutMs?: number;
+  /**
+   * Clock for delivery dates (spec 02). Default: the system clock, or `now` if given.
+   * A fixed clock (CLOCK_FIXED) also makes get_shipping_options honour `order_date`.
+   */
+  clock?: Clock;
   /**
    * The storefront's static export, served from this origin (spec 06). `root` is apps/storefront/out.
    * Storefront requests have their own token bucket (pages pull in many assets); `false` turns it off.
@@ -155,7 +160,7 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
 
   const definitions = loadToolDefinitions();
   const validate = createInputValidators(definitions);
-  const tools = new CatalogTools(catalog);
+  const tools = new CatalogTools(catalog, config.clock ?? { now, fixed: false });
   const isToolName = (n: string): n is ToolName => (TOOL_NAMES as readonly string[]).includes(n);
 
   const guides = guideDocs(catalog);
@@ -203,19 +208,26 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     return recommendSize(catalog, { ...args, measurements: { ...args.measurements, [key]: value } });
   };
 
-  const run = (name: ToolName, args: unknown, ctx: CallContext): unknown => {
+  /** The structured result (sync, or async for recommend_size), plus an optional note sent as an extra text block. */
+  const run = async (
+    name: ToolName,
+    args: unknown,
+    ctx: CallContext,
+  ): Promise<{ structured: unknown; note?: string | undefined }> => {
     validate(name, args);
     switch (name) {
-      case "search_products":
-        return tools.searchProducts(args as Parameters<CatalogTools["searchProducts"]>[0]);
+      case "search_products": {
+        const { output, note } = tools.searchProducts(args as Parameters<CatalogTools["searchProducts"]>[0]);
+        return { structured: output, note };
+      }
       case "get_product":
-        return tools.getProduct(args as Parameters<CatalogTools["getProduct"]>[0]);
+        return { structured: tools.getProduct(args as Parameters<CatalogTools["getProduct"]>[0]) };
       case "check_availability":
-        return tools.checkAvailability(args as Parameters<CatalogTools["checkAvailability"]>[0]);
+        return { structured: tools.checkAvailability(args as Parameters<CatalogTools["checkAvailability"]>[0]) };
       case "get_shipping_options":
-        return tools.getShippingOptions(args as Parameters<CatalogTools["getShippingOptions"]>[0]);
+        return { structured: tools.getShippingOptions(args as Parameters<CatalogTools["getShippingOptions"]>[0]) };
       case "recommend_size":
-        return runRecommendSize(args as Parameters<typeof recommendSize>[1], ctx);
+        return { structured: await runRecommendSize(args as Parameters<typeof recommendSize>[1], ctx) };
     }
   };
 
@@ -232,8 +244,15 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
           { retry_after_seconds: take.retryAfterSeconds },
         );
       }
-      const structured = (await run(name, args, ctx)) as Record<string, unknown>;
-      result = { content: [{ type: "text", text: JSON.stringify(structured) }], structuredContent: structured };
+      const answer = await run(name, args, ctx);
+      const structured = answer.structured as Record<string, unknown>;
+      result = {
+        content: [
+          { type: "text", text: JSON.stringify(structured) },
+          ...(answer.note === undefined ? [] : [{ type: "text" as const, text: answer.note }]),
+        ],
+        structuredContent: structured,
+      };
     } catch (err) {
       result =
         err instanceof ToolFailure

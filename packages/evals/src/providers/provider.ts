@@ -29,7 +29,8 @@ The shopper's country is given at the start of their message. Use it for prices,
 End every answer with exactly one final line in this form:
 RECOMMENDED: <comma-separated product ids, e.g. nf-001>
 or, if nothing in the catalogue meets the shopper's request:
-RECOMMENDED: none`;
+RECOMMENDED: none
+When you recommend a particular size or variant, you may give its SKU (e.g. NF-001-M) in place of the product id.`;
 
 export function userMessage(prompt: EvalPrompt): string {
   return `Shopper country: ${prompt.shopper_country}\n\n${prompt.text}`;
