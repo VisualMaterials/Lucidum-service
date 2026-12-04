@@ -3,7 +3,7 @@
 // the same input validation, ranking, errors and size limits as MCP traffic.
 import type { Catalog } from "@agent-ready/contracts";
 import { loadToolDefinitions } from "@agent-ready/contracts";
-import { createServer, silentLogger } from "@agent-ready/server";
+import { createServer, fixedClock, silentLogger } from "@agent-ready/server";
 import type { CatalogServer, ToolCallResult } from "./server.ts";
 
 export function createRealServer(catalog: Catalog): CatalogServer {
@@ -15,6 +15,9 @@ export function createRealServer(catalog: Catalog): CatalogServer {
     logger: silentLogger,
     // The evals use tools only. Resources would need a built UI.
     ui: false,
+    // Same switch as the deployed server: CLOCK_FIXED pins the clock for arrival dates (spec 02).
+    // The CLI sets it for gem runs.
+    ...(process.env.CLOCK_FIXED ? { clock: fixedClock(process.env.CLOCK_FIXED) } : {}),
   });
   const definitions = loadToolDefinitions(); // what the server's tools/list returns, verbatim
   return {

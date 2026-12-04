@@ -1,12 +1,12 @@
 // Every gem check with passing and failing examples (spec 07 done criterion 1).
 import { loadCatalog } from "@agent-ready/catalog-core";
 import { describe, expect, it } from "vitest";
-import { EVAL_CLOCK, estimateArrivalStandIn } from "../src/arrival.ts";
+import { EVAL_CLOCK, estimateArrivalDates } from "../src/arrival.ts";
 import type { GemContext } from "../src/gem-checks.ts";
 import { gradeRun, parseRecommended, parseRecommendedSkus } from "../src/grade.ts";
 import type { EvalPrompt, Transcript } from "../src/types.ts";
 
-const ctx: GemContext = { catalog: loadCatalog(), now: new Date(EVAL_CLOCK), estimateArrival: estimateArrivalStandIn };
+const ctx: GemContext = { catalog: loadCatalog(), now: new Date(EVAL_CLOCK), estimateArrival: estimateArrivalDates };
 
 const gemPrompt = (expected: EvalPrompt["expected"], over: Partial<EvalPrompt> = {}): EvalPrompt => ({
   id: "g-1",
