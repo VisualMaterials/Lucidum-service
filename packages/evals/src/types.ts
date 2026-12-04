@@ -1,7 +1,8 @@
 // Shared types for the eval harness (spec 03).
-import type { ToolName } from "@agent-ready/contracts";
+import type { KitRole, PlannedToolName, ToolName } from "@agent-ready/contracts";
 
-export const INTENTS = [
+/** The spec 03 intents. Their 48 prompts are the regression set and are graded as before. */
+export const BASE_INTENTS = [
   "specific_item",
   "budget",
   "comparison",
@@ -9,18 +10,29 @@ export const INTENTS = [
   "shipping_country",
   "uk_vs_us",
 ] as const;
+
+/** Phase 2 gem intents (spec 07). Graded by the gem checks in gem-checks.ts. */
+export const GEM_INTENTS = ["deadline", "kit", "fit", "compatibility", "kit_budget"] as const;
+
+export const INTENTS = [...BASE_INTENTS, ...GEM_INTENTS] as const;
 export type Intent = (typeof INTENTS)[number];
+export type GemIntent = (typeof GEM_INTENTS)[number];
+
+export const isGemIntent = (i: Intent): i is GemIntent => (GEM_INTENTS as readonly string[]).includes(i);
+
+/** Tools a prompt may expect: today's tools, and phase 2 tools whose contracts are agreed (e.g. recommend_size). */
+export type ExpectableTool = ToolName | PlannedToolName;
 
 /** A value an argument must equal, or a regex it must match. */
 export type ArgMatcher = string | number | boolean | { pattern: string };
 
 export interface ExpectedToolCall {
   /** Tool name, or a list of names any one of which satisfies the expectation. */
-  tool: ToolName | ToolName[];
+  tool: ExpectableTool | ExpectableTool[];
   /** Subset of arguments the call must carry. Dotted keys reach into objects, e.g. "filters.ship_to_country". */
   args?: Record<string, ArgMatcher>;
   /** Alternatives: the expectation is also met by a call matching any of these (e.g. get_product, which returns the same shipping data). */
-  or?: Array<{ tool: ToolName | ToolName[]; args?: Record<string, ArgMatcher> }>;
+  or?: Array<{ tool: ExpectableTool | ExpectableTool[]; args?: Record<string, ArgMatcher> }>;
 }
 
 /** One line of evals/prompts/*.jsonl. */
@@ -32,11 +44,15 @@ export interface EvalPrompt {
   /** ISO 3166-1 alpha-2 country the shopper is in. Given to the model as context. */
   shopper_country: string;
   expected: {
-    /** Product ids that count as a correct recommendation. Empty means "nothing in the catalogue fits". */
-    acceptable: string[];
+    /**
+     * Product ids that count as a correct recommendation. Empty means "nothing in the catalogue fits".
+     * Required for the spec 03 intents. Optional on gem prompts: when given, every recommended id
+     * must also be in it.
+     */
+    acceptable?: string[];
     /** If true, recommending nothing also passes. Always true when `acceptable` is empty. */
     allow_none: boolean;
-  };
+  } & GemExpected;
   /** Every entry must be matched by at least one tool call in the run. */
   expected_tool_calls: ExpectedToolCall[];
   /** Optional case-insensitive regexes; the final answer must match each. Deterministic, not an LLM judge. */
@@ -44,6 +60,37 @@ export interface EvalPrompt {
   /** Why the expected set is what it is, citing fixture facts. */
   notes: string;
 }
+
+/**
+ * Gem expectations (spec 07). Each field present switches on one check; a
+ * prompt may combine them (a kit with a deadline, a kit within a budget).
+ * Grading always reads the FULL catalogue, whatever the model was shown.
+ */
+export interface GemExpected {
+  /** Deadline: every recommended item can arrive in the shopper's country on or before this ISO date. */
+  arrive_by?: string;
+  /** Kit: every role must be covered by a recommended item. */
+  roles?: KitRole[];
+  /** Kit: no recommended item may have one of these roles (the shopper already owns them). */
+  already_owned?: KitRole[];
+  /** Fit: the recommended SKU of `fit_product`. */
+  sku?: string;
+  /** Fit: the product the size question is about. */
+  fit_product?: string;
+  /** Fit: true when the right answer is to ask for a measurement, not to pick a size. */
+  ask?: boolean;
+  /** Fit, with `ask`: case-insensitive regex the answer must match (the measurement asked for). */
+  ask_pattern?: string;
+  /** Every one of these product ids must be recommended. */
+  must_include?: string[];
+  /** None of these product ids may be recommended. */
+  must_exclude?: string[];
+  /** Budget: GBP sum of recommended items at quantity 1 must be at or under this. */
+  budget_gbp?: number;
+}
+
+export const GEM_CHECKS = ["deadline", "kit", "fit", "include_exclude", "budget"] as const;
+export type GemCheck = (typeof GEM_CHECKS)[number];
 
 export type Condition = "full" | "degraded";
 
@@ -76,7 +123,15 @@ export interface Transcript {
 
 export interface Grade {
   recommended: string[];
+  /** SKUs on the RECOMMENDED line (e.g. NF-005-UK10), upper case. Their product ids are also in `recommended`. */
+  recommended_skus?: string[];
+  /**
+   * Spec 03 prompts: the recommendation is in the acceptable set.
+   * Gem prompts: every gem check passes (and the acceptable set, when given).
+   */
   selection_pass: boolean;
+  /** Gem prompts only: the result of each check the prompt switches on. */
+  gem_checks?: Partial<Record<GemCheck, boolean>>;
   tool_calls: number;
   /** Calls that returned isError, of any code. */
   tool_call_errors: number;

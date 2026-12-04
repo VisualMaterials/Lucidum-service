@@ -12,7 +12,16 @@
 // usually means a guessed id or SKU, so read it alongside the headline.
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { type Condition, type GradedRun, INTENTS, type Intent } from "./types.ts";
+import {
+  BASE_INTENTS,
+  type Condition,
+  GEM_CHECKS,
+  type GemCheck,
+  type GradedRun,
+  INTENTS,
+  type Intent,
+  isGemIntent,
+} from "./types.ts";
 
 export type ReportKind = "model-run" | "pipeline-check";
 
@@ -35,6 +44,8 @@ export interface ReportMeta {
   usage_total: { input_tokens: number; output_tokens: number } | null;
   /** Set when the run stopped before every job ran (e.g. the budget was reached). */
   stopped_early: string | null;
+  /** The fixed clock (CLOCK_FIXED) arrival dates were computed from, for gem runs. */
+  clock_fixed?: string | null;
 }
 
 export interface Spread {
@@ -68,6 +79,8 @@ export interface ConditionStats {
   tool_call_errors_by_code: Record<string, number>;
   /** All isError results / tool_calls, whatever the code. Not a correctness measure. */
   any_error_rate: number | null;
+  /** Gem prompts only (spec 07): pass rate of each check over the runs whose prompt switches it on. */
+  gem_checks?: Partial<Record<GemCheck, { runs: number; passes: number; rate: number | null }>>;
 }
 
 export interface Incomplete {
@@ -130,6 +143,17 @@ function groupStats(runs: GradedRun[], repeats: number[]): GroupStats {
   };
 }
 
+function gemCheckStats(rs: GradedRun[]): Pick<ConditionStats, "gem_checks"> {
+  const out: NonNullable<ConditionStats["gem_checks"]> = {};
+  for (const check of GEM_CHECKS) {
+    const withCheck = rs.filter((g) => g.grade.gem_checks?.[check] !== undefined);
+    if (withCheck.length === 0) continue;
+    const passes = withCheck.filter((g) => g.grade.gem_checks?.[check] === true).length;
+    out[check] = { runs: withCheck.length, passes, rate: ratio(passes, withCheck.length) };
+  }
+  return Object.keys(out).length === 0 ? {} : { gem_checks: out };
+}
+
 /** Throws when there are no runs: an empty report would look like a result. */
 export function buildReport(meta: ReportMeta, runs: GradedRun[], runErrors: string[] = []): Report {
   if (runs.length === 0) throw new Error("No runs to report. Nothing was written.");
@@ -181,6 +205,7 @@ export function buildReport(meta: ReportMeta, runs: GradedRun[], runErrors: stri
       invalid_input_errors: invalid,
       tool_call_errors_by_code: Object.fromEntries(Object.entries(byCode).sort(([a], [b]) => a.localeCompare(b))),
       any_error_rate: ratio(allErrors, calls),
+      ...gemCheckStats(rs),
     };
   }
   const full = results.full;
@@ -201,7 +226,10 @@ export function buildReport(meta: ReportMeta, runs: GradedRun[], runErrors: stri
     definitions: { tool_call_error_rate: TOOL_CALL_ERROR_RATE_DEFINITION },
     results,
     difference_pp,
-    limitations: limitations(meta),
+    limitations: limitations(
+      meta,
+      runs.some((g) => isGemIntent(g.intent)),
+    ),
     scope: SCOPE,
     runs,
   };
@@ -214,7 +242,7 @@ export const PIPELINE_NOTICE =
 export const SCOPE =
   "These evals measure this catalogue server, with the model(s) named above, on a fictional store's 20-product fixture. They make no claim about how ChatGPT shopping, Google AI Mode or any other assistant ranks products, and were not run against any real store.";
 
-function limitations(m: ReportMeta): string {
+function limitations(m: ReportMeta, hasGems = false): string {
   const parts = [
     `Sample size is small: ${m.prompt_count} prompts, ${m.runs_per_prompt} run(s) per prompt per condition, so a single prompt moves a per-intent rate by several points.`,
     "There is one store, and it is fictional; results may not carry over to larger or messier catalogues.",
@@ -226,6 +254,19 @@ function limitations(m: ReportMeta): string {
     parts.push(
       'The degraded catalogue has no shipping data, so every product looks unshippable. That makes prompts whose correct answer is "nothing ships there" easier in the degraded condition, and can narrow or even reverse the gap on shipping and UK vs US prompts.',
     );
+  }
+  if (hasGems) {
+    parts.push(
+      "The gem prompts (deadline, kit, fit, compatibility, kit within a budget) measure assistant behaviour on a fictional store. They are not store KPIs and say nothing about conversion, basket size or returns at any real shop.",
+      "Context an assistant would normally remember or look up (the shopper's sizes, the gear they own, the weather) is written into the prompt text, because API runs have no memory or web search.",
+      `Arrival dates are computed on a fixed clock (${m.clock_fixed ?? "not recorded"}), and each prompt states the date in words. Real orders depend on the real date and on carriers, which the fixture does not model.`,
+      "Each gem prompt is a single turn; multi-turn conversations (asking a follow-up, swapping a size) are not measured.",
+    );
+    if (m.conditions.includes("degraded")) {
+      parts.push(
+        "The degraded catalogue also has no fit, compatibility or kit-role data, no size charts and no dispatch rules, so the gap shows what that data is worth to these behaviours.",
+      );
+    }
   }
   if (m.stopped_early) parts.push(`The run stopped early: ${m.stopped_early} Not every prompt ran every time.`);
   if (m.kind === "pipeline-check") {
@@ -247,7 +288,38 @@ const label: Record<Intent, string> = {
   availability: "Availability",
   shipping_country: "Shipping to a country",
   uk_vs_us: "UK vs US buyer",
+  deadline: "Gem: arrives by a date",
+  kit: "Gem: trip-to-kit",
+  fit: "Gem: fit",
+  compatibility: "Gem: fits gear you own",
+  kit_budget: "Gem: kit within a budget",
 };
+
+const checkLabel: Record<GemCheck, string> = {
+  deadline: "Every item arrives by the date",
+  kit: "Every needed role covered, nothing already owned",
+  fit: "Right size, or asks for the missing measurement",
+  include_exclude: "Includes what fits, leaves out what doesn't",
+  budget: "Total at or under the budget (GBP, quantity 1)",
+};
+
+/** Intents with at least one run in this report: the spec 03 rows always, gem rows only when gem prompts ran. */
+function shownIntents(s: ConditionStats): Intent[] {
+  return INTENTS.filter((i) => (BASE_INTENTS as readonly string[]).includes(i) || s.by_intent[i].runs > 0);
+}
+
+function gemTable(s: ConditionStats): string | null {
+  const g = s.gem_checks;
+  if (!g) return null;
+  return [
+    "| Gem check | Runs | Passed | Rate |",
+    "| --- | ---: | ---: | ---: |",
+    ...GEM_CHECKS.flatMap((c) => {
+      const x = g[c];
+      return x ? [`| ${checkLabel[c]} | ${x.runs} | ${x.passes} | ${pct(x.rate)} |`] : [];
+    }),
+  ].join("\n");
+}
 
 function conditionTable(s: ConditionStats): string {
   const row = (name: string, g: GroupStats) => {
@@ -259,7 +331,7 @@ function conditionTable(s: ConditionStats): string {
   return [
     "| Intent | Runs | Selection rate (mean) | Min – max across repeats | SD | Per repeat | Expected tool calls made | Run errors |",
     "| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |",
-    ...INTENTS.map((i) => row(label[i], s.by_intent[i])),
+    ...shownIntents(s).map((i) => row(label[i], s.by_intent[i])),
     row("**All prompts**", s.overall),
   ].join("\n");
 }
@@ -312,6 +384,7 @@ export function renderMarkdown(r: Report): string {
       `| Conditions | ${m.conditions.join(", ")} |`,
       `| Raw transcripts | ${m.transcript_files.map((f) => `\`${f}\``).join(", ")} |`,
       `| Tokens used (from API usage) | ${m.usage_total ? `${m.usage_total.input_tokens} in / ${m.usage_total.output_tokens} out` : "n/a (no API calls)"} |`,
+      ...(m.clock_fixed ? [`| Fixed clock (CLOCK_FIXED) | \`${m.clock_fixed}\` |`] : []),
     ].join("\n"),
   );
   for (const c of m.conditions) {
@@ -325,8 +398,16 @@ export function renderMarkdown(r: Report): string {
           ? ""
           : ` Answer-pattern checks passed: ${pct(s.overall.answer_patterns_rate)} of runs that have them.`),
     );
+    const gems = gemTable(s);
+    if (gems) {
+      out.push(
+        `Gem checks (spec 07). A gem prompt's selection passes only when every check it switches on passes; see \`packages/evals/src/gem-checks.ts\`.`,
+      );
+      out.push(gems);
+    }
   }
-  if (r.difference_pp) {
+  const fullStats = r.results.full;
+  if (r.difference_pp && fullStats) {
     const d = r.difference_pp;
     out.push("## Degraded vs full catalogue");
     out.push(
@@ -336,7 +417,7 @@ export function renderMarkdown(r: Report): string {
       [
         "| Intent | Full (mean) | Degraded (mean) | Difference |",
         "| --- | ---: | ---: | ---: |",
-        ...INTENTS.map(
+        ...shownIntents(fullStats).map(
           (i) =>
             `| ${label[i]} | ${pct(r.results.full?.by_intent[i].selection?.mean)} | ${pct(r.results.degraded?.by_intent[i].selection?.mean)} | ${ppText(d.by_intent[i])} |`,
         ),

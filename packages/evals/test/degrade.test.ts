@@ -28,6 +28,19 @@ describe("degraded catalogue", () => {
     }
   });
 
+  it("removes the phase 2 data: fit, compatibility, kit role, dispatch rules and size charts (spec 07)", () => {
+    expect(full.store.dispatch).toBeDefined();
+    expect(full.store.size_charts?.length).toBeGreaterThan(0);
+    expect(full.items.some((i) => i.fit && i.compatibility === undefined)).toBe(true);
+    expect("dispatch" in degraded.store).toBe(false);
+    expect("size_charts" in degraded.store).toBe(false);
+    for (const item of degraded.items) {
+      expect("fit" in item, item.id).toBe(false);
+      expect("compatibility" in item, item.id).toBe(false);
+      expect("kit_role" in item, item.id).toBe(false);
+    }
+  });
+
   it("does not mutate the full catalogue", () => {
     expect(loadCatalog()).toEqual(full);
   });
