@@ -400,8 +400,14 @@ export function parseToolError(result: {
   return { error: { code: error.code as ToolErrorCode, message: error.message, ...(details ? { details } : {}) } };
 }
 
-/** Tools the server implements today. */
-export const TOOL_NAMES = ["search_products", "get_product", "check_availability", "get_shipping_options"] as const;
+/** Tools the server implements today. recommend_size landed with spec 03 (phase 2). */
+export const TOOL_NAMES = [
+  "search_products",
+  "get_product",
+  "check_availability",
+  "get_shipping_options",
+  "recommend_size",
+] as const;
 export type ToolName = (typeof TOOL_NAMES)[number];
 
 /**
@@ -409,7 +415,6 @@ export type ToolName = (typeof TOOL_NAMES)[number];
  * Specs 03 to 05 move each one into TOOL_NAMES when they implement it.
  */
 export const PLANNED_TOOL_NAMES = [
-  "recommend_size",
   "create_basket",
   "add_to_basket",
   "update_basket_line",

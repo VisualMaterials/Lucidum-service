@@ -110,6 +110,7 @@ describe("anthropicLocalProvider", () => {
       "get_product",
       "check_availability",
       "get_shipping_options",
+      "recommend_size",
     ]);
     const sentBack = (second.body.messages as Array<{ content: unknown }>)[2]?.content as Array<{
       type: string;
