@@ -1,12 +1,15 @@
-# Evals (spec 03)
+# Evals (spec 03, phase 2 spec 07)
 
 Measures whether an assistant using the catalogue server picks the right
 product and calls the tools correctly, on a full and a deliberately degraded
-copy of the fictional Northfield catalogue. Code is in `packages/evals`.
+copy of the fictional Northfield catalogue. Phase 2 adds the **gem evals**:
+whether the assistant only offers what arrives in time, picks the right size,
+adds the part that fits and skips duplicates, builds a complete kit, and stays
+within budget. Code is in `packages/evals`.
 
 | Path | What |
 | --- | --- |
-| `evals/prompts/*.jsonl` | 48 shopper prompts, one file per intent, each with its acceptable products, expected tool calls and a note citing the fixture facts behind it. |
+| `evals/prompts/*.jsonl` | 48 spec 03 shopper prompts (the regression set, unchanged) and 31 gem prompts (`deadline`, `kit`, `fit`, `compatibility`, `kit-budget`), one file per intent, each with its expectations, expected tool calls and a note citing the fixture facts behind it. |
 | `evals/reports/` | Real model-run reports only (`<run id>.md` and `.json`, where the run id is `<date>-<model>-<suffix>`), plus `TEMPLATE.md`. Empty of results until the first real run. Reports are never overwritten. |
 | `evals/transcripts/<run id>/` | Transcripts of real runs: `full.jsonl` and `degraded.jsonl`, one complete run per line. |
 | `evals/examples/pipeline-check/` | The scripted-baseline pipeline check and its transcripts. Not a model result. |
@@ -81,6 +84,46 @@ Selection is lenient for availability prompts (naming the product, or nothing,
 passes); read it together with the expected-tool-call rate. The degraded
 catalogue has no shipping data, which makes "nothing ships there" prompts
 easier in that condition; reports say so in their limitations.
+
+## Gem evals (spec 07)
+
+The gem prompts switch on deterministic checks through fields in `expected`
+(see `packages/evals/src/gem-checks.ts`). A gem prompt's selection passes only
+when every check it switches on passes, and the report adds a per-check table.
+The checks always read the **full** catalogue, whatever the model was shown.
+
+| Field(s) | Check |
+| --- | --- |
+| `arrive_by` | Every recommended item has an in-stock variant (the recommended SKU, if given) with an option to the shopper's country whose latest arrival is on or before the date. |
+| `roles`, `already_owned` | Every role is covered by a recommended item's `kit_role`; nothing has a role the shopper owns. |
+| `sku`, or `ask` + `ask_pattern` | The recommended SKU of `fit_product` is `sku`; or no size is picked and the answer asks for the measurement. |
+| `must_include`, `must_exclude` | Every listed id recommended; none of the excluded ones. |
+| `budget_gbp` | GBP prices of the recommended items at quantity 1 add up to the budget or less. |
+
+The final line may carry SKUs as well as ids (`RECOMMENDED: NF-005-UK10, nf-017`);
+a SKU counts as its product id for every other check.
+
+- **Fixed clock.** Gem runs use one instant, `2026-12-07T10:00:00Z` (Monday 7
+  December 2026, 10:00 in London). The CLI sets `CLOCK_FIXED` to it for the
+  in-process servers and refuses to start if it is already set to something
+  else. With the MCP connector, both servers must be started with that
+  `CLOCK_FIXED`. Prompts with a deadline state the date in words.
+- **Arrival dates** come from a stand-in (`packages/evals/src/arrival.ts`) that
+  follows spec 02's rules. Once spec 02's `estimateArrival` merges, the CLI
+  should use it instead; `test/arrival.test.ts` then cross-checks the two.
+- **Stated context.** Sizes, owned gear and the weather are written into the
+  prompt text, because API runs have no memory or web search.
+- **Not store KPIs.** These are behaviour measures on a fictional store.
+  Reports say so in their limitations.
+- **Degraded condition** also removes `fit`, `compatibility`, `kit_role`,
+  `store.dispatch` and `store.size_charts`.
+- **Until specs 02 and 03 merge**, the server ignores `arrive_by`,
+  `compatible_with` and `kit_role`, returns no arrival dates and has no
+  `recommend_size` tool, so gem results measured before then understate what the
+  data is worth. Real gem runs wait for both.
+- `test/prompts.test.ts` grades a reference answer (must pass) and a wrong one
+  (must fail) for every gem prompt, so each expectation is reachable and
+  discriminates.
 
 ## Budget guard
 

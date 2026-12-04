@@ -94,8 +94,9 @@ describe("pnpm evals:run", () => {
     const out = lines.join("\n");
     expect(code).toBe(0);
     expect(out).toMatch(/DRY RUN: no API calls made/);
-    expect(out).toMatch(/Total runs:\s+480/);
-    expect(out).toMatch(/Model turns:\s+2400/);
+    const n = loadPrompts().length; // 48 spec 03 prompts + the spec 07 gem prompts
+    expect(out).toMatch(new RegExp(`Total runs:\\s+${n * 5 * 2}\\b`));
+    expect(out).toMatch(new RegExp(`Model turns:\\s+${n * 5 * 2 * 5}\\b`));
     expect(out).toMatch(/Est\. input tokens/);
     expect(out).toMatch(/Worst-case cost/);
     expect(out).toMatch(/a real run would REFUSE\. No budget set/);

@@ -8,6 +8,17 @@ import type { StoreSidecar } from "./store-sidecar.ts";
 
 export type { Catalog, CatalogItem, DemoAccounts, Money, ShippingOption, Variant } from "@agent-ready/contracts";
 export { type AcpRow, parseAcpFeed } from "./acp.ts";
+export {
+  type ArrivalEstimate,
+  addBusinessDays,
+  dispatchDate,
+  estimateArrival,
+  HOLIDAY_COUNTRY,
+  isDispatchDay,
+  isoWeekday,
+  localDate,
+  zonedDateTime,
+} from "./arrival.ts";
 export { parseCsv, parseShopifyExport } from "./shopify.ts";
 export type { StoreSidecar } from "./store-sidecar.ts";
 

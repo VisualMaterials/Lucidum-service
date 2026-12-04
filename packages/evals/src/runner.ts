@@ -1,5 +1,6 @@
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import type { GemContext } from "./gem-checks.ts";
 import { gradeRun } from "./grade.ts";
 import { REPO_ROOT } from "./prompts.ts";
 import { errorMessage, type ModelProvider } from "./providers/provider.ts";
@@ -25,6 +26,8 @@ export interface RunOptions {
    * Runs already in flight (at most `concurrency`) still finish.
    */
   costLimit?: { usd: number; costOf: (usage: { input_tokens: number; output_tokens: number }) => number | null };
+  /** Ground truth for the gem checks (full catalogue, fixed clock). Needed when any prompt is a gem prompt. */
+  gem?: GemContext;
 }
 
 export interface RunOutput {
@@ -104,7 +107,7 @@ export async function runEval(o: RunOptions): Promise<RunOutput> {
         intent: job.prompt.intent,
         condition: job.condition,
         repeat: job.repeat,
-        grade: gradeRun(job.prompt, transcript),
+        grade: gradeRun(job.prompt, transcript, o.gem),
         transcript_ref: `${relative(REPO_ROOT, files[job.condition])}#L${lineCount[job.condition]}`,
       });
       o.onProgress?.(++done, jobs.length);

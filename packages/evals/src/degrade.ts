@@ -7,6 +7,8 @@
 //   title           -> "<brand> <category>"  (vague titles, e.g. "Northfield jackets")
 //   shipping        -> []                    (no shipping data)
 //   image_alt       -> "Product image"       (the old alt text repeats the title)
+//   fit, compatibility, kit_role       -> removed (phase 2 item data, spec 07)
+//   store.dispatch, store.size_charts  -> removed (no arrival dates or size charts)
 //
 // Unchanged: id, brand, category, description, url, image_url, variants,
 // returns_policy. Note that an item with no shipping entries is, per
@@ -16,9 +18,11 @@
 import type { Catalog } from "@agent-ready/contracts";
 
 export function degradeCatalog(full: Catalog): Catalog {
+  const { dispatch: _dispatch, size_charts: _sizeCharts, ...store } = full.store;
   return {
     ...full,
-    items: full.items.map((item) => ({
+    store,
+    items: full.items.map(({ fit: _fit, compatibility: _compat, kit_role: _role, ...item }) => ({
       ...item,
       title: `${item.brand} ${item.category}`,
       tags: [],

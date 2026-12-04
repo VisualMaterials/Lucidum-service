@@ -21,7 +21,7 @@ const flaky: ModelProvider = {
   model: "fake-model",
   async run({ prompt, condition }) {
     const r = Number(prompt.id.slice(-1)) + (condition === "degraded" ? 1 : 0);
-    const id = r % 2 === 0 ? (prompt.expected.acceptable[0] ?? "none") : "nf-999";
+    const id = r % 2 === 0 ? (prompt.expected.acceptable?.[0] ?? "none") : "nf-999";
     return {
       tool_calls: [
         { name: "search_products", input: { query: prompt.text }, output: { results: [] }, is_error: false },
@@ -250,5 +250,80 @@ describe("report", () => {
       expect(r.incomplete).toBeNull();
       expect(renderMarkdown(r)).not.toMatch(/INCOMPLETE/);
     });
+  });
+});
+
+describe("report with gem prompts (spec 07)", () => {
+  const gemRun = (condition: "full" | "degraded", repeat: number, pass: boolean): GradedRun => ({
+    prompt_id: "fit-01",
+    intent: "fit",
+    condition,
+    repeat,
+    transcript_ref: "x#L1",
+    grade: {
+      recommended: ["nf-005"],
+      recommended_skus: [pass ? "NF-005-UK10" : "NF-005-UK9"],
+      gem_checks: { fit: pass },
+      selection_pass: pass,
+      tool_calls: 1,
+      tool_call_errors: 0,
+      tool_call_errors_by_code: {},
+      expected_tools_pass: true,
+      answer_patterns_pass: null,
+      run_error: false,
+      api_error: false,
+    },
+  });
+  const gemMeta: ReportMeta = {
+    kind: "model-run",
+    model: "fake-model",
+    provider: "fake",
+    transport: "in-process",
+    server: "real",
+    server_urls: null,
+    date: "2026-12-07",
+    run_id: "gem-test",
+    prompt_count: 1,
+    runs_per_prompt: 2,
+    conditions: ["full", "degraded"],
+    transcript_files: [],
+    usage_total: null,
+    stopped_early: null,
+    clock_fixed: "2026-12-07T10:00:00Z",
+  };
+  const runs = [
+    gemRun("full", 1, true),
+    gemRun("full", 2, false),
+    gemRun("degraded", 1, false),
+    gemRun("degraded", 2, false),
+  ];
+
+  it("counts each gem check per condition and shows the gem rows", () => {
+    const r = buildReport(gemMeta, runs);
+    expect(r.results.full?.gem_checks).toEqual({ fit: { runs: 2, passes: 1, rate: 0.5 } });
+    expect(r.results.degraded?.gem_checks).toEqual({ fit: { runs: 2, passes: 0, rate: 0 } });
+    expect(r.difference_pp?.by_intent.fit).toBe(50);
+    const md = renderMarkdown(r);
+    expect(md).toMatch(/\| Gem: fit \| 2 \| 50\.0% /);
+    expect(md).toMatch(/\| Right size, or asks for the missing measurement \| 2 \| 1 \| 50\.0% \|/);
+    expect(md).toMatch(/Fixed clock \(CLOCK_FIXED\) \| `2026-12-07T10:00:00Z`/);
+    expect(md).not.toMatch(/Gem: trip-to-kit/); // no kit runs, so no kit row
+  });
+
+  it("states the gem limitations: not store KPIs, stated context, fixed clock", () => {
+    const text = buildReport(gemMeta, runs).limitations;
+    expect(text).toMatch(/not store KPIs/);
+    expect(text).toMatch(/written into the prompt text/);
+    expect(text).toMatch(/fixed clock \(2026-12-07T10:00:00Z\)/);
+    expect(text).toMatch(/no fit, compatibility or kit-role data/);
+  });
+
+  it("spec 03-only reports carry no gem fields or rows", () => {
+    const base = { ...gemRun("full", 1, true), intent: "budget" as const };
+    const { gem_checks: _g, recommended_skus: _s, ...grade } = base.grade;
+    const r = buildReport({ ...gemMeta, conditions: ["full"], clock_fixed: null }, [{ ...base, grade }]);
+    expect(r.results.full?.gem_checks).toBeUndefined();
+    expect(renderMarkdown(r)).not.toMatch(/Gem/);
+    expect(r.limitations).not.toMatch(/not store KPIs/);
   });
 });

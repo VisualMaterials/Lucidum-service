@@ -92,7 +92,9 @@ this table is taken from the same files.
 | `get_shipping_options` | Get shipping options | `sku`, `ship_to_country`                     | `true`         | `false`           | `true`           | `false`         | none                        |
 
 `search_products` filters: `category`, `max_price`, `currency`,
-`in_stock_only`, `ship_to_country`. Ranking is a keyword score with fixed field
+`in_stock_only`, `ship_to_country`, and from phase 2 `arrive_by`,
+`compatible_with` and `kit_role`. `get_shipping_options` gives estimated
+arrival dates. Ranking is a keyword score with fixed field
 weights and no hidden boosting. The weights are in
 [`apps/server/README.md`](apps/server/README.md#ranking).
 
