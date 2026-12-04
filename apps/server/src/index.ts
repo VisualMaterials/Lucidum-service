@@ -1,5 +1,16 @@
-export type { AuthConfig, AuthMode, TokenVerifier } from "./auth.ts";
-export { configFromEnv, type EnvConfig } from "./config.ts";
+export { AccountTools, localDate, returnsWindowDays, suggestFitSwap } from "./account-tools.ts";
+export {
+  type AuthConfig,
+  type AuthMode,
+  bearerChallenge,
+  type MixedAuthConfig,
+  type ProtectedResource,
+  protectedResourceMetadata,
+  resourceMetadataUrl,
+  type TokenVerifier,
+} from "./auth.ts";
+export { configFromEnv, type DemoAuthEnv, type EnvConfig } from "./config.ts";
+export { serverConfig, withDemoAuth } from "./demo-auth.ts";
 export {
   type HttpLogEntry,
   LOG_FIELDS,
@@ -17,6 +28,7 @@ export {
   HEALTH_PATH,
   imageOrigins,
   MCP_PATH,
+  PRM_PATH,
   SERVER_NAME,
   SERVER_VERSION,
   type ServerConfig,

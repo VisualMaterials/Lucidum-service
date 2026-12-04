@@ -19,14 +19,15 @@ const byName = Object.fromEntries(tools.map((t) => [t.name, t]));
 const catalog = loadCatalog();
 
 describe("tool definitions", () => {
-  it("defines exactly the four spec 02 tools", () => {
+  it("defines the four spec 02 tools and the three account tools (spec 05)", () => {
     expect(tools.map((t) => t.name)).toEqual([...TOOL_NAMES]);
   });
 
-  it.each(tools)("$name has a title, is read-only, and has compilable schemas", (t) => {
+  // request_exchange is the one served tool that is not read-only: it asks for a (simulated) change.
+  it.each(tools)("$name has a title, the right read-only hint, and compilable schemas", (t) => {
     expect(t.title.length).toBeGreaterThan(0);
     expect(t.annotations.title).toBe(t.title);
-    expect(t.annotations.readOnlyHint).toBe(true);
+    expect(t.annotations.readOnlyHint).toBe(t.name !== "request_exchange");
     expect(t.annotations.destructiveHint).toBe(false);
     expect(() => ajv.compile(t.inputSchema)).not.toThrow();
     expect(() => ajv.compile(t.outputSchema)).not.toThrow();

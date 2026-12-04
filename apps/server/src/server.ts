@@ -1,9 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
-import { loadCatalog } from "@agent-ready/catalog-core";
+import { loadCatalog, loadDemoAccounts } from "@agent-ready/catalog-core";
 import {
   type Catalog,
+  type DemoAccounts,
+  isAccountTool,
   loadToolDefinitions,
   parseToolError,
   TOOL_NAMES,
@@ -22,7 +24,16 @@ import {
   McpError,
   ReadResourceRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import { type AuthConfig, authenticate } from "./auth.ts";
+import { AccountTools } from "./account-tools.ts";
+import {
+  type AuthConfig,
+  authenticate,
+  bearerChallenge,
+  calledTools,
+  challengeStyle,
+  protectedResourceMetadata,
+  resourceMetadataUrl,
+} from "./auth.ts";
 import { errorResult, INTERNAL_MESSAGE, ToolFailure } from "./errors.ts";
 import { type Logger, stdoutLogger } from "./logging.ts";
 import { DEFAULT_RATE_LIMIT, type RateLimitConfig, TokenBucketLimiter } from "./rate-limit.ts";
@@ -34,12 +45,47 @@ export const SERVER_NAME = "agent-ready-catalogue";
 export const SERVER_VERSION = "0.1.0";
 export const MCP_PATH = "/mcp";
 export const HEALTH_PATH = "/healthz";
+/** Protected resource metadata (RFC 9728), served with auth `mixed`. */
+export const PRM_PATH = "/.well-known/oauth-protected-resource";
+/** JSON-RPC bodies are small; the MCP SDK's own limit is 4 MB. */
+const MAX_BODY_BYTES = 1_000_000;
+/** Discovery documents are public; browser-based clients such as MCP Inspector read them cross-origin. */
+const CORS_HEADERS = { "access-control-allow-origin": "*" } as const;
+
+type BodyResult = { ok: true; value: unknown } | { ok: false; status: 400 | 413; message: string };
+
+async function readJsonBody(req: IncomingMessage, limit: number): Promise<BodyResult> {
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += (chunk as Buffer).length;
+    if (size > limit) return { ok: false, status: 413, message: "Request body too large." };
+    chunks.push(chunk as Buffer);
+  }
+  try {
+    return { ok: true, value: JSON.parse(Buffer.concat(chunks).toString("utf8")) };
+  } catch {
+    return { ok: false, status: 400, message: "Parse error: the body is not valid JSON." };
+  }
+}
 
 export interface ServerConfig {
   /** Catalogue to serve. Default: the Northfield fixture. */
   catalog?: Catalog;
-  /** Default `{ mode: "none" }`. */
+  /** Default `{ mode: "none" }`. `mixed` serves the account tools (spec 05). */
   auth?: AuthConfig;
+  /** Fictional shoppers for the account tools. Default: the Northfield demo accounts. Only used with auth `mixed`. */
+  accounts?: DemoAccounts;
+  /**
+   * An authorization server served from this origin (spec 05's demo sign-in, apps/auth). Requests
+   * whose path it claims are handed to it before anything else. `logPath` maps a path to the
+   * value logged for it, so per-request ids in paths never reach the log.
+   */
+  authServer?: {
+    handles(path: string): boolean;
+    handle(req: IncomingMessage, res: ServerResponse): Promise<void>;
+    logPath(path: string): string;
+  };
   /** Token bucket per client. `false` turns rate limiting off. Default DEFAULT_RATE_LIMIT. */
   rateLimit?: Partial<RateLimitConfig> | false;
   /**
@@ -71,6 +117,9 @@ export interface ServerConfig {
   site?: { root: string; rateLimit?: Partial<RateLimitConfig> | false };
 }
 
+/** Sign-in requests per client address: a sign-in takes about six; untuned demo values. */
+export const AUTH_RATE_LIMIT: RateLimitConfig = { capacity: 60, refillPerSecond: 0.5, maxClients: 10_000 };
+
 /** Defaults for storefront requests: a page load fetches its HTML, scripts, fonts and images. */
 export const SITE_RATE_LIMIT: RateLimitConfig = { capacity: 400, refillPerSecond: 20, maxClients: 10_000 };
 
@@ -79,12 +128,17 @@ export interface CallContext {
   clientKey?: string;
   /** Correlates tool log lines with their HTTP request line. */
   requestId?: string;
+  /** Verified token subject: the demo account id. Account tools need it. Never logged. */
+  subject?: string;
 }
 
 export interface AgentReadyServer {
-  /** A fresh MCP server with the four tools. Connect it to any transport, e.g. InMemoryTransport in tests. */
+  /** A fresh MCP server with the catalogue tools (and the account tools with auth `mixed`). Connect it to any transport, e.g. InMemoryTransport in tests. */
   createMcpServer(ctx?: CallContext): Server;
-  /** Run one tool through the same validation, rate limiting and logging as MCP calls. */
+  /**
+   * Run one tool through the same validation, rate limiting and logging as MCP calls.
+   * Account tools need `ctx.subject`; without it they return an AUTH_REQUIRED error.
+   */
   callTool(name: string, args: unknown, ctx?: CallContext): Promise<CallToolResult>;
   /** Node HTTP handler: Streamable HTTP MCP on /mcp, health on /healthz. */
   handleHttp(req: IncomingMessage, res: ServerResponse): Promise<void>;
@@ -112,9 +166,10 @@ export function imageOrigins(catalog: Catalog): string[] {
 export function createServer(config: ServerConfig = {}): AgentReadyServer {
   const catalog = config.catalog ?? loadCatalog();
   const auth: AuthConfig = config.auth ?? { mode: "none" };
-  if (auth.mode === "oauth" && typeof auth.verifier?.verify !== "function") {
-    throw new Error("auth mode 'oauth' needs a TokenVerifier; no OAuth provider ships with this server");
+  if ((auth.mode === "oauth" || auth.mode === "mixed") && typeof auth.verifier?.verify !== "function") {
+    throw new Error(`auth mode '${auth.mode}' needs a TokenVerifier`);
   }
+  const accountsEnabled = auth.mode === "mixed";
   const log = config.logger ?? stdoutLogger;
   const now = config.now ?? Date.now;
   const limiter =
@@ -128,18 +183,40 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
       : { imageDomains: config.ui?.imageDomains ?? imageOrigins(catalog), distDir: config.ui?.distDir };
 
   const site = config.site ? loadSite(config.site.root) : undefined;
+  // Sign-in requests get their own bucket per address: registration and token calls are cheap to
+  // send and the demo authorization server keeps its state in a bounded in-memory store.
+  const authLimiter =
+    config.authServer && config.rateLimit !== false ? new TokenBucketLimiter(AUTH_RATE_LIMIT, now) : undefined;
   const siteLimiter =
     config.site && config.site.rateLimit !== false
       ? new TokenBucketLimiter({ ...SITE_RATE_LIMIT, ...config.site.rateLimit }, now)
       : undefined;
 
-  const definitions = loadToolDefinitions();
+  // Account tools are only listed and served when sign-in is configured.
+  const definitions = loadToolDefinitions().filter((d) => accountsEnabled || !isAccountTool(d.name));
   const validate = createInputValidators(definitions);
   const tools = new CatalogTools(catalog);
-  const isToolName = (n: string): n is ToolName => (TOOL_NAMES as readonly string[]).includes(n);
+  const account = accountsEnabled ? new AccountTools(config.accounts ?? loadDemoAccounts(), catalog) : undefined;
+  const served = new Set<string>(definitions.map((d) => d.name));
+  const isToolName = (n: string): n is ToolName => (TOOL_NAMES as readonly string[]).includes(n) && served.has(n);
 
-  const run = (name: ToolName, args: unknown): unknown => {
+  /** The `WWW-Authenticate` value a signed-out account tool call carries in its result (ChatGPT's form). */
+  const signInChallenge = auth.mode === "mixed" ? bearerChallenge(auth.resource, false) : undefined;
+  /** Per-tool auth policy for ChatGPT (`securitySchemes`), in both places OpenAI's docs show it. */
+  const securitySchemes = (name: string) =>
+    auth.mode !== "mixed"
+      ? undefined
+      : isAccountTool(name)
+        ? [{ type: "oauth2", scopes: [auth.resource.scope] }]
+        : [{ type: "noauth" }];
+
+  const run = (name: ToolName, args: unknown, ctx: CallContext): unknown => {
     validate(name, args);
+    if (isAccountTool(name)) {
+      if (!account) throw new ToolFailure("INVALID_INPUT", `Unknown tool "${name}".`);
+      if (!ctx.subject) throw new ToolFailure("AUTH_REQUIRED", "Sign in to your Northfield demo account to use this.");
+    }
+    const subject = ctx.subject ?? "";
     switch (name) {
       case "search_products":
         return tools.searchProducts(args as Parameters<CatalogTools["searchProducts"]>[0]);
@@ -149,6 +226,12 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
         return tools.checkAvailability(args as Parameters<CatalogTools["checkAvailability"]>[0]);
       case "get_shipping_options":
         return tools.getShippingOptions(args as Parameters<CatalogTools["getShippingOptions"]>[0]);
+      case "get_my_orders":
+        return account?.getMyOrders(subject, args as Parameters<AccountTools["getMyOrders"]>[1]);
+      case "get_my_sizes":
+        return account?.getMySizes(subject);
+      case "request_exchange":
+        return account?.requestExchange(subject, args as Parameters<AccountTools["requestExchange"]>[1], now());
     }
   };
 
@@ -165,13 +248,17 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
           { retry_after_seconds: take.retryAfterSeconds },
         );
       }
-      const structured = run(name, args) as Record<string, unknown>;
+      const structured = run(name, args, ctx) as Record<string, unknown>;
       result = { content: [{ type: "text", text: JSON.stringify(structured) }], structuredContent: structured };
     } catch (err) {
       result =
         err instanceof ToolFailure
           ? errorResult(err.code, err.message, err.details)
           : errorResult("INTERNAL", INTERNAL_MESSAGE);
+      // ChatGPT shows its sign-in UI for a tool error that carries this challenge.
+      if (err instanceof ToolFailure && err.code === "AUTH_REQUIRED" && signInChallenge) {
+        result._meta = { "mcp/www_authenticate": [signInChallenge] };
+      }
     }
     log({
       ts: new Date(now()).toISOString(),
@@ -192,7 +279,11 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
         capabilities: ui ? { tools: {}, resources: {} } : { tools: {} },
         instructions:
           `Read-only catalogue for ${catalog.store.name}. Search products, get details, check stock and price ` +
-          "for a country, and list shipping options. Prices are decimal strings; show them as returned.",
+          "for a country, and list shipping options. Prices are decimal strings; show them as returned." +
+          (accountsEnabled
+            ? " Signed-in shoppers (fictional demo accounts) can also see their orders and saved sizes and request a" +
+              " simulated exchange; those tools ask the shopper to sign in when needed."
+            : ""),
       },
     );
     server.setRequestHandler(ListToolsRequestSchema, () => ({
@@ -201,7 +292,10 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
         title: d.title,
         description: d.description,
         annotations: d.annotations,
-        ...(d._meta ? { _meta: d._meta } : {}),
+        ...(d._meta || securitySchemes(d.name)
+          ? { _meta: { ...d._meta, ...(securitySchemes(d.name) ? { securitySchemes: securitySchemes(d.name) } : {}) } }
+          : {}),
+        ...(securitySchemes(d.name) ? { securitySchemes: securitySchemes(d.name) } : {}),
         inputSchema: d.inputSchema as { type: "object" },
         outputSchema: d.outputSchema as { type: "object" },
       })),
@@ -226,6 +320,11 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     }
     return server;
   };
+
+  const prmPaths =
+    auth.mode === "mixed"
+      ? new Set([PRM_PATH, new URL(resourceMetadataUrl(auth.resource.resource)).pathname])
+      : new Set();
 
   const clientKeyFor = (req: IncomingMessage, subject: string | undefined): string => {
     if (subject) return `sub:${subject}`;
@@ -310,6 +409,33 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
       if (path === HEALTH_PATH && req.method === "GET") {
         return sendJson(res, 200, { status: "ok", name: SERVER_NAME, version: SERVER_VERSION, items: tools.itemCount });
       }
+      if (config.authServer?.handles(path)) {
+        logPath = config.authServer.logPath(path);
+        const take = authLimiter?.take(clientKeyFor(req, undefined));
+        if (take && !take.allowed) {
+          return sendJson(
+            res,
+            429,
+            { error: "temporarily_unavailable", error_description: "Too many requests. Try again shortly." },
+            { "retry-after": String(take.retryAfterSeconds) },
+          );
+        }
+        return await config.authServer.handle(req, res);
+      }
+      if (auth.mode === "mixed" && prmPaths.has(path)) {
+        logPath = PRM_PATH;
+        if (req.method === "OPTIONS") {
+          res.writeHead(204, { ...CORS_HEADERS, "access-control-allow-headers": "mcp-protocol-version" });
+          return void res.end();
+        }
+        if (req.method !== "GET" && req.method !== "HEAD") {
+          return sendJson(res, 405, { error: "method_not_allowed" }, { allow: "GET, HEAD" });
+        }
+        return sendJson(res, 200, protectedResourceMetadata(auth.resource), {
+          ...CORS_HEADERS,
+          "cache-control": "public, max-age=300",
+        });
+      }
       if (path !== MCP_PATH && site) {
         const served = serveSite(req, res, path);
         if (served) logPath = served;
@@ -329,6 +455,32 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
           { "www-authenticate": authOutcome.wwwAuthenticate },
         );
       }
+      // Lazy sign-in (spec 05): read the JSON-RPC body here, because a signed-out call to an
+      // account tool must fail at the HTTP level (401) before the MCP SDK wraps it in a 200.
+      let parsedBody: unknown;
+      if (auth.mode === "mixed" && req.method === "POST") {
+        const body = await readJsonBody(req, MAX_BODY_BYTES);
+        if (!body.ok) {
+          return sendJson(res, body.status, {
+            jsonrpc: "2.0",
+            error: { code: body.status === 413 ? -32600 : -32700, message: body.message },
+            id: null,
+          });
+        }
+        parsedBody = body.value;
+        const needsSignIn =
+          !authOutcome.subject &&
+          challengeStyle(auth, req) === "http" &&
+          calledTools(parsedBody).some((n) => isAccountTool(n) && served.has(n));
+        if (needsSignIn) {
+          return sendJson(
+            res,
+            401,
+            { error: "invalid_token", error_description: "Sign in to use this tool" },
+            { "www-authenticate": bearerChallenge(auth.resource, false) },
+          );
+        }
+      }
       if (req.method !== "POST") {
         // Stateless server: no standalone SSE stream (GET) and no sessions to delete (DELETE).
         return sendJson(
@@ -343,14 +495,18 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
         );
       }
       // Stateless Streamable HTTP (no sessionIdGenerator): a fresh server and transport per request.
-      const server = createMcpServer({ clientKey: clientKeyFor(req, authOutcome.subject), requestId });
+      const server = createMcpServer({
+        clientKey: clientKeyFor(req, authOutcome.subject),
+        requestId,
+        ...(authOutcome.subject ? { subject: authOutcome.subject } : {}),
+      });
       const transport = new StreamableHTTPServerTransport({ enableJsonResponse: true });
       res.on("close", () => {
         void transport.close();
         void server.close();
       });
       await server.connect(transport);
-      await transport.handleRequest(req, res);
+      await transport.handleRequest(req, res, parsedBody);
     } catch {
       if (!res.headersSent) sendJson(res, 500, { error: { code: "INTERNAL", message: INTERNAL_MESSAGE } });
       else res.end();

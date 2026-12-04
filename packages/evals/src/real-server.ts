@@ -2,7 +2,7 @@
 // CatalogServer interface. Tool calls go through the server's own callTool:
 // the same input validation, ranking, errors and size limits as MCP traffic.
 import type { Catalog } from "@agent-ready/contracts";
-import { loadToolDefinitions } from "@agent-ready/contracts";
+import { isAccountTool, loadToolDefinitions } from "@agent-ready/contracts";
 import { createServer, silentLogger } from "@agent-ready/server";
 import type { CatalogServer, ToolCallResult } from "./server.ts";
 
@@ -16,7 +16,8 @@ export function createRealServer(catalog: Catalog): CatalogServer {
     // The evals use tools only. Resources would need a built UI.
     ui: false,
   });
-  const definitions = loadToolDefinitions(); // what the server's tools/list returns, verbatim
+  // What the server's tools/list returns without sign-in configured: the account tools (spec 05) are not listed.
+  const definitions = loadToolDefinitions().filter((t) => !isAccountTool(t.name));
   return {
     listTools: () => definitions,
     callTool: async (name, args): Promise<ToolCallResult> => {

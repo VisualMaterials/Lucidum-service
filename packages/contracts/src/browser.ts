@@ -401,8 +401,31 @@ export function parseToolError(result: {
 }
 
 /** Tools the server implements today. */
-export const TOOL_NAMES = ["search_products", "get_product", "check_availability", "get_shipping_options"] as const;
+export const TOOL_NAMES = [
+  "search_products",
+  "get_product",
+  "check_availability",
+  "get_shipping_options",
+  "get_my_orders",
+  "get_my_sizes",
+  "request_exchange",
+] as const;
 export type ToolName = (typeof TOOL_NAMES)[number];
+
+/**
+ * Tools that act on the signed-in shopper's demo account (spec 05). They need a bearer
+ * token; the server only lists and serves them when sign-in is configured.
+ */
+export const ACCOUNT_TOOL_NAMES = [
+  "get_my_orders",
+  "get_my_sizes",
+  "request_exchange",
+] as const satisfies readonly ToolName[];
+export type AccountToolName = (typeof ACCOUNT_TOOL_NAMES)[number];
+
+/** True for tools that need sign-in. */
+export const isAccountTool = (name: string): name is AccountToolName =>
+  (ACCOUNT_TOOL_NAMES as readonly string[]).includes(name);
 
 /**
  * Phase 2 tools whose contracts are agreed (spec 01) but which no server registers yet.
@@ -415,9 +438,6 @@ export const PLANNED_TOOL_NAMES = [
   "update_basket_line",
   "get_basket",
   "start_checkout",
-  "get_my_orders",
-  "get_my_sizes",
-  "request_exchange",
 ] as const;
 export type PlannedToolName = (typeof PLANNED_TOOL_NAMES)[number];
 

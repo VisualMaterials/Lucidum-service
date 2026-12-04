@@ -2,7 +2,13 @@
 // tests with fixed expected top results, and a regression snapshot. They run
 // through createEvalServer, which is spec 02's real server (see src/server.ts).
 import { loadCatalog } from "@agent-ready/catalog-core";
-import { loadErrorSchema, loadToolDefinitions, parseToolError, TOOL_NAMES } from "@agent-ready/contracts";
+import {
+  isAccountTool,
+  loadErrorSchema,
+  loadToolDefinitions,
+  parseToolError,
+  TOOL_NAMES,
+} from "@agent-ready/contracts";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
 import { createEvalServer, type ToolCallResult } from "../src/server.ts";
@@ -39,8 +45,8 @@ describe("error shape (contracts/README.md)", () => {
 });
 
 describe("tool list", () => {
-  it("lists the four frozen tools", () => {
-    expect(server.listTools().map((t) => t.name)).toEqual([...TOOL_NAMES]);
+  it("lists the four catalogue tools, not the account tools", () => {
+    expect(server.listTools().map((t) => t.name)).toEqual(TOOL_NAMES.filter((n) => !isAccountTool(n)));
   });
 });
 
