@@ -37,6 +37,7 @@ describe("tools/list with sign-in configured", () => {
       "get_product",
       "check_availability",
       "get_shipping_options",
+      "recommend_size",
       ...ACCOUNT_TOOL_NAMES,
     ]);
     for (const t of tools) {
@@ -115,7 +116,10 @@ describe("request_exchange", () => {
   it("points out a size that goes the wrong way for the reason", async () => {
     const r = exchange(await app()("request_exchange", { ...boots, new_sku: "NF-005-UK7" }, "demo-alex"));
     expect(r.accepted).toBe(true);
-    expect(r.message).toContain("the next size is usually UK 10 (NF-005-UK10)");
+    // From recommend_size (spec 03): Alex's saved footwear size UK 9, and the boot runs small.
+    expect(r.message).toContain(
+      "the suggested size is UK 10 (NF-005-UK10), from your saved size (UK 9) and the fit note",
+    );
   });
 
   it("refuses outside the returns window with a clear message", async () => {
@@ -137,6 +141,14 @@ describe("request_exchange", () => {
     const r = exchange(await app()("request_exchange", { ...boots, new_sku: "NF-005-UK8" }, "demo-alex"));
     expect(r).toMatchObject({ accepted: false, reason_code: "NEW_SKU_OUT_OF_STOCK" });
     expect(r.message).toContain("UK 10 (NF-005-UK10) is in stock");
+  });
+
+  it("falls back to the next size when recommend_size points the other way", async () => {
+    // too_big from UK 9: recommend_size (saved UK 9, runs small) says UK 10, the wrong way.
+    const r = exchange(
+      await app()("request_exchange", { ...boots, new_sku: "NF-005-UK10", reason: "too_big" }, "demo-alex"),
+    );
+    expect(r.message).toContain("the suggested size is UK 7 (NF-005-UK7), the next size down in stock");
   });
 
   it("refuses a different product", async () => {

@@ -23,6 +23,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { loadCatalog } from "@agent-ready/catalog-core";
 import { isAccountTool, loadToolDefinitions } from "@agent-ready/contracts";
+import { EVAL_CLOCK, estimateArrivalDates } from "./arrival.ts";
 import { budgetRefusal, costUsd, DEFAULT_MAX_TOKENS, defaultAssumptions, formatPlan, planRun } from "./budget.ts";
 import { degradeCatalog } from "./degrade.ts";
 import { loadPrompts, PROMPTS_DIR, REPO_ROOT } from "./prompts.ts";
@@ -33,7 +34,7 @@ import { scriptedProvider } from "./providers/scripted.ts";
 import { buildReport, type ReportMeta, writeReport } from "./report.ts";
 import { runEval } from "./runner.ts";
 import { createEvalServer, EVAL_SERVER_LABEL } from "./server.ts";
-import type { Condition } from "./types.ts";
+import { type Condition, isGemIntent } from "./types.ts";
 
 export interface CliIo {
   env: Record<string, string | undefined>;
@@ -165,6 +166,20 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
     transport,
   );
 
+  // Gem prompts need reproducible arrival dates: the in-process servers run on
+  // the fixed clock (spec 02 reads CLOCK_FIXED), and the grader uses the same instant.
+  const hasGems = prompts.some((p) => isGemIntent(p.intent));
+  if (hasGems) {
+    const env = process.env.CLOCK_FIXED;
+    if (env !== undefined && env !== EVAL_CLOCK) {
+      io.log(`CLOCK_FIXED is ${env}, but the gem prompts are written for ${EVAL_CLOCK}. Unset it or set it to that.`);
+      return 2;
+    }
+    process.env.CLOCK_FIXED = EVAL_CLOCK;
+    if (usesMcp) {
+      io.log(`Gem prompts: both MCP servers must run with CLOCK_FIXED=${EVAL_CLOCK}, or deadline results are wrong.`);
+    }
+  }
   const full = loadCatalog();
   const servers = { full: createEvalServer(full), degraded: createEvalServer(degradeCatalog(full)) };
   const date = v.date ?? new Date().toISOString().slice(0, 10);
@@ -191,6 +206,7 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
             costOf: (u: { input_tokens: number; output_tokens: number }) => costUsd(model, u),
           },
         }),
+    ...(hasGems ? { gem: { catalog: full, now: new Date(EVAL_CLOCK), estimateArrival: estimateArrivalDates } } : {}),
     onProgress: (d, t) => {
       if (d % 10 === 0 || d === t) io.log(`  ${d}/${t} runs`);
     },
@@ -211,6 +227,7 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
     transcript_files: out.transcriptFiles,
     usage_total: out.usage,
     stopped_early: out.stopped_early,
+    clock_fixed: hasGems ? EVAL_CLOCK : null,
   };
   if (out.stopped_early) io.log(`Stopped early: ${out.stopped_early}`);
   const report = buildReport(meta, out.graded, out.runErrors);

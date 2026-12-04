@@ -19,7 +19,7 @@ const byName = Object.fromEntries(tools.map((t) => [t.name, t]));
 const catalog = loadCatalog();
 
 describe("tool definitions", () => {
-  it("defines the four spec 02 tools and the three account tools (spec 05)", () => {
+  it("defines exactly the served tools", () => {
     expect(tools.map((t) => t.name)).toEqual([...TOOL_NAMES]);
   });
 

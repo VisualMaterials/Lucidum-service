@@ -400,12 +400,13 @@ export function parseToolError(result: {
   return { error: { code: error.code as ToolErrorCode, message: error.message, ...(details ? { details } : {}) } };
 }
 
-/** Tools the server implements today. */
+/** Tools the server implements today. recommend_size landed with spec 03, the account tools with spec 05 (phase 2). */
 export const TOOL_NAMES = [
   "search_products",
   "get_product",
   "check_availability",
   "get_shipping_options",
+  "recommend_size",
   "get_my_orders",
   "get_my_sizes",
   "request_exchange",
@@ -432,7 +433,6 @@ export const isAccountTool = (name: string): name is AccountToolName =>
  * Specs 03 to 05 move each one into TOOL_NAMES when they implement it.
  */
 export const PLANNED_TOOL_NAMES = [
-  "recommend_size",
   "create_basket",
   "add_to_basket",
   "update_basket_line",

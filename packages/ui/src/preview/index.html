@@ -19,6 +19,7 @@
   code { font-family: ui-monospace, monospace; }
   .slot { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
   .slot iframe { display: block; width: 100%; height: 320px; border: 0; }
+  .slot.fullscreen { position: fixed; inset: 0; z-index: 10; border-radius: 0; overflow: auto; }
   body.single main { grid-template-columns: 1fr; max-width: 1088px; }
   body.single header, body.single footer, body.single h2 { display: none; }
   body.single section:not(:has(iframe)) { display: none; }
@@ -28,7 +29,7 @@
 <body>
 <header>
   <h1>Agent-Ready UI preview</h1>
-  <p>Both MCP Apps resources rendered by a local mock host with Northfield fixture data (a fictional store). Theme: <a href="?theme=light">light</a> · <a href="?theme=dark">dark</a></p>
+  <p>The MCP Apps resources rendered by a local mock host with Northfield fixture data (a fictional store). Phase 2 tools (sizes, delivery dates, baskets) are simplified mocks, not the server. Theme: <a href="?theme=light">light</a> · <a href="?theme=dark">dark</a> · Compare: <a href="?view=list&amp;compare=nf-010,nf-011">2</a> · <a href="?view=list&amp;compare=nf-012,nf-013,nf-010">3</a> · Basket: <a href="?view=basket">kit</a> · <a href="?view=basket&amp;basket=warnings">warnings</a> · <a href="?view=basket&amp;basket=expired">expired</a></p>
 </header>
 <main>
   <section aria-labelledby="list-heading" data-screenshot="list">
@@ -38,6 +39,10 @@
   <section aria-labelledby="card-heading" data-screenshot="card">
     <h2 id="card-heading"><code>ui://catalog/product-card</code> ← get_product</h2>
     <div class="slot" id="card-slot"></div>
+  </section>
+  <section aria-labelledby="basket-heading" data-screenshot="basket">
+    <h2 id="basket-heading"><code>ui://catalog/basket</code> ← get_basket (mock basket tools)</h2>
+    <div class="slot" id="basket-slot"></div>
   </section>
 </main>
 <footer>

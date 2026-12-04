@@ -18,8 +18,13 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import {
   CallToolRequestSchema,
   type CallToolResult,
+  type ElicitRequestFormParams,
+  type ElicitResult,
   ErrorCode,
+  GetPromptRequestSchema,
+  ListPromptsRequestSchema,
   ListResourcesRequestSchema,
+  ListResourceTemplatesRequestSchema,
   ListToolsRequestSchema,
   McpError,
   ReadResourceRequestSchema,
@@ -35,10 +40,14 @@ import {
   resourceMetadataUrl,
 } from "./auth.ts";
 import { errorResult, INTERNAL_MESSAGE, ToolFailure } from "./errors.ts";
+import { GUIDE_TEMPLATES, guideDocs } from "./guides.ts";
 import { type Logger, stdoutLogger } from "./logging.ts";
+import { getPrompt, listPrompts } from "./prompts.ts";
 import { DEFAULT_RATE_LIMIT, type RateLimitConfig, TokenBucketLimiter } from "./rate-limit.ts";
 import { loadSite, SECURITY_HEADERS } from "./site.ts";
-import { CatalogTools } from "./tools.ts";
+import { MEASUREMENTS, neededMeasurement, recommendSize } from "./sizing.ts";
+import { getSkillResult, listSkillsResult, loadSkill, SKILL_NAMES, SKILLS_EXTENSION } from "./skills.ts";
+import { CatalogTools, type Clock } from "./tools.ts";
 import { createInputValidators } from "./validation.ts";
 
 export const SERVER_NAME = "agent-ready-catalogue";
@@ -111,6 +120,20 @@ export interface ServerConfig {
   /** Clock in ms, for tests. */
   now?: () => number;
   /**
+   * Let recommend_size ask the shopper for one missing measurement through MCP form
+   * elicitation, when the client declared it. Default true. Over this server's
+   * stateless HTTP endpoint the client's capabilities are not known at tools/call
+   * time, so there the tool always returns `needs` instead (see README).
+   */
+  elicitation?: boolean;
+  /** How long recommend_size waits for an elicitation answer before returning `needs`. Default 120 s. */
+  elicitationTimeoutMs?: number;
+  /**
+   * Clock for delivery dates (spec 02). Default: the system clock, or `now` if given.
+   * A fixed clock (CLOCK_FIXED) also makes get_shipping_options honour `order_date`.
+   */
+  clock?: Clock;
+  /**
    * The storefront's static export, served from this origin (spec 06). `root` is apps/storefront/out.
    * Storefront requests have their own token bucket (pages pull in many assets); `false` turns it off.
    */
@@ -130,10 +153,15 @@ export interface CallContext {
   requestId?: string;
   /** Verified token subject: the demo account id. Account tools need it. Never logged. */
   subject?: string;
+  /** Ask the user for input mid-call (form elicitation). Set only when the client supports it. */
+  elicit?: (params: ElicitRequestFormParams) => Promise<ElicitResult>;
 }
 
 export interface AgentReadyServer {
-  /** A fresh MCP server with the catalogue tools (and the account tools with auth `mixed`). Connect it to any transport, e.g. InMemoryTransport in tests. */
+  /**
+   * A fresh MCP server with the tools, prompts, resources and skill (and the account tools with
+   * auth `mixed`). Connect it to any transport, e.g. InMemoryTransport in tests.
+   */
   createMcpServer(ctx?: CallContext): Server;
   /**
    * Run one tool through the same validation, rate limiting and logging as MCP calls.
@@ -195,8 +223,14 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
   // Account tools are only listed and served when sign-in is configured.
   const definitions = loadToolDefinitions().filter((d) => accountsEnabled || !isAccountTool(d.name));
   const validate = createInputValidators(definitions);
-  const tools = new CatalogTools(catalog);
-  const account = accountsEnabled ? new AccountTools(config.accounts ?? loadDemoAccounts(), catalog) : undefined;
+  const clock = config.clock ?? { now, fixed: false };
+  const tools = new CatalogTools(catalog, clock);
+  // request_exchange asks spec 03's recommend_size which size to suggest for a fit exchange.
+  const adviseSize = (productId: string, usualUkSize: string) =>
+    recommendSize(catalog, { product_id: productId, usual_uk_size: usualUkSize }).recommended;
+  const account = accountsEnabled
+    ? new AccountTools(config.accounts ?? loadDemoAccounts(), catalog, adviseSize)
+    : undefined;
   const served = new Set<string>(definitions.map((d) => d.name));
   const isToolName = (n: string): n is ToolName => (TOOL_NAMES as readonly string[]).includes(n) && served.has(n);
 
@@ -210,7 +244,57 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
         ? [{ type: "oauth2", scopes: [auth.resource.scope] }]
         : [{ type: "noauth" }];
 
-  const run = (name: ToolName, args: unknown, ctx: CallContext): unknown => {
+  const guides = guideDocs(catalog);
+  const skills = SKILL_NAMES.map((n) => loadSkill(n));
+  const skillFiles = skills.flatMap((s) => s.files);
+
+  /**
+   * recommend_size, with one optional round of form elicitation: when nothing usable was
+   * given and the client can show a form, ask for the single missing measurement, then
+   * answer from it. Declined, cancelled, timed out or unsupported: return `needs`.
+   */
+  const runRecommendSize = async (
+    args: Parameters<typeof recommendSize>[1],
+    ctx: CallContext,
+  ): Promise<ReturnType<typeof recommendSize>> => {
+    const first = recommendSize(catalog, args);
+    const key = first.needs[0];
+    if (!key || !ctx.elicit || key !== neededMeasurement(catalog, args.product_id)) return first;
+    const m = MEASUREMENTS[key];
+    const item = catalog.items.find((i) => i.id === args.product_id);
+    let answer: ElicitResult;
+    try {
+      answer = await ctx.elicit({
+        mode: "form",
+        message:
+          `To size the ${item?.title ?? args.product_id}, what is your ${m?.label ?? key}${m?.unit ? ` in ${m.unit}` : ""}? ${m?.how ?? ""}`.trim(),
+        requestedSchema: {
+          type: "object",
+          properties: {
+            [key]: {
+              type: "number",
+              title: `${m?.label ?? key}${m?.unit ? ` (${m.unit})` : ""}`,
+              description: m?.how ?? "",
+              minimum: 0,
+            },
+          },
+          required: [key],
+        },
+      });
+    } catch {
+      return first;
+    }
+    const value = answer.action === "accept" ? answer.content?.[key] : undefined;
+    if (typeof value !== "number" || !(value > 0)) return first;
+    return recommendSize(catalog, { ...args, measurements: { ...args.measurements, [key]: value } });
+  };
+
+  /** The structured result (sync, or async for recommend_size), plus an optional note sent as an extra text block. */
+  const run = async (
+    name: ToolName,
+    args: unknown,
+    ctx: CallContext,
+  ): Promise<{ structured: unknown; note?: string | undefined }> => {
     validate(name, args);
     if (isAccountTool(name)) {
       if (!account) throw new ToolFailure("INVALID_INPUT", `Unknown tool "${name}".`);
@@ -218,20 +302,30 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     }
     const subject = ctx.subject ?? "";
     switch (name) {
-      case "search_products":
-        return tools.searchProducts(args as Parameters<CatalogTools["searchProducts"]>[0]);
+      case "search_products": {
+        const { output, note } = tools.searchProducts(args as Parameters<CatalogTools["searchProducts"]>[0]);
+        return { structured: output, note };
+      }
       case "get_product":
-        return tools.getProduct(args as Parameters<CatalogTools["getProduct"]>[0]);
+        return { structured: tools.getProduct(args as Parameters<CatalogTools["getProduct"]>[0]) };
       case "check_availability":
-        return tools.checkAvailability(args as Parameters<CatalogTools["checkAvailability"]>[0]);
+        return { structured: tools.checkAvailability(args as Parameters<CatalogTools["checkAvailability"]>[0]) };
       case "get_shipping_options":
-        return tools.getShippingOptions(args as Parameters<CatalogTools["getShippingOptions"]>[0]);
+        return { structured: tools.getShippingOptions(args as Parameters<CatalogTools["getShippingOptions"]>[0]) };
+      case "recommend_size":
+        return { structured: await runRecommendSize(args as Parameters<typeof recommendSize>[1], ctx) };
       case "get_my_orders":
-        return account?.getMyOrders(subject, args as Parameters<AccountTools["getMyOrders"]>[1]);
+        return { structured: account?.getMyOrders(subject, args as Parameters<AccountTools["getMyOrders"]>[1]) };
       case "get_my_sizes":
-        return account?.getMySizes(subject);
+        return { structured: account?.getMySizes(subject) };
       case "request_exchange":
-        return account?.requestExchange(subject, args as Parameters<AccountTools["requestExchange"]>[1], now());
+        return {
+          structured: account?.requestExchange(
+            subject,
+            args as Parameters<AccountTools["requestExchange"]>[1],
+            clock.now(),
+          ),
+        };
     }
   };
 
@@ -248,8 +342,15 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
           { retry_after_seconds: take.retryAfterSeconds },
         );
       }
-      const structured = run(name, args, ctx) as Record<string, unknown>;
-      result = { content: [{ type: "text", text: JSON.stringify(structured) }], structuredContent: structured };
+      const answer = await run(name, args, ctx);
+      const structured = answer.structured as Record<string, unknown>;
+      result = {
+        content: [
+          { type: "text", text: JSON.stringify(structured) },
+          ...(answer.note === undefined ? [] : [{ type: "text" as const, text: answer.note }]),
+        ],
+        structuredContent: structured,
+      };
     } catch (err) {
       result =
         err instanceof ToolFailure
@@ -276,7 +377,12 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     const server = new Server(
       { name: SERVER_NAME, version: SERVER_VERSION, title: `${catalog.store.name} catalogue` },
       {
-        capabilities: ui ? { tools: {}, resources: {} } : { tools: {} },
+        capabilities: {
+          tools: {},
+          prompts: {},
+          resources: {},
+          extensions: { [SKILLS_EXTENSION]: {} },
+        },
         instructions:
           `Read-only catalogue for ${catalog.store.name}. Search products, get details, check stock and price ` +
           "for a country, and list shipping options. Prices are decimal strings; show them as returned." +
@@ -300,24 +406,68 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
         outputSchema: d.outputSchema as { type: "object" },
       })),
     }));
-    server.setRequestHandler(CallToolRequestSchema, (req) => callTool(req.params.name, req.params.arguments, ctx));
-    if (ui) {
-      server.setRequestHandler(ListResourcesRequestSchema, () => ({
-        resources: listUiResources({ imageDomains: ui.imageDomains }),
-      }));
-      server.setRequestHandler(ReadResourceRequestSchema, (req) => {
-        const { uri } = req.params;
-        if (!UI_RESOURCES.some((r) => r.uri === uri)) {
-          throw new McpError(ErrorCode.InvalidParams, `Unknown resource ${uri}.`);
-        }
-        try {
-          return readUiResource(uri, { imageDomains: ui.imageDomains }, ...(ui.distDir ? [ui.distDir] : []));
-        } catch {
-          // Only an unbuilt dist/ gets here. Say so without leaking paths.
-          throw new McpError(ErrorCode.InternalError, "UI resource is not built on this server.");
-        }
-      });
-    }
+    server.setRequestHandler(CallToolRequestSchema, (req, extra) => {
+      // Elicitation needs the client's capabilities from initialize on this same server
+      // instance: true in-process and over stdio, never on the stateless HTTP endpoint.
+      const canElicit = config.elicitation !== false && server.getClientCapabilities()?.elicitation?.form;
+      const elicit = canElicit
+        ? (params: ElicitRequestFormParams) =>
+            server.elicitInput(params, {
+              relatedRequestId: extra.requestId,
+              timeout: config.elicitationTimeoutMs ?? 120_000,
+            })
+        : undefined;
+      return callTool(req.params.name, req.params.arguments, { ...ctx, ...(elicit ? { elicit } : {}) });
+    });
+
+    server.setRequestHandler(ListPromptsRequestSchema, () => listPrompts());
+    server.setRequestHandler(GetPromptRequestSchema, (req) => getPrompt(req.params.name, req.params.arguments));
+
+    server.setRequestHandler(ListResourcesRequestSchema, () => ({
+      resources: [
+        ...(ui ? listUiResources({ imageDomains: ui.imageDomains }) : []),
+        ...guides.map(({ uri, name, title, description, mimeType }) => ({ uri, name, title, description, mimeType })),
+        ...skills.map((s) => ({
+          uri: s.uri,
+          name: `skill-${s.frontmatter.name}`,
+          title: `Skill: ${s.frontmatter.name}`,
+          description: s.frontmatter.description,
+          mimeType: "text/markdown",
+        })),
+      ],
+    }));
+    server.setRequestHandler(ListResourceTemplatesRequestSchema, () => ({
+      resourceTemplates: GUIDE_TEMPLATES.map((t) => ({ ...t })),
+    }));
+    server.setRequestHandler(ReadResourceRequestSchema, (req) => {
+      const { uri } = req.params;
+      const guide = guides.find((g) => g.uri === uri);
+      if (guide) return { contents: [{ uri, mimeType: guide.mimeType, text: guide.render() }] };
+      const file = skillFiles.find((f) => f.uri === uri);
+      if (file) return { contents: [{ uri, mimeType: file.mimeType, text: file.bytes.toString("utf8") }] };
+      if (!ui || !UI_RESOURCES.some((r) => r.uri === uri)) {
+        throw new McpError(ErrorCode.InvalidParams, `Unknown resource ${uri}.`);
+      }
+      try {
+        return readUiResource(uri, { imageDomains: ui.imageDomains }, ...(ui.distDir ? [ui.distDir] : []));
+      } catch {
+        // Only an unbuilt dist/ gets here. Say so without leaking paths.
+        throw new McpError(ErrorCode.InternalError, "UI resource is not built on this server.");
+      }
+    });
+
+    // Skills extension methods. The SDK has no schemas for them, so they go through
+    // the fallback handler; anything else unknown is still "method not found".
+    server.fallbackRequestHandler = async (request) => {
+      if (request.method === "skills/list") return listSkillsResult(skills);
+      if (request.method === "skills/get") {
+        const uri = (request.params as { uri?: unknown } | undefined)?.uri;
+        const found = typeof uri === "string" ? getSkillResult(skills, uri) : undefined;
+        if (!found) throw new McpError(ErrorCode.InvalidParams, `Unknown skill ${String(uri)}.`);
+        return found;
+      }
+      throw new McpError(ErrorCode.MethodNotFound, "Method not found");
+    };
     return server;
   };
 

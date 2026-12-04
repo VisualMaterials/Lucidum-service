@@ -24,7 +24,7 @@ afterAll(() => {
 const out = <T>(r: { structuredContent?: unknown }) => r.structuredContent as T;
 
 describe("tools/list", () => {
-  it("lists the four catalogue tools exactly as defined in /contracts, and no account tools without sign-in", async () => {
+  it("lists the contract tools exactly as defined in /contracts, and no account tools without sign-in", async () => {
     const { tools } = await ctx.client.listTools();
     expect(tools.map((t) => t.name)).toEqual(TOOL_NAMES.filter((n) => !isAccountTool(n)));
     for (const def of loadToolDefinitions().filter((d) => !isAccountTool(d.name))) {

@@ -37,7 +37,7 @@ export function returnsWindowDays(item: CatalogItem): number {
 }
 
 /**
- * Size stand-in until spec 03's recommend_size lands: the neighbouring variant in the
+ * Fallback when recommend_size has no advice: the neighbouring in-stock variant in the
  * product's own size order (variants are listed smallest first in the fixture). Returns
  * undefined when the reason is not about fit or there is no in-stock neighbour.
  */
@@ -57,6 +57,9 @@ export function suggestFitSwap(
   return undefined;
 }
 
+/** Spec 03's recommend_size, narrowed to what an exchange needs. */
+export type SizeAdvisor = (productId: string, usualUkSize: string) => { sku: string; size: string } | null;
+
 /**
  * The three account tools (spec 05) over the fictional demo accounts. Every method takes
  * the verified token subject; callers never pass an account id. Nothing is written:
@@ -66,7 +69,10 @@ export class AccountTools {
   private readonly accounts = new Map<string, DemoAccount>();
   private readonly bySku = new Map<string, { item: CatalogItem; variant: Variant }>();
 
-  constructor(accounts: DemoAccounts, catalog: Catalog) {
+  private readonly advise: SizeAdvisor | undefined;
+
+  constructor(accounts: DemoAccounts, catalog: Catalog, advise?: SizeAdvisor) {
+    this.advise = advise;
     for (const a of accounts.accounts) this.accounts.set(a.id, a);
     for (const item of catalog.items)
       for (const variant of item.variants) this.bySku.set(variant.sku, { item, variant });
@@ -89,6 +95,33 @@ export class AccountTools {
 
   getMySizes(subject: string): GetMySizesOutput {
     return { saved_sizes: [...this.account(subject).saved_sizes] };
+  }
+
+  /**
+   * The size to suggest for a fit exchange. First recommend_size from the shopper's saved size
+   * on this product's chart, if it points the way the reason does; then the neighbouring size.
+   */
+  private fitSuggestion(
+    account: DemoAccount,
+    item: CatalogItem,
+    sku: string,
+    reason: RequestExchangeInput["reason"],
+  ): { variant: Variant; why: string } | undefined {
+    if (reason !== "too_small" && reason !== "too_big") return undefined;
+    const saved = account.saved_sizes.find((s) => s.size_chart === item.fit?.size_chart);
+    const advised = saved && this.advise?.(item.id, saved.size.replace(/^UK\s*/i, ""));
+    const order = (x: string) => item.variants.findIndex((v) => v.sku === x);
+    if (advised) {
+      const variant = item.variants.find((v) => v.sku === advised.sku);
+      const wayOk = reason === "too_small" ? order(advised.sku) > order(sku) : order(advised.sku) < order(sku);
+      if (variant && variant.stock > 0 && wayOk) {
+        return { variant, why: `from your saved size (${saved.size}) and the fit note` };
+      }
+    }
+    const next = suggestFitSwap(item, sku, reason);
+    return next
+      ? { variant: next, why: `the next size ${reason === "too_small" ? "up" : "down"} in stock` }
+      : undefined;
   }
 
   requestExchange(subject: string, input: RequestExchangeInput, nowMs: number): RequestExchangeOutput {
@@ -116,7 +149,8 @@ export class AccountTools {
         },
       );
     }
-    const order = this.account(subject).orders.find((o) => o.order_id === order_id);
+    const account = this.account(subject);
+    const order = account.orders.find((o) => o.order_id === order_id);
     // Another shopper's order and a made-up id get the same answer, so ids cannot be probed.
     if (!order) return answer("NOT_IN_ORDER", `There is no order ${order_id} on your account.`);
     const line = order.lines.find((l) => l.sku === sku);
@@ -149,8 +183,9 @@ export class AccountTools {
     }
 
     const fitNote = item.fit?.note ? ` Fit note: ${item.fit.note}` : "";
+    const suggestion = this.fitSuggestion(account, item, sku, reason);
     if (next.variant.stock <= 0) {
-      const alt = suggestFitSwap(item, sku, reason);
+      const alt = suggestion?.variant ?? suggestFitSwap(item, sku, reason);
       const altText = alt && alt.sku !== new_sku ? ` ${alt.title} (${alt.sku}) is in stock.` : "";
       return answer(
         "NEW_SKU_OUT_OF_STOCK",
@@ -163,10 +198,9 @@ export class AccountTools {
       .digest("hex")
       .slice(0, 6)
       .toUpperCase()}`;
-    const suggested = suggestFitSwap(item, sku, reason);
     const sizeHint =
-      suggested && suggested.sku !== new_sku
-        ? ` For "${reason.replace("_", " ")}" the next size is usually ${suggested.title} (${suggested.sku}); check before you send it back.`
+      suggestion && suggestion.variant.sku !== new_sku
+        ? ` For "${reason.replace("_", " ")}" the suggested size is ${suggestion.variant.title} (${suggestion.variant.sku}), ${suggestion.why}; check before you send it back.`
         : "";
     return answer(
       "ACCEPTED",
