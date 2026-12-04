@@ -1,16 +1,15 @@
-// The deadline grader's arrival dates. These cases follow spec 02's done
-// criterion 1, so they double as a cross-check once spec 02's estimateArrival
-// lands in catalog-core.
+// The deadline grader's arrival dates, through spec 02's estimateArrival. These cases follow spec 02's done
+// criterion 1, and pin the fixed-clock dates every gem prompt note relies on.
 import { loadCatalog } from "@agent-ready/catalog-core";
 import type { Dispatch } from "@agent-ready/contracts";
 import { describe, expect, it } from "vitest";
-import { EVAL_CLOCK, estimateArrivalStandIn as est } from "../src/arrival.ts";
+import { EVAL_CLOCK, estimateArrivalDates as est } from "../src/arrival.ts";
 
 const dispatch = loadCatalog().store.dispatch as Dispatch;
 const gb = (min: number, max: number) => ({ country: "GB", min_days: min, max_days: max });
 const at = (iso: string) => new Date(iso);
 
-describe("estimateArrivalStandIn", () => {
+describe("estimateArrivalDates (spec 02)", () => {
   it("fixed clock is a Monday morning in London, before the cut-off", () => {
     expect(EVAL_CLOCK).toBe("2026-12-07T10:00:00Z");
     expect(new Date(EVAL_CLOCK).getUTCDay()).toBe(1);
@@ -60,5 +59,30 @@ describe("estimateArrivalStandIn", () => {
       earliest: "2026-12-11",
       latest: "2026-12-16",
     });
+  });
+});
+
+describe("in-process eval server on the fixed clock", () => {
+  it("returns the same arrival dates the grader computes, and filters by arrive_by", async () => {
+    const before = process.env.CLOCK_FIXED;
+    process.env.CLOCK_FIXED = EVAL_CLOCK;
+    try {
+      const { createEvalServer } = await import("../src/server.ts");
+      const server = createEvalServer(loadCatalog());
+      const r = await server.callTool("get_shipping_options", { sku: "NF-001-S", ship_to_country: "GB" });
+      const options = (r.structuredContent as { options: Array<{ service: string; estimated_arrival: unknown }> })
+        .options;
+      expect(options.find((o) => o.service === "Standard")?.estimated_arrival).toEqual(
+        est(gb(2, 4), at(EVAL_CLOCK), dispatch),
+      );
+      const s = await server.callTool("search_products", {
+        query: "boot",
+        filters: { ship_to_country: "DE", arrive_by: "2026-12-11" },
+      });
+      expect((s.structuredContent as { results: unknown[] }).results).toEqual([]);
+    } finally {
+      if (before === undefined) delete process.env.CLOCK_FIXED;
+      else process.env.CLOCK_FIXED = before;
+    }
   });
 });

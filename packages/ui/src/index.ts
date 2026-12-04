@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { type ToolName, UI_RESOURCE_URIS } from "@agent-ready/contracts";
+import { type PlannedToolName, type ToolName, UI_RESOURCE_URIS } from "@agent-ready/contracts";
 
 /** Where `pnpm --filter @agent-ready/ui build` writes the resources. */
 export const DIST_DIR = join(dirname(fileURLToPath(import.meta.url)), "../dist");
@@ -12,13 +12,20 @@ export const DIST_DIR = join(dirname(fileURLToPath(import.meta.url)), "../dist")
 /** RESOURCE_MIME_TYPE from @modelcontextprotocol/ext-apps 2.1.0 (a test checks they match). */
 export const MCP_APP_MIME_TYPE = "text/html;profile=mcp-app";
 
+/**
+ * The basket view's URI (spec 06). Not in the frozen UI_RESOURCE_URIS yet, and
+ * no basket tool's contract points at it yet: that needs the contract change
+ * described in this package's README ("Basket view: pending contract change").
+ */
+export const BASKET_RESOURCE_URI = "ui://catalog/basket";
+
 export interface UiResource {
-  uri: (typeof UI_RESOURCE_URIS)[keyof typeof UI_RESOURCE_URIS];
+  uri: (typeof UI_RESOURCE_URIS)[keyof typeof UI_RESOURCE_URIS] | typeof BASKET_RESOURCE_URI;
   name: string;
   title: string;
   description: string;
   /** Tool whose `_meta.ui.resourceUri` points here. */
-  tool: ToolName;
+  tool: ToolName | PlannedToolName;
   file: string;
 }
 
@@ -38,6 +45,22 @@ export const UI_RESOURCES: readonly UiResource[] = [
     description: "One product: variants, prices, stock, shipping for a country, returns and a link to the store.",
     tool: "get_product",
     file: "product-card.html",
+  },
+];
+
+/**
+ * Built and readable, but not listed: the tool contracts don't point at them
+ * yet. Move an entry into UI_RESOURCES once its tools carry `_meta.ui.resourceUri`.
+ */
+export const PLANNED_UI_RESOURCES: readonly UiResource[] = [
+  {
+    uri: BASKET_RESOURCE_URI,
+    name: "basket",
+    title: "Basket",
+    description:
+      "A basket grouped by kit role: editable quantities, warnings, delivery date, total against an optional budget with cheaper swaps, and the demo checkout link.",
+    tool: "get_basket",
+    file: "basket.html",
   },
 ];
 
@@ -66,7 +89,7 @@ export function listUiResources(opts: UiResourceOptions = {}) {
 }
 
 export function readUiResourceHtml(uri: string, distDir: string = DIST_DIR): string {
-  const resource = UI_RESOURCES.find((r) => r.uri === uri);
+  const resource = [...UI_RESOURCES, ...PLANNED_UI_RESOURCES].find((r) => r.uri === uri);
   if (!resource) throw new Error(`Unknown UI resource ${uri}`);
   try {
     return readFileSync(join(distDir, resource.file), "utf8");

@@ -44,7 +44,7 @@ describe("HTTP", () => {
     expect(await res.json()).toEqual({ status: "ok", name: "agent-ready-catalogue", version: "0.1.0", items: 20 });
   });
 
-  it("speaks Streamable HTTP MCP on /mcp: lists the catalogue and basket tools and calls each catalogue tool", async () => {
+  it("speaks Streamable HTTP MCP on /mcp: lists every tool and calls each read-only catalogue tool", async () => {
     const { url } = await start();
     const client = await mcpClient(url);
     const { tools } = await client.listTools();
@@ -53,6 +53,7 @@ describe("HTTP", () => {
       ["get_product", "Get product details", true],
       ["check_availability", "Check availability", true],
       ["get_shipping_options", "Get shipping options", true],
+      ["recommend_size", "Recommend a size", true],
       ["create_basket", "Create a basket", false],
       ["add_to_basket", "Add to basket", false],
       ["update_basket_line", "Change or remove a basket line", false],
@@ -64,6 +65,7 @@ describe("HTTP", () => {
       ["get_product", { id: "nf-010" }],
       ["check_availability", { sku: "NF-010-STD", quantity: 1, ship_to_country: "GB" }],
       ["get_shipping_options", { sku: "NF-010-STD", ship_to_country: "GB" }],
+      ["recommend_size", { product_id: "nf-005", usual_uk_size: "8" }],
     ] as const;
     for (const [name, args] of calls) {
       const result = await client.callTool({ name, arguments: args });

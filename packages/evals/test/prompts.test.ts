@@ -2,7 +2,7 @@
 // agrees with the fixture, so a typo in a JSONL file cannot become a bad grade.
 import { loadCatalog } from "@agent-ready/catalog-core";
 import { describe, expect, it } from "vitest";
-import { EVAL_CLOCK, estimateArrivalStandIn } from "../src/arrival.ts";
+import { EVAL_CLOCK, estimateArrivalDates } from "../src/arrival.ts";
 import type { GemContext } from "../src/gem-checks.ts";
 import { gradeRun } from "../src/grade.ts";
 import { loadPrompts } from "../src/prompts.ts";
@@ -100,7 +100,7 @@ describe("prompt set", () => {
 // Gem prompts: each has a reference answer that must pass and a wrong one that
 // must fail, graded by the real grader against the fixture on the fixed clock.
 // That proves every expectation is reachable and actually discriminates.
-const gemCtx: GemContext = { catalog, now: new Date(EVAL_CLOCK), estimateArrival: estimateArrivalStandIn };
+const gemCtx: GemContext = { catalog, now: new Date(EVAL_CLOCK), estimateArrival: estimateArrivalDates };
 const REFERENCE: Record<string, { pass: string; fail: string }> = {
   "dl-01": { pass: "NF-001-L", fail: "NF-002-XL" },
   "dl-02": { pass: "nf-015", fail: "none" },

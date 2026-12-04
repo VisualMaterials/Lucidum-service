@@ -23,7 +23,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { loadCatalog } from "@agent-ready/catalog-core";
 import { BASKET_TOOL_NAMES, loadToolDefinitions } from "@agent-ready/contracts";
-import { EVAL_CLOCK, estimateArrivalStandIn } from "./arrival.ts";
+import { EVAL_CLOCK, estimateArrivalDates } from "./arrival.ts";
 import { budgetRefusal, costUsd, DEFAULT_MAX_TOKENS, defaultAssumptions, formatPlan, planRun } from "./budget.ts";
 import { degradeCatalog } from "./degrade.ts";
 import { loadPrompts, PROMPTS_DIR, REPO_ROOT } from "./prompts.ts";
@@ -205,7 +205,7 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
             costOf: (u: { input_tokens: number; output_tokens: number }) => costUsd(model, u),
           },
         }),
-    ...(hasGems ? { gem: { catalog: full, now: new Date(EVAL_CLOCK), estimateArrival: estimateArrivalStandIn } } : {}),
+    ...(hasGems ? { gem: { catalog: full, now: new Date(EVAL_CLOCK), estimateArrival: estimateArrivalDates } } : {}),
     onProgress: (d, t) => {
       if (d % 10 === 0 || d === t) io.log(`  ${d}/${t} runs`);
     },

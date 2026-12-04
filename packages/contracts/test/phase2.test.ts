@@ -23,7 +23,7 @@ import {
 const ajv = new Ajv2020({ strict: true, allErrors: true });
 const catalog = loadCatalog();
 const accounts = loadDemoAccounts();
-// The nine phase 2 tools: still planned, plus those a spec has since promoted to served (04: basket tools).
+// Phase 2 tools still planned, plus the basket tools served since spec 04 (recommend_size: see `served`).
 const planned = [
   ...loadPlannedToolDefinitions(),
   ...loadToolDefinitions().filter((t) => BASKET_TOOL_NAMES.includes(t.name)),
@@ -35,8 +35,7 @@ const gbp = (amount: string) => ({ amount, currency: "GBP" as const });
 const pence = (amount: string) => Math.round(Number(amount) * 100);
 
 describe("planned tool definitions", () => {
-  it("are the nine phase 2 tools: planned ones not served, basket tools served", () => {
-    expect(planned).toHaveLength(9);
+  it("are the phase 2 tools still planned, plus the basket tools served since spec 04", () => {
     expect(planned.map((t) => t.name)).toEqual([...PLANNED_TOOL_NAMES, ...BASKET_TOOL_NAMES]);
     for (const name of PLANNED_TOOL_NAMES) expect((TOOL_NAMES as readonly string[]).includes(name)).toBe(false);
   });
@@ -52,7 +51,8 @@ describe("planned tool definitions", () => {
   it("marks only lookups read-only and only line updates destructive", () => {
     const readOnly = planned.filter((t) => t.annotations.readOnlyHint).map((t) => t.name);
     const destructive = planned.filter((t) => t.annotations.destructiveHint).map((t) => t.name);
-    expect(readOnly.sort()).toEqual(["get_basket", "get_my_orders", "get_my_sizes", "recommend_size"]);
+    expect(readOnly.sort()).toEqual(["get_basket", "get_my_orders", "get_my_sizes"]);
+    expect(served.recommend_size?.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false });
     expect(destructive).toEqual(["update_basket_line"]);
   });
 
@@ -66,7 +66,7 @@ describe("planned tool definitions", () => {
   });
 
   it("recommend_size accepts a usual UK size or measurements", () => {
-    const validate = ajv.compile(plannedByName.recommend_size?.inputSchema ?? {});
+    const validate = ajv.compile(served.recommend_size?.inputSchema ?? {});
     expect(validate({ product_id: "nf-005", usual_uk_size: "9" })).toBe(true);
     expect(validate({ product_id: "nf-005", measurements: { foot_length_mm: 268 } })).toBe(true);
     expect(validate({ product_id: "nf-005", measurements: {} })).toBe(false);
@@ -82,7 +82,7 @@ describe("planned tool definitions", () => {
       reason: "Runs about half a size small; most people go up one size.",
       needs: [],
     };
-    expect(ajv.compile(plannedByName.recommend_size?.outputSchema ?? {})(rec)).toBe(true);
+    expect(ajv.compile(served.recommend_size?.outputSchema ?? {})(rec)).toBe(true);
 
     const basket: Basket = {
       basket_id: "opaque",
