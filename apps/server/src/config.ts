@@ -1,5 +1,6 @@
 import { loadAcpFeed, loadCatalog, loadShopifyExport } from "@agent-ready/catalog-core";
 import type { ServerConfig } from "./server.ts";
+import { fixedClock } from "./tools.ts";
 
 /**
  * Environment variables read by `pnpm dev` (src/main.ts). Nothing here is a
@@ -21,6 +22,8 @@ import type { ServerConfig } from "./server.ts";
  * | CATALOG_FORMAT             | native      | `native`, `acp` or `shopify`                                  |
  * | CATALOG_PATH               | fixture     | Catalogue file (JSON, ACP JSONL, or Shopify CSV)              |
  * | CATALOG_STORE_PATH         | (none)      | Store sidecar JSON, required for `acp` and `shopify`          |
+ * | CLOCK_FIXED                | (none)      | ISO instant, e.g. 2026-12-07T10:00:00Z. Pins the clock for    |
+ * |                            |             | delivery dates and honours `order_date`. Tests and evals only |
  */
 export interface EnvConfig {
   port: number;
@@ -64,6 +67,7 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env): EnvConfig {
     server: {
       catalog,
       auth: { mode: "none" },
+      ...(env.CLOCK_FIXED ? { clock: fixedClock(env.CLOCK_FIXED) } : {}),
       trustProxy: env.TRUST_PROXY === "true",
       ...(env.CLIENT_IP_HEADER ? { clientIpHeader: env.CLIENT_IP_HEADER } : {}),
       ...(env.SITE_DIR
