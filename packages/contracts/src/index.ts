@@ -27,7 +27,8 @@ export function loadErrorSchema(): Record<string, unknown> {
 
 /**
  * Phase 2 tool definitions agreed in spec 01 but not yet served. The server keeps
- * registering loadToolDefinitions() only; specs 03 to 05 promote these as they land.
+ * registering loadToolDefinitions() only; specs 03 to 05 promote these as they land
+ * (spec 04 has promoted the basket tools).
  */
 export function loadPlannedToolDefinitions(): ToolDefinition<PlannedToolName>[] {
   return PLANNED_TOOL_NAMES.map((name) => readJson(`tools/${name}.json`) as ToolDefinition<PlannedToolName>);

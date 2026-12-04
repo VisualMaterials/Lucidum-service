@@ -1,4 +1,5 @@
 import { SAMPLE_FEEDS } from "@agent-ready/catalog-core";
+import { TOOL_NAMES } from "@agent-ready/contracts";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
@@ -43,7 +44,7 @@ describe("HTTP", () => {
     expect(await res.json()).toEqual({ status: "ok", name: "agent-ready-catalogue", version: "0.1.0", items: 20 });
   });
 
-  it("speaks Streamable HTTP MCP on /mcp: lists the read-only tools and calls each", async () => {
+  it("speaks Streamable HTTP MCP on /mcp: lists every tool and calls each read-only catalogue tool", async () => {
     const { url } = await start();
     const client = await mcpClient(url);
     const { tools } = await client.listTools();
@@ -53,6 +54,11 @@ describe("HTTP", () => {
       ["check_availability", "Check availability", true],
       ["get_shipping_options", "Get shipping options", true],
       ["recommend_size", "Recommend a size", true],
+      ["create_basket", "Create a basket", false],
+      ["add_to_basket", "Add to basket", false],
+      ["update_basket_line", "Change or remove a basket line", false],
+      ["get_basket", "Get basket", true],
+      ["start_checkout", "Start checkout", false],
     ]);
     const calls = [
       ["search_products", { query: "tent" }],
@@ -221,7 +227,7 @@ describe("auth mode switch", () => {
     expect(bad.headers.get("www-authenticate")).toMatch(/error="invalid_token"/);
 
     const client = await mcpClient(url, { authorization: "Bearer good" });
-    expect((await client.listTools()).tools).toHaveLength(5);
+    expect((await client.listTools()).tools).toHaveLength(TOOL_NAMES.length);
     expect(JSON.stringify(logs)).not.toMatch(/user-1|good/);
   });
 

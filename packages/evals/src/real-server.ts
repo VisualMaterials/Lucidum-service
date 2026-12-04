@@ -2,7 +2,7 @@
 // CatalogServer interface. Tool calls go through the server's own callTool:
 // the same input validation, ranking, errors and size limits as MCP traffic.
 import type { Catalog } from "@agent-ready/contracts";
-import { loadToolDefinitions } from "@agent-ready/contracts";
+import { BASKET_TOOL_NAMES, loadToolDefinitions } from "@agent-ready/contracts";
 import { createServer, fixedClock, silentLogger } from "@agent-ready/server";
 import type { CatalogServer, ToolCallResult } from "./server.ts";
 
@@ -19,7 +19,10 @@ export function createRealServer(catalog: Catalog): CatalogServer {
     // The CLI sets it for gem runs.
     ...(process.env.CLOCK_FIXED ? { clock: fixedClock(process.env.CLOCK_FIXED) } : {}),
   });
-  const definitions = loadToolDefinitions(); // what the server's tools/list returns, verbatim
+  // The served tools, verbatim as the server lists them, minus the basket tools (spec 04): no eval
+  // prompt uses them yet, and offering them would add cost and change behaviour against the
+  // recorded baselines. Drop the filter when a prompt needs a basket.
+  const definitions = loadToolDefinitions().filter((t) => !BASKET_TOOL_NAMES.includes(t.name));
   return {
     listTools: () => definitions,
     callTool: async (name, args): Promise<ToolCallResult> => {

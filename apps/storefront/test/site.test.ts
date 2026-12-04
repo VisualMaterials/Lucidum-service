@@ -8,10 +8,11 @@ import { AXE_SOURCE, requireBuild, routes, serveSite, watch } from "./helpers";
 let browser: Browser;
 let base: string;
 let close: () => Promise<void>;
+let callTool: Awaited<ReturnType<typeof serveSite>>["callTool"];
 
 beforeAll(async () => {
   requireBuild();
-  ({ base, close } = await serveSite());
+  ({ base, close, callTool } = await serveSite());
   browser = await chromium.launch();
 }, 60_000);
 afterAll(async () => {
@@ -26,6 +27,7 @@ const PAGES = {
   "product without photography": "/products/nf-002",
   search: "/search?q=waterproof",
   connect: "/connect",
+  "checkout without a basket": "/checkout",
   "how it works": "/how-it-works",
   "not found": "/no-such-page",
 };
@@ -93,7 +95,38 @@ describe("in the browser", () => {
     await page.close();
   }, 30_000);
 
-  for (const [name, path] of Object.entries(PAGES).slice(0, 6)) {
+  it("Checkout: renders a basket built with the MCP tools, with the demo panel and no form fields", async () => {
+    const basketOf = (r: Awaited<ReturnType<typeof callTool>>) =>
+      (r.structuredContent as { basket: { basket_id: string } }).basket.basket_id;
+    let id = basketOf(await callTool("create_basket", { ship_to_country: "GB" }));
+    id = basketOf(await callTool("add_to_basket", { basket_id: id, sku: "NF-010-STD" }));
+    id = basketOf(await callTool("add_to_basket", { basket_id: id, sku: "NF-017-STD", quantity: 2 }));
+    id = basketOf(await callTool("add_to_basket", { basket_id: id, sku: "NF-015-STD" }));
+    const checkout = await callTool("start_checkout", { basket_id: id });
+    const link = new URL((checkout.structuredContent as { checkout_url: string }).checkout_url);
+
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const w = await watch(page, base);
+    await page.goto(`${base}${link.pathname}${link.search}`, { waitUntil: "networkidle" });
+    await expect.poll(() => page.getByTestId("checkout-total").textContent()).toBe("355.95 GBP");
+    const text = (await page.locator("main").textContent()) ?? "";
+    for (const title of ["Bothy 2 Tent", "Brew Gas Canister 230g", "Lantern 400 Headtorch"]) {
+      expect(text).toContain(title);
+    }
+    expect(await page.getByTestId("demo-panel").textContent()).toContain(
+      "Demo store: no order is placed and no payment is taken.",
+    );
+    // No way to type personal or payment details.
+    expect(await page.locator("main form, main input, main textarea, main select").count()).toBe(0);
+    expect(await w.violations()).toEqual([]);
+    expect(w.foreign).toEqual([]);
+
+    await page.goto(`${base}/checkout?basket=not-a-basket`, { waitUntil: "networkidle" });
+    await expect.poll(() => page.getByTestId("checkout-error").textContent()).toContain("not valid");
+    await page.close();
+  }, 30_000);
+
+  for (const [name, path] of Object.entries(PAGES).slice(0, 7)) {
     it(`${name}: axe finds no serious or critical issues`, async () => {
       // Reduced motion: the WebGL scenes hold still, so axe reads a settled page (and runs fast without a GPU).
       const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
