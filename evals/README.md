@@ -108,19 +108,17 @@ a SKU counts as its product id for every other check.
   in-process servers and refuses to start if it is already set to something
   else. With the MCP connector, both servers must be started with that
   `CLOCK_FIXED`. Prompts with a deadline state the date in words.
-- **Arrival dates** come from a stand-in (`packages/evals/src/arrival.ts`) that
-  follows spec 02's rules. Once spec 02's `estimateArrival` merges, the CLI
-  should use it instead; `test/arrival.test.ts` then cross-checks the two.
+- **Arrival dates** for grading come from spec 02's `estimateArrival`
+  (`@agent-ready/catalog-core`), the same function the server uses, and the
+  in-process eval servers honour `CLOCK_FIXED` like the deployed one.
 - **Stated context.** Sizes, owned gear and the weather are written into the
   prompt text, because API runs have no memory or web search.
 - **Not store KPIs.** These are behaviour measures on a fictional store.
   Reports say so in their limitations.
 - **Degraded condition** also removes `fit`, `compatibility`, `kit_role`,
   `store.dispatch` and `store.size_charts`.
-- **Until specs 02 and 03 merge**, the server ignores `arrive_by`,
-  `compatible_with` and `kit_role`, returns no arrival dates and has no
-  `recommend_size` tool, so gem results measured before then understate what the
-  data is worth. Real gem runs wait for both.
+- **Until spec 03 merges**, the server has no `recommend_size` tool, so the fit
+  prompts' expected-tool-call rate reads 0%. Real gem runs wait for it.
 - `test/prompts.test.ts` grades a reference answer (must pass) and a wrong one
   (must fail) for every gem prompt, so each expectation is reachable and
   discriminates.
