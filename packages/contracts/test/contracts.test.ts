@@ -2,6 +2,8 @@ import { loadCatalog } from "@agent-ready/catalog-core";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
 import {
+  BASKET_TOOL_NAMES,
+  CATALOG_TOOL_NAMES,
   type CheckAvailabilityOutput,
   type GetShippingOptionsOutput,
   loadCatalogSchema,
@@ -19,18 +21,22 @@ const byName = Object.fromEntries(tools.map((t) => [t.name, t]));
 const catalog = loadCatalog();
 
 describe("tool definitions", () => {
-  it("defines exactly the four spec 02 tools", () => {
+  it("defines the four spec 02 catalogue tools, then the spec 04 basket tools", () => {
     expect(tools.map((t) => t.name)).toEqual([...TOOL_NAMES]);
+    expect([...CATALOG_TOOL_NAMES, ...BASKET_TOOL_NAMES]).toEqual([...TOOL_NAMES]);
   });
 
-  it.each(tools)("$name has a title, is read-only, and has compilable schemas", (t) => {
-    expect(t.title.length).toBeGreaterThan(0);
-    expect(t.annotations.title).toBe(t.title);
-    expect(t.annotations.readOnlyHint).toBe(true);
-    expect(t.annotations.destructiveHint).toBe(false);
-    expect(() => ajv.compile(t.inputSchema)).not.toThrow();
-    expect(() => ajv.compile(t.outputSchema)).not.toThrow();
-  });
+  it.each(tools.filter((t) => CATALOG_TOOL_NAMES.includes(t.name)))(
+    "$name has a title, is read-only, and has compilable schemas",
+    (t) => {
+      expect(t.title.length).toBeGreaterThan(0);
+      expect(t.annotations.title).toBe(t.title);
+      expect(t.annotations.readOnlyHint).toBe(true);
+      expect(t.annotations.destructiveHint).toBe(false);
+      expect(() => ajv.compile(t.inputSchema)).not.toThrow();
+      expect(() => ajv.compile(t.outputSchema)).not.toThrow();
+    },
+  );
 
   it("reserves the UI resource URIs from spec 04", () => {
     expect(byName.search_products?._meta?.ui?.resourceUri).toBe(UI_RESOURCE_URIS.productList);

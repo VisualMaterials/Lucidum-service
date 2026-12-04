@@ -400,25 +400,30 @@ export function parseToolError(result: {
   return { error: { code: error.code as ToolErrorCode, message: error.message, ...(details ? { details } : {}) } };
 }
 
-/** Tools the server implements today. */
-export const TOOL_NAMES = ["search_products", "get_product", "check_availability", "get_shipping_options"] as const;
+/** Tools the server implements today. The four catalogue tools, then the basket tools (spec 04). */
+export const TOOL_NAMES = [
+  "search_products",
+  "get_product",
+  "check_availability",
+  "get_shipping_options",
+  // Phase 2, spec 04.
+  "create_basket",
+  "add_to_basket",
+  "update_basket_line",
+  "get_basket",
+  "start_checkout",
+] as const;
+/** The four read-only catalogue tools of phase 1. */
+export const CATALOG_TOOL_NAMES = TOOL_NAMES.slice(0, 4) as readonly ToolName[];
+/** The basket tools (spec 04). They write to the basket handle only; nothing takes payment. */
+export const BASKET_TOOL_NAMES = TOOL_NAMES.slice(4) as readonly ToolName[];
 export type ToolName = (typeof TOOL_NAMES)[number];
 
 /**
  * Phase 2 tools whose contracts are agreed (spec 01) but which no server registers yet.
  * Specs 03 to 05 move each one into TOOL_NAMES when they implement it.
  */
-export const PLANNED_TOOL_NAMES = [
-  "recommend_size",
-  "create_basket",
-  "add_to_basket",
-  "update_basket_line",
-  "get_basket",
-  "start_checkout",
-  "get_my_orders",
-  "get_my_sizes",
-  "request_exchange",
-] as const;
+export const PLANNED_TOOL_NAMES = ["recommend_size", "get_my_orders", "get_my_sizes", "request_exchange"] as const;
 export type PlannedToolName = (typeof PLANNED_TOOL_NAMES)[number];
 
 export const UI_RESOURCE_URIS = {

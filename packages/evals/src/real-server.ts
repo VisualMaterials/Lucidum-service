@@ -2,7 +2,7 @@
 // CatalogServer interface. Tool calls go through the server's own callTool:
 // the same input validation, ranking, errors and size limits as MCP traffic.
 import type { Catalog } from "@agent-ready/contracts";
-import { loadToolDefinitions } from "@agent-ready/contracts";
+import { loadCatalogToolDefinitions } from "@agent-ready/contracts";
 import { createServer, silentLogger } from "@agent-ready/server";
 import type { CatalogServer, ToolCallResult } from "./server.ts";
 
@@ -16,7 +16,10 @@ export function createRealServer(catalog: Catalog): CatalogServer {
     // The evals use tools only. Resources would need a built UI.
     ui: false,
   });
-  const definitions = loadToolDefinitions(); // what the server's tools/list returns, verbatim
+  // The four catalogue tools, verbatim as the server lists them. The server also has basket tools
+  // (spec 04); the phase 1 prompts don't need them, and offering them would change cost and behaviour
+  // against the recorded baselines. Spec 07's gem evals decide when to offer them.
+  const definitions = loadCatalogToolDefinitions();
   return {
     listTools: () => definitions,
     callTool: async (name, args): Promise<ToolCallResult> => {

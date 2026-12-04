@@ -1,5 +1,11 @@
 import { loadCatalog } from "@agent-ready/catalog-core";
-import { loadToolDefinitions, parseToolError, TOOL_NAMES, UI_RESOURCE_URIS } from "@agent-ready/contracts";
+import {
+  CATALOG_TOOL_NAMES,
+  loadToolDefinitions,
+  parseToolError,
+  TOOL_NAMES,
+  UI_RESOURCE_URIS,
+} from "@agent-ready/contracts";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { rank, score, terms } from "../src/index.ts";
@@ -18,7 +24,7 @@ afterAll(() => {
 const out = <T>(r: { structuredContent?: unknown }) => r.structuredContent as T;
 
 describe("tools/list", () => {
-  it("lists the four contract tools exactly as defined in /contracts", async () => {
+  it("lists the contract tools exactly as defined in /contracts", async () => {
     const { tools } = await ctx.client.listTools();
     expect(tools.map((t) => t.name)).toEqual([...TOOL_NAMES]);
     for (const def of loadToolDefinitions()) {
@@ -26,7 +32,9 @@ describe("tools/list", () => {
       expect(listed?.title).toBe(def.title);
       expect(listed?.description).toBe(def.description);
       expect(listed?.annotations).toEqual(def.annotations);
-      expect(listed?.annotations?.readOnlyHint).toBe(true);
+      expect(listed?.annotations?.readOnlyHint).toBe(
+        CATALOG_TOOL_NAMES.includes(def.name) || def.name === "get_basket",
+      );
       expect(listed?.inputSchema).toEqual(def.inputSchema);
       expect(listed?.outputSchema).toEqual(def.outputSchema);
       expect(listed?._meta).toEqual(def._meta);

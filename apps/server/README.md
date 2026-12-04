@@ -1,7 +1,8 @@
 # @agent-ready/server
 
-Read-only remote MCP server for the catalogue (spec 02). It uses Streamable
-HTTP, runs stateless, and exposes four tools defined by the frozen schemas in
+Remote MCP server for the catalogue (spec 02) and a demo basket (phase 2,
+spec 04). It uses Streamable HTTP, runs stateless, and exposes four read-only
+catalogue tools and five basket tools, defined by the frozen schemas in
 `/contracts/tools`.
 
 ```sh
@@ -17,6 +18,11 @@ PORT=8080 HOST=0.0.0.0 pnpm dev
 | `get_product`          | Get product details  | true         | `ui://catalog/product-card` |
 | `check_availability`   | Check availability   | true         |                             |
 | `get_shipping_options` | Get shipping options | true         |                             |
+| `create_basket`        | Create a basket      | false        |                             |
+| `add_to_basket`        | Add to basket        | false        |                             |
+| `update_basket_line`   | Change or remove a basket line | false (destructive) |              |
+| `get_basket`           | Get basket           | true         |                             |
+| `start_checkout`       | Start checkout       | false        |                             |
 
 `tools/list` returns the contract files as they are: name, title, description,
 annotations, `_meta`, input and output schema. Arguments are checked with Ajv
@@ -33,11 +39,44 @@ object as JSON. Read it with `parseToolError()` from `@agent-ready/contracts`:
 | `NOT_FOUND`           | Unknown product id or SKU                                                  |
 | `UNSUPPORTED_COUNTRY` | Store has no market for the country, or the product does not ship there   |
 | `RATE_LIMITED`        | Client's token bucket is empty. `details.retry_after_seconds`              |
+| `BASKET_EXPIRED`      | The basket handle is more than 24 hours old                                |
 | `UNAUTHORIZED`        | `oauth` mode only: HTTP 401 with a `WWW-Authenticate: Bearer` challenge    |
 | `INTERNAL`            | Anything unexpected. A fixed message is returned; nothing about the cause |
 
 Out of stock is an answer, not an error: `check_availability` returns
 `available: false` with `reason` set to `OUT_OF_STOCK` or `INSUFFICIENT_STOCK`.
+
+## Basket and checkout handoff (phase 2, spec 04)
+
+There is no database. `basket_id` is a signed handle, `nfb1.<payload>.<signature>`:
+base64url JSON holding SKUs, quantities, ship-to country, an optional
+arrive-by date and the creation time, signed with HMAC-SHA256 and
+`BASKET_SECRET`. Every change returns a new handle; the latest one is the
+basket. Prices, stock and delivery are re-read from the catalogue on every
+call, so the handle never carries a price. A handle that has been changed or
+signed with another secret is `INVALID_INPUT`; one older than 24 hours is
+`BASKET_EXPIRED`. Limits: 20 lines, 1 to 10 of each, 2,048 characters.
+
+Out of stock is still an answer: the line is added with an `OUT_OF_STOCK` or
+`INSUFFICIENT_STOCK` warning. An item that does not ship to the basket's
+country is refused with `UNSUPPORTED_COUNTRY`.
+
+Shipping is a demo rule: the basket ships as one parcel, by a service every
+line's product offers to the country, at the highest of their prices for it,
+arriving when the slowest would. The basket shows the cheapest such service;
+with `arrive_by`, the cheapest that arrives in time, or the cheapest overall
+plus a `MISSES_ARRIVE_BY` warning. Dates come from `estimateArrival` in
+`src/arrival.ts`, a stand-in for spec 02's function until it merges.
+
+`start_checkout` returns `<store base_url>/checkout?basket=<basket_id>` and a
+note that no order is placed and no payment is taken. The storefront's
+checkout page reads the basket from `GET /api/basket?basket=<basket_id>`:
+JSON `{ "basket": … }` (the same object as `get_basket`), or 400 with
+`{ "error": { code, message } }` for a missing, bad or expired handle.
+`Cache-Control: no-store`, GET only, rate-limited like `tools/call`, and the
+handle is never logged. It sends `Access-Control-Allow-Origin` only to
+`STOREFRONT_ORIGIN`, for a storefront dev server on another port; the
+deployed storefront is same-origin and needs none.
 
 ## UI resources (spec 04)
 
@@ -93,6 +132,13 @@ Currency comes from `filters.currency`, else the market currency for
 | `CLIENT_IP_HEADER` (with `TRUST_PROXY`)          | not set            |
 | `CATALOG_FORMAT` (`native`, `acp`, `shopify`)    | `native`           |
 | `CATALOG_PATH`, `CATALOG_STORE_PATH`             | Northfield fixture |
+| `BASKET_SECRET` (secret, 32+ characters)         | random per process |
+| `STOREFRONT_ORIGIN`                              | not set            |
+
+Without `BASKET_SECRET` the server makes a random one at startup and says so
+on stderr: baskets then stop working when the process restarts (on Fly.io,
+whenever an idle machine is stopped). Set it with `fly secrets set
+BASKET_SECRET=…` before deploying, never in `fly.toml`.
 
 Serve the sample Shopify export instead of the fixture:
 
