@@ -17,7 +17,7 @@ describe("MCP Apps UI resources", () => {
   it("advertises the resources capability and lists both ui:// resources", async () => {
     const { client } = await connect({ ui: { distDir } });
     expect(client.getServerCapabilities()?.resources).toBeDefined();
-    const { resources } = await client.listResources();
+    const resources = (await client.listResources()).resources.filter((r) => r.uri.startsWith("ui://"));
     expect(resources.map((r) => r.uri).sort()).toEqual(
       [UI_RESOURCE_URIS.productCard, UI_RESOURCE_URIS.productList].sort(),
     );
@@ -60,9 +60,12 @@ describe("MCP Apps UI resources", () => {
     );
   });
 
-  it("ui: false turns resources off", async () => {
+  it("ui: false leaves out the ui:// resources (the guides stay)", async () => {
     const { client } = await connect({ ui: false });
-    expect(client.getServerCapabilities()?.resources).toBeUndefined();
+    const { resources } = await client.listResources();
+    expect(resources.length).toBeGreaterThan(0);
+    expect(resources.some((r) => r.uri.startsWith("ui://"))).toBe(false);
+    await expect(client.readResource({ uri: UI_RESOURCE_URIS.productList })).rejects.toThrow(/Unknown resource/);
   });
 
   it("imageOrigins collects distinct http(s) origins and ignores the rest", () => {

@@ -18,7 +18,7 @@ afterAll(() => {
 const out = <T>(r: { structuredContent?: unknown }) => r.structuredContent as T;
 
 describe("tools/list", () => {
-  it("lists the four contract tools exactly as defined in /contracts", async () => {
+  it("lists the contract tools exactly as defined in /contracts", async () => {
     const { tools } = await ctx.client.listTools();
     expect(tools.map((t) => t.name)).toEqual([...TOOL_NAMES]);
     for (const def of loadToolDefinitions()) {

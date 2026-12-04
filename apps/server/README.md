@@ -1,8 +1,8 @@
 # @agent-ready/server
 
 Read-only remote MCP server for the catalogue (spec 02). It uses Streamable
-HTTP, runs stateless, and exposes four tools defined by the frozen schemas in
-`/contracts/tools`.
+HTTP, runs stateless, and exposes five tools defined by the frozen schemas in
+`/contracts/tools`, plus prompts, guide resources and a skill (phase 2 spec 03).
 
 ```sh
 pnpm dev                       # http://127.0.0.1:3000/mcp, health at /healthz
@@ -17,6 +17,7 @@ PORT=8080 HOST=0.0.0.0 pnpm dev
 | `get_product`          | Get product details  | true         | `ui://catalog/product-card` |
 | `check_availability`   | Check availability   | true         |                             |
 | `get_shipping_options` | Get shipping options | true         |                             |
+| `recommend_size`       | Recommend a size     | true         |                             |
 
 `tools/list` returns the contract files as they are: name, title, description,
 annotations, `_meta`, input and output schema. Arguments are checked with Ajv
@@ -54,12 +55,58 @@ resources, so hosts that support MCP Apps can render results as cards:
 origins as `_meta.ui.csp.resourceDomains`, because the UI loads images and
 nothing else. By default the origins are worked out from the items'
 `image_url` values; set `ui.imageDomains` in `createServer` to override them.
-`ui: false` turns the resources off.
+`ui: false` leaves the `ui://` resources out; the guides below stay.
 
 `pnpm dev` builds the UI first. If you call `createServer` yourself, run
 `pnpm --filter @agent-ready/ui build` first, or `resources/read` returns
 "UI resource is not built on this server". Resource reads are not
 rate-limited; only `tools/call` is.
+
+## Guidance layer (phase 2 spec 03)
+
+Everything here is fictional Northfield advice, rendered from the catalogue
+fixture or from `src/kit-lists.ts`, and served in a fixed order.
+
+**Prompts** (`prompts/list`, `prompts/get`): `plan_trip_kit`, `check_my_fit`,
+`compare_with`. Each returns one user message that points the assistant at the
+tools and guides below. None tells it to prefer Northfield or override the
+shopper; `compare_with` allows no claims about the other product beyond what
+the shopper says or a cited source.
+
+**Resources** (`text/markdown`), with templates for the last three:
+
+| URI                                         | What                                                  |
+| ------------------------------------------- | ----------------------------------------------------- |
+| `northfield://policies/returns`             | The fixture's returns policy                          |
+| `northfield://policies/delivery`            | Dispatch cut-off, days, bank holidays, services       |
+| `northfield://guides/size-charts/{chart_id}` | One of `store.size_charts`                           |
+| `northfield://guides/fit/{product_id}`      | Fit note, chart, how to measure, sizes in stock       |
+| `northfield://guides/kit-lists/{trip_type}` | `wild-camp-2-nights`, `winter-day-hike`, `summer-day-hike` |
+
+**`recommend_size`** is deterministic (`src/sizing.ts`). Evidence order: the
+chart's own measurement, then `measurements.uk_shoe_size`, then
+`usual_uk_size` (a number, or one of the chart's size labels). Between two
+sizes, a relaxed cut takes the smaller and slim or regular the larger.
+`FIT_ADJUSTMENTS` turns fit notes that change the answer into numbers (today
+only the Scree Mid, half a size up); a test checks each against the note.
+Nothing usable returns `needs: [<the chart's measurement>]`.
+
+**Elicitation.** When nothing usable was given and the client declared form
+elicitation, `recommend_size` asks for that one measurement with
+`elicitation/create` (server-initiated, the mechanism of protocol 2025-11-25
+in SDK 1.32.2) and answers from the reply. Declined, cancelled, timed out
+(`elicitationTimeoutMs`, default 120 s) or not supported: it returns `needs`
+and the assistant asks in chat. The HTTP endpoint is stateless, so a
+`tools/call` there never knows the client's capabilities and always takes the
+`needs` path; elicitation runs in process and over stdio. `elicitation: false`
+turns it off.
+
+**Skill.** `skills/northfield-fitting/SKILL.md`, served with the Skills over
+MCP extension (`io.modelcontextprotocol/skills`, SEP-2640). The SDK has no
+helper, so `src/skills.ts` does it by hand: the extension is declared in the
+`initialize` capabilities, `skills/list` and `skills/get` return the entry
+with a SHA-256 manifest, and `resources/read` serves the file. Hosts without
+skills support see the same file in `resources/list`.
 
 ## Ranking
 

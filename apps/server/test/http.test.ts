@@ -43,7 +43,7 @@ describe("HTTP", () => {
     expect(await res.json()).toEqual({ status: "ok", name: "agent-ready-catalogue", version: "0.1.0", items: 20 });
   });
 
-  it("speaks Streamable HTTP MCP on /mcp: lists four read-only tools and calls each", async () => {
+  it("speaks Streamable HTTP MCP on /mcp: lists the read-only tools and calls each", async () => {
     const { url } = await start();
     const client = await mcpClient(url);
     const { tools } = await client.listTools();
@@ -52,12 +52,14 @@ describe("HTTP", () => {
       ["get_product", "Get product details", true],
       ["check_availability", "Check availability", true],
       ["get_shipping_options", "Get shipping options", true],
+      ["recommend_size", "Recommend a size", true],
     ]);
     const calls = [
       ["search_products", { query: "tent" }],
       ["get_product", { id: "nf-010" }],
       ["check_availability", { sku: "NF-010-STD", quantity: 1, ship_to_country: "GB" }],
       ["get_shipping_options", { sku: "NF-010-STD", ship_to_country: "GB" }],
+      ["recommend_size", { product_id: "nf-005", usual_uk_size: "8" }],
     ] as const;
     for (const [name, args] of calls) {
       const result = await client.callTool({ name, arguments: args });
@@ -219,7 +221,7 @@ describe("auth mode switch", () => {
     expect(bad.headers.get("www-authenticate")).toMatch(/error="invalid_token"/);
 
     const client = await mcpClient(url, { authorization: "Bearer good" });
-    expect((await client.listTools()).tools).toHaveLength(4);
+    expect((await client.listTools()).tools).toHaveLength(5);
     expect(JSON.stringify(logs)).not.toMatch(/user-1|good/);
   });
 
