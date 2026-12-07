@@ -125,3 +125,54 @@ export function buildTerrain(seed = 2134): TerrainData {
     peak: { x: positions[peak * 3] ?? 0, z: positions[peak * 3 + 2] ?? 0 },
   };
 }
+
+/**
+ * A coarser mesh over the same grid: every `step`th row and column (and always the last), so the triangles
+ * are a few pixels across instead of one or two. The terrain shader reads heights, gradients and occlusion
+ * per pixel from the full grid (see gridTexture), so only the outline against the sky is coarser.
+ */
+export function coarseMesh(t: TerrainData, step = 2) {
+  const { nx: NX, nz: NZ } = TERRAIN;
+  const pick = (n: number) => {
+    const out: number[] = [];
+    for (let i = 0; i < n - 1; i += step) out.push(i);
+    out.push(n - 1);
+    return out;
+  };
+  const cols = pick(NX);
+  const rows = pick(NZ);
+  const cx = cols.length;
+  const positions = new Float32Array(cx * rows.length * 3);
+  const heights = new Float32Array(cx * rows.length);
+  for (const [r, j] of rows.entries()) {
+    for (const [c, i] of cols.entries()) {
+      const k = j * NX + i;
+      const v = r * cx + c;
+      positions.set(t.positions.subarray(k * 3, k * 3 + 3), v * 3);
+      heights[v] = t.heights[k] ?? 0;
+    }
+  }
+  const index = new Uint32Array((cx - 1) * (rows.length - 1) * 6);
+  let w = 0;
+  for (let r = 0; r < rows.length - 1; r++) {
+    for (let c = 0; c < cx - 1; c++) {
+      const a = r * cx + c;
+      index.set([a, a + cx, a + 1, a + 1, a + cx, a + cx + 1], w);
+      w += 6;
+    }
+  }
+  return { positions, heights, index };
+}
+
+/** The full grid as RGBA: height, dh/dx, dh/dz, occlusion. Row j, column i is vertex j × nx + i. */
+export function gridData(t: TerrainData) {
+  const n = t.heights.length;
+  const out = new Float32Array(n * 4);
+  for (let k = 0; k < n; k++) {
+    out[k * 4] = t.heights[k] ?? 0;
+    out[k * 4 + 1] = t.gradients[k * 2] ?? 0;
+    out[k * 4 + 2] = t.gradients[k * 2 + 1] ?? 0;
+    out[k * 4 + 3] = t.occlusion[k] ?? 0;
+  }
+  return out;
+}
