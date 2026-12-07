@@ -688,3 +688,60 @@
     transition: none;
   }
 }
+
+/* ---------- Search overlay (spec §4.4.4) ---------- */
+.so {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 29;
+  background: var(--color-canvas);
+  box-shadow:
+    inset 0 1px 0 var(--color-rule),
+    0 24px 48px -24px rgb(15 21 18 / 0.25);
+  max-height: calc(100dvh - var(--head-h) - 36px);
+  overflow-y: auto;
+}
+.so-in {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 32px;
+  padding-block: 24px 32px;
+}
+.so-h {
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+.so-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.so-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 15px;
+}
+.so-side {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.so-cats {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: 15px;
+}
+.so-cats .n {
+  font-family: var(--font-narrow);
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+.site-head[data-solid="false"]:has(.so:not([hidden])) {
+  background: var(--color-canvas);
+}

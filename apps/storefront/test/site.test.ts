@@ -149,6 +149,64 @@ describe("in the browser", () => {
     await page.close();
   }, 30_000);
 
+  it("Collection: filters by size and price, keeps the view in the URL, and sorts", async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const w = await watch(page, base);
+    await page.goto(`${base}/c/jackets`, { waitUntil: "networkidle" });
+    const names = () => page.locator(".shop-grid .pc-name").allTextContents();
+    expect(await names()).toHaveLength(4);
+    await page.getByRole("button", { name: "Filter" }).click();
+    const drawer = page.getByRole("dialog", { name: "Filter" });
+    await drawer.getByRole("button", { name: "M", exact: true }).click();
+    await drawer.getByRole("radio", { name: /Up to 150 GBP/ }).check();
+    await expect
+      .poll(() => drawer.getByRole("button", { name: /^Show \d+ products?$/ }).textContent())
+      .toBe("Show 2 products");
+    await drawer.getByRole("button", { name: /^Show/ }).click();
+    expect(await names()).toEqual(["Fellside Waterproof Jacket (Men's)", "Ridgeway Softshell"]);
+    expect(new URL(page.url()).search).toBe("?size=M&max=150");
+    await page.getByRole("combobox", { name: "Sort by" }).selectOption("price-asc");
+    expect((await names())[0]).toBe("Ridgeway Softshell");
+    // the URL restores the same view
+    await page.goto(page.url(), { waitUntil: "networkidle" });
+    expect(await names()).toEqual(["Ridgeway Softshell", "Fellside Waterproof Jacket (Men's)"]);
+    expect(await page.getByRole("button", { name: /Filter/ }).textContent()).toContain("2");
+    expect(await w.violations()).toEqual([]);
+    expect(w.foreign).toEqual([]);
+    await page.close();
+  }, 30_000);
+
+  it("Search overlay: instant results from the static index, and Ask instead with the query", async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const w = await watch(page, base);
+    await page.goto(`${base}/c/footwear`, { waitUntil: "networkidle" });
+    const field = page.locator("header").getByRole("searchbox", { name: "Search the store" });
+    await field.fill("tent");
+    const panel = page.getByRole("region", { name: "Search suggestions" });
+    await expect.poll(() => panel.locator(".pc-name").allTextContents()).toEqual(["Bothy 2 Tent", "Bothy 3 Tent"]);
+    const claude = panel.getByRole("link", { name: "Ask in Claude" });
+    expect(new URL((await claude.getAttribute("href")) ?? "").searchParams.get("q")).toContain('search for "tent"');
+    await page.keyboard.press("Escape");
+    expect(await panel.isVisible()).toBe(false);
+    expect(await w.violations()).toEqual([]);
+    expect(w.foreign).toEqual([]);
+    await page.close();
+  }, 30_000);
+
+  it("Search page: ranks like search_products and offers Ask instead when nothing matches", async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(`${base}/search?q=waterproof`, { waitUntil: "networkidle" });
+    const ids = (await callTool("search_products", { query: "waterproof", limit: 20 })).structuredContent as {
+      results: { title: string }[];
+    };
+    await expect
+      .poll(() => page.locator(".shop-grid .pc-name").allTextContents())
+      .toEqual(ids.results.map((r) => r.title));
+    await page.goto(`${base}/search?q=kayak`, { waitUntil: "networkidle" });
+    await expect.poll(() => page.getByText("Ask your assistant instead").count()).toBe(1);
+    await page.close();
+  }, 30_000);
+
   it("Checkout: renders a basket built with the MCP tools, with the demo panel and no form fields", async () => {
     const basketOf = (r: Awaited<ReturnType<typeof callTool>>) =>
       (r.structuredContent as { basket: { basket_id: string } }).basket.basket_id;
