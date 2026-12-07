@@ -73,7 +73,7 @@
 }
 .leader text {
   font:
-    600 13px "Archivo Narrow",
+    500 13px "Archivo Narrow",
     sans-serif;
   fill: var(--color-ink);
   paint-order: stroke;
@@ -83,16 +83,19 @@
 
 .hero-text {
   position: absolute;
-  left: max(5vw, 16px);
-  top: clamp(28px, 7vh, 72px);
-  width: min(30rem, 36vw);
+  left: var(--inset);
+  /* the header sits over the hero on the home page: --over is its height */
+  top: calc(var(--over, 0px) + clamp(24px, 6vh, 64px));
+  width: min(32rem, 38vw);
 }
+/* v2: the voice is Newsreader 72 at the display optical size (spec §4.1) */
 .hero-text h1 {
-  font-weight: 800;
-  font-size: clamp(40px, 4.65vw, 67px);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  max-width: 11ch;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  max-width: 12ch;
   text-wrap: balance;
 }
 .hero-text .lede {
@@ -122,7 +125,7 @@
   padding: 7px 0;
   border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 80%, transparent);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 16px;
   letter-spacing: -0.01em;
   transition:
@@ -142,7 +145,7 @@
 
 .fell .inset {
   position: absolute;
-  right: max(5vw, 16px);
+  right: var(--inset);
   bottom: 118px;
   margin: 0;
   width: clamp(200px, 17vw, 252px);
@@ -171,7 +174,7 @@
 }
 .fell .inset .t {
   font:
-    600 16px / 1.2 Archivo,
+    500 16px / 1.2 Archivo,
     sans-serif;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -213,7 +216,7 @@
   gap: 6px;
   color: var(--color-water);
   font:
-    600 14px "Archivo Narrow",
+    500 14px "Archivo Narrow",
     sans-serif;
   cursor: pointer;
   text-align: left;
@@ -228,8 +231,8 @@
 
 .furniture {
   position: absolute;
-  left: max(5vw, 16px);
-  right: max(5vw, 16px);
+  left: var(--inset);
+  right: var(--inset);
   bottom: 20px;
   display: flex;
   align-items: end;
@@ -252,7 +255,7 @@
 }
 .mapkey .north text {
   font:
-    600 9px "Archivo Narrow",
+    500 9px "Archivo Narrow",
     sans-serif;
   fill: currentColor;
 }
@@ -361,7 +364,7 @@
   background: var(--color-ink);
   color: var(--color-paper);
   font:
-    600 15px Archivo,
+    500 15px Archivo,
     sans-serif;
   letter-spacing: -0.01em;
   border-radius: 2px;
@@ -444,9 +447,9 @@
     );
   }
   .hero-text {
-    top: 20px;
+    top: calc(var(--over, 0px) + 20px);
     width: auto;
-    right: max(5vw, 16px);
+    right: var(--inset);
   }
   .hero-text h1 {
     font-size: clamp(34px, 10vw, 44px);
@@ -533,7 +536,7 @@
   padding: 0 20px;
   background: var(--color-ink);
   color: var(--color-paper);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
   border-radius: 2px;
 }

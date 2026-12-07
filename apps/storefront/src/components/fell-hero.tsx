@@ -90,7 +90,12 @@ export function FellHero({ categories, total, lead, leadPhoto, leadPath }: FellH
     const header = document.querySelector<HTMLElement>("body > header");
     const head = new ResizeObserver(() => {
       const sticky = header && getComputedStyle(header).position === "sticky";
-      section.current?.style.setProperty("--head", `${sticky ? header.offsetHeight : 0}px`);
+      // v2: on the home page the header lies over the hero (transparent until scrolled), so the stage starts
+      // at the top of the window and the hero text clears the header instead.
+      const over = header?.dataset.over === "true";
+      const h = header?.offsetHeight ?? 0;
+      section.current?.style.setProperty("--head", `${sticky && !over ? h : 0}px`);
+      section.current?.style.setProperty("--over", `${over ? h : 0}px`);
     });
     if (header) head.observe(header);
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));

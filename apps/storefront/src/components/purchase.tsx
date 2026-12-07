@@ -30,7 +30,7 @@ export function Purchase({ item }: { item: CatalogItem }) {
 
   return (
     <div className="grid gap-6">
-      <p className="text-2xl font-semibold tracking-tight fade-swap" aria-live="polite">
+      <p className="text-2xl font-medium tracking-tight fade-swap" aria-live="polite">
         {price ? formatMoney(price) : `Not sold in ${currency}`}
       </p>
 
@@ -67,10 +67,10 @@ export function Purchase({ item }: { item: CatalogItem }) {
         {state === "out" && others.length > 0 && <span className="text-ink-2"> {others.join(", ")} in stock.</span>}
       </p>
 
-      <div className="bg-card border-[1.5px] border-ink p-4 grid grid-cols-[28px_minmax(0,1fr)] gap-3">
+      <div className="bg-band border-[1.5px] border-ink p-4 grid grid-cols-[28px_minmax(0,1fr)] gap-3">
         <SurveyMark className="w-7 h-7 text-ink" />
         <div className="grid gap-2">
-          <p className="font-semibold leading-snug">This is a demo store, so nothing is for sale.</p>
+          <p className="font-medium leading-snug">This is a demo store, so nothing is for sale.</p>
           <TryMcpButton
             demo={
               item.id === "nf-001" ? "size" : item.id === "nf-005" ? "boot" : item.id === "nf-010" ? "ship" : "jacket"

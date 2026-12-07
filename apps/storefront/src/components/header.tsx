@@ -1,37 +1,48 @@
+// The site header (spec §4.4.2): menu and categories left, wordmark centred, search, Ask and Bag right.
+// Server component: the catalogue data is read at build and handed to the client pieces.
 import { categories } from "@/lib/catalog";
+import { menuCategories } from "@/lib/chrome";
 import { categoryName } from "@/lib/format";
-import { SearchMark, SurveyMark } from "./icons";
-import { MarketLink, MarketSelect } from "./market";
+import { HeaderBar, HeaderSearch, SearchLink } from "./header-bar";
+import { BagMark, SurveyMark } from "./icons";
+import { MarketLink } from "./market";
+import { MegaMenu } from "./mega-menu";
 import { TryMcpButton } from "./try-mcp-button";
 
 export function Header() {
   return (
-    <header className="rule-b bg-paper lg:sticky lg:top-0 z-30">
-      <div className="wrap flex flex-wrap items-center gap-x-8 gap-y-2 py-4">
-        <MarketLink href="/" className="flex items-center gap-2 text-lg font-extrabold tracking-tight mr-auto">
-          <SurveyMark className="w-6 h-6 text-ink" />
-          Northfield
-        </MarketLink>
-        <nav aria-label="Categories" className="order-3 w-full md:order-none md:w-auto">
-          <ul className="flex gap-6 overflow-x-auto text-[15px] font-semibold">
+    <HeaderBar>
+      <div className="head-l">
+        <MegaMenu categories={menuCategories()} />
+        <SearchLink />
+        <nav aria-label="Categories" className="head-cats">
+          <ul>
             {categories.map((c) => (
               <li key={c}>
-                <MarketLink href={`/c/${c}`} className="py-2 block hover:text-water">
+                <MarketLink href={`/c/${c}`} className="quiet">
                   {categoryName(c)}
                 </MarketLink>
               </li>
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-4">
-          <MarketLink href="/search" className="flex items-center gap-1.5 text-[15px] hover:text-water">
-            <SearchMark className="w-5 h-5" />
-            <span className="sr-only md:not-sr-only">Search</span>
-          </MarketLink>
-          <MarketSelect />
-          <TryMcpButton />
-        </div>
       </div>
-    </header>
+
+      <MarketLink href="/" className="wordmark">
+        <SurveyMark className="wm-mark" />
+        <span>Northfield</span>
+      </MarketLink>
+
+      <div className="head-r">
+        <HeaderSearch />
+        <TryMcpButton className="head-act head-ask" demo="jacket">
+          Ask
+        </TryMcpButton>
+        <MarketLink href="/checkout" className="head-act head-bag">
+          <BagMark className="ico" />
+          <span className="lbl">Bag</span>
+        </MarketLink>
+      </div>
+    </HeaderBar>
   );
 }

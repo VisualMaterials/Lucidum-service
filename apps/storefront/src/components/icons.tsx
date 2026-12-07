@@ -65,3 +65,43 @@ export const CategoryGlyph = ({ category, className }: { category: string; class
     </svg>
   );
 };
+
+/** Menu: three survey lines of unequal length, like contour ticks. */
+export const MenuMark = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <path d="M3 7h18M3 12h14M3 17h18" fill="none" stroke="currentColor" strokeWidth="1.5" />
+  </svg>
+);
+
+export const CloseMark = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <path d="M5.5 5.5l13 13M18.5 5.5l-13 13" fill="none" stroke="currentColor" strokeWidth="1.5" />
+  </svg>
+);
+
+/** A stuff sack with a drawcord: the bag. */
+export const BagMark = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <path
+      d="M6 8.5h12l-1 12H7zM9 8.5V7a3 3 0 0 1 6 0v1.5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/** Onward: a contour line that eases level and ends in a single barb, our own arrow (spec §4.4.6). */
+export const OnwardMark = ({ className }: P) => (
+  <svg viewBox="0 0 22 12" className={className} aria-hidden="true">
+    <path
+      d="M1 9.5C5 9.5 7 6.5 11 6.5h9M16 2.5l4 4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);

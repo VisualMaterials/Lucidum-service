@@ -1,54 +1,71 @@
+// The footer (spec §4.4.15). States what the store is, where it delivers, and what it doesn't do.
 import { categories } from "@/lib/catalog";
-import { categoryName } from "@/lib/format";
+import { deliveryFacts } from "@/lib/chrome";
+import { categoryName, countryLabel } from "@/lib/format";
 import { SurveyMark } from "./icons";
+import { MarketLink, MarketSelect } from "./market";
+
+const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
 
 export function Footer() {
+  const facts = deliveryFacts();
+  const countries = list(facts.markets.map((m) => countryLabel(m.country)));
   return (
-    <footer className="rule-t mt-24">
-      <div className="wrap grid gap-10 py-12 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
-        <div>
-          <p className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
-            <SurveyMark className="w-6 h-6" />
-            Northfield Outdoor
+    <footer className="site-foot">
+      <div className="foot-top wrap">
+        <div className="foot-id">
+          <p className="foot-wm">
+            <SurveyMark className="wm-mark" />
+            <span className="serif">Northfield Outdoor</span>
           </p>
-          <p className="mt-3 text-ink-2 max-w-[38ch] text-[15px]">
-            A fictional store, built to show how a retailer's catalogue can be shopped by AI assistants. Nothing here is
-            for sale. Product photography is AI-generated and illustrative.
-          </p>
+          <p className="foot-truth">A fictional store, built to show how a catalogue is shopped by AI assistants.</p>
+          <MarketSelect visibleLabel className="foot-market" />
         </div>
-        <nav aria-label="Shop">
-          <p className="narrow text-xs text-ink-2 mb-3">Shop</p>
-          <ul className="grid gap-2 text-[15px]">
+
+        <nav aria-label="Shop" className="foot-col">
+          <h2>Shop</h2>
+          <ul>
             {categories.map((c) => (
               <li key={c}>
-                <a href={`/c/${c}`} className="hover:text-water">
+                <MarketLink href={`/c/${c}`} className="quiet">
                   {categoryName(c)}
-                </a>
+                </MarketLink>
               </li>
             ))}
+            <li>
+              <MarketLink href="/search" className="quiet">
+                Search
+              </MarketLink>
+            </li>
           </ul>
         </nav>
-        <nav aria-label="Assistants">
-          <p className="narrow text-xs text-ink-2 mb-3">Assistants</p>
-          <ul className="grid gap-2 text-[15px]">
+
+        <nav aria-label="Assistants" className="foot-col">
+          <h2>Assistants</h2>
+          <ul>
             <li>
-              <a href="/connect" className="hover:text-water">
+              <MarketLink href="/connect" className="quiet">
                 Connect your assistant
-              </a>
+              </MarketLink>
             </li>
             <li>
-              <a href="/how-it-works" className="hover:text-water">
+              <MarketLink href="/how-it-works" className="quiet">
                 How it works
-              </a>
+              </MarketLink>
             </li>
           </ul>
         </nav>
-        <div>
-          <p className="narrow text-xs text-ink-2 mb-3">Delivery</p>
-          <p className="text-[15px] text-ink-2">
-            To the United Kingdom, United States, Germany, France and Ireland, where a product ships there.
-          </p>
+
+        <div className="foot-col">
+          <h2>Delivery and returns</h2>
+          <p>Delivered to {countries}, where a product ships there.</p>
+          {facts.returns && <p>{facts.returns}</p>}
         </div>
+      </div>
+
+      <div className="foot-base wrap">
+        <p>No cookies. No trackers.</p>
+        <p>Nothing here is for sale. Product photography is AI-generated and illustrative.</p>
       </div>
     </footer>
   );

@@ -56,7 +56,7 @@ export function SearchClient({
             maxLength={MAX_QUERY}
             onChange={(e) => setQ(e.target.value)}
             placeholder="What are you heading out for?"
-            className="w-full h-14 px-4 text-lg bg-card border border-ink rounded-[2px] placeholder:text-ink-2"
+            className="w-full h-14 px-4 text-lg bg-band border border-ink rounded-[2px] placeholder:text-ink-2"
           />
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
             <label className="flex items-center gap-2">
@@ -107,7 +107,7 @@ export function SearchClient({
           </div>
         ) : results.length === 0 ? (
           <div className="pt-6 text-[15px]">
-            <p className="font-semibold">Nothing matches "{q}".</p>
+            <p className="font-medium">Nothing matches "{q}".</p>
             <p className="text-ink-2 mt-1">
               Try fewer words, or browse{" "}
               {categories.map((c, i) => (
@@ -141,7 +141,7 @@ export function SearchClient({
                         alt=""
                         width={photo.widths[0]}
                         height={Math.round((photo.widths[0] ?? 0) * 1.25)}
-                        className="w-[72px] h-auto bg-photo"
+                        className="w-[72px] h-auto bg-tile"
                         loading="lazy"
                       />
                     ) : (
@@ -150,7 +150,7 @@ export function SearchClient({
                       </div>
                     )}
                     <span className="min-w-0">
-                      <span className="block font-semibold group-hover:text-water">{item.title}</span>
+                      <span className="block font-medium group-hover:text-water">{item.title}</span>
                       <span className="block text-[15px] text-ink-2 truncate">{item.description}</span>
                     </span>
                     <span className="narrow text-right text-[15px] whitespace-nowrap">

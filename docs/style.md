@@ -7,6 +7,31 @@ This is the design system for spec 06. Every page and component follows it.
 The rationale is in [`design-brief.md`](design-brief.md) and
 [`storefront/decisions.md`](storefront/decisions.md).
 
+## v2, "Survey, quieter" (7 Dec 2026)
+
+[`specs/storefront-finish/README.md`](../specs/storefront-finish/README.md) §4 replaces the **colour,
+type and layout** parts of this guide; the idea, the two registers and the motion rules below still
+hold. Where the two disagree, v2 wins. In short:
+
+- **Type:** Newsreader 400 (wordmark, titles, captions; optical size follows font size, instanced to
+  one weight in `apps/storefront/src/fonts/`), Archivo 400/500 for UI and body, Archivo Narrow 500 for
+  specs and counts. Weights 600 and 800 are retired. Scale (px): 12 · 13 · 15 · 18 · 24 · 32 · 48 · 72.
+- **Colour:** `canvas` #FAFAF8 page, `tile` #DADFDA photo tiles, `band` #EEF1EB strip, bands and
+  footer, `rule` #D9DED7. Field colours (moss #C8D2C0, fog, peat, glacier) only as full-height panels.
+  `water` still means "you can act here".
+- **Layout:** full-bleed; text inset 24px (16px under 768px); header 62px (56px).
+
+Contrast, measured for the build (WCAG 2.2 AA; large text needs 3:1):
+
+| Pair | Ratio |
+| --- | --- |
+| ink on canvas | 15.95:1 |
+| ink-2 on canvas / band / tile | 7.52 / 6.89 / 5.82:1 |
+| water on canvas / band | 7.95 / 7.29:1 |
+| alert on canvas / tile | 6.19 / 4.79:1 |
+| ink / ink-2 on field moss (menu) | 10.66 / 5.03:1 |
+| inactive menu category (48px) on field moss | 3.95:1 |
+
 ## The idea
 
 **The brand as a survey of the hills, and the hills have weather.** Northfield

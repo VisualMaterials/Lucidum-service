@@ -30,31 +30,23 @@ export function useMarketHref(href: string): string {
   return country === DEFAULT_COUNTRY ? href : `${href}?m=${country}`;
 }
 
-export function MarketLink({
-  href,
-  className,
-  children,
-}: {
-  href: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
+export function MarketLink({ href, children, ...rest }: React.ComponentPropsWithoutRef<"a"> & { href: string }) {
   const to = useMarketHref(href);
   return (
-    <a href={to} className={className}>
+    <a href={to} {...rest}>
       {children}
     </a>
   );
 }
 
-export function MarketSelect() {
+/** Delivery country and currency. `visibleLabel` shows the label (menu, footer); otherwise it is for screen readers. */
+export function MarketSelect({ visibleLabel = false, className }: { visibleLabel?: boolean; className?: string }) {
   const country = useMarket();
   const path = usePathname();
   return (
-    <label className="narrow text-xs flex items-center gap-2 text-ink-2">
-      <span className="sr-only">Delivery country and currency</span>
+    <label className={`market ${className ?? ""}`}>
+      <span className={visibleLabel ? "market-l" : "sr-only"}>Deliver to</span>
       <select
-        className="bg-transparent border border-rule rounded-[2px] px-2 h-9 text-ink text-xs cursor-pointer"
         value={country}
         onChange={(e) => {
           const next = e.target.value;
