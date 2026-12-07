@@ -2,8 +2,19 @@
 // Loaded on demand (its own chunk) by the FellHero component, after the page is interactive.
 import * as THREE from "three";
 import { createRenderer } from "@/lib/webgl";
-import { type Precip, precipitation, skyMaterial, terrainMaterial, terrainUniforms, weatherUniforms } from "./shaders";
-import { buildTerrain, TERRAIN, toMetres } from "./terrain";
+import {
+  compositeMaterial,
+  gridTexture,
+  type Precip,
+  passCamera,
+  precipitation,
+  skyMaterial,
+  terrainMaterial,
+  terrainUniforms,
+  weatherPassMaterial,
+  weatherUniforms,
+} from "./shaders";
+import { buildTerrain, coarseMesh, gridData, TERRAIN, toMetres } from "./terrain";
 
 export type Condition = "clear" | "rain" | "fog" | "snow";
 export type Mode = "auto" | Condition;
@@ -141,8 +152,27 @@ export class FellScene {
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(32, 1, 1, 1800);
   private readonly vu = weatherUniforms();
-  private readonly tu = terrainUniforms(this.vu);
+  private readonly terrain = buildTerrain();
+  private readonly tu = terrainUniforms(this.vu, gridTexture(gridData(this.terrain)));
   private readonly su = { ...this.vu, uDark: { value: 0 } };
+  // three passes: the terrain and sky into `base` (with depth), the weather volume at half resolution into
+  // `wx`, then the composite to the screen, with rain and snow drawn over it
+  private readonly base = new THREE.WebGLRenderTarget(1, 1, {
+    samples: 4,
+    depthTexture: new THREE.DepthTexture(1, 1),
+  });
+  private readonly wx = new THREE.WebGLRenderTarget(1, 1, {
+    type: THREE.HalfFloatType,
+    depthBuffer: false,
+    minFilter: THREE.NearestFilter,
+    magFilter: THREE.NearestFilter,
+    generateMipmaps: false,
+  });
+  private readonly pc = passCamera();
+  private readonly screen = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  private readonly weatherPass = new THREE.Scene();
+  private readonly composite = new THREE.Scene();
+  private readonly fx = new THREE.Scene();
   private readonly rain: Precip;
   private readonly snow: Precip;
   private readonly sky: THREE.Mesh;
@@ -164,6 +194,7 @@ export class FellScene {
   private frames = 0;
   private fpsT = this.start;
   private good = 0; // consecutive half-seconds with headroom
+  private slow = 0; // consecutive half-seconds short of it
   private readonly cleanups: (() => void)[] = [];
   /** Called with the current fog colour, so the page's map-margin wash can follow the weather. */
   onFog?: (hex: string) => void;
@@ -185,7 +216,7 @@ export class FellScene {
     this.renderer = createRenderer(
       {
         canvas: el.canvas,
-        antialias: true,
+        antialias: false, // the scene is antialiased in its own multisampled target
         powerPreference: "high-performance",
       },
       allowSoftware,
@@ -194,25 +225,44 @@ export class FellScene {
     this.maxDpr = phone ? 1.5 : 2;
     this.dpr = Math.min(devicePixelRatio, this.maxDpr);
     this.renderer.setPixelRatio(this.dpr);
+    this.renderer.autoClear = false;
 
-    const t = buildTerrain();
+    const t = this.terrain;
+    const mesh = coarseMesh(t);
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(t.positions, 3));
-    geo.setAttribute("aH", new THREE.BufferAttribute(t.heights, 1));
-    geo.setAttribute("aG", new THREE.BufferAttribute(t.gradients, 2));
-    geo.setAttribute("aAO", new THREE.BufferAttribute(t.occlusion, 1));
-    geo.setIndex(new THREE.BufferAttribute(t.index, 1));
+    geo.setAttribute("position", new THREE.BufferAttribute(mesh.positions, 3));
+    geo.setAttribute("aH", new THREE.BufferAttribute(mesh.heights, 1));
+    geo.setIndex(new THREE.BufferAttribute(mesh.index, 1));
     this.peak = new THREE.Vector3(t.peak.x, TERRAIN.relief, t.peak.z);
     const terrain = new THREE.Mesh(geo, terrainMaterial(this.tu));
     // the sky draws after the terrain with a depth test, so the weather march only runs where sky shows
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(800, 32, 16), skyMaterial(this.su));
     this.sky.renderOrder = 1;
-    this.rain = precipitation(phone ? 6000 : 18000, false, this.vu.uTime);
-    this.snow = precipitation(phone ? 3000 : 7000, true, this.vu.uTime);
-    this.scene.add(terrain, this.sky, this.rain.mesh, this.snow.mesh);
+    const depth = this.pc.uDepth;
+    depth.value = this.base.depthTexture;
+    this.rain = precipitation(phone ? 6000 : 18000, false, this.vu.uTime, depth);
+    this.snow = precipitation(phone ? 3000 : 7000, true, this.vu.uTime, depth);
+    this.scene.add(terrain, this.sky);
+    this.fx.add(this.rain.mesh, this.snow.mesh);
+    const quad = new THREE.PlaneGeometry(2, 2);
+    const fullscreen = (m: THREE.Material) => Object.assign(new THREE.Mesh(quad, m), { frustumCulled: false });
+    this.weatherPass.add(fullscreen(weatherPassMaterial({ ...this.vu, ...this.pc })));
+    this.composite.add(
+      fullscreen(
+        compositeMaterial({
+          ...this.pc,
+          uBase: { value: this.base.texture },
+          uWeather: { value: this.wx.texture },
+          uFog: this.vu.uFog,
+        }),
+      ),
+    );
     // compile every shader now: rain and snow are hidden until they fall, and compiling one on first use
     // would stall the frame where the shopper picks that weather
     this.renderer.compile(this.scene, this.camera);
+    this.renderer.compile(this.fx, this.camera);
+    this.renderer.compile(this.weatherPass, this.screen);
+    this.renderer.compile(this.composite, this.screen);
     el.leader.label.textContent = `${SUMMIT_METRES} m`;
 
     const onPointer = (e: PointerEvent) => {
@@ -264,12 +314,16 @@ export class FellScene {
   dispose() {
     cancelAnimationFrame(this.raf);
     for (const c of this.cleanups) c();
-    this.scene.traverse((o) => {
-      if (o instanceof THREE.Mesh) {
-        o.geometry.dispose();
-        (o.material as THREE.Material).dispose();
-      }
-    });
+    for (const scene of [this.scene, this.fx, this.weatherPass, this.composite])
+      scene.traverse((o) => {
+        if (o instanceof THREE.Mesh) {
+          o.geometry.dispose();
+          (o.material as THREE.Material).dispose();
+        }
+      });
+    this.base.depthTexture?.dispose();
+    this.base.dispose();
+    this.wx.dispose();
     this.renderer.dispose();
   }
 
@@ -285,6 +339,10 @@ export class FellScene {
     const h = canvas.clientHeight;
     if (!w || !h) return;
     this.renderer.setSize(w, h, false);
+    const px = this.renderer.getDrawingBufferSize(new THREE.Vector2());
+    this.base.setSize(px.x, px.y);
+    this.wx.setSize(Math.ceil(px.x / 2), Math.ceil(px.y / 2));
+    this.pc.uFull.value.copy(px);
     this.camera.aspect = w / h;
     this.camera.fov = this.camera.aspect < 0.8 ? 50 : 32;
     this.camera.updateProjectionMatrix();
@@ -377,9 +435,27 @@ export class FellScene {
     for (const p of [this.rain, this.snow]) p.centre.value.copy(camera.position).addScaledVector(fwd, 46);
     this.sky.position.copy(camera.position);
 
-    this.renderer.render(this.scene, camera);
+    this.render();
     this.drawLeader(lift, geo);
     if (!captured) this.adapt(now);
+  }
+
+  private render() {
+    const { renderer, camera, pc } = this;
+    camera.updateMatrixWorld();
+    pc.uInvProj.value.copy(camera.projectionMatrixInverse);
+    pc.uCamWorld.value.copy(camera.matrixWorld);
+    pc.uCamPos.value.copy(camera.position);
+    pc.uNear.value = camera.near;
+    pc.uFar.value = camera.far;
+    renderer.setRenderTarget(this.base);
+    renderer.clear();
+    renderer.render(this.scene, camera);
+    renderer.setRenderTarget(this.wx);
+    renderer.render(this.weatherPass, this.screen);
+    renderer.setRenderTarget(null);
+    renderer.render(this.composite, this.screen);
+    renderer.render(this.fx, camera);
   }
 
   // keep it smooth: drop resolution as soon as frames run long, in proportion to how long, and win it back
@@ -393,6 +469,17 @@ export class FellScene {
     this.fpsT = now;
     const cap = Math.min(devicePixelRatio, this.maxDpr);
     let next = this.dpr;
+    this.slow = fps < 50 ? this.slow + 1 : 0;
+    if (fps < 50 && this.base.samples > 0) {
+      // the first thing a slow GPU gives up is multisampling: the fell's triangles are so small that it costs
+      // as much as the shading, and the contour lines are antialiased in the shader anyway. It stays off, so
+      // it takes a full second of slow frames (not one hitch) to turn it off.
+      this.good = 0;
+      if (this.slow < 2) return;
+      this.base.samples = 0;
+      this.base.dispose();
+      return;
+    }
     if (fps < 50) {
       this.good = 0;
       // cost scales with pixel count (dpr²), so scale dpr by the square root of the shortfall
