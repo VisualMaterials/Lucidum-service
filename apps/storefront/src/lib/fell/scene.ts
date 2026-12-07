@@ -123,6 +123,9 @@ const smooth = (a: number, b: number, x: number) => {
 };
 const easeIO = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
+/** The lowest resolution (device pixels per CSS pixel) the scene drops to on a slow GPU. */
+const MIN_DPR = 0.5;
+
 export const SUMMIT_METRES = Math.round(toMetres(1));
 
 export interface FellElements {
@@ -160,13 +163,14 @@ export class FellScene {
   private last = this.start;
   private frames = 0;
   private fpsT = this.start;
-  private slow = 0;
+  private good = 0; // consecutive half-seconds with headroom
   private readonly cleanups: (() => void)[] = [];
   /** Called with the current fog colour, so the page's map-margin wash can follow the weather. */
   onFog?: (hex: string) => void;
   /** Called once the map has lifted, so the page can reveal the inset. */
   onLifted?: () => void;
   private lifted = false;
+  private fogHex = "";
   /** With reduced motion the scene is a still: render only when something it depends on changes. */
   private stillKey = "";
 
@@ -206,6 +210,9 @@ export class FellScene {
     this.rain = precipitation(phone ? 6000 : 18000, false, this.vu.uTime);
     this.snow = precipitation(phone ? 3000 : 7000, true, this.vu.uTime);
     this.scene.add(terrain, this.sky, this.rain.mesh, this.snow.mesh);
+    // compile every shader now: rain and snow are hidden until they fall, and compiling one on first use
+    // would stall the frame where the shopper picks that weather
+    this.renderer.compile(this.scene, this.camera);
     el.leader.label.textContent = `${SUMMIT_METRES} m`;
 
     const onPointer = (e: PointerEvent) => {
@@ -300,6 +307,9 @@ export class FellScene {
     this.last = now;
     const t = (now - this.start) / 1000;
     const { vu, tu, su, reduced, cur } = this;
+    // read the layout the leader line needs before this frame writes any style, so the reads never force
+    // a synchronous layout
+    const geo = this.lifted ? this.readLeaderGeometry() : null;
     if (!reduced) vu.uTime.value += dt;
 
     const draw = reduced ? 1 : smooth(0, 1.1, t);
@@ -335,8 +345,16 @@ export class FellScene {
     su.uDark.value = cur.dark * lift;
     this.rain.amount.value = cur.rain * lift;
     this.snow.amount.value = cur.snowfall * lift;
+    this.rain.mesh.visible = this.rain.amount.value > 1e-3; // no draw call at all when it isn't raining
+    this.snow.mesh.visible = this.snow.amount.value > 1e-3;
     this.renderer.setClearColor(cur.fog);
-    this.onFog?.(`#${cur.fog.getHexString()}`);
+    // the page's map-margin wash follows the fog: only touch the style when the colour actually changes,
+    // since every write restyles the hero
+    const fog = cur.fog.getHexString();
+    if (fog !== this.fogHex) {
+      this.fogHex = fog;
+      this.onFog?.(`#${fog}`);
+    }
 
     // camera: plan view on the flat map, then oblique; the scroll walks it round the ridge
     const { ptr, ptrS, camera } = this;
@@ -360,41 +378,62 @@ export class FellScene {
     this.sky.position.copy(camera.position);
 
     this.renderer.render(this.scene, camera);
-    this.drawLeader(lift);
+    this.drawLeader(lift, geo);
     if (!captured) this.adapt(now);
   }
 
-  // keep it smooth: drop resolution if frames run long, recover when there's headroom
+  // keep it smooth: drop resolution as soon as frames run long, in proportion to how long, and win it back
+  // slowly once there's headroom. Checked twice a second, so a slow GPU reaches a smooth size in a second or
+  // two rather than stepping down for ten.
   private adapt(now: number) {
     this.frames++;
-    if (now - this.fpsT < 1000) return;
+    if (now - this.fpsT < 500) return;
     const fps = (this.frames * 1000) / (now - this.fpsT);
     this.frames = 0;
     this.fpsT = now;
-    this.slow = fps < 40 ? this.slow + 1 : 0;
     const cap = Math.min(devicePixelRatio, this.maxDpr);
-    if (this.slow >= 2 && this.dpr > 0.75) {
-      this.dpr = Math.max(0.75, this.dpr - 0.25);
-      this.slow = 0;
-    } else if (fps > 58 && this.dpr < cap) this.dpr = Math.min(cap, this.dpr + 0.25);
-    else return;
+    let next = this.dpr;
+    if (fps < 50) {
+      this.good = 0;
+      // cost scales with pixel count (dpr²), so scale dpr by the square root of the shortfall
+      next = Math.max(MIN_DPR, this.dpr * Math.min(0.92, Math.max(0.6, Math.sqrt(fps / 58))));
+    } else if (fps > 57 && ++this.good >= 4) {
+      this.good = 0;
+      next = Math.min(cap, this.dpr + 0.1);
+    }
+    next = Math.round(next * 20) / 20;
+    if (next === this.dpr) return;
+    this.dpr = next;
     this.renderer.setPixelRatio(this.dpr);
     this.resize();
   }
 
-  private drawLeader(lift: number) {
-    const { leader, inset, stage } = this.el;
-    const show = lift > 0.98 && this.lifted;
-    leader.svg.style.opacity = show ? "1" : "0";
+  private readLeaderGeometry() {
+    const { inset, stage } = this.el;
+    return {
+      w: stage.clientWidth,
+      h: stage.clientHeight,
+      sr: stage.getBoundingClientRect(),
+      ir: inset.getBoundingClientRect(),
+    };
+  }
+
+  private leaderShown?: boolean;
+  private drawLeader(lift: number, geo: ReturnType<FellScene["readLeaderGeometry"]> | null) {
+    const { leader } = this.el;
+    const show = lift > 0.98 && this.lifted && geo !== null;
+    if (show !== this.leaderShown) {
+      this.leaderShown = show;
+      leader.svg.style.opacity = show ? "1" : "0";
+    }
     if (!show) return;
+    const { w, h, sr, ir } = geo;
     const v = this.peak
       .clone()
       .setY(TERRAIN.relief * lift + 0.5)
       .project(this.camera);
-    const x = (v.x * 0.5 + 0.5) * stage.clientWidth;
-    const y = (-v.y * 0.5 + 0.5) * stage.clientHeight;
-    const sr = stage.getBoundingClientRect();
-    const ir = inset.getBoundingClientRect();
+    const x = (v.x * 0.5 + 0.5) * w;
+    const y = (-v.y * 0.5 + 0.5) * h;
     const ix = ir.left - sr.left + (x < ir.left - sr.left ? 0 : ir.width / 2);
     const iy = ir.top - sr.top;
     leader.line.setAttribute("x1", ix.toFixed(1));

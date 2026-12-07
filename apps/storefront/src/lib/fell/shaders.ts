@@ -2,15 +2,56 @@
 import * as THREE from "three";
 import { TERRAIN } from "./terrain";
 
+// Value noise, read from small baked lattice textures instead of hashed in the shader: one filtered fetch per
+// octave instead of 4 (2D) or 8 (3D) hashes. The fetch position is remapped with the same smoothstep the hashed
+// version used, so the hardware's linear filter gives the same smooth interpolation (the look is unchanged; the
+// lattice simply tiles every 256 cells in 2D and 64 in 3D, far beyond what one view shows at the octaves used).
+const N2 = 256;
+const N3 = 64;
+const fract = (x: number) => x - Math.floor(x);
+function h12(x: number, y: number) {
+  let a = fract(x * 0.1031);
+  let b = fract(y * 0.1031);
+  let c = fract(x * 0.1031);
+  const d = a * b + b * c + c * a + 33.33 * (a + b + c);
+  [a, b, c] = [a + d, b + d, c + d];
+  return fract((a + b) * c);
+}
+function h13(x: number, y: number, z: number) {
+  let a = fract(x * 0.1031);
+  let b = fract(y * 0.1031);
+  let c = fract(z * 0.1031);
+  const d = a * c + b * b + c * a + 31.32 * (a + b + c);
+  [a, b, c] = [a + d, b + d, c + d];
+  return fract((a + b) * c);
+}
+export function noiseTextures() {
+  const d2 = new Uint8Array(N2 * N2);
+  for (let j = 0; j < N2; j++) for (let i = 0; i < N2; i++) d2[j * N2 + i] = Math.round(h12(i, j) * 255);
+  const d3 = new Uint8Array(N3 * N3 * N3);
+  for (let k = 0; k < N3; k++)
+    for (let j = 0; j < N3; j++)
+      for (let i = 0; i < N3; i++) d3[(k * N3 + j) * N3 + i] = Math.round(h13(i, j, k) * 255);
+  const t2 = new THREE.DataTexture(d2, N2, N2, THREE.RedFormat, THREE.UnsignedByteType);
+  const t3 = new THREE.Data3DTexture(d3, N3, N3, N3);
+  t3.format = THREE.RedFormat;
+  t3.type = THREE.UnsignedByteType;
+  for (const t of [t2, t3]) {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.magFilter = t.minFilter = THREE.LinearFilter;
+    t.generateMipmaps = false;
+    t.unpackAlignment = 1;
+    t.needsUpdate = true;
+  }
+  t3.wrapR = THREE.RepeatWrapping;
+  return { t2, t3 };
+}
+
 const NOISE = /* glsl */ `
-float h12(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
-float vn(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.-2.*f);
-  return mix(mix(h12(i), h12(i+vec2(1,0)), u.x), mix(h12(i+vec2(0,1)), h12(i+vec2(1,1)), u.x), u.y); }
+uniform sampler2D uN2; uniform highp sampler3D uN3;
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return texture(uN2, (i + f + .5) / ${N2}.).r; }
 float fbm(vec2 p){ float f = 0., a = .5; for (int i = 0; i < 5; i++){ f += a*vn(p); p = p*2.03 + 17.1; a *= .5; } return f; }
-float h13(vec3 p){ p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
-float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.-2.*f);
-  return mix(mix(mix(h13(i), h13(i+vec3(1,0,0)), f.x), mix(h13(i+vec3(0,1,0)), h13(i+vec3(1,1,0)), f.x), f.y),
-             mix(mix(h13(i+vec3(0,0,1)), h13(i+vec3(1,0,1)), f.x), mix(h13(i+vec3(0,1,1)), h13(i+vec3(1,1,1)), f.x), f.y), f.z); }
+float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.-2.*f); return texture(uN3, (i + f + .5) / ${N3}.).r; }
 float fbm3(vec3 p){ return .55*vn3(p) + .3*vn3(p*2.07 + 17.) + .15*vn3(p*4.11 + 31.); }
 float ign(vec2 c){ return fract(52.9829189 * fract(dot(c, vec2(.06711056, .00583715)))); }`;
 
@@ -21,12 +62,15 @@ uniform float uTime, uLift, uHaze, uCloudDen, uCloudBase, uCloudTop, uMist, uSha
 float density(vec3 p){
   vec3 drift = vec3(uWind.x, 0., uWind.y) * uTime;
   vec3 q = p * .016 + drift * .03;
-  float band = smoothstep(uCloudBase, uCloudBase + 9., p.y) * (1. - smoothstep(uCloudTop - 12., uCloudTop, p.y));
-  float cloud = band * smoothstep(.38, .7, fbm3(q)) * uCloudDen;
-  float mist = uMist * exp(-max(p.y - 1., 0.) / 5.5) * smoothstep(.3, .72, fbm3(q * 2.4 + 5.));
-  float below = 1. - smoothstep(uCloudBase - 6., uCloudBase + 4., p.y);
-  float shaft = uShaft * below * smoothstep(.48, .78, vn3(vec3(p.x * .011, p.y * .0015, p.z * .011) + drift * .012));
-  return uHaze + cloud + mist + shaft;
+  float d = uHaze;
+  // each term's noise is evaluated only where that term can be non-zero: most samples skip most of it
+  float band = smoothstep(uCloudBase, uCloudBase + 9., p.y) * (1. - smoothstep(uCloudTop - 12., uCloudTop, p.y)) * uCloudDen;
+  if (band > 0.) d += band * smoothstep(.38, .7, fbm3(q));
+  float mist = uMist * exp(-max(p.y - 1., 0.) / 5.5);
+  if (mist > 1e-4) d += mist * smoothstep(.3, .72, fbm3(q * 2.4 + 5.));
+  float shaft = uShaft * (1. - smoothstep(uCloudBase - 6., uCloudBase + 4., p.y));
+  if (shaft > 0.) d += shaft * smoothstep(.48, .78, vn3(vec3(p.x * .011, p.y * .0015, p.z * .011) + drift * .012));
+  return d;
 }
 vec4 weather(vec3 ro, vec3 rd, float tmax, float jitter){
   float Th = exp(-uHaze * tmax * uLift);
@@ -36,8 +80,9 @@ vec4 weather(vec3 ro, vec3 rd, float tmax, float jitter){
   float t0 = max(min(ta, tb), 0.), t1 = min(max(ta, tb), tmax);
   if (abs(rd.y) < 1e-4) { t0 = 0.; t1 = (ro.y < top) ? tmax : 0.; }
   float T = 1.;
-  if (t1 > t0 && uLift > .01) {
-    const int N = 20;
+  // clear skies have nothing to march: the haze term above is exact
+  if (t1 > t0 && uLift > .01 && uCloudDen + uMist + uShaft > 1e-4) {
+    const int N = 12;
     float dt = (t1 - t0) / float(N);
     float t = t0 + dt * jitter;
     vec3 sun = normalize(uSun);
@@ -59,7 +104,10 @@ vec4 weather(vec3 ro, vec3 rd, float tmax, float jitter){
 }`;
 
 export function weatherUniforms() {
+  const { t2, t3 } = noiseTextures();
   return {
+    uN2: { value: t2 },
+    uN3: { value: t3 },
     uFog: { value: new THREE.Color("#EEF1EB") },
     uSun: { value: new THREE.Vector3(0.55, 0.75, 0.35) },
     uWind: { value: new THREE.Vector2(1, 0.4) },
@@ -239,7 +287,8 @@ export function precipitation(count: number, snow: boolean, time: { value: numbe
         vNear = smoothstep(-24., -4., mv.z);
         vA = step(fract(aSeed.x * 13.7 + aSeed.z * 3.1), uAmount) * (1. - smoothstep(-9., -2.5, mv.z)) * (1. - smoothstep(90., 200., -mv.z));
         vUv = position.xy;
-        gl_Position = projectionMatrix * mv;
+        // a streak or flake that isn't falling is moved outside the clip volume, so it costs no fragments
+        gl_Position = vA > 0. ? projectionMatrix * mv : vec4(2., 2., 2., 1.);
       }`,
     fragmentShader: snow
       ? /* glsl */ `varying vec2 vUv; varying float vA; varying float vNear;
