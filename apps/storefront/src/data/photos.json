@@ -210,6 +210,57 @@
         "file": "nf-012-detail.png",
         "alt": "Close-up of the Hearth -5's baffles and loft at the shoulder beside the zip"
       }
+    ],
+    "nf-013": [
+      {
+        "kind": "hero",
+        "file": "nf-013-hero.png",
+        "alt": "Hearth Synthetic Sleeping Bag in mid blue, laid flat"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-013-angle.png",
+        "alt": "Hearth Synthetic Sleeping Bag packed in its grey stuff sack"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-013-detail.png",
+        "alt": "Close-up of the Hearth Synthetic's quilting beside the side zip"
+      }
+    ],
+    "nf-014": [
+      {
+        "kind": "hero",
+        "file": "nf-014-hero.png",
+        "alt": "Gill 1L Insulated Bottle in brushed steel, standing upright"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-014-angle.png",
+        "alt": "Gill 1L Insulated Bottle in forest green"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-014-detail.png",
+        "alt": "Close-up of the Gill 1L's cap thread and carry loop"
+      }
+    ],
+    "nf-015": [
+      {
+        "kind": "hero",
+        "file": "nf-015-hero.png",
+        "alt": "Lantern 400 Headtorch in dark grey with its grey headband, front view"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-015-angle.png",
+        "alt": "Lantern 400 Headtorch from the back, showing the charging port cover"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-015-detail.png",
+        "alt": "The Lantern 400's lamp lit in red night mode"
+      }
     ]
   }
 }

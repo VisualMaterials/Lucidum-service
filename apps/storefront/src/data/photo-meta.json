@@ -16,7 +16,9 @@
     "#dbe0da",
     "#dbe1dc",
     "#e1e6e1",
-    "#e2e6e1"
+    "#e2e6e1",
+    "#e3e7e2",
+    "#e3e7e3"
   ],
   "photos": {
     "nf-001": [
@@ -297,6 +299,75 @@
       {
         "kind": "detail",
         "alt": "Close-up of the Hearth -5's baffles and loft at the shoulder beside the zip",
+        "w": 1086,
+        "h": 1358,
+        "widths": [640, 1080, 1086]
+      }
+    ],
+    "nf-013": [
+      {
+        "kind": "hero",
+        "alt": "Hearth Synthetic Sleeping Bag in mid blue, laid flat",
+        "w": 817,
+        "h": 1021,
+        "widths": [640, 817]
+      },
+      {
+        "kind": "angle",
+        "alt": "Hearth Synthetic Sleeping Bag packed in its grey stuff sack",
+        "w": 749,
+        "h": 936,
+        "widths": [640, 749]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the Hearth Synthetic's quilting beside the side zip",
+        "w": 1086,
+        "h": 1358,
+        "widths": [640, 1080, 1086]
+      }
+    ],
+    "nf-014": [
+      {
+        "kind": "hero",
+        "alt": "Gill 1L Insulated Bottle in brushed steel, standing upright",
+        "w": 745,
+        "h": 931,
+        "widths": [640, 745]
+      },
+      {
+        "kind": "angle",
+        "alt": "Gill 1L Insulated Bottle in forest green",
+        "w": 745,
+        "h": 931,
+        "widths": [640, 745]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the Gill 1L's cap thread and carry loop",
+        "w": 1086,
+        "h": 1358,
+        "widths": [640, 1080, 1086]
+      }
+    ],
+    "nf-015": [
+      {
+        "kind": "hero",
+        "alt": "Lantern 400 Headtorch in dark grey with its grey headband, front view",
+        "w": 724,
+        "h": 905,
+        "widths": [640, 724]
+      },
+      {
+        "kind": "angle",
+        "alt": "Lantern 400 Headtorch from the back, showing the charging port cover",
+        "w": 751,
+        "h": 939,
+        "widths": [640, 751]
+      },
+      {
+        "kind": "detail",
+        "alt": "The Lantern 400's lamp lit in red night mode",
         "w": 1086,
         "h": 1358,
         "widths": [640, 1080, 1086]
