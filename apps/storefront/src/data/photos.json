@@ -261,6 +261,57 @@
         "file": "nf-015-detail.png",
         "alt": "The Lantern 400's lamp lit in red night mode"
       }
+    ],
+    "nf-016": [
+      {
+        "kind": "hero",
+        "file": "nf-016-hero.png",
+        "alt": "Brew Compact Gas Stove with its three pot supports opened out"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-016-angle.png",
+        "alt": "Brew Compact Gas Stove folded for packing"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-016-detail.png",
+        "alt": "Close-up of the Brew stove's burner head and pot supports"
+      }
+    ],
+    "nf-017": [
+      {
+        "kind": "hero",
+        "file": "nf-017-hero.png",
+        "alt": "Brew Gas Canister 230g in plain slate grey"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-017-angle.png",
+        "alt": "Brew Gas Canister 230g from above, showing the valve"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-017-detail.png",
+        "alt": "Close-up of the Brew canister's threaded valve"
+      }
+    ],
+    "nf-018": [
+      {
+        "kind": "hero",
+        "file": "nf-018-hero.png",
+        "alt": "Tarn Fleece Beanie in heather grey with a fold-up cuff"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-018-angle.png",
+        "alt": "Tarn Fleece Beanie in orange"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-018-detail.png",
+        "alt": "Close-up of the fleece pile at the Tarn beanie's cuff"
+      }
     ]
   }
 }

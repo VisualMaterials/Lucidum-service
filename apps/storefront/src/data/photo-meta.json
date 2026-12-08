@@ -18,7 +18,12 @@
     "#e1e6e1",
     "#e2e6e1",
     "#e3e7e2",
-    "#e3e7e3"
+    "#e3e7e3",
+    "#e4e7e3",
+    "#e6e8e4",
+    "#e5e7e3",
+    "#e5e6e3",
+    "#e4e8e2"
   ],
   "photos": {
     "nf-001": [
@@ -368,6 +373,75 @@
       {
         "kind": "detail",
         "alt": "The Lantern 400's lamp lit in red night mode",
+        "w": 1086,
+        "h": 1358,
+        "widths": [640, 1080, 1086]
+      }
+    ],
+    "nf-016": [
+      {
+        "kind": "hero",
+        "alt": "Brew Compact Gas Stove with its three pot supports opened out",
+        "w": 681,
+        "h": 851,
+        "widths": [640, 681]
+      },
+      {
+        "kind": "angle",
+        "alt": "Brew Compact Gas Stove folded for packing",
+        "w": 640,
+        "h": 800,
+        "widths": [640]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the Brew stove's burner head and pot supports",
+        "w": 1086,
+        "h": 1358,
+        "widths": [640, 1080, 1086]
+      }
+    ],
+    "nf-017": [
+      {
+        "kind": "hero",
+        "alt": "Brew Gas Canister 230g in plain slate grey",
+        "w": 640,
+        "h": 800,
+        "widths": [640]
+      },
+      {
+        "kind": "angle",
+        "alt": "Brew Gas Canister 230g from above, showing the valve",
+        "w": 640,
+        "h": 800,
+        "widths": [640]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the Brew canister's threaded valve",
+        "w": 1086,
+        "h": 1358,
+        "widths": [640, 1080, 1086]
+      }
+    ],
+    "nf-018": [
+      {
+        "kind": "hero",
+        "alt": "Tarn Fleece Beanie in heather grey with a fold-up cuff",
+        "w": 719,
+        "h": 899,
+        "widths": [640, 719]
+      },
+      {
+        "kind": "angle",
+        "alt": "Tarn Fleece Beanie in orange",
+        "w": 719,
+        "h": 899,
+        "widths": [640, 719]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the fleece pile at the Tarn beanie's cuff",
         "w": 1086,
         "h": 1358,
         "widths": [640, 1080, 1086]
