@@ -1,5 +1,5 @@
 {
-  "_about": "Approved product photography (docs/storefront/art-direction.md). AI-generated (Higgsfield gpt_image_2_6; nf-002 to nf-008 in Gemini, the nf-008 detail in ChatGPT, sources in photo-src/); illustrative. Run `pnpm --filter @agent-ready/storefront photos` to (re)build public/photos from these sources.",
+  "_about": "Approved product photography (docs/storefront/art-direction.md). AI-generated (Higgsfield gpt_image_2_6; nf-002 to nf-008 in Gemini, the nf-008 detail and nf-009 onwards in ChatGPT, sources in photo-src/); illustrative. Run `pnpm --filter @agent-ready/storefront photos` to (re)build public/photos from these sources.",
   "base": "https://d8j0ntlcm91z4.cloudfront.net/user_316wbslol7vICsz3IHwrgwLYqaB/",
   "products": {
     "nf-001": [
@@ -138,6 +138,23 @@
         "alt": "Close-up of the Cairn 28L's ventilated mesh back panel and the rain-cover pocket at the base"
       }
     ],
+    "nf-009": [
+      {
+        "kind": "hero",
+        "file": "nf-009-hero.png",
+        "alt": "Cairn 45L Trekking Pack in slate grey, front three-quarter view"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-009-angle.png",
+        "alt": "Cairn 45L Trekking Pack from the back, showing the harness and hip belt"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-009-detail.png",
+        "alt": "Close-up of the Cairn 45L's back-length adjustment ladder"
+      }
+    ],
     "nf-010": [
       {
         "kind": "hero",
@@ -158,6 +175,40 @@
         "kind": "scene",
         "file": "hf_20261202_155507_19635c0d-1f60-40db-bfea-9cdcb4b6da21.png",
         "alt": "The Bothy 2 pitched on a grassy fell shoulder under low cloud, with bracken and scree around it"
+      }
+    ],
+    "nf-011": [
+      {
+        "kind": "hero",
+        "file": "nf-011-hero.png",
+        "alt": "Bothy 3 Tent in muted moss green, pitched, three-quarter front view with a door open"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-011-angle.png",
+        "alt": "Bothy 3 Tent in side profile with its guy lines pegged out"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-011-detail.png",
+        "alt": "Close-up of a Bothy 3 porch door rolled back and held with a toggle"
+      }
+    ],
+    "nf-012": [
+      {
+        "kind": "hero",
+        "file": "nf-012-hero.png",
+        "alt": "Hearth -5 Sleeping Bag in deep rust red, laid flat"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-012-angle.png",
+        "alt": "Hearth -5 Sleeping Bag packed in its charcoal stuff sack"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-012-detail.png",
+        "alt": "Close-up of the Hearth -5's baffles and loft at the shoulder beside the zip"
       }
     ]
   }

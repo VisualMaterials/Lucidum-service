@@ -11,7 +11,12 @@
     "#e1e6e0",
     "#e2e7e1",
     "#e0e5de",
-    "#e2e6e0"
+    "#e2e6e0",
+    "#dee3dd",
+    "#dbe0da",
+    "#dbe1dc",
+    "#e1e6e1",
+    "#e2e6e1"
   ],
   "photos": {
     "nf-001": [
@@ -223,6 +228,75 @@
       {
         "kind": "detail",
         "alt": "Close-up of the Cairn 28L's ventilated mesh back panel and the rain-cover pocket at the base",
+        "w": 1086,
+        "h": 1358,
+        "widths": [640, 1080, 1086]
+      }
+    ],
+    "nf-009": [
+      {
+        "kind": "hero",
+        "alt": "Cairn 45L Trekking Pack in slate grey, front three-quarter view",
+        "w": 884,
+        "h": 1105,
+        "widths": [640, 884]
+      },
+      {
+        "kind": "angle",
+        "alt": "Cairn 45L Trekking Pack from the back, showing the harness and hip belt",
+        "w": 876,
+        "h": 1095,
+        "widths": [640, 876]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the Cairn 45L's back-length adjustment ladder",
+        "w": 1086,
+        "h": 1358,
+        "widths": [640, 1080, 1086]
+      }
+    ],
+    "nf-011": [
+      {
+        "kind": "hero",
+        "alt": "Bothy 3 Tent in muted moss green, pitched, three-quarter front view with a door open",
+        "w": 1081,
+        "h": 1351,
+        "widths": [640, 1080, 1081]
+      },
+      {
+        "kind": "angle",
+        "alt": "Bothy 3 Tent in side profile with its guy lines pegged out",
+        "w": 1038,
+        "h": 1298,
+        "widths": [640, 1038]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of a Bothy 3 porch door rolled back and held with a toggle",
+        "w": 1086,
+        "h": 1358,
+        "widths": [640, 1080, 1086]
+      }
+    ],
+    "nf-012": [
+      {
+        "kind": "hero",
+        "alt": "Hearth -5 Sleeping Bag in deep rust red, laid flat",
+        "w": 813,
+        "h": 1016,
+        "widths": [640, 813]
+      },
+      {
+        "kind": "angle",
+        "alt": "Hearth -5 Sleeping Bag packed in its charcoal stuff sack",
+        "w": 640,
+        "h": 800,
+        "widths": [640]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the Hearth -5's baffles and loft at the shoulder beside the zip",
         "w": 1086,
         "h": 1358,
         "widths": [640, 1080, 1086]
