@@ -94,7 +94,9 @@ async function frame(img: Buffer, id: string, kind: string) {
   const b = await productBox(img);
   const bw = b.x1 - b.x0;
   const bh = b.y1 - b.y0;
-  const ch = Math.max(bh / FILL_H, (bw / FILL_W) * (5 / 4));
+  // A crop narrower than the smallest output width is widened to it (the product sits a little
+  // smaller) rather than upscaled.
+  const ch = Math.max(bh / FILL_H, (bw / FILL_W) * (5 / 4), ((PORTRAIT[0] ?? 0) * 5) / 4);
   const cw = (ch * 4) / 5;
   const left = (b.x0 + b.x1) / 2 - cw / 2;
   const top = (b.y0 + b.y1) / 2 - CENTRE_Y * ch;
@@ -143,5 +145,5 @@ for (const [id, shots] of Object.entries(manifest.products)) {
     console.log(`${id} ${shot.kind}: ${widths.join(", ")}`);
   }
 }
-writeFileSync(metaPath, `${JSON.stringify({ backdrops, photos: meta }, null, 2)}\n`);
+writeFileSync(metaPath, `${JSON.stringify({ backdrops: [...new Set(backdrops)], photos: meta }, null, 2)}\n`);
 console.log("backdrops", backdrops.join(" "));

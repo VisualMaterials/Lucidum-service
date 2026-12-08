@@ -1,5 +1,5 @@
 {
-  "_about": "Approved product photography (docs/storefront/art-direction.md). AI-generated (Higgsfield gpt_image_2_6; nf-002 to nf-004 in Gemini, sources in photo-src/); illustrative. Run `pnpm --filter @agent-ready/storefront photos` to (re)build public/photos from these sources.",
+  "_about": "Approved product photography (docs/storefront/art-direction.md). AI-generated (Higgsfield gpt_image_2_6; nf-002 to nf-008 in Gemini, the nf-008 detail in ChatGPT, sources in photo-src/); illustrative. Run `pnpm --filter @agent-ready/storefront photos` to (re)build public/photos from these sources.",
   "base": "https://d8j0ntlcm91z4.cloudfront.net/user_316wbslol7vICsz3IHwrgwLYqaB/",
   "products": {
     "nf-001": [
@@ -85,6 +85,57 @@
         "kind": "detail",
         "file": "hf_20261202_155738_5bf5fc41-f08e-40b2-8642-0be602392db4.png",
         "alt": "Close-up of the Scree Mid's toe, lacing hooks and lugged sole"
+      }
+    ],
+    "nf-006": [
+      {
+        "kind": "hero",
+        "file": "nf-006-hero.jpeg",
+        "alt": "Beck Trail Running Shoe in dark grey mesh with burnt-orange accents, three-quarter front view"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-006-angle.jpeg",
+        "alt": "Beck Trail Running Shoe in side profile"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-006-detail.jpeg",
+        "alt": "Close-up of the Beck's deep lugged outsole"
+      }
+    ],
+    "nf-007": [
+      {
+        "kind": "hero",
+        "file": "nf-007-hero.jpeg",
+        "alt": "Moss Merino Hiking Socks, one heather grey pair and one moss green pair laid flat"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-007-angle.jpeg",
+        "alt": "The two pairs of Moss Merino Hiking Socks folded and stacked"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-007-detail.jpeg",
+        "alt": "Close-up of the cushioned terry knit inside the heel of a Moss sock"
+      }
+    ],
+    "nf-008": [
+      {
+        "kind": "hero",
+        "file": "nf-008-hero.jpeg",
+        "alt": "Cairn 28L Daypack in forest green, front three-quarter view"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-008-angle.jpeg",
+        "alt": "Cairn 28L Daypack in black, front three-quarter view"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-008-detail.png",
+        "alt": "Close-up of the Cairn 28L's ventilated mesh back panel and the rain-cover pocket at the base"
       }
     ],
     "nf-010": [

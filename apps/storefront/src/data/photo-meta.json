@@ -6,12 +6,12 @@
     "#d5dbd6",
     "#dbe0d9",
     "#dbdfdb",
-    "#dde2dc",
     "#dfe4de",
     "#e0e5df",
     "#e1e6e0",
-    "#e1e6e0",
-    "#e2e7e1"
+    "#e2e7e1",
+    "#e0e5de",
+    "#e2e6e0"
   ],
   "photos": {
     "nf-001": [
@@ -157,6 +157,75 @@
         "w": 864,
         "h": 1080,
         "widths": [640, 864]
+      }
+    ],
+    "nf-006": [
+      {
+        "kind": "hero",
+        "alt": "Beck Trail Running Shoe in dark grey mesh with burnt-orange accents, three-quarter front view",
+        "w": 697,
+        "h": 871,
+        "widths": [640, 697]
+      },
+      {
+        "kind": "angle",
+        "alt": "Beck Trail Running Shoe in side profile",
+        "w": 816,
+        "h": 1020,
+        "widths": [640, 816]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the Beck's deep lugged outsole",
+        "w": 864,
+        "h": 1080,
+        "widths": [640, 864]
+      }
+    ],
+    "nf-007": [
+      {
+        "kind": "hero",
+        "alt": "Moss Merino Hiking Socks, one heather grey pair and one moss green pair laid flat",
+        "w": 832,
+        "h": 1040,
+        "widths": [640, 832]
+      },
+      {
+        "kind": "angle",
+        "alt": "The two pairs of Moss Merino Hiking Socks folded and stacked",
+        "w": 640,
+        "h": 800,
+        "widths": [640]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the cushioned terry knit inside the heel of a Moss sock",
+        "w": 864,
+        "h": 1080,
+        "widths": [640, 864]
+      }
+    ],
+    "nf-008": [
+      {
+        "kind": "hero",
+        "alt": "Cairn 28L Daypack in forest green, front three-quarter view",
+        "w": 754,
+        "h": 943,
+        "widths": [640, 754]
+      },
+      {
+        "kind": "angle",
+        "alt": "Cairn 28L Daypack in black, front three-quarter view",
+        "w": 754,
+        "h": 943,
+        "widths": [640, 754]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the Cairn 28L's ventilated mesh back panel and the rain-cover pocket at the base",
+        "w": 1086,
+        "h": 1358,
+        "widths": [640, 1080, 1086]
       }
     ]
   }
