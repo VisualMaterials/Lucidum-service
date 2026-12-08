@@ -15,8 +15,8 @@
       },
       {
         "kind": "detail",
-        "file": "hf_20261202_154158_64d42e95-383a-4b72-a7c5-6f9c9945f832.png",
-        "alt": "Close-up of the Fellside's front zip, storm flap and hood toggle, with rain beading on the fabric"
+        "file": "nf-001-detail.png",
+        "alt": "Close-up of rain beading on the Fellside's 3-layer shell beside the pit zip"
       }
     ],
     "nf-002": [
@@ -168,7 +168,7 @@
       },
       {
         "kind": "detail",
-        "file": "hf_20261202_154158_c459293c-ca3e-4a70-9d19-3225f32ff872.png",
+        "file": "nf-010-detail.png",
         "alt": "Close-up of the Bothy 2's guy line tensioner, pole clip and taped seam"
       },
       {
@@ -311,6 +311,40 @@
         "kind": "detail",
         "file": "nf-018-detail.png",
         "alt": "Close-up of the fleece pile at the Tarn beanie's cuff"
+      }
+    ],
+    "nf-019": [
+      {
+        "kind": "hero",
+        "file": "nf-019-hero.png",
+        "alt": "Grip Touchscreen Gloves in dark charcoal, one palm up and one palm down"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-019-angle.png",
+        "alt": "Grip Touchscreen Gloves palms up, showing the conductive fingertip patches"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-019-detail.png",
+        "alt": "Close-up of a Grip glove's touchscreen fingertip and merino knit"
+      }
+    ],
+    "nf-020": [
+      {
+        "kind": "hero",
+        "file": "nf-020-hero.png",
+        "alt": "Wainwright Walking Poles, a pair laid diagonally at full length"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-020-angle.png",
+        "alt": "Wainwright Walking Poles collapsed to their packed length"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-020-detail.png",
+        "alt": "Close-up of a Wainwright pole's flick lock"
       }
     ]
   }

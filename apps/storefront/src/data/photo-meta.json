@@ -23,30 +23,33 @@
     "#e6e8e4",
     "#e5e7e3",
     "#e5e6e3",
-    "#e4e8e2"
+    "#e4e8e2",
+    "#e3e8e2",
+    "#e4e8e4",
+    "#e5e9e5"
   ],
   "photos": {
     "nf-001": [
       {
         "kind": "hero",
         "alt": "Fellside Waterproof Jacket in deep slate blue-green, front three-quarter view with the hood up",
-        "w": 1600,
-        "h": 2000,
-        "widths": [640, 1080, 1600]
+        "w": 1516,
+        "h": 1895,
+        "widths": [640, 1080, 1516]
       },
       {
         "kind": "angle",
         "alt": "Fellside Waterproof Jacket from the back, showing the hood adjuster and dropped hem",
-        "w": 1600,
-        "h": 2000,
-        "widths": [640, 1080, 1600]
+        "w": 1360,
+        "h": 1700,
+        "widths": [640, 1080, 1360]
       },
       {
         "kind": "detail",
-        "alt": "Close-up of the Fellside's front zip, storm flap and hood toggle, with rain beading on the fabric",
-        "w": 1600,
-        "h": 2000,
-        "widths": [640, 1080, 1600]
+        "alt": "Close-up of rain beading on the Fellside's 3-layer shell beside the pit zip",
+        "w": 1086,
+        "h": 1358,
+        "widths": [640, 1080, 1086]
       }
     ],
     "nf-005": [
@@ -83,16 +86,16 @@
       {
         "kind": "angle",
         "alt": "Bothy 2 Tent from the side, showing its low profile",
-        "w": 1600,
-        "h": 2000,
-        "widths": [640, 1080, 1600]
+        "w": 1551,
+        "h": 1939,
+        "widths": [640, 1080, 1551]
       },
       {
         "kind": "detail",
         "alt": "Close-up of the Bothy 2's guy line tensioner, pole clip and taped seam",
-        "w": 1600,
-        "h": 2000,
-        "widths": [640, 1080, 1600]
+        "w": 1086,
+        "h": 1358,
+        "widths": [640, 1080, 1086]
       },
       {
         "kind": "scene",
@@ -442,6 +445,52 @@
       {
         "kind": "detail",
         "alt": "Close-up of the fleece pile at the Tarn beanie's cuff",
+        "w": 1086,
+        "h": 1358,
+        "widths": [640, 1080, 1086]
+      }
+    ],
+    "nf-019": [
+      {
+        "kind": "hero",
+        "alt": "Grip Touchscreen Gloves in dark charcoal, one palm up and one palm down",
+        "w": 741,
+        "h": 926,
+        "widths": [640, 741]
+      },
+      {
+        "kind": "angle",
+        "alt": "Grip Touchscreen Gloves palms up, showing the conductive fingertip patches",
+        "w": 854,
+        "h": 1068,
+        "widths": [640, 854]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of a Grip glove's touchscreen fingertip and merino knit",
+        "w": 1086,
+        "h": 1358,
+        "widths": [640, 1080, 1086]
+      }
+    ],
+    "nf-020": [
+      {
+        "kind": "hero",
+        "alt": "Wainwright Walking Poles, a pair laid diagonally at full length",
+        "w": 787,
+        "h": 984,
+        "widths": [640, 787]
+      },
+      {
+        "kind": "angle",
+        "alt": "Wainwright Walking Poles collapsed to their packed length",
+        "w": 657,
+        "h": 821,
+        "widths": [640, 657]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of a Wainwright pole's flick lock",
         "w": 1086,
         "h": 1358,
         "widths": [640, 1080, 1086]
