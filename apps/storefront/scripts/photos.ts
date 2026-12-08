@@ -5,6 +5,9 @@
 //   so proportions never change. Too-tight shots are refused, never padded.
 //   detail shots: 4:5 as delivered. scene shots: 3:2 as delivered.
 // Also writes src/data/photo-meta.json (dimensions and the measured backdrop colour).
+// Sources are read from photo-src/ when present there, otherwise downloaded from the manifest's base.
+// Output widths never exceed the framed source: a smaller source gets its own width as the largest size.
+// `node scripts/photos.ts nf-002 nf-003` rebuilds only those products and keeps the rest of the meta.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,6 +15,7 @@ import sharp from "sharp";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cache = join(root, "scripts", ".cache");
+const local = join(root, "photo-src");
 const out = join(root, "public", "photos");
 const FILL_H = 0.76;
 const FILL_W = 0.74;
@@ -30,6 +34,7 @@ const manifest = JSON.parse(readFileSync(join(root, "src", "data", "photos.json"
 };
 
 async function fetchShot(file: string): Promise<Buffer> {
+  if (existsSync(join(local, file))) return readFileSync(join(local, file));
   mkdirSync(cache, { recursive: true });
   const p = join(cache, file);
   if (existsSync(p)) return readFileSync(p);
@@ -102,9 +107,16 @@ async function frame(img: Buffer, id: string, kind: string) {
   return { buf, bg: hex(b.bg) };
 }
 
-const meta: Record<string, { kind: string; alt: string; w: number; h: number; widths: number[] }[]> = {};
-const backdrops: string[] = [];
+type Meta = Record<string, { kind: string; alt: string; w: number; h: number; widths: number[] }[]>;
+const only = process.argv.slice(2);
+const metaPath = join(root, "src", "data", "photo-meta.json");
+const previous = only.length
+  ? (JSON.parse(readFileSync(metaPath, "utf8")) as { backdrops: string[]; photos: Meta })
+  : { backdrops: [], photos: {} };
+const meta: Meta = previous.photos;
+const backdrops: string[] = previous.backdrops;
 for (const [id, shots] of Object.entries(manifest.products)) {
+  if (only.length && !only.includes(id)) continue;
   mkdirSync(join(out, id), { recursive: true });
   meta[id] = [];
   for (const shot of shots) {
@@ -114,8 +126,12 @@ for (const [id, shots] of Object.entries(manifest.products)) {
       img = f.buf;
       backdrops.push(f.bg);
     }
-    const widths = shot.kind === "scene" ? SCENE : PORTRAIT;
+    const ladder = shot.kind === "scene" ? SCENE : PORTRAIT;
     const ratio = shot.kind === "scene" ? 2 / 3 : 5 / 4;
+    const srcW = (await sharp(img).metadata()).width ?? 0;
+    if (srcW < (ladder[0] ?? 0)) throw new Error(`${id} ${shot.kind}: source is ${srcW}px wide, below ${ladder[0]}`);
+    const widths = ladder.filter((w) => w <= srcW);
+    if (widths.at(-1) !== srcW && widths.length < ladder.length) widths.push(srcW);
     for (const w of widths) {
       await sharp(img)
         .resize(w, Math.round(w * ratio), { fit: "cover" })
@@ -127,8 +143,5 @@ for (const [id, shots] of Object.entries(manifest.products)) {
     console.log(`${id} ${shot.kind}: ${widths.join(", ")}`);
   }
 }
-writeFileSync(
-  join(root, "src", "data", "photo-meta.json"),
-  `${JSON.stringify({ backdrops, photos: meta }, null, 2)}\n`,
-);
+writeFileSync(metaPath, `${JSON.stringify({ backdrops, photos: meta }, null, 2)}\n`);
 console.log("backdrops", backdrops.join(" "));

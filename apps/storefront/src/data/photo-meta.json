@@ -1,5 +1,18 @@
 {
-  "backdrops": ["#dde2dc", "#dce1dd", "#d6dcd6", "#d5dbd6", "#dbe0d9", "#dbdfdb"],
+  "backdrops": [
+    "#dde2dc",
+    "#dce1dd",
+    "#d6dcd6",
+    "#d5dbd6",
+    "#dbe0d9",
+    "#dbdfdb",
+    "#dde2dc",
+    "#dfe4de",
+    "#e0e5df",
+    "#e1e6e0",
+    "#e1e6e0",
+    "#e2e7e1"
+  ],
   "photos": {
     "nf-001": [
       {
@@ -75,6 +88,75 @@
         "w": 2048,
         "h": 1365,
         "widths": [960, 1440, 2048]
+      }
+    ],
+    "nf-002": [
+      {
+        "kind": "hero",
+        "alt": "Fellside Waterproof Jacket (Men's) in deep slate blue-green, front three-quarter view with the hood up",
+        "w": 686,
+        "h": 858,
+        "widths": [640, 686]
+      },
+      {
+        "kind": "angle",
+        "alt": "Fellside Waterproof Jacket (Men's) from the back, showing the hood and adjustable cuffs",
+        "w": 669,
+        "h": 836,
+        "widths": [640, 669]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the Fellside (Men's) hood adjuster and stiffened peak",
+        "w": 864,
+        "h": 1080,
+        "widths": [640, 864]
+      }
+    ],
+    "nf-003": [
+      {
+        "kind": "hero",
+        "alt": "Drover Insulated Parka in deep olive, front three-quarter view, mid-thigh length with horizontal baffles",
+        "w": 728,
+        "h": 910,
+        "widths": [640, 728]
+      },
+      {
+        "kind": "angle",
+        "alt": "Drover Insulated Parka from the back, showing the insulated hood and quilting",
+        "w": 758,
+        "h": 948,
+        "widths": [640, 758]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the Drover Parka's baffles and down loft at the hem",
+        "w": 864,
+        "h": 1080,
+        "widths": [640, 864]
+      }
+    ],
+    "nf-004": [
+      {
+        "kind": "hero",
+        "alt": "Ridgeway Softshell in charcoal grey, front three-quarter view with the high collar zipped",
+        "w": 707,
+        "h": 884,
+        "widths": [640, 707]
+      },
+      {
+        "kind": "angle",
+        "alt": "Ridgeway Softshell from the back",
+        "w": 779,
+        "h": 974,
+        "widths": [640, 779]
+      },
+      {
+        "kind": "detail",
+        "alt": "Close-up of the Ridgeway Softshell's brushed stretch fabric at the shoulder",
+        "w": 864,
+        "h": 1080,
+        "widths": [640, 864]
       }
     ]
   }

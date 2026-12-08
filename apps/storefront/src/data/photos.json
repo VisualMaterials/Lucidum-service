@@ -1,5 +1,5 @@
 {
-  "_about": "Approved product photography (docs/storefront/art-direction.md). AI-generated with Higgsfield gpt_image_2_6; illustrative. Run `pnpm --filter @agent-ready/storefront photos` to (re)build public/photos from these sources.",
+  "_about": "Approved product photography (docs/storefront/art-direction.md). AI-generated (Higgsfield gpt_image_2_6; nf-002 to nf-004 in Gemini, sources in photo-src/); illustrative. Run `pnpm --filter @agent-ready/storefront photos` to (re)build public/photos from these sources.",
   "base": "https://d8j0ntlcm91z4.cloudfront.net/user_316wbslol7vICsz3IHwrgwLYqaB/",
   "products": {
     "nf-001": [
@@ -17,6 +17,57 @@
         "kind": "detail",
         "file": "hf_20261202_154158_64d42e95-383a-4b72-a7c5-6f9c9945f832.png",
         "alt": "Close-up of the Fellside's front zip, storm flap and hood toggle, with rain beading on the fabric"
+      }
+    ],
+    "nf-002": [
+      {
+        "kind": "hero",
+        "file": "nf-002-hero.jpeg",
+        "alt": "Fellside Waterproof Jacket (Men's) in deep slate blue-green, front three-quarter view with the hood up"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-002-angle.jpeg",
+        "alt": "Fellside Waterproof Jacket (Men's) from the back, showing the hood and adjustable cuffs"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-002-detail.jpeg",
+        "alt": "Close-up of the Fellside (Men's) hood adjuster and stiffened peak"
+      }
+    ],
+    "nf-003": [
+      {
+        "kind": "hero",
+        "file": "nf-003-hero.jpeg",
+        "alt": "Drover Insulated Parka in deep olive, front three-quarter view, mid-thigh length with horizontal baffles"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-003-angle.jpeg",
+        "alt": "Drover Insulated Parka from the back, showing the insulated hood and quilting"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-003-detail.jpeg",
+        "alt": "Close-up of the Drover Parka's baffles and down loft at the hem"
+      }
+    ],
+    "nf-004": [
+      {
+        "kind": "hero",
+        "file": "nf-004-hero.jpeg",
+        "alt": "Ridgeway Softshell in charcoal grey, front three-quarter view with the high collar zipped"
+      },
+      {
+        "kind": "angle",
+        "file": "nf-004-angle.jpeg",
+        "alt": "Ridgeway Softshell from the back"
+      },
+      {
+        "kind": "detail",
+        "file": "nf-004-detail.jpeg",
+        "alt": "Close-up of the Ridgeway Softshell's brushed stretch fabric at the shoulder"
       }
     ],
     "nf-005": [
