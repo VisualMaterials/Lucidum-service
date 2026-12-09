@@ -19,12 +19,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return item ? { title: item.title, description: item.description } : {};
 }
 
-const SHOT_LABEL = { hero: "Front", angle: "Another angle", detail: "Detail", scene: "On the hill" } as const;
+const SHOT_LABEL = {
+  hero: "Front",
+  onbody: "Worn",
+  angle: "Another angle",
+  detail: "Detail",
+  scene: "On the hill",
+} as const;
+/** Gallery order: the product, then worn, then the other angle and the detail. */
+const SHOT_ORDER = Object.keys(SHOT_LABEL);
 
 export default async function ProductPage({ params }: Props) {
   const item = getItem((await params).id);
   if (!item) notFound();
-  const photos = photosFor(item.id).filter((p) => p.kind !== "scene");
+  const photos = photosFor(item.id)
+    .filter((p) => p.kind !== "scene")
+    .sort((a, b) => SHOT_ORDER.indexOf(a.kind) - SHOT_ORDER.indexOf(b.kind));
   const scene = scenePhoto(item.id);
   const images: GalleryImage[] = photos.map((p) => ({
     src: `/photos/${item.id}/${p.kind}-${p.widths[1] ?? p.widths[0]}.webp`,

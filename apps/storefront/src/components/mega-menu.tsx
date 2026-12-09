@@ -8,8 +8,8 @@ import type { MenuCategory } from "@/lib/chrome";
 import { CloseMark, MenuMark, OnwardMark } from "./icons";
 import { MarketLink, MarketSelect } from "./market";
 
-const srcSet = (id: string, kind: string, widths: number[]) =>
-  widths.map((w) => `/photos/${id}/${kind}-${w}.webp ${w}w`).join(", ");
+const srcSet = (id: string, widths: number[]) =>
+  widths.map((w) => `/photos/editorial/${id}-${w}.webp ${w}w`).join(", ");
 
 export function MegaMenu({ categories }: { categories: MenuCategory[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -113,8 +113,8 @@ export function MegaMenu({ categories }: { categories: MenuCategory[] }) {
               {current.card && (
                 <MarketLink href={current.card.path} className="menu-card" tabIndex={-1} aria-hidden="true">
                   <img
-                    src={`/photos/${current.card.id}/hero-${current.card.photo.widths[0]}.webp`}
-                    srcSet={srcSet(current.card.id, "hero", current.card.photo.widths)}
+                    src={`/photos/editorial/${current.card.photo.id}-${current.card.photo.widths[0]}.webp`}
+                    srcSet={srcSet(current.card.photo.id, current.card.photo.widths)}
                     sizes="280px"
                     width={current.card.photo.w}
                     height={current.card.photo.h}

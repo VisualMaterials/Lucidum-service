@@ -387,14 +387,23 @@
   width: 100%;
   height: auto;
 }
+.menu-card::after {
+  /* a low scrim so the caption reads on any of the editorial photographs */
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(0deg, rgb(15 21 18 / 0.55), transparent);
+  pointer-events: none;
+}
 .menu-card .cap {
   position: absolute;
+  z-index: 1;
   left: 14px;
   bottom: 12px;
   right: 14px;
   font-size: 18px;
   line-height: 1.2;
-  color: var(--color-ink);
+  color: #fafaf8;
 }
 .menu-stack {
   display: none;
@@ -618,6 +627,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* E11 mirrored: the stile then stands to the right, clear of the line and search at lower left */
+  transform: scaleX(-1);
 }
 .lost::after {
   content: "";

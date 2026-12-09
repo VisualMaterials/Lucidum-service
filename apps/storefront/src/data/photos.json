@@ -1,5 +1,5 @@
 {
-  "_about": "Approved product photography (docs/storefront/art-direction.md). AI-generated (Higgsfield gpt_image_2_6; nf-002 to nf-008 in Gemini, the nf-008 detail and nf-009 onwards in ChatGPT, sources in photo-src/); illustrative. Run `pnpm --filter @agent-ready/storefront photos` to (re)build public/photos from these sources.",
+  "_about": "Approved product photography (docs/storefront/art-direction.md). AI-generated (Higgsfield gpt_image_2_6; nf-002 to nf-008 in Gemini, the nf-008 detail and nf-009 onwards in ChatGPT, sources in photo-src/); the on-body shots (kind onbody, ChatGPT) and the editorial set (E01–E12, Gemini) in Dec 2026; illustrative. Run `pnpm --filter @agent-ready/storefront photos` to (re)build public/photos from these sources.",
   "base": "https://d8j0ntlcm91z4.cloudfront.net/user_316wbslol7vICsz3IHwrgwLYqaB/",
   "products": {
     "nf-001": [
@@ -17,6 +17,11 @@
         "kind": "detail",
         "file": "nf-001-detail.png",
         "alt": "Close-up of rain beading on the Fellside's 3-layer shell beside the pit zip"
+      },
+      {
+        "kind": "onbody",
+        "file": "nf-001-onbody.png",
+        "alt": "A woman in the Fellside Waterproof Jacket, hood down and zipped, hands in its pockets"
       }
     ],
     "nf-002": [
@@ -34,6 +39,11 @@
         "kind": "detail",
         "file": "nf-002-detail.jpeg",
         "alt": "Close-up of the Fellside (Men's) hood adjuster and stiffened peak"
+      },
+      {
+        "kind": "onbody",
+        "file": "nf-002-onbody.png",
+        "alt": "A man in the Fellside Waterproof Jacket (Men's) with the hood up"
       }
     ],
     "nf-003": [
@@ -51,6 +61,11 @@
         "kind": "detail",
         "file": "nf-003-detail.jpeg",
         "alt": "Close-up of the Drover Parka's baffles and down loft at the hem"
+      },
+      {
+        "kind": "onbody",
+        "file": "nf-003-onbody.png",
+        "alt": "A grey-haired woman in the Drover Insulated Parka, hands in its pockets"
       }
     ],
     "nf-004": [
@@ -68,6 +83,11 @@
         "kind": "detail",
         "file": "nf-004-detail.jpeg",
         "alt": "Close-up of the Ridgeway Softshell's brushed stretch fabric at the shoulder"
+      },
+      {
+        "kind": "onbody",
+        "file": "nf-004-onbody.png",
+        "alt": "A runner mid-stride in the Ridgeway Softshell over a base layer"
       }
     ],
     "nf-005": [
@@ -85,6 +105,11 @@
         "kind": "detail",
         "file": "hf_20261202_155738_5bf5fc41-f08e-40b2-8642-0be602392db4.png",
         "alt": "Close-up of the Scree Mid's toe, lacing hooks and lugged sole"
+      },
+      {
+        "kind": "onbody",
+        "file": "nf-005-onbody.png",
+        "alt": "A walker's legs mid-step, knee down, in the Scree Mid Hiking Boots"
       }
     ],
     "nf-006": [
@@ -136,6 +161,11 @@
         "kind": "detail",
         "file": "nf-008-detail.png",
         "alt": "Close-up of the Cairn 28L's ventilated mesh back panel and the rain-cover pocket at the base"
+      },
+      {
+        "kind": "onbody",
+        "file": "nf-008-onbody.png",
+        "alt": "A man seen from behind at three-quarter, carrying the Cairn 28L Daypack"
       }
     ],
     "nf-009": [
@@ -153,6 +183,11 @@
         "kind": "detail",
         "file": "nf-009-detail.png",
         "alt": "Close-up of the Cairn 45L's back-length adjustment ladder"
+      },
+      {
+        "kind": "onbody",
+        "file": "nf-009-onbody.png",
+        "alt": "A woman in side view carrying the Cairn 45L Trekking Pack with the hip belt fastened"
       }
     ],
     "nf-010": [
@@ -311,6 +346,11 @@
         "kind": "detail",
         "file": "nf-018-detail.png",
         "alt": "Close-up of the fleece pile at the Tarn beanie's cuff"
+      },
+      {
+        "kind": "onbody",
+        "file": "nf-018-onbody.png",
+        "alt": "A woman in the Tarn Fleece Beanie and Grip Touchscreen Gloves, hands raised to her collar"
       }
     ],
     "nf-019": [
@@ -328,6 +368,11 @@
         "kind": "detail",
         "file": "nf-019-detail.png",
         "alt": "Close-up of a Grip glove's touchscreen fingertip and merino knit"
+      },
+      {
+        "kind": "onbody",
+        "file": "nf-018-onbody.png",
+        "alt": "A woman in the Grip Touchscreen Gloves and Tarn Fleece Beanie, hands raised to her collar"
       }
     ],
     "nf-020": [
@@ -347,5 +392,73 @@
         "alt": "Close-up of a Wainwright pole's flick lock"
       }
     ]
+  },
+  "editorial": {
+    "E01": {
+      "file": "editorial/E01.jpeg",
+      "ratio": "4:5",
+      "product": "nf-001",
+      "alt": "The Fellside Waterproof Jacket hanging from a wooden peg on the stone wall inside a bothy"
+    },
+    "E02": {
+      "file": "editorial/E02.jpeg",
+      "ratio": "4:5",
+      "product": "nf-005",
+      "alt": "A pair of muddy Scree Mid boots drying on a wet slate doorstep outside a stone cottage"
+    },
+    "E03": {
+      "file": "editorial/E03.jpeg",
+      "ratio": "4:5",
+      "product": "nf-008",
+      "alt": "The Cairn 28L Daypack resting on a dry stone wall, a valley and fells in cloud behind"
+    },
+    "E04": {
+      "file": "editorial/E04.jpeg",
+      "ratio": "4:5",
+      "product": "nf-011",
+      "alt": "The Bothy 3 Tent lit from inside, pitched in the lee of a dry stone wall at dusk"
+    },
+    "E05": {
+      "file": "editorial/E05.jpeg",
+      "ratio": "4:5",
+      "alt": "An insulated bottle, a grey beanie, a headtorch and a folded map on a bothy table by the window"
+    },
+    "E06": {
+      "file": "editorial/E06.jpeg",
+      "ratio": "1:1",
+      "alt": "Boots, trail shoes, two pairs of socks, gloves, a beanie and walking poles laid out on a slate floor"
+    },
+    "E07": {
+      "file": "editorial/E07.jpeg",
+      "ratio": "4:5",
+      "product": "nf-009",
+      "alt": "The Cairn 45L Trekking Pack leaning against a cairn on a grassy ridge under low cloud"
+    },
+    "E08": {
+      "file": "editorial/E08.jpeg",
+      "ratio": "3:2",
+      "alt": "Kit for a wet weekend laid out on a bothy floor: tent, sleeping bag, stove, canister, headtorch, bottle, jacket and socks"
+    },
+    "E09": {
+      "file": "editorial/E09.jpeg",
+      "ratio": "3:2",
+      "alt": "A phone lying face down on a slate table beside a paper map, a compass and a mug, rain on the window behind"
+    },
+    "E10": {
+      "file": "editorial/E10.jpeg",
+      "ratio": "16:9",
+      "alt": "Hill fog rolling over a fell edge above a stony path climbing into cloud"
+    },
+    "E11": {
+      "file": "editorial/E11.jpeg",
+      "ratio": "16:9",
+      "alt": "A wooden stile over a dry stone wall, fading into thick fog"
+    },
+    "E12": {
+      "file": "editorial/E12.jpeg",
+      "ratio": "3:2",
+      "product": "nf-011",
+      "alt": "The Bothy 3 Tent glowing red from a headtorch inside, pitched on a col under a night sky"
+    }
   }
 }
