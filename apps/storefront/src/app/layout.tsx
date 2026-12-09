@@ -6,6 +6,7 @@ import "@/styles/chrome.css";
 import "@/styles/shop.css";
 import "@/styles/fell.css";
 import "@/styles/try-mcp.css";
+import "@/styles/product.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { AnnouncementStrip } from "@/components/announcement";

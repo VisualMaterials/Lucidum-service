@@ -79,7 +79,7 @@ async function readJsonBody(req: IncomingMessage, limit: number): Promise<BodyRe
     return { ok: false, status: 400, message: "Parse error: the body is not valid JSON." };
   }
 }
-/** Read-only basket lookup for the storefront's checkout page (spec 04). */
+/** The storefront's basket API: GET reads a basket (checkout page, spec 04); POST changes one (Add to bag). */
 export const BASKET_API_PATH = "/api/basket";
 
 export interface ServerConfig {
@@ -565,21 +565,38 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
   };
 
   /**
-   * GET /api/basket?basket=<basket_id>: the basket, rebuilt from the catalogue, for the checkout page.
-   * Read-only, no cookies, never cached. Returns only the Basket object (the same as get_basket), or 400
-   * for a bad or expired handle. The handle is never logged (the log has the path only).
+   * /api/basket, for the storefront. No cookies, never cached, and the handle is never logged (the log has
+   * the path only). Baskets are the same signed handles the MCP basket tools use, so a basket started on
+   * the site can be finished in an assistant and the reverse.
+   * - GET ?basket=<basket_id>: the basket, rebuilt from the catalogue (the same as get_basket).
+   * - POST {"action":"create","ship_to_country"} | {"action":"add","basket_id","sku","quantity"?} |
+   *   {"action":"update","basket_id","sku","quantity"}: create_basket, add_to_basket or update_basket_line,
+   *   with the same input validation as the tools. The site's "Add to bag" (storefront-finish §9, Q2).
+   * Either returns only {basket}, or 400 with the tool's error code.
    */
-  const serveBasket = (req: IncomingMessage, res: ServerResponse) => {
+  const BASKET_ACTIONS = { create: "create_basket", add: "add_to_basket", update: "update_basket_line" } as const;
+  /** A basket call is a few short fields; anything bigger is not from the site. */
+  const MAX_BASKET_BODY_BYTES = 4096;
+  const serveBasket = async (req: IncomingMessage, res: ServerResponse) => {
     const origin = req.headers.origin;
     const cors: Record<string, string> =
       basketOrigin && origin === basketOrigin ? { "access-control-allow-origin": basketOrigin, vary: "Origin" } : {};
     const headers = { "cache-control": "no-store", ...cors };
-    if (req.method !== "GET" && req.method !== "HEAD") {
+    if (req.method === "OPTIONS" && cors["access-control-allow-origin"]) {
+      res.writeHead(204, {
+        ...headers,
+        "access-control-allow-methods": "GET, POST",
+        "access-control-allow-headers": "content-type",
+        "access-control-max-age": "600",
+      });
+      return void res.end();
+    }
+    if (req.method !== "GET" && req.method !== "HEAD" && req.method !== "POST") {
       return sendJson(
         res,
         405,
-        { error: { code: "INVALID_INPUT", message: "Method not allowed. Use GET." } },
-        { allow: "GET, HEAD", ...headers },
+        { error: { code: "INVALID_INPUT", message: "Method not allowed. Use GET or POST." } },
+        { allow: "GET, HEAD, POST", ...headers },
       );
     }
     const take = limiter?.take(clientKeyFor(req, undefined));
@@ -591,8 +608,28 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
         { "retry-after": String(take.retryAfterSeconds), ...headers },
       );
     }
-    const id = new URL(req.url ?? "/", "http://localhost").searchParams.get("basket") ?? "";
     try {
+      if (req.method === "POST") {
+        if (!(req.headers["content-type"] ?? "").startsWith("application/json")) {
+          throw new ToolFailure("INVALID_INPUT", "Send the request as application/json.");
+        }
+        const body = await readJsonBody(req, MAX_BASKET_BODY_BYTES);
+        if (!body.ok) {
+          return sendJson(res, body.status, { error: { code: "INVALID_INPUT", message: body.message } }, headers);
+        }
+        const { action, ...args } = (body.value ?? {}) as { action?: unknown };
+        const tool = typeof action === "string" ? BASKET_ACTIONS[action as keyof typeof BASKET_ACTIONS] : undefined;
+        if (!tool) throw new ToolFailure("INVALID_INPUT", 'action must be "create", "add" or "update".');
+        validate(tool, args);
+        const out =
+          tool === "create_basket"
+            ? baskets.createBasket(args as Parameters<BasketTools["createBasket"]>[0])
+            : tool === "add_to_basket"
+              ? baskets.addToBasket(args as Parameters<BasketTools["addToBasket"]>[0])
+              : baskets.updateBasketLine(args as Parameters<BasketTools["updateBasketLine"]>[0]);
+        return sendJson(res, 200, { basket: out.basket }, headers);
+      }
+      const id = new URL(req.url ?? "/", "http://localhost").searchParams.get("basket") ?? "";
       if (id.length === 0) throw new ToolFailure("INVALID_INPUT", "Add ?basket=<basket_id> to the address.");
       const { basket } = baskets.getBasket({ basket_id: id });
       return sendJson(res, 200, { basket }, headers);
@@ -655,7 +692,7 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
           "cache-control": "public, max-age=300",
         });
       }
-      if (path === BASKET_API_PATH) return serveBasket(req, res);
+      if (path === BASKET_API_PATH) return await serveBasket(req, res);
       if (path !== MCP_PATH && site) {
         const served = serveSite(req, res, path);
         if (served) logPath = served;
