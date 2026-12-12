@@ -320,7 +320,9 @@
 }
 
 /* ---------- Carousel ---------- */
+/* min-width 0: a rail inside a grid or flex parent must not widen it. */
 .rail {
+  min-width: 0;
   padding-top: 8px;
 }
 .rail-head {
@@ -376,7 +378,10 @@
   stroke: currentColor;
   stroke-width: 1.5;
 }
+/* position: relative makes the rail the containing block for absolutely positioned card parts (the
+   .sr-only stock text): without it they escaped the scroll box and widened the page on phones. */
 .rail-track {
+  position: relative;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: calc((100% - 4 * 10px) / 4.3);

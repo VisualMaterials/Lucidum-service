@@ -1,28 +1,55 @@
+// The home page (spec specs/storefront-finish/README.md §5.1, session S4). Image-led sections in the order the
+// spec gives, each built from catalogue data and the photo manifest: nothing about a product is typed in here.
 import type { CatalogItem } from "@agent-ready/contracts";
+import { Carousel } from "@/components/carousel";
 import { FellHero } from "@/components/fell-hero";
-import { PathMark } from "@/components/icons";
+import { HomeAssist } from "@/components/home-assist";
+import { OnwardMark } from "@/components/icons";
 import { MarketLink, PriceFrom } from "@/components/market";
-import { ProductPhoto } from "@/components/product-image";
-import { TryMcpButton } from "@/components/try-mcp-button";
+import { ProductCard } from "@/components/product-card";
 import {
   categories,
+  type EditorialPhoto,
+  editorialPhoto,
+  editorialSrc,
+  editorialSrcSet,
   getItem,
   heroPhoto,
   inCategory,
   items,
-  photographed,
+  onbodyPhoto,
+  type Photo,
   productPath,
-  scenePhoto,
+  shopEntry,
 } from "@/lib/catalog";
-import { categoryName, itemStock } from "@/lib/format";
+import { deliveryFacts } from "@/lib/chrome";
+import { categoryName, countryLabel } from "@/lib/format";
+import { DEMO_ASKS } from "@/lib/mcp-demos";
+
+/** The three category tiles under the hero and the image each uses (image-prompts.md E01, E02, E04). */
+const TILES = [
+  { category: "jackets", image: "E01" },
+  { category: "footwear", image: "E02" },
+  { category: "camping", image: "E04" },
+];
+
+const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+const pieces = (n: number) => `${n} ${n === 1 ? "piece" : "pieces"}`;
 
 export default function Home() {
   const lead = getItem("nf-001");
   const leadPhoto = lead ? heroPhoto(lead.id) : undefined;
-  const sceneItem = photographed.find((i) => scenePhoto(i.id));
-  const scene = sceneItem ? scenePhoto(sceneItem.id) : undefined;
-  const featured = getItem("nf-005") ?? photographed[0];
-  const others = photographed.filter((i) => i.id !== featured?.id);
+  const worn = items.flatMap((i) => {
+    const p = onbodyPhoto(i.id);
+    return p ? [{ item: i, photo: p }] : [];
+  });
+  const facts = deliveryFacts();
+  const countries = list(facts.markets.map((m) => countryLabel(m.country)));
+  const flatlay = editorialPhoto("E06");
+  const packs = editorialPhoto("E07");
+  const kit = editorialPhoto("E08");
+  const talk = editorialPhoto("E09");
+  const fog = editorialPhoto("E10");
 
   return (
     <>
@@ -36,126 +63,216 @@ export default function Home() {
         />
       )}
 
-      {/* Photographed this season: one lead piece large, the rest smaller and offset, not three equal tiles. */}
-      {featured && (
-        <section
-          aria-labelledby="new-h"
-          className="wrap mt-24 grid gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-14 md:items-end"
-        >
-          <div className="order-2 md:order-1 min-w-0">
-            <FeatureTile item={featured} sizes="(min-width: 768px) 48vw, 92vw" large />
-          </div>
-          <div className="order-1 md:order-2 min-w-0">
-            <h2 id="new-h" className="text-2xl md:text-[2.375rem] max-w-[14ch]">
-              Photographed this season
-            </h2>
-            <p className="mt-3 text-[15px] text-ink-2 max-w-[40ch]">
-              The first pieces through the studio. The rest of the range follows; until then their pages say so.
-            </p>
-            <MarketLink href="/search" className="link text-[15px] mt-3 inline-block">
-              Search all twenty pieces
-            </MarketLink>
-            <div className="mt-10 grid grid-cols-2 gap-6">
-              {others.map((i) => (
-                <FeatureTile key={i.id} item={i} sizes="(min-width: 768px) 22vw, 46vw" />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {/* Three category tiles, edge to edge. */}
+      <section aria-label="Shop by category" className="home-tiles">
+        {TILES.map(({ category, image }, n) => {
+          const photo = editorialPhoto(image);
+          const count = inCategory(category).length;
+          if (!photo || count === 0) return null;
+          return (
+            <EdTile
+              key={category}
+              photo={photo}
+              href={`/c/${category}`}
+              title={categoryName(category)}
+              go={pieces(count)}
+              sizes="(min-width: 768px) 33vw, 100vw"
+              eager={n === 0}
+            />
+          );
+        })}
+      </section>
 
-      {scene && sceneItem && (
-        <section className="mt-24 relative">
-          <ProductPhoto item={sceneItem} photo={scene} sizes="100vw" className="max-h-[82vh] object-cover" />
-          <div className="wrap">
-            <div className="md:absolute md:bottom-8 md:max-w-sm bg-canvas p-5 mt-0 rule-t md:border-0">
-              <p className="serif text-xl leading-tight">Pitch where the wall breaks the wind.</p>
-              <p className="mt-2 text-[15px] text-ink-2">
-                {sceneItem.title}: {sceneItem.description}
-              </p>
-              <MarketLink href={productPath(sceneItem)} className="link text-[15px] mt-3 inline-block">
-                See the {sceneItem.title}
-              </MarketLink>
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section
-        aria-labelledby="range-h"
-        className="wrap mt-24 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]"
-      >
-        <div>
-          <h2 id="range-h" className="text-xl">
-            The range
-          </h2>
-          <p className="mt-3 text-ink-2 text-[15px] max-w-[36ch]">
-            Twenty pieces, each with its weight, rating and delivery stated. Nothing vague.
-          </p>
-        </div>
-        <ul className="rule-t">
-          {categories.map((c) => {
-            const n = inCategory(c).length;
+      <div className="home-sec">
+        <Carousel title="New this season" seeAll={{ href: "/search", label: `All ${items.length} pieces` }}>
+          {items.map((i) => {
+            const e = shopEntry(i);
             return (
-              <li key={c} className="rule-b">
-                <MarketLink href={`/c/${c}`} className="flex items-baseline justify-between gap-6 py-4 group">
-                  <span className="text-lg font-medium tracking-tight group-hover:text-water">{categoryName(c)}</span>
-                  <span className="narrow text-[15px] text-ink-2">
-                    {n} {n === 1 ? "piece" : "pieces"}
-                  </span>
-                </MarketLink>
-              </li>
+              <ProductCard key={i.id} item={i} photos={e.photos} href={e.path} sizes="(min-width: 1024px) 23vw, 72vw" />
             );
           })}
-        </ul>
-      </section>
+        </Carousel>
+      </div>
 
-      <section className="wrap mt-24">
-        <div className="bg-band border-[1.5px] border-ink p-6 md:p-10 grid gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-end">
-          <div>
-            <h2 className="text-2xl md:text-[2.375rem] max-w-[16ch]">Your assistant can shop this store.</h2>
-            <p className="mt-4 max-w-[52ch] text-[17px]">
-              Connect Claude or another assistant and ask it what to take: what fits a budget, what's in your size, what
-              ships to you and how soon. It reads the same catalogue as these pages.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:justify-end">
-            <TryMcpButton />
-            <a href="/connect" className="link inline-flex items-center gap-2 text-[17px]">
-              <PathMark className="w-5 h-5" />
-              Connect your assistant
-            </a>
-          </div>
+      {worn.length > 0 && (
+        <div className="home-sec">
+          <Carousel title="Worn on the fell">
+            {worn.map(({ item, photo }) => (
+              <WornCard key={item.id} item={item} photo={photo} />
+            ))}
+          </Carousel>
         </div>
-      </section>
+      )}
+
+      <HomeAssist asks={DEMO_ASKS} />
+
+      {flatlay && packs && (
+        <section aria-label="Footwear and packs" className="home-two">
+          <EdTile
+            photo={flatlay}
+            href="/c/footwear"
+            title="Underfoot, and the small things"
+            go="Shop footwear"
+            sizes="(min-width: 768px) 50vw, 100vw"
+          />
+          <EdTile
+            photo={packs}
+            href="/c/bags"
+            title="Packs for a day out, or four"
+            go="Shop packs"
+            sizes="(min-width: 768px) 50vw, 100vw"
+          />
+        </section>
+      )}
+
+      {kit && talk && (
+        <section aria-labelledby="notes-h" className="home-sec home-notes">
+          <h2 id="notes-h" className="wrap notes-h">
+            Field notes
+          </h2>
+          <div className="notes">
+            <Note
+              photo={kit}
+              wide
+              title="Packing for a wet weekend"
+              body="Tell your assistant where you're going and for how long. It plans the kit from what's in stock here, sizes included, and says when it would arrive."
+              href="/connect"
+              go="Connect your assistant"
+            />
+            <Note
+              photo={talk}
+              title="How this store talks to assistants"
+              body="One catalogue behind these pages and the assistant: the same prices, stock and delivery dates."
+              href="/how-it-works"
+              go="How it works"
+            />
+          </div>
+        </section>
+      )}
+
+      {fog && (
+        <section aria-label="Delivery and returns" className="home-band">
+          <img
+            src={editorialSrc(fog)}
+            srcSet={editorialSrcSet(fog)}
+            sizes="100vw"
+            width={fog.w}
+            height={fog.h}
+            alt={fog.alt}
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="band-text">
+            <p className="serif">Delivery to {countries}.</p>
+            {facts.returns && <p className="band-sub">{facts.returns}</p>}
+          </div>
+        </section>
+      )}
     </>
   );
 }
 
-const STOCK = {
-  in: ["In stock", "text-moss"],
-  low: ["Low stock", "text-alert"],
-  out: ["Out of stock", "text-alert"],
-} as const;
-
-function FeatureTile({ item, sizes, large }: { item: CatalogItem; sizes: string; large?: boolean }) {
-  const photo = heroPhoto(item.id);
-  if (!photo) return null;
-  const [stockText, stockClass] = STOCK[itemStock(item)];
+function EdTile({
+  photo,
+  href,
+  title,
+  go,
+  sizes,
+  eager,
+}: {
+  photo: EditorialPhoto;
+  href: string;
+  title: string;
+  go: string;
+  sizes: string;
+  eager?: boolean;
+}) {
   return (
-    <MarketLink href={productPath(item)} className="group block min-w-0">
-      <ProductPhoto item={item} photo={photo} sizes={sizes} />
-      <div className="mt-3 rule-t pt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <span
-          className={`font-medium tracking-tight leading-tight group-hover:text-water ${large ? "text-xl" : "text-base"}`}
-        >
-          {item.title}
+    <MarketLink href={href} className="ed-tile">
+      <img
+        src={editorialSrc(photo)}
+        srcSet={editorialSrcSet(photo)}
+        sizes={sizes}
+        width={photo.w}
+        height={photo.h}
+        alt={photo.alt}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+      />
+      <span className="ed-cap">
+        <span className="serif ed-title">{title}</span>
+        <span className="ed-go">
+          {go}
+          <OnwardMark className="onward" />
         </span>
-        <span className="narrow text-[15px] flex gap-3">
-          <PriceFrom item={item} />
-          <span className={stockClass}>{stockText}</span>
-        </span>
-      </div>
+      </span>
     </MarketLink>
+  );
+}
+
+function WornCard({ item, photo }: { item: CatalogItem; photo: Photo }) {
+  const src = (w: number) => `/photos/${item.id}/onbody-${w}.webp`;
+  return (
+    <MarketLink href={productPath(item)} className="worn">
+      <span className="worn-tile">
+        <img
+          src={src(photo.widths[0] ?? 640)}
+          srcSet={photo.widths.map((w) => `${src(w)} ${w}w`).join(", ")}
+          sizes="(min-width: 1024px) 23vw, 72vw"
+          width={photo.w}
+          height={photo.h}
+          alt={photo.alt}
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
+      <span className="pc-text">
+        <span className="pc-name">{item.title}</span>
+        <span className="pc-price">
+          <PriceFrom item={item} />
+        </span>
+      </span>
+    </MarketLink>
+  );
+}
+
+function Note({
+  photo,
+  title,
+  body,
+  href,
+  go,
+  wide,
+}: {
+  photo: EditorialPhoto;
+  title: string;
+  body: string;
+  href: string;
+  go: string;
+  wide?: boolean;
+}) {
+  return (
+    <article className={`note ${wide ? "wide" : ""}`}>
+      <MarketLink href={href} className="note-img" tabIndex={-1} aria-hidden="true">
+        <img
+          src={editorialSrc(photo)}
+          srcSet={editorialSrcSet(photo)}
+          sizes={wide ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
+          width={photo.w}
+          height={photo.h}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </MarketLink>
+      <div className="note-text">
+        <h3 className="serif">{title}</h3>
+        <p>{body}</p>
+        <MarketLink href={href} className="quiet ed-go">
+          {go}
+          <OnwardMark className="onward" />
+        </MarketLink>
+      </div>
+    </article>
   );
 }

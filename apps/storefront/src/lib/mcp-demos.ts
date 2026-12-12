@@ -45,6 +45,9 @@ const QUESTIONS: Omit<Demo, "result">[] = [
   },
 ];
 
+/** The demo questions as a shopper would type them, for buttons that open each film. */
+export const DEMO_ASKS: { id: DemoId; ask: string }[] = QUESTIONS.map(({ id, ask }) => ({ id, ask }));
+
 export interface DemoData {
   demos: Demo[];
   /** Products with studio photography, so the panel can show their photo. */

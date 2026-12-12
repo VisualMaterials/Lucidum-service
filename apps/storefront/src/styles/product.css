@@ -468,6 +468,7 @@
 
 .pdp-rails {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 64px;
   margin-top: 96px;
 }
