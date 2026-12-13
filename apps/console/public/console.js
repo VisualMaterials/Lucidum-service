@@ -41,6 +41,8 @@ const state = {
   summary: null,
   tab: "capabilities",
   previewTarget: "live",
+  /** Show tool names and other technical detail on capability rows. */
+  tech: localStorage.getItem("console.tech") === "1",
 };
 
 const site = () => state.sites.find((s) => s.id === state.id);
@@ -58,7 +60,7 @@ function toast(text) {
 async function copy(text, label) {
   try {
     await navigator.clipboard.writeText(text);
-    toast(`${label} copied`);
+    toast(label.includes(" ") ? `${label}.` : `${label} copied`);
   } catch {
     toast(text);
   }
@@ -125,12 +127,6 @@ function renderHead() {
   // Northfield's store is the root of the deployed app; other stores come with DC4 under /s/<id>/.
   const storeUrl = s.isRoot ? s.urls.mcp.replace(/\/s\/[^/]+\/mcp$/, "/") : s.urls.mcp.replace(/mcp$/, "");
   $("open-store").href = storeUrl.startsWith("/") ? storeUrl : storeUrl;
-  const sel = $("preset");
-  sel.replaceChildren(
-    h("option", { value: "" }, "Apply a preset…"),
-    ...state.registry.presets.map((p) => h("option", { value: p.id }, p.name)),
-  );
-  sel.disabled = !state.writable;
 }
 
 function effectiveOn(id) {
@@ -143,11 +139,22 @@ function wanted(id) {
   return cap(id).status !== "planned";
 }
 
-async function stage(id, value) {
+function current(id) {
   const s = site();
-  const current = id in s.switches ? s.switches[id] : cap(id).status !== "planned";
-  if (value === current) delete state.draft[id];
-  else state.draft[id] = value;
+  return id in s.switches ? s.switches[id] : cap(id).status !== "planned";
+}
+
+function stage(id, value) {
+  return stageMany({ [id]: value });
+}
+
+async function stageMany(changes, replace = false) {
+  const s = site();
+  if (replace) state.draft = {};
+  for (const [id, value] of Object.entries(changes)) {
+    if (value === current(id)) delete state.draft[id];
+    else state.draft[id] = value;
+  }
   state.summary = null;
   renderPending();
   renderTab();
@@ -230,6 +237,14 @@ function renderCapabilities() {
       h("p", { class: "note" }, "Switches are read-only on this server (no state file). Showing the site's defaults."),
     );
   }
+  kids.push(levelPicker());
+  kids.push(
+    h(
+      "p",
+      { class: "section-intro" },
+      "Or fine-tune: switch single capabilities on or off. Nothing changes for Claude until you press Apply.",
+    ),
+  );
   for (const level of [1, 2, 3, 4, 5, 6, 7]) {
     const caps = state.registry.capabilities.filter((c) => c.level === level);
     if (!caps.length) continue;
@@ -248,6 +263,57 @@ function renderCapabilities() {
     );
   }
   panel.replaceChildren(...kids);
+}
+
+const LEVEL_LINE = {
+  l1: "Claude can search the catalogue, check stock and delivery.",
+  l2: "Results show as product cards inside the chat.",
+  l3: "Claude follows the store's guides, prompts and size advice.",
+  l4: "Shoppers sign in to see orders and saved sizes.",
+  l5: "Claude builds a basket and hands over to the store's checkout.",
+};
+
+/** The preset whose switches match what the site would run with the draft applied, if any. */
+function matchingPreset() {
+  return state.registry.presets.find((p) =>
+    state.registry.capabilities.every(
+      (c) => c.status === "floor" || c.status === "planned" || (p.switches[c.id] ?? false) === wanted(c.id),
+    ),
+  );
+}
+
+function levelPicker() {
+  const match = matchingPreset();
+  return h(
+    "section",
+    { class: "levels", "aria-labelledby": "levels-title" },
+    h(
+      "div",
+      { class: "levels-head" },
+      h("h2", { id: "levels-title" }, "How far can the assistant go at this store?"),
+      h("p", { class: "muted" }, match ? `Now: ${match.name}` : "Now: a custom mix"),
+    ),
+    h(
+      "div",
+      { class: "level-steps", role: "radiogroup", "aria-labelledby": "levels-title" },
+      ...state.registry.presets.map((p) =>
+        h(
+          "button",
+          {
+            type: "button",
+            role: "radio",
+            class: "level-step",
+            "aria-checked": String(match?.id === p.id),
+            disabled: !state.writable,
+            onclick: () => stageMany(p.switches, true),
+          },
+          h("span", { class: "n" }, p.id.toUpperCase()),
+          h("span", { class: "name" }, state.registry.levels[p.level]),
+          h("span", { class: "line" }, LEVEL_LINE[p.id] ?? ""),
+        ),
+      ),
+    ),
+  );
 }
 
 function capRow(c) {
@@ -282,8 +348,7 @@ function capRow(c) {
         ...c.surfaces.map((sf) =>
           h("span", { class: `chip${sf === "chatgpt" ? " unverified" : ""}` }, SURFACE_LABEL[sf]),
         ),
-        ...provides.slice(0, 6).map((t) => h("span", { class: "chip code" }, t)),
-        provides.length > 6 ? h("span", { class: "chip" }, `+${provides.length - 6} more`) : null,
+        ...(state.tech ? provides.map((t) => h("span", { class: "chip code" }, t)) : []),
       ),
     ),
     h(
@@ -678,12 +743,30 @@ $("discard").addEventListener("click", () => {
   state.summary = null;
   render();
 });
-$("preset").addEventListener("change", (e) => {
-  const v = e.target.value;
-  e.target.value = "";
-  applyPreset(v);
+$("copy-mcp").addEventListener("click", () =>
+  copy(
+    site().urls.mcp,
+    "Connector link copied. In Claude, open Settings, Connectors, Add custom connector, and paste it",
+  ),
+);
+$("tech").addEventListener("change", (e) => {
+  state.tech = e.target.checked;
+  localStorage.setItem("console.tech", state.tech ? "1" : "0");
+  renderTab();
 });
-$("copy-mcp").addEventListener("click", () => copy(site().urls.mcp, "MCP URL"));
+$("theme").addEventListener("click", () => {
+  const light = document.documentElement.dataset.theme !== "light";
+  setTheme(light ? "light" : "dark");
+  localStorage.setItem("console.theme", light ? "light" : "dark");
+});
+function setTheme(t) {
+  if (t === "light") document.documentElement.dataset.theme = "light";
+  else delete document.documentElement.dataset.theme;
+  $("theme").setAttribute("aria-pressed", String(t === "light"));
+  $("theme-label").textContent = t === "light" ? "Dark mode" : "Light mode";
+}
+setTheme(localStorage.getItem("console.theme") === "light" ? "light" : "dark");
+$("tech").checked = state.tech;
 $("new-site").addEventListener("click", () => $("new-site-dialog").showModal());
 
 const tabs = ["capabilities", "preview", "scenes", "across", "site"];

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
   <title>Demo console</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/console/console.css">
@@ -19,7 +20,11 @@
       <p class="rail-label" id="sites-label">Sites</p>
       <nav aria-labelledby="sites-label"><ul class="site-list" id="site-list"></ul></nav>
       <button class="new-site" id="new-site" type="button">New site</button>
-      <p class="rail-foot"><kbd>⌘</kbd><kbd>K</kbd> switch site</p>
+      <div class="rail-foot">
+        <label class="check"><input type="checkbox" id="tech"> Show technical details</label>
+        <button class="link-btn" id="theme" type="button" aria-pressed="false"><span id="theme-label">Light mode</span></button>
+        <p><kbd>⌘</kbd><kbd>K</kbd> switch site</p>
+      </div>
     </aside>
 
     <main id="main" class="main" tabindex="-1">
@@ -30,11 +35,7 @@
         </div>
         <div class="head-actions">
           <a class="btn ghost" id="open-store" href="/" target="_blank" rel="noopener">Open store <span aria-hidden="true">↗</span></a>
-          <button class="btn ghost" id="copy-mcp" type="button">Copy MCP URL</button>
-          <label class="preset">
-            <span class="sr-only">Apply a preset</span>
-            <select id="preset"></select>
-          </label>
+          <button class="btn primary" id="copy-mcp" type="button">Connect to Claude</button>
         </div>
       </header>
 
@@ -47,11 +48,11 @@
       </div>
 
       <div class="tabs" role="tablist" aria-label="Views">
-        <button type="button" role="tab" id="tab-capabilities" aria-controls="panel-capabilities" aria-selected="true">Capabilities</button>
-        <button type="button" role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="false" tabindex="-1">Preview</button>
-        <button type="button" role="tab" id="tab-scenes" aria-controls="panel-scenes" aria-selected="false" tabindex="-1">Scenes</button>
-        <button type="button" role="tab" id="tab-across" aria-controls="panel-across" aria-selected="false" tabindex="-1">Across sites</button>
-        <button type="button" role="tab" id="tab-site" aria-controls="panel-site" aria-selected="false" tabindex="-1">Site</button>
+        <button type="button" role="tab" id="tab-capabilities" aria-controls="panel-capabilities" aria-selected="true">Switches</button>
+        <button type="button" role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="false" tabindex="-1">What Claude sees</button>
+        <button type="button" role="tab" id="tab-scenes" aria-controls="panel-scenes" aria-selected="false" tabindex="-1">Demo scripts</button>
+        <button type="button" role="tab" id="tab-across" aria-controls="panel-across" aria-selected="false" tabindex="-1">Compare sites</button>
+        <button type="button" role="tab" id="tab-site" aria-controls="panel-site" aria-selected="false" tabindex="-1">Details</button>
       </div>
 
       <section role="tabpanel" id="panel-capabilities" aria-labelledby="tab-capabilities" class="panel"></section>
