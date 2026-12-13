@@ -43,6 +43,15 @@ importers:
         specifier: 9.15.0
         version: 9.15.0
 
+  apps/console:
+    devDependencies:
+      '@agent-ready/capabilities':
+        specifier: workspace:*
+        version: link:../../packages/capabilities
+      playwright:
+        specifier: 1.63.0
+        version: 1.63.0
+
   apps/server:
     dependencies:
       '@agent-ready/auth':

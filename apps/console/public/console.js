@@ -41,6 +41,10 @@ const state = {
   summary: null,
   tab: "capabilities",
   previewTarget: "live",
+  /** Tool picked in "Try a call" (and in the link). */
+  tryTool: undefined,
+  /** Run the picked tool once when the panel opens (from a showcase link). */
+  autoRun: false,
   /** Show tool names and other technical detail on capability rows. */
   tech: localStorage.getItem("console.tech") === "1",
 };
@@ -73,10 +77,48 @@ async function load(keepId) {
   if (registry) state.registry = registry;
   state.sites = sites.sites;
   state.writable = sites.writable;
-  const fromHash = decodeURIComponent(location.hash.slice(1));
-  state.id = [keepId, fromHash, state.id].find((x) => x && state.sites.some((s) => s.id === x)) || state.sites[0]?.id;
+  const route = readRoute();
+  state.id = [keepId, route.site, state.id].find((x) => x && state.sites.some((s) => s.id === x)) || state.sites[0]?.id;
+  if (!keepId) applyRoute(route);
   render();
+  if (!keepId && route.tab === "capabilities" && route.item) openShowcase(route.item, 0);
 }
+
+/* ---------- links: #<site>/<tab>[/<item>] ---------- */
+
+const SLUG = { capabilities: "switches", preview: "claude", scenes: "scripts", across: "compare", site: "details" };
+const FROM_SLUG = Object.fromEntries(Object.entries(SLUG).map(([k, v]) => [v, k]));
+
+function readRoute() {
+  const [site, tab, item] = location.hash.slice(1).split("/").map(decodeURIComponent);
+  return { site, tab: FROM_SLUG[tab] ?? "capabilities", item };
+}
+
+function applyRoute(route) {
+  state.tab = route.tab;
+  if (route.tab === "preview" && route.item) state.tryTool = route.item;
+}
+
+/** A link to a place in the console, for sharing or bookmarking. */
+function linkTo(tab, item) {
+  return `#${[state.id, SLUG[tab], item].filter(Boolean).map(encodeURIComponent).join("/")}`;
+}
+
+function writeRoute(item) {
+  history.replaceState(null, "", linkTo(state.tab, item));
+}
+
+window.addEventListener("hashchange", () => {
+  const route = readRoute();
+  if (route.site && route.site !== state.id && state.sites.some((s) => s.id === route.site)) {
+    state.id = route.site;
+    state.draft = {};
+    state.summary = null;
+  }
+  applyRoute(route);
+  render();
+  if (route.tab === "capabilities" && route.item) openShowcase(route.item, 0);
+});
 
 function selectSite(id) {
   if (id === state.id) return;
@@ -84,7 +126,6 @@ function selectSite(id) {
   state.id = id;
   state.draft = {};
   state.summary = null;
-  history.replaceState(null, "", `#${encodeURIComponent(id)}`);
   render();
 }
 
@@ -124,9 +165,9 @@ function renderHead() {
   $("site-name").textContent = s.name;
   $("site-vertical").textContent = `${s.vertical} · ${s.items} products · ${s.markets.join(", ")}`;
   document.title = `${s.name} · Demo console`;
-  // Northfield's store is the root of the deployed app; other stores come with DC4 under /s/<id>/.
-  const storeUrl = s.isRoot ? s.urls.mcp.replace(/\/s\/[^/]+\/mcp$/, "/") : s.urls.mcp.replace(/mcp$/, "");
-  $("open-store").href = storeUrl.startsWith("/") ? storeUrl : storeUrl;
+  // The store link comes from STORE_URL (or PUBLIC_URL); other sites' stores come with DC4.
+  $("open-store").hidden = !s.urls.store;
+  if (s.urls.store) $("open-store").href = `${s.urls.store}/`;
 }
 
 function effectiveOn(id) {
@@ -192,6 +233,7 @@ function renderPending() {
 }
 
 function renderTab() {
+  if (state.id) writeRoute(state.tab === "preview" ? state.tryTool : undefined);
   for (const t of ["capabilities", "preview", "scenes", "across", "site"]) {
     const on = t === state.tab;
     $(`tab-${t}`).setAttribute("aria-selected", String(on));
@@ -316,6 +358,135 @@ function levelPicker() {
   );
 }
 
+const WHERE = { chat: "In the chat", store: "On the store" };
+
+function showcaseStrip(c) {
+  const items = site().showcase?.[c.id] ?? [];
+  if (!items.length) return null;
+  return h(
+    "ul",
+    { class: "shots", "aria-label": `Where you'll see ${c.name}` },
+    ...items.map((it, i) =>
+      h(
+        "li",
+        {},
+        h(
+          "button",
+          { type: "button", class: `shot${it.image ? "" : " text"}`, onclick: () => openShowcase(c.id, i) },
+          it.image
+            ? h("img", { src: it.image, alt: "", loading: "lazy", width: "168", height: "105" })
+            : h("span", { class: "shot-quote" }, it.prompt ? `“${it.prompt}”` : it.label),
+          h("span", { class: "shot-where" }, WHERE[it.where]),
+          h("span", { class: "shot-label" }, it.label),
+        ),
+      ),
+    ),
+  );
+}
+
+function storeLink(it) {
+  const base = site().urls.store;
+  return base && it.path ? `${base}${it.path}` : "";
+}
+
+function openShowcase(capId, index) {
+  const c = cap(capId);
+  const items = site()?.showcase?.[capId] ?? [];
+  if (!c || !items.length) return;
+  let i = Math.min(Math.max(index, 0), items.length - 1);
+  const dlg = $("showcase");
+  const draw = () => {
+    const it = items[i];
+    const href = storeLink(it);
+    const actions = [
+      href ? h("a", { class: "btn primary", href, target: "_blank", rel: "noopener" }, "Open on the store ↗") : null,
+      it.tool && site().effective.tools.includes(it.tool)
+        ? h(
+            "button",
+            {
+              type: "button",
+              class: `btn${href ? "" : " primary"}`,
+              onclick: () => {
+                dlg.close();
+                state.tab = "preview";
+                state.tryTool = it.tool;
+                state.autoRun = true;
+                renderTab();
+                $("try")?.scrollIntoView({ block: "start" });
+              },
+            },
+            "See what Claude gets",
+          )
+        : null,
+      it.prompt
+        ? h("button", { type: "button", class: "btn", onclick: () => copy(it.prompt, "Prompt") }, "Copy prompt")
+        : null,
+      h("button", { type: "button", class: "btn", onclick: () => copy(location.href, "Link") }, "Copy link"),
+    ];
+    $("showcase-body").replaceChildren(
+      ...[
+        h(
+          "div",
+          { class: "sc-head" },
+          h("p", { class: "sc-where" }, `${c.name} · ${WHERE[it.where]}`),
+          h("h2", { id: "showcase-title" }, it.label),
+        ),
+        it.image
+          ? h("img", { class: "sc-img", src: it.image, alt: `${it.label}: ${WHERE[it.where].toLowerCase()}` })
+          : null,
+        it.image && it.where === "chat"
+          ? h(
+              "p",
+              { class: "muted small" },
+              "Shot from the local preview host with mock data, not a screenshot of Claude.",
+            )
+          : null,
+        it.prompt ? h("blockquote", { class: "sc-prompt" }, h("span", { class: "muted" }, "Ask: "), it.prompt) : null,
+        !effectiveOn(c.id) && c.status !== "floor"
+          ? h(
+              "p",
+              { class: "why" },
+              "This capability is off on this site right now, so Claude won't show this until you switch it on.",
+            )
+          : null,
+        it.where === "store" && !href
+          ? h("p", { class: "muted small" }, "Store links need STORE_URL (or PUBLIC_URL) set on the server.")
+          : null,
+        h("div", { class: "sc-actions" }, ...actions),
+        items.length > 1
+          ? h(
+              "div",
+              { class: "sc-nav" },
+              h(
+                "button",
+                { type: "button", class: "btn small", disabled: i === 0, onclick: () => step(-1) },
+                "← Previous",
+              ),
+              h("span", { class: "muted" }, `${i + 1} of ${items.length}`),
+              h(
+                "button",
+                {
+                  type: "button",
+                  class: "btn small",
+                  disabled: i === items.length - 1,
+                  onclick: () => step(1),
+                },
+                "Next →",
+              ),
+            )
+          : null,
+      ].filter(Boolean),
+    );
+  };
+  function step(d) {
+    i += d;
+    draw();
+  }
+  draw();
+  writeRoute(capId);
+  if (!dlg.open) dlg.showModal();
+}
+
 function capRow(c) {
   const r = site().effective.off[c.id];
   const locked =
@@ -326,7 +497,7 @@ function capRow(c) {
   const provides = [...(c.provides.tools ?? []), ...(c.provides.prompts?.includes("*") ? ["prompts"] : [])];
   return h(
     "div",
-    { class: `cap${changed ? " changed" : ""}${c.status === "planned" ? " planned" : ""}` },
+    { class: `cap${changed ? " changed" : ""}${c.status === "planned" ? " planned" : ""}`, id: `cap-${c.id}` },
     h("button", {
       type: "button",
       role: "switch",
@@ -342,6 +513,7 @@ function capRow(c) {
       h("h3", {}, c.name),
       h("p", {}, c.oneLiner),
       why && !changed ? h("p", { class: "why" }, why) : null,
+      showcaseStrip(c),
       h(
         "div",
         { class: "bits" },
@@ -468,7 +640,12 @@ function tryPanel(s) {
   const args = h("textarea", { id: "try-args", spellcheck: "false" });
   const out = h("pre", { class: "out", hidden: true });
   const fill = () => (args.value = JSON.stringify(sampleArgs(select.value, s), null, 2));
-  select.addEventListener("change", fill);
+  select.addEventListener("change", () => {
+    state.tryTool = select.value;
+    writeRoute(select.value);
+    fill();
+  });
+  if (state.tryTool && tools.includes(state.tryTool)) select.value = state.tryTool;
   fill();
   const run = async () => {
     out.hidden = false;
@@ -486,9 +663,13 @@ function tryPanel(s) {
       out.textContent = e.message;
     }
   };
+  if (state.tryTool && tools.includes(state.tryTool) && state.autoRun) {
+    state.autoRun = false;
+    queueMicrotask(run);
+  }
   return h(
     "div",
-    { class: "box" },
+    { class: "box", id: "try" },
     h("h2", {}, "Try a call"),
     h(
       "p",
@@ -768,10 +949,18 @@ function setTheme(t) {
 setTheme(localStorage.getItem("console.theme") === "light" ? "light" : "dark");
 $("tech").checked = state.tech;
 $("new-site").addEventListener("click", () => $("new-site-dialog").showModal());
+$("showcase").addEventListener("close", () => {
+  if (state.tab === "capabilities") writeRoute();
+});
+$("showcase-close").addEventListener("click", () => $("showcase").close());
+$("showcase").addEventListener("click", (e) => {
+  if (e.target === $("showcase")) $("showcase").close();
+});
 
 const tabs = ["capabilities", "preview", "scenes", "across", "site"];
 for (const t of tabs) {
   $(`tab-${t}`).addEventListener("click", () => {
+    if (t !== "preview") state.tryTool = undefined;
     state.tab = t;
     renderTab();
   });

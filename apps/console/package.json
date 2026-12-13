@@ -3,5 +3,12 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "The demo console UI (specs/demo-console, DC3): static files served by the server's private admin port."
+  "description": "The demo console UI (specs/demo-console, DC3): static files served by the server's private admin port.",
+  "scripts": {
+    "shots": "node scripts/site-shots.ts"
+  },
+  "devDependencies": {
+    "@agent-ready/capabilities": "workspace:*",
+    "playwright": "1.63.0"
+  }
 }

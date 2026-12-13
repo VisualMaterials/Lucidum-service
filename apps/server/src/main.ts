@@ -43,6 +43,7 @@ if (packs.length) {
       router,
       ui: consoleUi(),
       ...(process.env.PUBLIC_URL ? { publicUrl: process.env.PUBLIC_URL } : {}),
+      ...(process.env.STORE_URL ? { storeUrl: process.env.STORE_URL } : {}),
     });
     const { origin } = await listenAdmin(admin, Number(adminPort), process.env.ADMIN_HOST ?? "127.0.0.1");
     process.stderr.write(`Console on ${origin}/console/ (private: never expose this port)\n`);
