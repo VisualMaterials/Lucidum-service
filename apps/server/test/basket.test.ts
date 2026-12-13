@@ -249,6 +249,16 @@ describe("start_checkout", () => {
     expect(out.note).toMatch(/no payment is taken/);
   });
 
+  it("keeps a site's path prefix (/s/<id>) in the checkout link", async () => {
+    const site = clone();
+    site.store.base_url = "https://example.test/s/sorrel-and-fig";
+    const { create, add, call } = await setup({ catalog: site });
+    const b = await add((await create()).basket_id, "NF-017-STD");
+    const out = (await call("start_checkout", { basket_id: b.basket_id }))
+      .structuredContent as unknown as StartCheckoutOutput;
+    expect(new URL(out.checkout_url).pathname).toBe("/s/sorrel-and-fig/checkout");
+  });
+
   it("refuses an empty basket", async () => {
     const { create, call } = await setup();
     const r = await call("start_checkout", { basket_id: (await create()).basket_id });

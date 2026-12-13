@@ -17,5 +17,5 @@
     "types": ["node"]
   },
   "include": ["packages/*/src", "packages/*/test", "apps/*/src", "apps/*/test", "tests", "vitest.config.ts"],
-  "exclude": ["apps/storefront"]
+  "exclude": ["apps/storefront", "apps/boutique"]
 }

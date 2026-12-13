@@ -47,6 +47,8 @@ export interface SiteRouterOptions {
   basketSecret: string;
   /** Id of the pack the root URL serves. Default "northfield". */
   rootSite?: string;
+  /** A site's own storefront export, served under /s/<id>/ (built with that basePath), by site id. */
+  storefronts?: Record<string, string>;
 }
 
 export interface SiteView {
@@ -114,6 +116,7 @@ export function createSiteRouter(opts: SiteRouterOptions): SiteRouter {
         },
         capabilities: eff,
         ...(g ? { guidance: g } : {}),
+        ...(opts.storefronts?.[pack.json.id] ? { site: { root: opts.storefronts[pack.json.id] as string } } : {}),
       });
       servers.set(k, s);
     }

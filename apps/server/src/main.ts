@@ -1,5 +1,7 @@
 // Local dev server: `pnpm dev`. Configured from environment variables (see config.ts).
 import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { loadSitePacks, SITES_DIR } from "@agent-ready/capabilities";
 import { createAdminHandler, listenAdmin } from "./admin.ts";
 import { ephemeralBasketSecret } from "./basket-token.ts";
@@ -33,7 +35,10 @@ if (packs.length) {
     process.stderr.write(`CONSOLE_STATE_PATH ${statePath} is not writable: switches stay at the site defaults.\n`);
   }
   const { catalog: _c, auth: _a, accounts: _ac, authServer: _as, site: _s, basket: _b, ...shared } = config;
-  const router = createSiteRouter({ packs, state, root, shared, basketSecret });
+  // Site storefronts (static exports built with basePath /s/<id>): the boutique's, when it has been built.
+  const boutique = process.env.BOUTIQUE_DIST ?? fileURLToPath(new URL("../../boutique/out", import.meta.url));
+  const storefronts = existsSync(join(boutique, "index.html")) ? { "sorrel-and-fig": boutique } : {};
+  const router = createSiteRouter({ packs, state, root, shared, basketSecret, storefronts });
   handler = router.handleHttp;
   process.stderr.write(`Sites: ${packs.map((p) => `/s/${p.json.id}/`).join(", ")}\n`);
 

@@ -1,5 +1,5 @@
 // Per-site prompts, guides and skills from the site pack (specs/sites/sorrel-and-fig.md, section 7).
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer as createHttp, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -18,6 +18,7 @@ const packs = loadSitePacks();
 let base: string;
 let server: Server;
 let id = 0;
+let storefront = "";
 async function rpc(path: string, method: string, params: Record<string, unknown> = {}) {
   const res = await fetch(`${base}${path}`, {
     method: "POST",
@@ -29,12 +30,34 @@ async function rpc(path: string, method: string, params: Record<string, unknown>
 
 beforeAll(async () => {
   const root = createServer({ ...shared, basket: { secret: SECRET } });
-  const router = createSiteRouter({ packs, state: memoryState(), root, shared, basketSecret: SECRET });
+  storefront = mkdtempSync(join(tmpdir(), "sf-store-"));
+  writeFileSync(join(storefront, "index.html"), "<!DOCTYPE html><title>Sorrel shop</title>");
+  const router = createSiteRouter({
+    packs,
+    state: memoryState(),
+    root,
+    shared,
+    basketSecret: SECRET,
+    storefronts: { "sorrel-and-fig": storefront },
+  });
   server = createHttp((req, res) => void router.handleHttp(req, res));
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 });
-afterAll(() => server.close());
+afterAll(() => {
+  server.close();
+  rmSync(storefront, { recursive: true, force: true });
+});
+
+describe("site storefronts", () => {
+  it("serves a site's own storefront under /s/<id>/, and Northfield's site keeps none", async () => {
+    const sf = await fetch(`${base}/s/sorrel-and-fig/`);
+    expect(sf.status).toBe(200);
+    expect(await sf.text()).toContain("Sorrel shop");
+    const nf = await fetch(`${base}/s/northfield/`);
+    expect(await nf.text()).not.toContain("Sorrel shop");
+  });
+});
 
 const SF = "/s/sorrel-and-fig/mcp";
 
