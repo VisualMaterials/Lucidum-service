@@ -213,7 +213,7 @@ serve Northfield exactly as before. The admin API that changes the switches list
 that must never be public.
 
 1. **Volume for the switch state** (about 1 GB, $0.15/month on Fly's price list):
-   `fly volumes create console_data --size 1 --region cdg -a dry-water-8759`
+   `fly volumes create console_data --size 1 --region lhr -a dry-water-8759` (Fly no longer offers cdg for new volumes, so the app moved to London on 13 Dec 2026)
 2. **fly.toml** additions:
 
    ```toml
