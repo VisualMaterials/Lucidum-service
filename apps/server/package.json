@@ -19,6 +19,7 @@
     "ajv": "^8.20.0"
   },
   "devDependencies": {
-    "jose": "^6.2.18"
+    "jose": "^6.2.18",
+    "@agent-ready/capabilities": "workspace:*"
   }
 }
