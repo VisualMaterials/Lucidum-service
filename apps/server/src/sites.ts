@@ -25,6 +25,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import type { ConsoleState } from "./console-state.ts";
 import { type AgentReadyServer, createServer, type ServerConfig } from "./server.ts";
+import { loadSiteGuidance, type SiteGuidance } from "./site-guidance.ts";
 
 export const SITE_PREFIX = "/s/";
 const SITE_PATH = /^\/s\/([a-z][a-z0-9-]{1,30}[a-z0-9])(\/.*)?$/;
@@ -85,6 +86,17 @@ export function createSiteRouter(opts: SiteRouterOptions): SiteRouter {
   const rootSite = opts.rootSite ?? "northfield";
   const packs = new Map(opts.packs.map((p) => [p.json.id, p]));
   const servers = new Map<string, AgentReadyServer>();
+  // Sites other than the root one serve their own prompts, guides and skills from the pack (never Northfield's).
+  const guidance = new Map<string, SiteGuidance>();
+  const guidanceFor = (pack: SitePack): SiteGuidance | undefined => {
+    if (pack.json.id === rootSite) return undefined;
+    let g = guidance.get(pack.json.id);
+    if (!g) {
+      g = loadSiteGuidance(pack.dir, pack.json.id);
+      guidance.set(pack.json.id, g);
+    }
+    return g;
+  };
 
   const switchesFor = (pack: SitePack): Switches => ({ ...pack.defaults, ...opts.state.get(pack.json.id) });
   const effectiveFor = (pack: SitePack, switches: Switches) => resolve(switches, pack.catalog, SITE_UNAVAILABLE);
@@ -93,6 +105,7 @@ export function createSiteRouter(opts: SiteRouterOptions): SiteRouter {
     const k = `${pack.json.id}:${key}:${degraded ? "degraded" : "full"}`;
     let s = servers.get(k);
     if (!s) {
+      const g = guidanceFor(pack);
       s = createServer({
         ...opts.shared,
         catalog: degraded ? degradeCatalog(pack.catalog) : pack.catalog,
@@ -100,6 +113,7 @@ export function createSiteRouter(opts: SiteRouterOptions): SiteRouter {
           secret: pack.json.id === rootSite ? opts.basketSecret : siteBasketSecret(opts.basketSecret, pack.json.id),
         },
         capabilities: eff,
+        ...(g ? { guidance: g } : {}),
       });
       servers.set(k, s);
     }

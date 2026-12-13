@@ -45,9 +45,10 @@ import { BasketSigner, ephemeralBasketSecret } from "./basket-token.ts";
 import { errorResult, INTERNAL_MESSAGE, ToolFailure } from "./errors.ts";
 import { GUIDE_TEMPLATES, guideDocs } from "./guides.ts";
 import { type Logger, stdoutLogger } from "./logging.ts";
-import { getPrompt, listPrompts } from "./prompts.ts";
+import { getPrompt, listPrompts, PROMPTS } from "./prompts.ts";
 import { DEFAULT_RATE_LIMIT, type RateLimitConfig, TokenBucketLimiter } from "./rate-limit.ts";
 import { loadSite, SECURITY_HEADERS } from "./site.ts";
+import type { SiteGuidance } from "./site-guidance.ts";
 import { MEASUREMENTS, neededMeasurement, recommendSize } from "./sizing.ts";
 import { getSkillResult, listSkillsResult, loadSkill, SKILL_NAMES, SKILLS_EXTENSION } from "./skills.ts";
 import { CatalogTools, type Clock } from "./tools.ts";
@@ -156,6 +157,11 @@ export interface ServerConfig {
    * gets a plain NOT_FOUND error naming the capability. Absent: everything this server has is served.
    */
   capabilities?: () => Effective;
+  /**
+   * Demo console sites other than Northfield: prompts, guides and skills from the site pack
+   * (site-guidance.ts). Absent: Northfield's, from code, exactly as before.
+   */
+  guidance?: SiteGuidance;
 }
 
 /** Sign-in requests per client address: a sign-in takes about six; untuned demo values. */
@@ -268,8 +274,11 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
   );
   const basketOrigin = config.basket?.allowedOrigin;
 
-  const guides = guideDocs(catalog);
-  const skills = SKILL_NAMES.map((n) => loadSkill(n));
+  const g = config.guidance;
+  const prompts = g ? g.prompts : PROMPTS;
+  const guides = g ? g.guides.map((d) => ({ ...d, render: () => d.text })) : guideDocs(catalog);
+  const guideTemplates = g ? [] : GUIDE_TEMPLATES;
+  const skills = g ? g.skills : SKILL_NAMES.map((n) => loadSkill(n));
   const skillFiles = skills.flatMap((s) => s.files);
 
   // Demo console switches (DC2). Read per request so a change applies on the next call.
@@ -484,12 +493,12 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     });
 
     server.setRequestHandler(ListPromptsRequestSchema, () => {
-      const all = listPrompts();
+      const all = listPrompts(prompts);
       return { ...all, prompts: all.prompts.filter((p) => promptOn(p.name)) };
     });
     server.setRequestHandler(GetPromptRequestSchema, (req) => {
       if (!promptOn(req.params.name)) throw new McpError(ErrorCode.InvalidParams, `Unknown prompt ${req.params.name}.`);
-      return getPrompt(req.params.name, req.params.arguments);
+      return getPrompt(req.params.name, req.params.arguments, prompts);
     });
 
     server.setRequestHandler(ListResourcesRequestSchema, () => ({
@@ -506,7 +515,7 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
       ].filter((r) => resourceOn(r.uri)),
     }));
     server.setRequestHandler(ListResourceTemplatesRequestSchema, () => ({
-      resourceTemplates: GUIDE_TEMPLATES.filter((t) => resourceOn(t.uriTemplate)).map((t) => ({ ...t })),
+      resourceTemplates: guideTemplates.filter((t) => resourceOn(t.uriTemplate)).map((t) => ({ ...t })),
     }));
     server.setRequestHandler(ReadResourceRequestSchema, (req) => {
       const { uri } = req.params;
