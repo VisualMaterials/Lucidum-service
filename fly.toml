@@ -17,6 +17,15 @@ primary_region = "cdg"
   # default (30 burst, 1/s); untuned demo values, revisit with real traffic.
   RATE_LIMIT_CAPACITY = "120"
   RATE_LIMIT_REFILL_PER_SEC = "4"
+  # Demo console (docs/deploy.md): switch state on the volume below, and the admin API bound to
+  # Fly's private network only. No [[services]] entry routes public traffic to 8081.
+  CONSOLE_STATE_PATH = "/data/console-state.json"
+  ADMIN_PORT = "8081"
+  ADMIN_HOST = "fly-local-6pn"
+
+[mounts]
+  source = "console_data"
+  destination = "/data"
 
 [http_service]
   internal_port = 8080
