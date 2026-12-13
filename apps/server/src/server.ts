@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
+import { capabilityFor, type Effective, servesName, servesResource } from "@agent-ready/capabilities";
 import { loadCatalog, loadDemoAccounts } from "@agent-ready/catalog-core";
 import {
   type Catalog,
@@ -149,6 +150,12 @@ export interface ServerConfig {
    * storefront is same-origin and needs none).
    */
   basket?: { secret?: string; allowedOrigin?: string };
+  /**
+   * Demo console (DC2): the site's live capability switches, read on every request. Tools, prompts,
+   * resources and skills of switched-off capabilities are not listed, and a call to a switched-off tool
+   * gets a plain NOT_FOUND error naming the capability. Absent: everything this server has is served.
+   */
+  capabilities?: () => Effective;
 }
 
 /** Sign-in requests per client address: a sign-in takes about six; untuned demo values. */
@@ -265,6 +272,22 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
   const skills = SKILL_NAMES.map((n) => loadSkill(n));
   const skillFiles = skills.flatMap((s) => s.files);
 
+  // Demo console switches (DC2). Read per request so a change applies on the next call.
+  const live = () => config.capabilities?.();
+  const toolOn = (name: string) => live()?.tools.includes(name) ?? true;
+  const promptOn = (name: string) => {
+    const e = live();
+    return e ? servesName(e.prompts, name) : true;
+  };
+  const resourceOn = (uri: string) => {
+    const e = live();
+    return e ? servesResource(e, uri) : true;
+  };
+  const liveSkills = () => {
+    const e = live();
+    return e ? skills.filter((sk) => servesName(e.skills, sk.frontmatter.name ?? "")) : skills;
+  };
+
   /**
    * recommend_size, with one optional round of form elicitation: when nothing usable was
    * given and the client can show a form, ask for the single missing measurement, then
@@ -361,6 +384,13 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     let result: CallToolResult;
     try {
       if (!isToolName(name)) throw new ToolFailure("INVALID_INPUT", `Unknown tool "${name}".`);
+      if (!toolOn(name)) {
+        const cap = capabilityFor(name);
+        throw new ToolFailure(
+          "NOT_FOUND",
+          `${cap ? `${cap.name} is` : "This tool is"} switched off on this store for the demo, so ${name} isn't available right now.`,
+        );
+      }
       const take = limiter?.take(ctx.clientKey ?? "anonymous");
       if (take && !take.allowed) {
         throw new ToolFailure(
@@ -422,18 +452,22 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
       },
     );
     server.setRequestHandler(ListToolsRequestSchema, () => ({
-      tools: definitions.map((d) => ({
-        name: d.name,
-        title: d.title,
-        description: d.description,
-        annotations: d.annotations,
-        ...(d._meta || securitySchemes(d.name)
-          ? { _meta: { ...d._meta, ...(securitySchemes(d.name) ? { securitySchemes: securitySchemes(d.name) } : {}) } }
-          : {}),
-        ...(securitySchemes(d.name) ? { securitySchemes: securitySchemes(d.name) } : {}),
-        inputSchema: d.inputSchema as { type: "object" },
-        outputSchema: d.outputSchema as { type: "object" },
-      })),
+      tools: definitions
+        .filter((d) => toolOn(d.name))
+        .map((d) => ({
+          name: d.name,
+          title: d.title,
+          description: d.description,
+          annotations: d.annotations,
+          ...(d._meta || securitySchemes(d.name)
+            ? {
+                _meta: { ...d._meta, ...(securitySchemes(d.name) ? { securitySchemes: securitySchemes(d.name) } : {}) },
+              }
+            : {}),
+          ...(securitySchemes(d.name) ? { securitySchemes: securitySchemes(d.name) } : {}),
+          inputSchema: d.inputSchema as { type: "object" },
+          outputSchema: d.outputSchema as { type: "object" },
+        })),
     }));
     server.setRequestHandler(CallToolRequestSchema, (req, extra) => {
       // Elicitation needs the client's capabilities from initialize on this same server
@@ -449,27 +483,34 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
       return callTool(req.params.name, req.params.arguments, { ...ctx, ...(elicit ? { elicit } : {}) });
     });
 
-    server.setRequestHandler(ListPromptsRequestSchema, () => listPrompts());
-    server.setRequestHandler(GetPromptRequestSchema, (req) => getPrompt(req.params.name, req.params.arguments));
+    server.setRequestHandler(ListPromptsRequestSchema, () => {
+      const all = listPrompts();
+      return { ...all, prompts: all.prompts.filter((p) => promptOn(p.name)) };
+    });
+    server.setRequestHandler(GetPromptRequestSchema, (req) => {
+      if (!promptOn(req.params.name)) throw new McpError(ErrorCode.InvalidParams, `Unknown prompt ${req.params.name}.`);
+      return getPrompt(req.params.name, req.params.arguments);
+    });
 
     server.setRequestHandler(ListResourcesRequestSchema, () => ({
       resources: [
         ...(ui ? listUiResources({ imageDomains: ui.imageDomains }) : []),
         ...guides.map(({ uri, name, title, description, mimeType }) => ({ uri, name, title, description, mimeType })),
-        ...skills.map((s) => ({
+        ...liveSkills().map((s) => ({
           uri: s.uri,
           name: `skill-${s.frontmatter.name}`,
           title: `Skill: ${s.frontmatter.name}`,
           description: s.frontmatter.description,
           mimeType: "text/markdown",
         })),
-      ],
+      ].filter((r) => resourceOn(r.uri)),
     }));
     server.setRequestHandler(ListResourceTemplatesRequestSchema, () => ({
-      resourceTemplates: GUIDE_TEMPLATES.map((t) => ({ ...t })),
+      resourceTemplates: GUIDE_TEMPLATES.filter((t) => resourceOn(t.uriTemplate)).map((t) => ({ ...t })),
     }));
     server.setRequestHandler(ReadResourceRequestSchema, (req) => {
       const { uri } = req.params;
+      if (!resourceOn(uri)) throw new McpError(ErrorCode.InvalidParams, `Unknown resource ${uri}.`);
       const guide = guides.find((g) => g.uri === uri);
       if (guide) return { contents: [{ uri, mimeType: guide.mimeType, text: guide.render() }] };
       const file = skillFiles.find((f) => f.uri === uri);
@@ -488,10 +529,10 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     // Skills extension methods. The SDK has no schemas for them, so they go through
     // the fallback handler; anything else unknown is still "method not found".
     server.fallbackRequestHandler = async (request) => {
-      if (request.method === "skills/list") return listSkillsResult(skills);
+      if (request.method === "skills/list") return listSkillsResult(liveSkills());
       if (request.method === "skills/get") {
         const uri = (request.params as { uri?: unknown } | undefined)?.uri;
-        const found = typeof uri === "string" ? getSkillResult(skills, uri) : undefined;
+        const found = typeof uri === "string" ? getSkillResult(liveSkills(), uri) : undefined;
         if (!found) throw new McpError(ErrorCode.InvalidParams, `Unknown skill ${String(uri)}.`);
         return found;
       }

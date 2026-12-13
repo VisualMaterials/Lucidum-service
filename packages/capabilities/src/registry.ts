@@ -269,3 +269,7 @@ export const capability = (id: CapabilityId): Capability => {
 };
 
 export const isCapabilityId = (v: string): v is CapabilityId => (CAPABILITY_IDS as readonly string[]).includes(v);
+
+/** The capability that provides a tool, if any. */
+export const capabilityFor = (tool: string): Capability | undefined =>
+  CAPABILITIES.find((c) => c.provides.tools?.includes(tool));

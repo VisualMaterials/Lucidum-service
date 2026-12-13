@@ -48,6 +48,9 @@ importers:
       '@agent-ready/auth':
         specifier: workspace:*
         version: link:../auth
+      '@agent-ready/capabilities':
+        specifier: workspace:*
+        version: link:../../packages/capabilities
       '@agent-ready/catalog-core':
         specifier: workspace:*
         version: link:../../packages/catalog-core
@@ -64,9 +67,6 @@ importers:
         specifier: ^8.20.0
         version: 8.20.0
     devDependencies:
-      '@agent-ready/capabilities':
-        specifier: workspace:*
-        version: link:../../packages/capabilities
       jose:
         specifier: ^6.2.18
         version: 6.2.18

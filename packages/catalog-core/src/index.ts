@@ -65,3 +65,4 @@ export function loadAcpFeed(feedPath: string, storePath: string): Catalog {
 export function loadShopifyExport(csvPath: string, storePath: string): Catalog {
   return parseShopifyExport(readFileSync(csvPath, "utf8"), readStore(storePath));
 }
+export { degradeCatalog } from "./degrade.ts";
