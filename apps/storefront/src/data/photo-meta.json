@@ -26,7 +26,8 @@
     "#e4e8e2",
     "#e3e8e2",
     "#e4e8e4",
-    "#e5e9e5"
+    "#e5e9e5",
+    "#dce1db"
   ],
   "photos": {
     "nf-001": [
@@ -319,23 +320,23 @@
       {
         "kind": "hero",
         "alt": "Bothy 3 Tent in muted moss green, pitched, three-quarter front view with a door open",
-        "w": 1081,
-        "h": 1351,
-        "widths": [640, 1080, 1081]
+        "w": 730,
+        "h": 913,
+        "widths": [640, 730]
       },
       {
         "kind": "angle",
         "alt": "Bothy 3 Tent in side profile with its guy lines pegged out",
-        "w": 1038,
-        "h": 1298,
-        "widths": [640, 1038]
+        "w": 854,
+        "h": 1068,
+        "widths": [640, 854]
       },
       {
         "kind": "detail",
         "alt": "Close-up of a Bothy 3 porch door rolled back and held with a toggle",
-        "w": 1086,
-        "h": 1358,
-        "widths": [640, 1080, 1086]
+        "w": 895,
+        "h": 1119,
+        "widths": [640, 895]
       }
     ],
     "nf-012": [
