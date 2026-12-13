@@ -2,7 +2,7 @@
 # `app` is the existing demo app; to deploy your own copy, change it to a name
 # that is unique across Fly.io (see docs/deploy.md).
 app = "dry-water-8759"
-primary_region = "cdg"
+primary_region = "lhr"
 
 [build]
   dockerfile = "Dockerfile"
