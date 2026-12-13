@@ -1,6 +1,6 @@
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { FigLeaf } from "@/components/icons";
+import { Pic } from "@/components/pic";
 import { href } from "@/lib/paths";
 
 export default function NotFound() {
@@ -9,7 +9,9 @@ export default function NotFound() {
       <Header />
       <main id="main" className="wrap">
         <div className="prose">
-          <FigLeaf className="ph-leaf-404" />
+          <span className="nf-art">
+            <Pic name="E10" sizes="200px" />
+          </span>
           <h1>
             This page has <em>wandered off.</em>
           </h1>

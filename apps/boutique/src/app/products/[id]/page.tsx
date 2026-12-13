@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { Pic } from "@/components/pic";
 import { ProductCard } from "@/components/product-card";
 import { ProductImage } from "@/components/product-image";
 import { href } from "@/lib/paths";
-import { byId, CATEGORIES, catalog, items, priceLabel, sub } from "@/lib/site";
+import { byId, CATEGORIES, catalog, items, photo, priceLabel, sub } from "@/lib/site";
 import { Purchase } from "./purchase";
 
 export const dynamicParams = false;
@@ -62,8 +63,19 @@ export default async function Product({ params }: { params: Promise<{ id: string
             <span aria-current="page">{item.title}</span>
           </nav>
           <div className="pdp">
-            <div className="pdp-media">
-              <ProductImage item={item} sizes="(max-width: 900px) 100vw, 55vw" priority />
+            <div className="pdp-gallery">
+              <div className="pdp-media">
+                <ProductImage item={item} sizes="(max-width: 900px) 100vw, 55vw" priority />
+              </div>
+              {photo(`${item.id}-detail`) ? (
+                <div className="pdp-media">
+                  <Pic
+                    name={`${item.id}-detail`}
+                    sizes="(max-width: 900px) 100vw, 55vw"
+                    alt={`${item.title}, in use`}
+                  />
+                </div>
+              ) : null}
             </div>
             <div className="pdp-info">
               <p className="eyebrow">{sub(item)}</p>

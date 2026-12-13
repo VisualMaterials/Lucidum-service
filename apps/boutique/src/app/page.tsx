@@ -3,22 +3,40 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Arrow, Gift, Refill, Van } from "@/components/icons";
 import { OrderBy } from "@/components/order-by";
+import { Pic } from "@/components/pic";
 import { ProductCard } from "@/components/product-card";
 import { href } from "@/lib/paths";
 import { byId, CATEGORIES, catalog, photo } from "@/lib/site";
 
-const DOOR_ART: Record<string, string> = { beauty: "sf-001", gifts: "sf-023", home: "sf-009" };
+const DOOR_ART: Record<string, string> = { beauty: "E02", gifts: "E03", home: "E04" };
 const NEW_IN = ["sf-009", "sf-023", "sf-005", "sf-015", "sf-001", "sf-020", "sf-011", "sf-024"];
 const EDITS = [
-  { title: "For Mum", note: "Baths, candles and a throw to sink into.", q: "for mum", tint: "peony" },
-  { title: "Under £30", note: "Small, lovely and still beautifully wrapped.", q: "under30", tint: "butter" },
-  { title: "A new home", note: "Housewarming gifts they'll actually use.", q: "housewarming", tint: "pistachio" },
-  { title: "Just for you", note: "Because a long week deserves a long bath.", q: "self-care", tint: "cherry" },
+  { title: "For Mum", note: "Baths, candles and a throw to sink into.", q: "for mum", tint: "peony", art: "E05" },
+  {
+    title: "Under £30",
+    note: "Small, lovely and still beautifully wrapped.",
+    q: "under30",
+    tint: "butter",
+    art: "E06",
+  },
+  {
+    title: "A new home",
+    note: "Housewarming gifts they'll actually use.",
+    q: "housewarming",
+    tint: "pistachio",
+    art: "sf-016-detail",
+  },
+  {
+    title: "Just for you",
+    note: "Because a long week deserves a long bath.",
+    q: "self-care",
+    tint: "cherry",
+    art: "sf-005-detail",
+  },
 ];
 
 export default function Home() {
   const hero = photo("E01");
-  const bath = photo("sf-005");
   return (
     <>
       <Header />
@@ -126,6 +144,9 @@ export default function Home() {
                   className={`edit edit-${e.tint}`}
                   href={href(`/gift-finder?for=${encodeURIComponent(e.q)}`)}
                 >
+                  <span className="edit-art">
+                    <Pic name={e.art} sizes="(max-width: 900px) 50vw, 25vw" />
+                  </span>
                   <h3>{e.title}</h3>
                   <p>{e.note}</p>
                 </a>
@@ -160,17 +181,8 @@ export default function Home() {
           <div className="wrap">
             <div className="twoup">
               <div className="twoup-media">
-                {bath ? (
-                  <img
-                    src={bath.src}
-                    srcSet={bath.srcSet}
-                    sizes="(max-width: 900px) 100vw, 50vw"
-                    alt=""
-                    width={bath.width}
-                    height={bath.height}
-                    loading="lazy"
-                  />
-                ) : null}
+                <Pic name="E07" sizes="(max-width: 900px) 50vw, 25vw" />
+                <Pic name="E08" sizes="(max-width: 900px) 50vw, 25vw" />
               </div>
               <div className="twoup-copy">
                 <p className="eyebrow">The Sunday ritual</p>
@@ -220,6 +232,11 @@ export default function Home() {
         </section>
 
         <section className="section">
+          <div className="wrap">
+            <div className="sent">
+              <Pic name="E09" sizes="(max-width: 1240px) 100vw, 1200px" />
+            </div>
+          </div>
           <div className="wrap promises">
             <div className="promise">
               <Gift />
