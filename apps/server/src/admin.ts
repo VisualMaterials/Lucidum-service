@@ -9,6 +9,8 @@
 //   POST /admin/api/sites/<id>/preview        body {"switches": {...}} -> summary, nothing applied
 //   POST /admin/api/sites/<id>/reset          drop the overrides
 //   POST /admin/api/sites/<id>/preset/<l1-l5> apply a ladder preset
+//   GET  /admin/api/sites/<id>/inspect[?preset=l3]  what the assistant sees (tools, prompts, resources)
+//   POST /admin/api/sites/<id>/try            body {"tool": "...", "arguments": {...}} -> the tool result
 //   GET  /admin/api/changes?site=<id>         the change log
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
@@ -80,6 +82,11 @@ const siteJson = (v: SiteView, publicUrl: string) => {
     summary: v.pack.json.summary ?? "",
     storeName: v.pack.catalog.store.name,
     items: v.pack.catalog.items.length,
+    sample: {
+      productId: v.pack.catalog.items[0]?.id ?? "",
+      sku: v.pack.catalog.items[0]?.variants[0]?.sku ?? "",
+    },
+    isRoot: v.pack.json.id === "northfield",
     markets: v.pack.catalog.store.markets.map((m) => m.country),
     theme: v.pack.json.theme ?? {},
     scenes: v.pack.json.scenes ?? [],
@@ -185,6 +192,18 @@ export function createAdminHandler(opts: AdminOptions) {
         if (!before) return send(res, 404, { error: `No site "${id}".` });
         const action = parts.slice(2).join("/");
         if (req.method === "GET" && action === "") return send(res, 200, siteJson(before, publicUrl));
+        if (req.method === "GET" && action === "inspect") {
+          const presetId = url.searchParams.get("preset") ?? undefined;
+          const seen = await router.inspect(id, presetId);
+          return seen ? send(res, 200, seen) : send(res, 404, { error: "No such preset." });
+        }
+        if (req.method === "POST" && action === "try") {
+          const body = (await readBody(req)) as { tool?: unknown; arguments?: unknown };
+          if (typeof body.tool !== "string" || body.tool.length > 64)
+            throw new HttpError(400, 'Send {"tool": "...", "arguments": {...}}.');
+          const result = await router.tryTool(id, body.tool, body.arguments ?? {});
+          return send(res, 200, { result });
+        }
         if (req.method === "POST" && action === "preview") {
           const after = router.preview(id, parseSwitches(await readBody(req)));
           return send(res, 200, { effective: after, summary: after && summarise(before.effective, after) });

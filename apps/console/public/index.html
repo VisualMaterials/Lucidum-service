@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo console</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/console/console.css">
+  <script type="module" src="/console/console.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="rail" aria-label="Sites">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Demo console</span>
+      </div>
+      <p class="rail-label" id="sites-label">Sites</p>
+      <nav aria-labelledby="sites-label"><ul class="site-list" id="site-list"></ul></nav>
+      <button class="new-site" id="new-site" type="button">New site</button>
+      <p class="rail-foot"><kbd>⌘</kbd><kbd>K</kbd> switch site</p>
+    </aside>
+
+    <main id="main" class="main" tabindex="-1">
+      <header class="head">
+        <div class="head-title">
+          <h1 id="site-name">Loading…</h1>
+          <p class="muted" id="site-vertical"></p>
+        </div>
+        <div class="head-actions">
+          <a class="btn ghost" id="open-store" href="/" target="_blank" rel="noopener">Open store <span aria-hidden="true">↗</span></a>
+          <button class="btn ghost" id="copy-mcp" type="button">Copy MCP URL</button>
+          <label class="preset">
+            <span class="sr-only">Apply a preset</span>
+            <select id="preset"></select>
+          </label>
+        </div>
+      </header>
+
+      <div class="pending" id="pending" hidden>
+        <p id="pending-text"></p>
+        <div class="pending-actions">
+          <button class="btn ghost" id="discard" type="button">Discard</button>
+          <button class="btn primary" id="apply" type="button">Apply</button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Views">
+        <button type="button" role="tab" id="tab-capabilities" aria-controls="panel-capabilities" aria-selected="true">Capabilities</button>
+        <button type="button" role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="false" tabindex="-1">Preview</button>
+        <button type="button" role="tab" id="tab-scenes" aria-controls="panel-scenes" aria-selected="false" tabindex="-1">Scenes</button>
+        <button type="button" role="tab" id="tab-across" aria-controls="panel-across" aria-selected="false" tabindex="-1">Across sites</button>
+        <button type="button" role="tab" id="tab-site" aria-controls="panel-site" aria-selected="false" tabindex="-1">Site</button>
+      </div>
+
+      <section role="tabpanel" id="panel-capabilities" aria-labelledby="tab-capabilities" class="panel"></section>
+      <section role="tabpanel" id="panel-preview" aria-labelledby="tab-preview" class="panel" hidden></section>
+      <section role="tabpanel" id="panel-scenes" aria-labelledby="tab-scenes" class="panel" hidden></section>
+      <section role="tabpanel" id="panel-across" aria-labelledby="tab-across" class="panel" hidden></section>
+      <section role="tabpanel" id="panel-site" aria-labelledby="tab-site" class="panel" hidden></section>
+    </main>
+  </div>
+
+  <dialog id="switcher" aria-label="Switch site">
+    <input id="switcher-input" type="search" placeholder="Jump to a site…" aria-label="Site name" autocomplete="off">
+    <div id="switcher-list" role="listbox" aria-label="Sites"></div>
+  </dialog>
+
+  <dialog id="new-site-dialog" aria-labelledby="new-site-title">
+    <h2 id="new-site-title">Add an example site</h2>
+    <p>A site is a folder in the repo, reviewed before it goes live. Every site is fictional.</p>
+    <ol class="steps">
+      <li>Write its spec in <code>specs/sites/&lt;id&gt;.md</code> and get it approved.</li>
+      <li>Copy <code>sites/northfield/site.json</code> to <code>sites/&lt;id&gt;/</code> and point it at the new catalogue.</li>
+      <li>Run <code>pnpm site:check &lt;id&gt;</code> until it passes.</li>
+      <li>Deploy (with approval). The site appears here at <code>/s/&lt;id&gt;/</code>.</li>
+    </ol>
+    <form method="dialog"><button type="submit" class="btn primary">Close</button></form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
