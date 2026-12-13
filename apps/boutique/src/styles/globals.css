@@ -17,8 +17,8 @@
   --butter: #f6e3a1;
   --butter-soft: #fbf0cc;
   --line: #ead9d2;
-  --display: "Fraunces", Georgia, serif;
-  --text: "Figtree", system-ui, sans-serif;
+  --display: "Instrument Serif", Georgia, serif;
+  --text: "Manrope", system-ui, sans-serif;
   --wrap: 1280px;
   --gutter: clamp(20px, 4vw, 48px);
 }
@@ -80,9 +80,6 @@ h3 {
   line-height: 1.08;
   letter-spacing: -0.015em;
   margin: 0;
-  font-variation-settings:
-    "SOFT" 100,
-    "WONK" 0;
 }
 h1 {
   font-size: clamp(44px, 6.4vw, 92px);
