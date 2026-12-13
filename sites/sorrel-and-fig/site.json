@@ -1,0 +1,137 @@
+{
+  "$schema": "../../contracts/site.schema.json",
+  "id": "sorrel-and-fig",
+  "name": "Sorrel & Fig",
+  "fictional": true,
+  "vertical": "Beauty, gifts and home",
+  "summary": "A fictional curated boutique for women: beauty, gifts and homeware, wrapped and arriving in time. The second example site, built to show gifting, delivery by a date and refills that fit.",
+  "catalog": {
+    "format": "native",
+    "path": "catalog.json"
+  },
+  "prompts": [],
+  "skills": [],
+  "theme": {
+    "colors": {
+      "paper": "#FBF3EF",
+      "ink": "#1E3B32",
+      "accent": "#A8243A",
+      "poppy": "#D9453B",
+      "peony": "#F4B6C2",
+      "rosehip": "#E8798F",
+      "pistachio": "#C9DDB4",
+      "fern": "#5E8C61",
+      "butter": "#F6E3A1"
+    },
+    "fonts": {
+      "display": "Fraunces",
+      "text": "Figtree"
+    }
+  },
+  "defaults": {
+    "guided-prompts": false,
+    "guides": false,
+    "skill": false,
+    "size-advice": false,
+    "sign-in": false
+  },
+  "scenes": [
+    {
+      "id": "mums-birthday",
+      "name": "Mum's birthday on Saturday",
+      "preset": "l5",
+      "beats": [
+        {
+          "prompt": "My mum's birthday is Saturday. She loves baths and candles, budget about £60, and I'm in Manchester. What would you get her from Sorrel & Fig?",
+          "shows": "catalogue"
+        },
+        {
+          "prompt": "Only keep what can arrive by Saturday.",
+          "shows": "stock-and-shipping"
+        },
+        {
+          "prompt": "Show me the two best options side by side.",
+          "shows": "in-chat-views"
+        },
+        {
+          "prompt": "Put the one you'd pick in a basket and give me the checkout link.",
+          "shows": "basket-handoff"
+        }
+      ]
+    },
+    {
+      "id": "refill-not-rebuy",
+      "name": "Refill, not rebuy",
+      "preset": "l2",
+      "beats": [
+        {
+          "prompt": "I already have the Fig & Cedar candle from Sorrel & Fig. What refills fit it?",
+          "shows": "stock-and-shipping"
+        }
+      ]
+    },
+    {
+      "id": "data-matters",
+      "name": "Why product data matters",
+      "preset": "l2",
+      "beats": [
+        {
+          "prompt": "I want a gift for a friend with dry skin, under £40, that ships to Ireland.",
+          "shows": "catalogue"
+        },
+        {
+          "prompt": "(Switch Data quality off in the console, then ask the same again in a new chat.)",
+          "shows": "data-quality"
+        }
+      ]
+    }
+  ],
+  "caseNotes": "case-notes.md",
+  "showcase": {
+    "catalogue": [
+      {
+        "where": "chat",
+        "label": "Gift search in the chat",
+        "tool": "search_products",
+        "prompt": "Something for my sister who loves baths, under £30."
+      }
+    ],
+    "stock-and-shipping": [
+      {
+        "where": "chat",
+        "label": "Gift by a date",
+        "tool": "search_products",
+        "prompt": "It needs to arrive in Manchester by Saturday. What can I still get?"
+      },
+      {
+        "where": "chat",
+        "label": "Refills that fit what you own",
+        "tool": "search_products",
+        "prompt": "What refills fit the Fig & Cedar candle?"
+      }
+    ],
+    "data-quality": [
+      {
+        "where": "chat",
+        "label": "Turn it off and ask again: no scent, skin type or dates",
+        "tool": "search_products",
+        "prompt": "I want a gift for a friend with dry skin, under £40, that ships to Ireland."
+      }
+    ],
+    "in-chat-views": [
+      {
+        "where": "chat",
+        "label": "Compare gift boxes",
+        "prompt": "Compare the Slow Sunday Box and the Little Treat Box."
+      }
+    ],
+    "basket-handoff": [
+      {
+        "where": "chat",
+        "label": "One basket for several people",
+        "tool": "create_basket",
+        "prompt": "Put the lip mask for my sister and the bath soak for my mum in one basket."
+      }
+    ]
+  }
+}
