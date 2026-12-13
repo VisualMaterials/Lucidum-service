@@ -102,7 +102,7 @@
 }
 .try h3 {
   font:
-    600 13px "Archivo Narrow",
+    500 13px "Archivo Narrow",
     sans-serif;
   color: var(--t2);
   margin-bottom: 10px;
@@ -237,7 +237,7 @@
 }
 .stop-h {
   font:
-    600 17px Archivo,
+    500 17px Archivo,
     sans-serif;
   letter-spacing: -0.01em;
 }
@@ -250,7 +250,7 @@
   padding: 8px 12px;
   border-bottom: 1px solid var(--nr);
   font:
-    600 14px ui-monospace,
+    500 14px ui-monospace,
     "SF Mono",
     Menlo,
     Consolas,
@@ -290,7 +290,7 @@
 }
 .status b {
   color: var(--t);
-  font-weight: 600;
+  font-weight: 500;
 }
 .answer {
   margin-top: 10px;
@@ -319,7 +319,7 @@
   background: var(--color-photo);
 }
 .card .ct {
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.25;
 }
@@ -331,7 +331,7 @@
 }
 .card .cp {
   font:
-    600 15px "Archivo Narrow",
+    500 15px "Archivo Narrow",
     sans-serif;
   text-align: right;
   white-space: nowrap;
@@ -415,7 +415,7 @@
   background: var(--t);
   color: var(--n);
   font:
-    600 15px Archivo,
+    500 15px Archivo,
     sans-serif;
   padding: 0 18px;
   min-height: 46px;
@@ -451,7 +451,7 @@
 .steps li::before {
   content: counter(s);
   font:
-    600 15px "Archivo Narrow",
+    500 15px "Archivo Narrow",
     sans-serif;
   color: var(--str);
 }
@@ -607,7 +607,7 @@
   color: var(--t);
   text-decoration: none;
   font:
-    600 16px Archivo,
+    500 16px Archivo,
     sans-serif;
   transition:
     border-color 150ms,
@@ -621,7 +621,7 @@
   place-items: center;
   border: 1px solid currentColor;
   font:
-    600 13px "Archivo Narrow",
+    500 13px "Archivo Narrow",
     sans-serif;
   flex: none;
 }
@@ -667,7 +667,7 @@
 .byhand summary {
   cursor: pointer;
   font:
-    600 14px "Archivo Narrow",
+    500 14px "Archivo Narrow",
     sans-serif;
   color: var(--t2);
   min-height: 36px;
@@ -757,7 +757,7 @@
   gap: 7px;
   white-space: nowrap;
   font:
-    600 14px Archivo,
+    500 14px Archivo,
     sans-serif;
   letter-spacing: -0.005em;
   color: #b9c3bd;
@@ -774,7 +774,7 @@
   background: #f3f5f0;
   color: var(--color-ink);
   font:
-    600 clamp(21px, 2.3vw, 28px) / 1.22 Archivo,
+    500 clamp(21px, 2.3vw, 28px) / 1.22 Archivo,
     sans-serif;
   letter-spacing: -0.02em;
   box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
@@ -787,7 +787,7 @@
   border: 1px solid rgb(143 180 255 / 0.55);
   color: #dfe9ff;
   font:
-    600 15px Archivo,
+    500 15px Archivo,
     sans-serif;
   backdrop-filter: blur(6px);
 }
@@ -796,7 +796,7 @@
   border-color: #8fb4ff;
   color: #0f1512;
   font:
-    600 14px ui-monospace,
+    500 14px ui-monospace,
     "SF Mono",
     Menlo,
     monospace;
@@ -838,7 +838,7 @@
 }
 .f-r-h {
   font:
-    600 17px Archivo,
+    500 17px Archivo,
     sans-serif;
   color: #dfe5e0;
   letter-spacing: -0.01em;
@@ -883,7 +883,7 @@
 .f-c-t {
   margin: 10px 4px 0;
   font:
-    600 14px / 1.2 Archivo,
+    500 14px / 1.2 Archivo,
     sans-serif;
   letter-spacing: -0.01em;
 }
@@ -900,7 +900,7 @@
     sans-serif;
 }
 .f-c-m b {
-  font-weight: 600;
+  font-weight: 500;
 }
 .f-c-m .ok {
   color: var(--color-moss);
@@ -975,7 +975,7 @@
   background: none;
   color: #dfe5e0;
   font:
-    600 14px Archivo,
+    500 14px Archivo,
     sans-serif;
   cursor: pointer;
 }
@@ -992,7 +992,7 @@
   color: #0f1512;
   text-decoration: none;
   font:
-    600 15px Archivo,
+    500 15px Archivo,
     sans-serif;
   white-space: nowrap;
 }

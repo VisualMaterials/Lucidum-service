@@ -29,7 +29,7 @@ export function ProductPhoto({
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"
-      className={`block w-full h-auto bg-photo ${className ?? ""}`}
+      className={`block w-full h-auto bg-tile ${className ?? ""}`}
     />
   );
 }
@@ -37,7 +37,7 @@ export function ProductPhoto({
 /** Honest stand-in until a product is photographed: says so, never pretends to be a photo. */
 export function PhotoPending({ item }: { item: CatalogItem }) {
   return (
-    <div className="aspect-[4/5] w-full bg-photo grid place-items-center relative">
+    <div className="aspect-[4/5] w-full bg-tile grid place-items-center relative">
       <CategoryGlyph category={item.category} className="w-1/3 text-ink-2/60" />
       <span className="narrow text-xs text-ink-2 absolute left-3 bottom-3">Photography to come</span>
     </div>

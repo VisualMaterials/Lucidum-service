@@ -61,7 +61,7 @@ export default function HowItWorks() {
               key={s.name}
               className="pt-4 pb-6 md:pr-6 md:border-r md:border-rule md:last:border-r-0 md:pl-6 md:first:pl-0 rule-b md:border-b-0"
             >
-              <span className="narrow text-contour-deep font-semibold">{i + 1}</span>
+              <span className="narrow text-contour-deep font-medium">{i + 1}</span>
               <h3 className="text-lg mt-1 tracking-tight">{s.name}</h3>
               <p className="mt-2 text-[15px] text-ink-2">{s.body}</p>
             </li>

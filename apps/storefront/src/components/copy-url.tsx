@@ -5,7 +5,7 @@ export function CopyUrl({ url }: { url: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   return (
     <div className="flex flex-wrap items-stretch gap-0 max-w-xl">
-      <code className="narrow flex-1 min-w-0 bg-card border border-ink border-r-0 px-4 py-3 text-[17px] break-all">
+      <code className="narrow flex-1 min-w-0 bg-band border border-ink border-r-0 px-4 py-3 text-[17px] break-all">
         {url}
       </code>
       <button
@@ -19,7 +19,7 @@ export function CopyUrl({ url }: { url: string }) {
           }
           window.setTimeout(() => setState("idle"), 2400);
         }}
-        className="bg-ink text-paper px-5 font-semibold min-h-11"
+        className="bg-ink text-canvas px-5 font-medium min-h-11"
       >
         {state === "copied" ? "Copied" : "Copy"}
       </button>

@@ -67,8 +67,8 @@ export function CheckoutClient() {
           {state.kind === "loading" && <p className="mt-4 text-ink-2">Loading your basket…</p>}
           {state.kind === "none" && (
             <p className="mt-4 max-w-[52ch]">
-              No basket here yet. Ask your assistant to build one from the Northfield catalogue, then open the checkout
-              link it gives you.
+              No basket here yet. Add something to your bag, or ask your assistant to build a basket from the Northfield
+              catalogue and open the checkout link it gives you.
             </p>
           )}
           {state.kind === "error" && (
@@ -82,17 +82,18 @@ export function CheckoutClient() {
 
       <aside
         aria-labelledby="demo-h"
-        className="order-first md:order-none bg-card border-[1.5px] border-ink p-4 grid grid-cols-[28px_minmax(0,1fr)] gap-3"
+        className="order-first md:order-none bg-band border-[1.5px] border-ink p-4 grid grid-cols-[28px_minmax(0,1fr)] gap-3"
         data-testid="demo-panel"
       >
         <SurveyMark className="w-7 h-7 text-ink" />
         <div className="grid gap-2">
-          <h2 id="demo-h" className="font-semibold leading-snug text-base">
+          <h2 id="demo-h" className="font-medium leading-snug text-base">
             Demo store: no order is placed and no payment is taken.
           </h2>
           <p className="text-[15px] text-ink-2">
             Northfield Outdoor is fictional. A real shop would take your delivery and payment details here, on its own
-            site. This page only shows the basket your assistant built, with today's prices, stock and delivery dates.
+            site. This page only shows your basket, built on this site or by your assistant, with today's prices, stock
+            and delivery dates.
           </p>
         </div>
       </aside>
@@ -107,7 +108,7 @@ function BasketView({ basket }: { basket: Basket }) {
       <ul className="grid">
         {basket.lines.map((l) => (
           <li key={l.sku} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 rule-b py-3">
-            <a className="link font-semibold" href={`/products/${encodeURIComponent(l.product_id)}`}>
+            <a className="link font-medium" href={`/products/${encodeURIComponent(l.product_id)}`}>
               {l.title}
             </a>
             <span className="narrow whitespace-nowrap text-right">{formatMoney(l.line_total)}</span>
@@ -144,8 +145,8 @@ function BasketView({ basket }: { basket: Basket }) {
         <dd className="narrow text-right pl-4">
           {basket.shipping ? formatMoney(basket.shipping.price) : "Not available"}
         </dd>
-        <dt className="font-semibold rule-t pt-2">Total</dt>
-        <dd className="narrow font-semibold text-right rule-t pt-2 pl-4" data-testid="checkout-total">
+        <dt className="font-medium rule-t pt-2">Total</dt>
+        <dd className="narrow font-medium text-right rule-t pt-2 pl-4" data-testid="checkout-total">
           {formatMoney(basket.total)}
         </dd>
       </dl>

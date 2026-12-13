@@ -1,4 +1,4 @@
-import { type ToolError, type ToolErrorCode, toolErrorContent } from "@agent-ready/contracts";
+import { type ToolError, type ToolErrorCode, toolErrorContent } from "@agent-ready/contracts/browser";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 
 /**
