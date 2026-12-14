@@ -14,7 +14,8 @@
     "test": "vitest run",
     "evals:run": "node packages/evals/src/cli.ts",
     "test:site": "vitest run --config vitest.site.config.ts",
-    "audit": "pnpm audit --audit-level high"
+    "audit": "pnpm audit --audit-level high",
+    "site:check": "node packages/capabilities/src/cli.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

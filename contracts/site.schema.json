@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-ready.example/contracts/site.schema.json",
+  "title": "Site pack",
+  "description": "One example site for the demo console (specs/demo-console). Paths are relative to the site.json file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "fictional", "vertical", "catalog", "prompts", "skills", "defaults"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,30}[a-z0-9]$",
+      "description": "URL slug: the site is served under /s/<id>/."
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "fictional": { "const": true, "description": "Every example site is a fictional store." },
+    "vertical": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "summary": { "type": "string", "maxLength": 280 },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "path"],
+      "properties": {
+        "format": { "enum": ["native", "acp", "shopify"] },
+        "path": { "type": "string", "minLength": 1 },
+        "storePath": { "type": "string", "minLength": 1, "description": "Store sidecar, required for acp and shopify." }
+      }
+    },
+    "accounts": { "type": "string", "minLength": 1, "description": "Fictional demo accounts for sign-in." },
+    "prompts": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }, "uniqueItems": true },
+    "skills": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }, "uniqueItems": true },
+    "photos": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifest", "root"],
+      "properties": {
+        "manifest": { "type": "string", "minLength": 1 },
+        "root": { "type": "string", "minLength": 1 }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "colors": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+        },
+        "fonts": { "type": "object", "additionalProperties": { "type": "string", "maxLength": 80 } }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "description": "Default switches by capability id (packages/capabilities). Left out: on.",
+      "additionalProperties": { "type": "boolean" }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "preset", "beats"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "preset": { "type": "string", "pattern": "^l[1-7]$" },
+          "beats": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["prompt", "shows"],
+              "properties": {
+                "prompt": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                "shows": { "type": "string", "description": "Capability id this beat demonstrates." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "caseNotes": { "type": "string", "description": "Markdown file: how each capability applies to this vertical." }
+  }
+}

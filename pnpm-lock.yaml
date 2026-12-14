@@ -64,6 +64,9 @@ importers:
         specifier: ^8.20.0
         version: 8.20.0
     devDependencies:
+      '@agent-ready/capabilities':
+        specifier: workspace:*
+        version: link:../../packages/capabilities
       jose:
         specifier: ^6.2.18
         version: 6.2.18
@@ -122,6 +125,18 @@ importers:
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
+
+  packages/capabilities:
+    dependencies:
+      '@agent-ready/catalog-core':
+        specifier: workspace:*
+        version: link:../catalog-core
+      '@agent-ready/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      ajv:
+        specifier: ^8.20.0
+        version: 8.20.0
 
   packages/catalog-core:
     dependencies:

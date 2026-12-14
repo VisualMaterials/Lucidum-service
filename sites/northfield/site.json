@@ -1,0 +1,51 @@
+{
+  "$schema": "../../contracts/site.schema.json",
+  "id": "northfield",
+  "name": "Northfield Outdoor",
+  "fictional": true,
+  "vertical": "Outdoor kit",
+  "summary": "A fictional premium outdoor store: jackets, footwear, bags, camping and accessories. The first example site and the one the evals run against.",
+  "catalog": { "format": "native", "path": "../../fixtures/northfield/catalog.json" },
+  "accounts": "../../fixtures/northfield/demo-accounts.json",
+  "prompts": ["plan_trip_kit", "check_my_fit", "compare_with"],
+  "skills": ["northfield-fitting"],
+  "photos": {
+    "manifest": "../../apps/storefront/src/data/photo-meta.json",
+    "root": "../../apps/storefront/public/photos"
+  },
+  "theme": {
+    "colors": { "paper": "#EEF1EB", "ink": "#17201C", "accent": "#1F4E8C" },
+    "fonts": { "display": "Newsreader", "text": "Archivo" }
+  },
+  "defaults": {},
+  "scenes": [
+    {
+      "id": "cairngorms",
+      "name": "Wild camp in the Cairngorms",
+      "preset": "l5",
+      "beats": [
+        {
+          "prompt": "My partner and I are doing a two-night wild camp in the Cairngorms, leaving Friday. I'm a size 10 and already have a gas stove. Budget about £400. What do we need from Northfield?",
+          "shows": "guided-prompts"
+        },
+        { "prompt": "Only keep what can arrive by Friday in the UK.", "shows": "stock-and-shipping" },
+        { "prompt": "Which size of the Fellside jacket should I get? I'm usually a UK 10.", "shows": "size-advice" },
+        { "prompt": "Will the gas canister fit the stove I already have?", "shows": "stock-and-shipping" },
+        { "prompt": "Put the kit in a basket and give me the checkout link.", "shows": "basket-handoff" }
+      ]
+    },
+    {
+      "id": "data-matters",
+      "name": "Why product data matters",
+      "preset": "l2",
+      "beats": [
+        { "prompt": "I need a waterproof jacket under £150 that ships to Ireland.", "shows": "catalogue" },
+        {
+          "prompt": "(Switch Data quality off in the console, then ask the same again in a new chat.)",
+          "shows": "data-quality"
+        }
+      ]
+    }
+  ],
+  "caseNotes": "case-notes.md"
+}
