@@ -1,18 +1,16 @@
 // 404 (spec §4.4.16): a full-bleed landscape, one line and a search field.
-// The landscape is the Bothy 2 field photograph until the editorial set (E11) arrives.
-import { scenePhoto } from "@/lib/catalog";
-
-const SCENE_ID = "nf-010";
+// The landscape is E11: a stile into fog, with its calm centre behind the line.
+import { editorialPhoto, editorialSrc, editorialSrcSet } from "@/lib/catalog";
 
 export default function NotFound() {
-  const scene = scenePhoto(SCENE_ID);
+  const scene = editorialPhoto("E11");
   return (
     <section className="lost" aria-labelledby="lost-h">
       {scene && (
         <img
           className="lost-img"
-          src={`/photos/${SCENE_ID}/scene-${scene.widths.at(-1)}.webp`}
-          srcSet={scene.widths.map((w) => `/photos/${SCENE_ID}/scene-${w}.webp ${w}w`).join(", ")}
+          src={editorialSrc(scene)}
+          srcSet={editorialSrcSet(scene)}
           sizes="100vw"
           width={scene.w}
           height={scene.h}
