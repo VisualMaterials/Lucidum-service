@@ -20,6 +20,9 @@ import {
   type Switches,
 } from "@agent-ready/capabilities";
 import { degradeCatalog } from "@agent-ready/catalog-core";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import type { ConsoleState } from "./console-state.ts";
 import { type AgentReadyServer, createServer, type ServerConfig } from "./server.ts";
 
@@ -54,12 +57,23 @@ export interface SiteView {
   effective: Effective;
 }
 
+export interface Inspection {
+  tools: { name: string; title?: string; description?: string; view?: string }[];
+  prompts: { name: string; title?: string; description?: string }[];
+  resources: { uri: string; name: string; title?: string }[];
+  resourceTemplates: { uriTemplate: string; name: string; title?: string }[];
+}
+
 export interface SiteRouter {
   handleHttp(req: IncomingMessage, res: ServerResponse): Promise<void>;
   sites(): SiteView[];
   site(id: string): SiteView | undefined;
   /** What a set of switches would give, without applying it. */
   preview(id: string, switches: Switches): Effective | undefined;
+  /** What an assistant connected to the site's live URL (or a preset URL) sees, read over MCP in process. */
+  inspect(id: string, presetId?: string): Promise<Inspection | undefined>;
+  /** Run one tool on the site's live server, through the same switches, validation and limits. */
+  tryTool(id: string, name: string, args: unknown): Promise<CallToolResult | undefined>;
   readonly state: ConsoleState;
 }
 
@@ -143,8 +157,68 @@ export function createSiteRouter(opts: SiteRouterOptions): SiteRouter {
     return server.handleHttp(req, res);
   };
 
+  const serverForView = (pack: SitePack, presetId?: string) => {
+    const p = presetId ? findPreset(presetId) : undefined;
+    if (presetId && !p) return undefined;
+    if (p) {
+      const eff = effectiveFor(pack, p.switches);
+      return serverFor(pack, p.id, eff.degraded, () => eff);
+    }
+    return serverFor(pack, "live", view(pack).effective.degraded, () => view(pack).effective);
+  };
+
+  const inspect = async (id: string, presetId?: string): Promise<Inspection | undefined> => {
+    const pack = packs.get(id);
+    const server = pack && serverForView(pack, presetId);
+    if (!server) return undefined;
+    const mcp = server.createMcpServer({ clientKey: "console" });
+    const [a, b] = InMemoryTransport.createLinkedPair();
+    const client = new Client({ name: "demo-console", version: "0.1.0" });
+    await Promise.all([mcp.connect(b), client.connect(a)]);
+    try {
+      const [tools, prompts, resources, templates] = await Promise.all([
+        client.listTools(),
+        client.listPrompts(),
+        client.listResources(),
+        client.listResourceTemplates(),
+      ]);
+      return {
+        tools: tools.tools.map((t) => ({
+          name: t.name,
+          ...(t.title ? { title: t.title } : {}),
+          ...(t.description ? { description: t.description } : {}),
+          ...((t._meta as { ui?: { resourceUri?: string } } | undefined)?.ui?.resourceUri
+            ? { view: (t._meta as { ui: { resourceUri: string } }).ui.resourceUri }
+            : {}),
+        })),
+        prompts: prompts.prompts.map(({ name, title, description }) => ({
+          name,
+          ...(title ? { title } : {}),
+          ...(description ? { description } : {}),
+        })),
+        resources: resources.resources.map(({ uri, name, title }) => ({ uri, name, ...(title ? { title } : {}) })),
+        resourceTemplates: templates.resourceTemplates.map(({ uriTemplate, name, title }) => ({
+          uriTemplate,
+          name,
+          ...(title ? { title } : {}),
+        })),
+      };
+    } finally {
+      await client.close();
+      await mcp.close();
+    }
+  };
+
+  const tryTool = async (id: string, name: string, args: unknown) => {
+    const pack = packs.get(id);
+    const server = pack && serverForView(pack);
+    return server?.callTool(name, args, { clientKey: "console" });
+  };
+
   return {
     handleHttp,
+    inspect,
+    tryTool,
     sites: () => [...packs.values()].map(view),
     site: (id) => {
       const p = packs.get(id);

@@ -205,6 +205,22 @@ describe("admin API", () => {
     expect(sites.sites.map((s) => s.id)).toEqual(["northfield"]);
   });
 
+  it("serves showcase shots named in site.json, and nothing else", async () => {
+    const site = (await (await send("/sites/northfield", "GET")).json()) as {
+      showcase: Record<string, { image?: string; where: string }[]>;
+      urls: { store: string };
+    };
+    expect(site.urls.store).toBe("");
+    const first = site.showcase.catalogue?.[0];
+    expect(first?.image).toBe("/admin/api/sites/northfield/showcase/catalogue/0");
+    const img = await fetch(`${admin}${first?.image}`);
+    expect(img.status).toBe(200);
+    expect(img.headers.get("content-type")).toBe("image/png");
+    for (const bad of ["catalogue/9", "nope/0", "catalogue/..%2F..%2Fsite.json"]) {
+      expect((await send(`/sites/northfield/showcase/${bad}`, "GET")).status).toBe(404);
+    }
+  });
+
   it("applies switches and says what Claude gains and loses", async () => {
     const res = await send("/sites/northfield/switches", "PUT", { switches: { "basket-handoff": false } });
     expect(res.status).toBe(200);

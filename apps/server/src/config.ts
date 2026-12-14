@@ -42,6 +42,7 @@ import { fixedClock } from "./tools.ts";
  * |                            |             | Unset: switches live in memory and reset on restart           |
  * | ADMIN_PORT                 | 8081        | Admin API port. `off` disables it. Never expose it publicly   |
  * | ADMIN_HOST                 | 127.0.0.1   | Admin bind address. On Fly: fly-local-6pn (private network)   |
+ * | STORE_URL                  | PUBLIC_URL  | Storefront base for the console's store links              |
  */
 export interface EnvConfig {
   port: number;

@@ -5,6 +5,7 @@ import { createAdminHandler, listenAdmin } from "./admin.ts";
 import { ephemeralBasketSecret } from "./basket-token.ts";
 import { configFromEnv } from "./config.ts";
 import { fileState, memoryState } from "./console-state.ts";
+import { consoleUi } from "./console-ui.ts";
 import { serverConfig } from "./demo-auth.ts";
 import { createServer, HEALTH_PATH } from "./server.ts";
 import { createSiteRouter } from "./sites.ts";
@@ -40,10 +41,12 @@ if (packs.length) {
   if (adminPort !== "off") {
     const admin = createAdminHandler({
       router,
+      ui: consoleUi(),
       ...(process.env.PUBLIC_URL ? { publicUrl: process.env.PUBLIC_URL } : {}),
+      ...(process.env.STORE_URL ? { storeUrl: process.env.STORE_URL } : {}),
     });
     const { origin } = await listenAdmin(admin, Number(adminPort), process.env.ADMIN_HOST ?? "127.0.0.1");
-    process.stderr.write(`Admin API on ${origin}/admin/api (private: never expose this port)\n`);
+    process.stderr.write(`Console on ${origin}/console/ (private: never expose this port)\n`);
   }
 }
 

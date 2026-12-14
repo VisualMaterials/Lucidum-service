@@ -81,6 +81,48 @@
         }
       }
     },
-    "caseNotes": { "type": "string", "description": "Markdown file: how each capability applies to this vertical." }
+    "caseNotes": { "type": "string", "description": "Markdown file: how each capability applies to this vertical." },
+    "showcase": {
+      "type": "object",
+      "description": "Where each capability shows up, by capability id: shots and links for the console.",
+      "additionalProperties": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["where", "label"],
+          "properties": {
+            "where": { "enum": ["chat", "store"] },
+            "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+            "image": {
+              "type": "string",
+              "pattern": "\\.(png|jpe?g|webp)$",
+              "description": "Shot, relative to the site folder."
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/",
+              "description": "Store page that shows it (link, and where shots are taken)."
+            },
+            "focus": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "CSS selector to scroll to before the shot."
+            },
+            "prompt": {
+              "type": "string",
+              "maxLength": 500,
+              "description": "Something to ask the assistant that shows it."
+            },
+            "tool": {
+              "type": "string",
+              "pattern": "^[a-z_]+$",
+              "description": "Tool to open in the console's preview."
+            }
+          }
+        }
+      }
+    }
   }
 }

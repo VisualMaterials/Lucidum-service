@@ -5,13 +5,18 @@
 //   GET  /admin/api/registry                  capabilities, levels and presets, for the console UI
 //   GET  /admin/api/sites                     every site with its effective switches
 //   GET  /admin/api/sites/<id>                one site
+//   GET  /admin/api/sites/<id>/showcase/<capability>/<n>   a showcase shot named in site.json
 //   PUT  /admin/api/sites/<id>/switches       body {"switches": {...}} -> applied, with a summary
 //   POST /admin/api/sites/<id>/preview        body {"switches": {...}} -> summary, nothing applied
 //   POST /admin/api/sites/<id>/reset          drop the overrides
 //   POST /admin/api/sites/<id>/preset/<l1-l5> apply a ladder preset
+//   GET  /admin/api/sites/<id>/inspect[?preset=l3]  what the assistant sees (tools, prompts, resources)
+//   POST /admin/api/sites/<id>/try            body {"tool": "...", "arguments": {...}} -> the tool result
 //   GET  /admin/api/changes?site=<id>         the change log
+import { existsSync, readFileSync } from "node:fs";
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
+import { resolve as resolvePath } from "node:path";
 import {
   CAPABILITIES,
   type Effective,
@@ -32,6 +37,8 @@ export interface AdminOptions {
   allowedOrigins?: string[];
   /** Public base URL of the site servers, for the MCP URLs shown in the console. Default: the root's relative paths. */
   publicUrl?: string;
+  /** Base URL of the storefront for "Open on the store" links (STORE_URL). Default: publicUrl, else none. */
+  storeUrl?: string;
   /** Serves the console UI (DC3) for paths outside /admin/api. */
   ui?: (req: IncomingMessage, res: ServerResponse) => boolean;
 }
@@ -70,7 +77,28 @@ export function summarise(before: Effective, after: Effective): Summary {
   };
 }
 
-const siteJson = (v: SiteView, publicUrl: string) => {
+const SHOWCASE_TYPES: Record<string, string> = {
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+};
+
+/** Showcase entries with image paths swapped for API URLs, so the console never sees file paths. */
+const showcaseJson = (v: SiteView) =>
+  Object.fromEntries(
+    Object.entries(v.pack.json.showcase ?? {}).map(([cap, items]) => [
+      cap,
+      items.map(({ image, focus: _focus, ...item }, i) => ({
+        ...item,
+        ...(image && existsSync(resolvePath(v.pack.dir, image))
+          ? { image: `${API}/sites/${v.pack.json.id}/showcase/${cap}/${i}` }
+          : {}),
+      })),
+    ]),
+  );
+
+const siteJson = (v: SiteView, publicUrl: string, storeUrl: string) => {
   const id = v.pack.json.id;
   const base = `${publicUrl}/s/${id}`;
   return {
@@ -80,10 +108,18 @@ const siteJson = (v: SiteView, publicUrl: string) => {
     summary: v.pack.json.summary ?? "",
     storeName: v.pack.catalog.store.name,
     items: v.pack.catalog.items.length,
+    sample: {
+      productId: v.pack.catalog.items[0]?.id ?? "",
+      sku: v.pack.catalog.items[0]?.variants[0]?.sku ?? "",
+    },
+    isRoot: v.pack.json.id === "northfield",
     markets: v.pack.catalog.store.markets.map((m) => m.country),
     theme: v.pack.json.theme ?? {},
     scenes: v.pack.json.scenes ?? [],
+    showcase: showcaseJson(v),
     urls: {
+      // Other sites' stores come with DC4 under /s/<id>/.
+      store: storeUrl && v.pack.json.id === "northfield" ? storeUrl : "",
       mcp: `${base}/mcp`,
       presets: Object.fromEntries(PRESETS.map((p) => [p.id, `${base}/p/${p.id}/mcp`])),
       capabilities: `${base}/capabilities.json`,
@@ -139,6 +175,7 @@ function parseSwitches(body: unknown): Switches {
 export function createAdminHandler(opts: AdminOptions) {
   const { router } = opts;
   const publicUrl = (opts.publicUrl ?? "").replace(/\/$/, "");
+  const storeUrl = (opts.storeUrl ?? opts.publicUrl ?? "").replace(/\/$/, "");
 
   const send = (res: ServerResponse, status: number, body: unknown) => {
     res.writeHead(status, {
@@ -173,7 +210,7 @@ export function createAdminHandler(opts: AdminOptions) {
       if (req.method === "GET" && parts[0] === "sites" && parts.length === 1) {
         return send(res, 200, {
           writable: router.state.writable,
-          sites: router.sites().map((v) => siteJson(v, publicUrl)),
+          sites: router.sites().map((v) => siteJson(v, publicUrl, storeUrl)),
         });
       }
       if (req.method === "GET" && parts[0] === "changes" && parts.length === 1) {
@@ -184,7 +221,38 @@ export function createAdminHandler(opts: AdminOptions) {
         const before = router.site(id);
         if (!before) return send(res, 404, { error: `No site "${id}".` });
         const action = parts.slice(2).join("/");
-        if (req.method === "GET" && action === "") return send(res, 200, siteJson(before, publicUrl));
+        if (req.method === "GET" && action === "") return send(res, 200, siteJson(before, publicUrl, storeUrl));
+        if (req.method === "GET" && parts[2] === "showcase" && parts.length === 5) {
+          // Only files that site.json names: the URL carries a capability id and an index, never a path.
+          const item = before.pack.json.showcase?.[parts[3] ?? ""]?.[Number(parts[4])];
+          const type = item?.image ? SHOWCASE_TYPES[item.image.split(".").pop()?.toLowerCase() ?? ""] : undefined;
+          if (!item?.image || !type) return send(res, 404, { error: "No such image." });
+          let body: Buffer;
+          try {
+            body = readFileSync(resolvePath(before.pack.dir, item.image));
+          } catch {
+            return send(res, 404, { error: "No such image." });
+          }
+          res.writeHead(200, {
+            "content-type": type,
+            "cache-control": "no-cache",
+            "x-content-type-options": "nosniff",
+          });
+          res.end(body);
+          return;
+        }
+        if (req.method === "GET" && action === "inspect") {
+          const presetId = url.searchParams.get("preset") ?? undefined;
+          const seen = await router.inspect(id, presetId);
+          return seen ? send(res, 200, seen) : send(res, 404, { error: "No such preset." });
+        }
+        if (req.method === "POST" && action === "try") {
+          const body = (await readBody(req)) as { tool?: unknown; arguments?: unknown };
+          if (typeof body.tool !== "string" || body.tool.length > 64)
+            throw new HttpError(400, 'Send {"tool": "...", "arguments": {...}}.');
+          const result = await router.tryTool(id, body.tool, body.arguments ?? {});
+          return send(res, 200, { result });
+        }
         if (req.method === "POST" && action === "preview") {
           const after = router.preview(id, parseSwitches(await readBody(req)));
           return send(res, 200, { effective: after, summary: after && summarise(before.effective, after) });
@@ -202,7 +270,7 @@ export function createAdminHandler(opts: AdminOptions) {
           } else return send(res, 405, { error: "method_not_allowed" });
           const after = router.site(id) as SiteView;
           return send(res, 200, {
-            site: siteJson(after, publicUrl),
+            site: siteJson(after, publicUrl, storeUrl),
             summary: summarise(before.effective, after.effective),
           });
         }

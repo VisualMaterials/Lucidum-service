@@ -7,6 +7,16 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import { CAPABILITIES, type CapabilityId, isCapabilityId } from "./registry.ts";
 import { resolve, type Switches } from "./resolve.ts";
 
+export interface ShowcaseItem {
+  where: "chat" | "store";
+  label: string;
+  image?: string;
+  path?: string;
+  focus?: string;
+  prompt?: string;
+  tool?: string;
+}
+
 export interface SiteScene {
   id: string;
   name: string;
@@ -30,6 +40,7 @@ export interface SiteJson {
   defaults: Record<string, boolean>;
   scenes?: SiteScene[];
   caseNotes?: string;
+  showcase?: Record<string, ShowcaseItem[]>;
 }
 
 export interface SitePack {
@@ -84,6 +95,9 @@ export function readSiteJson(dir: string): SiteJson {
   for (const s of json.scenes ?? []) {
     for (const b of s.beats)
       if (!isCapabilityId(b.shows)) problems.push(`scene ${s.id}: unknown capability "${b.shows}"`);
+  }
+  for (const k of Object.keys(json.showcase ?? {})) {
+    if (!isCapabilityId(k)) problems.push(`showcase: unknown capability "${k}"`);
   }
   if (problems.length) throw new SitePackError(json.id, problems);
   return json;
@@ -171,6 +185,13 @@ export function checkSitePack(dir: string): CheckReport {
   }
   if (json.caseNotes && !existsSync(resolvePath(dir, json.caseNotes))) {
     errors.push(`caseNotes file ${json.caseNotes} does not exist`);
+  }
+
+  for (const [id, items] of Object.entries(json.showcase ?? {})) {
+    for (const item of items) {
+      if (item.image && !existsSync(resolvePath(dir, item.image)))
+        warnings.push(`showcase ${id}: image ${item.image} does not exist yet (run pnpm site:shots)`);
+    }
   }
 
   if (json.photos) {
