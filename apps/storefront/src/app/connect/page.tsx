@@ -43,7 +43,7 @@ export default function ConnectPage() {
               "In a new chat, click +, open Connectors and switch Northfield on.",
             ].map((step, i) => (
               <li key={step} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2 rule-t pt-3">
-                <span className="narrow text-contour-deep font-semibold">{i + 1}</span>
+                <span className="narrow text-contour-deep font-medium">{i + 1}</span>
                 <span>{step}</span>
               </li>
             ))}
@@ -98,7 +98,7 @@ export default function ConnectPage() {
         </p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {EXAMPLES.map((p) => (
-            <li key={p.body} className="bg-card p-5 rule-t border-t-ink border-t-[1.5px] grid gap-3 content-start">
+            <li key={p.body} className="bg-band p-5 rule-t border-t-ink border-t-[1.5px] grid gap-3 content-start">
               <p className="text-lg leading-snug">"{p.body}"</p>
               <p className="narrow text-[15px] text-ink-2">You'll get back: {p.see.toLowerCase()}.</p>
               <p className="flex flex-wrap gap-x-5 gap-y-1 text-[15px]">

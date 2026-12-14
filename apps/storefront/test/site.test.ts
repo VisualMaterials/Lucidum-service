@@ -73,11 +73,11 @@ describe("in the browser", () => {
     }, 30_000);
   }
 
-  it("Try the MCP: opens, plays, answers a real call and closes, within the CSP", async () => {
+  it("Ask (Try the MCP): opens from the header, plays, answers a real call and closes, within the CSP", async () => {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     const w = await watch(page, base);
     await page.goto(`${base}/`, { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: "Try the MCP" }).first().click();
+    await page.locator("header").getByRole("button", { name: "Ask", exact: true }).click();
     const dialog = page.getByRole("dialog", { name: "Try the MCP" });
     await expect.poll(() => dialog.isVisible()).toBe(true);
     await page.getByRole("button", { name: /in stock in medium/ }).click();
@@ -92,6 +92,60 @@ describe("in the browser", () => {
       .toBe(false);
     expect(await w.violations()).toEqual([]);
     expect(w.foreign).toEqual([]);
+    await page.close();
+  }, 30_000);
+
+  it("Menu: a modal panel listing every category and product from the catalogue; Escape returns focus", async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const w = await watch(page, base);
+    await page.goto(`${base}/c/jackets`, { waitUntil: "networkidle" });
+    const opener = page.locator("header").getByRole("button", { name: "Menu" });
+    await opener.click();
+    const menu = page.locator("dialog.menu");
+    await expect.poll(() => menu.evaluate((d: HTMLDialogElement) => d.open)).toBe(true);
+    const panes = menu.getByRole("navigation", { name: "Shop by category" }).first();
+    for (const name of ["Jackets", "Footwear", "Packs", "Camping", "Accessories"]) {
+      expect(await panes.getByRole("link", { name: new RegExp(`^${name}`) }).count(), name).toBe(1);
+    }
+    // the products shown are the catalogue's, and change with the category in focus
+    expect(await panes.getByRole("link", { name: "Drover Insulated Parka" }).count()).toBe(1);
+    await panes.getByRole("link", { name: /^Camping/ }).focus();
+    expect(await panes.getByRole("link", { name: "Bothy 2 Tent" }).count()).toBe(1);
+    await page.keyboard.press("Escape");
+    await expect.poll(() => menu.evaluate((d: HTMLDialogElement) => d.open)).toBe(false);
+    expect(await opener.evaluate((el) => el === document.activeElement)).toBe(true);
+    expect(await w.violations()).toEqual([]);
+    await page.close();
+  }, 30_000);
+
+  it("Announcement strip: states a delivery fact from the catalogue and stays hidden for the session", async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(`${base}/`, { waitUntil: "networkidle" });
+    const strip = page.getByRole("complementary", { name: "Delivery" });
+    await expect.poll(() => strip.textContent()).toMatch(/by next-day delivery/);
+    await strip.getByRole("button", { name: "Hide this message" }).click();
+    expect(await strip.count()).toBe(0);
+    await page.goto(`${base}/c/footwear`, { waitUntil: "networkidle" });
+    expect(await page.getByRole("complementary", { name: "Delivery" }).count()).toBe(0);
+    // another market gets its own window
+    const de = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await de.goto(`${base}/?m=DE`, { waitUntil: "networkidle" });
+    await expect
+      .poll(() => de.getByRole("complementary", { name: "Delivery" }).textContent())
+      .toContain("Delivery to Germany in 4 to 7 working days.");
+    await de.close();
+    await page.close();
+  }, 30_000);
+
+  it("Header search and the 404 search both go to the search page", async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(`${base}/no-such-page`, { waitUntil: "networkidle" });
+    await page.getByRole("searchbox", { name: "Search the store" }).last().fill("tent");
+    await page.keyboard.press("Enter");
+    await page.waitForURL(/\/search\?q=tent/);
+    await page.locator("header").getByRole("searchbox").fill("boot");
+    await page.keyboard.press("Enter");
+    await page.waitForURL(/\/search\?q=boot/);
     await page.close();
   }, 30_000);
 

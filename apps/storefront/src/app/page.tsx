@@ -68,10 +68,8 @@ export default function Home() {
         <section className="mt-24 relative">
           <ProductPhoto item={sceneItem} photo={scene} sizes="100vw" className="max-h-[82vh] object-cover" />
           <div className="wrap">
-            <div className="md:absolute md:bottom-8 md:max-w-sm bg-paper p-5 mt-0 rule-t md:border-0">
-              <p className="font-extrabold text-xl tracking-tight leading-tight">
-                Pitch where the wall breaks the wind.
-              </p>
+            <div className="md:absolute md:bottom-8 md:max-w-sm bg-canvas p-5 mt-0 rule-t md:border-0">
+              <p className="serif text-xl leading-tight">Pitch where the wall breaks the wind.</p>
               <p className="mt-2 text-[15px] text-ink-2">
                 {sceneItem.title}: {sceneItem.description}
               </p>
@@ -101,7 +99,7 @@ export default function Home() {
             return (
               <li key={c} className="rule-b">
                 <MarketLink href={`/c/${c}`} className="flex items-baseline justify-between gap-6 py-4 group">
-                  <span className="text-lg font-semibold tracking-tight group-hover:text-water">{categoryName(c)}</span>
+                  <span className="text-lg font-medium tracking-tight group-hover:text-water">{categoryName(c)}</span>
                   <span className="narrow text-[15px] text-ink-2">
                     {n} {n === 1 ? "piece" : "pieces"}
                   </span>
@@ -113,7 +111,7 @@ export default function Home() {
       </section>
 
       <section className="wrap mt-24">
-        <div className="bg-card border-[1.5px] border-ink p-6 md:p-10 grid gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-end">
+        <div className="bg-band border-[1.5px] border-ink p-6 md:p-10 grid gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-end">
           <div>
             <h2 className="text-2xl md:text-[2.375rem] max-w-[16ch]">Your assistant can shop this store.</h2>
             <p className="mt-4 max-w-[52ch] text-[17px]">
@@ -149,7 +147,7 @@ function FeatureTile({ item, sizes, large }: { item: CatalogItem; sizes: string;
       <ProductPhoto item={item} photo={photo} sizes={sizes} />
       <div className="mt-3 rule-t pt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span
-          className={`font-semibold tracking-tight leading-tight group-hover:text-water ${large ? "text-xl" : "text-base"}`}
+          className={`font-medium tracking-tight leading-tight group-hover:text-water ${large ? "text-xl" : "text-base"}`}
         >
           {item.title}
         </span>

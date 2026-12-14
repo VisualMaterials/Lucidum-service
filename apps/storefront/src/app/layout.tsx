@@ -1,16 +1,17 @@
 import "@fontsource/archivo/400.css";
-import "@fontsource/archivo/600.css";
-import "@fontsource/archivo/800.css";
+import "@fontsource/archivo/500.css";
 import "@fontsource/archivo-narrow/500.css";
-import "@fontsource/archivo-narrow/600.css";
 import "./globals.css";
+import "@/styles/chrome.css";
 import "@/styles/fell.css";
 import "@/styles/try-mcp.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { AnnouncementStrip } from "@/components/announcement";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { TryMcp } from "@/components/try-mcp";
+import { deliveryFacts } from "@/lib/chrome";
 import { getDemoData } from "@/lib/mcp-demos";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#eef1eb", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#fafaf8", colorScheme: "light" };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const demos = await getDemoData();
@@ -29,10 +30,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body className="min-h-screen flex flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-card px-3 py-2"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-canvas px-3 py-2"
         >
           Skip to content
         </a>
+        <AnnouncementStrip facts={deliveryFacts()} />
         <Header />
         <main id="main" className="flex-1">
           {children}

@@ -24,12 +24,12 @@ export function ProductIndex({ items }: { items: CatalogItem[] }) {
               {photo ? (
                 <ProductPhoto item={item} photo={photo} sizes="56px" />
               ) : (
-                <span className="aspect-[4/5] bg-photo grid place-items-center" title="Photography to come">
+                <span className="aspect-[4/5] bg-tile grid place-items-center" title="Photography to come">
                   <CategoryGlyph category={item.category} className="w-1/2 text-ink-2/60" />
                 </span>
               )}
               <span className="min-w-0">
-                <span className="block font-semibold tracking-tight group-hover:text-water">{item.title}</span>
+                <span className="block font-medium tracking-tight group-hover:text-water">{item.title}</span>
                 <span className={`narrow text-[15px] ${STOCK_CLASS[stock]}`}>{STOCK_TEXT[stock]}</span>
               </span>
               <span className="narrow text-[15px] text-right">
@@ -61,7 +61,7 @@ export function ProductList({ items, columns = 3 }: { items: CatalogItem[]; colu
                 <PhotoPending item={item} />
               )}
               <div className="mt-3 rule-t pt-3 grid gap-1">
-                <h3 className="text-base md:text-lg font-semibold tracking-tight leading-tight group-hover:text-water">
+                <h3 className="text-base md:text-lg font-medium tracking-tight leading-tight group-hover:text-water">
                   {item.title}
                 </h3>
                 <p className="narrow text-[15px] flex flex-wrap justify-between gap-x-3">

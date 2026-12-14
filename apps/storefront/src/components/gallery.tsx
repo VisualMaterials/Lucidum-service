@@ -28,7 +28,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
   if (!img) return null;
   return (
     <div>
-      <div className="bg-photo">
+      <div className="bg-tile">
         <img
           src={img.src}
           srcSet={img.srcSet}
@@ -49,7 +49,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
                 onClick={() => select(i)}
                 aria-pressed={i === active}
                 aria-label={`Show image ${i + 1}: ${g.label}`}
-                className={`block w-full bg-photo border-2 transition-colors duration-150 ${
+                className={`block w-full bg-tile border-2 transition-colors duration-150 ${
                   i === active ? "border-water" : "border-transparent hover:border-rule"
                 }`}
               >
