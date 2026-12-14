@@ -204,7 +204,8 @@ fly apps destroy <your-app-name>   # remove the app and stop all billing
 
 ## Demo console (specs/demo-console, DC2)
 
-Not deployed yet: each step below changes production and waits for Taylor's go-ahead.
+Deployed 13 Dec 2026 with Taylor's go-ahead. Steps 1 and 2 are done; `fly.toml` holds the settings below, and the
+Dockerfile starts as root only to hand the root-owned volume at `/data` to the `node` user (`apps/server/start.sh`).
 
 The server now also serves every site pack in `sites/` under `/s/<id>/` (MCP at `/s/<id>/mcp`, fixed
 ladder presets at `/s/<id>/p/l1/mcp` to `/s/<id>/p/l5/mcp`, `/s/<id>/capabilities.json`). The root URLs
@@ -212,7 +213,7 @@ serve Northfield exactly as before. The admin API that changes the switches list
 that must never be public.
 
 1. **Volume for the switch state** (about 1 GB, $0.15/month on Fly's price list):
-   `fly volumes create console_data --size 1 --region cdg -a dry-water-8759`
+   `fly volumes create console_data --size 1 --region lhr -a dry-water-8759` (Fly no longer offers cdg for new volumes, so the app moved to London on 13 Dec 2026)
 2. **fly.toml** additions:
 
    ```toml
