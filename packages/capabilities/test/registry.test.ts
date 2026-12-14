@@ -1,6 +1,5 @@
-import { loadCatalog } from "@agent-ready/catalog-core";
+import { degradeCatalog, loadCatalog } from "@agent-ready/catalog-core";
 import { describe, expect, it } from "vitest";
-import { degradeCatalog } from "../../evals/src/degrade.ts";
 import {
   CAPABILITIES,
   CAPABILITY_IDS,
