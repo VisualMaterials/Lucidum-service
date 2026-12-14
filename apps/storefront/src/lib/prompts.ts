@@ -65,3 +65,9 @@ export const chatUrl = (provider: Provider, prompt: string) =>
   provider === "claude"
     ? `https://claude.ai/new?q=${encodeURIComponent(prompt)}`
     : `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
+
+/** What the shopper typed, handed to their assistant as a search_products request (spec §6.6). */
+export function searchPrompt(query: string, market: { country: string; currency: string }, provider: Provider): string {
+  const q = query.trim().slice(0, 200).replace(/"/g, "'");
+  return `Using the ${TOOL[provider]}: search for "${q}" for delivery to ${market.country}. Show me the best matches with the price in ${market.currency}, the sizes in stock and how soon each arrives, then tell me which you'd pick and why. Link to each product page.`;
+}

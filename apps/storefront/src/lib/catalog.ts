@@ -22,8 +22,16 @@ export interface Photo {
 const photos = (photoMeta as { photos: Record<string, Photo[]> }).photos;
 export const photosFor = (id: string): Photo[] => photos[id] ?? [];
 export const heroPhoto = (id: string) => photosFor(id).find((p) => p.kind === "hero");
+export const anglePhoto = (id: string) => photosFor(id).find((p) => p.kind === "angle");
 export const scenePhoto = (id: string) => photosFor(id).find((p) => p.kind === "scene");
 export const photographed = items.filter((i) => heroPhoto(i.id));
 
 /** The store path for a product: the same path the catalogue's `url` uses. */
 export const productPath = (item: CatalogItem) => new URL(item.url).pathname;
+
+/** What a product card needs: the item, its hero and second angle, and its store path. */
+export const shopEntry = (item: CatalogItem) => ({
+  item,
+  photos: { hero: heroPhoto(item.id), angle: anglePhoto(item.id) },
+  path: productPath(item),
+});

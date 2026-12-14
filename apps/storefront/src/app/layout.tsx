@@ -3,6 +3,7 @@ import "@fontsource/archivo/500.css";
 import "@fontsource/archivo-narrow/500.css";
 import "./globals.css";
 import "@/styles/chrome.css";
+import "@/styles/shop.css";
 import "@/styles/fell.css";
 import "@/styles/try-mcp.css";
 import type { Metadata, Viewport } from "next";
