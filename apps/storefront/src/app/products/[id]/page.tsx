@@ -1,13 +1,14 @@
+import type { CatalogItem } from "@agent-ready/contracts";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Contours } from "@/components/contours";
+import { Carousel } from "@/components/carousel";
 import { Gallery, type GalleryImage } from "@/components/gallery";
-import { MarketLink } from "@/components/market";
+import { ProductCard } from "@/components/product-card";
 import { PhotoPending, ProductPhoto } from "@/components/product-image";
-import { ProductIndex } from "@/components/product-list";
 import { Purchase } from "@/components/purchase";
-import { getItem, inCategory, items, photosFor, scenePhoto } from "@/lib/catalog";
-import { categoryName, specRow } from "@/lib/format";
+import { RecentlyViewed } from "@/components/recently-viewed";
+import { catalog, getItem, inCategory, items, photosFor, scenePhoto, shopEntry } from "@/lib/catalog";
+import { categoryName, countryLabel, specRow } from "@/lib/format";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => items.map((i) => ({ id: i.id }));
@@ -29,6 +30,25 @@ const SHOT_LABEL = {
 /** Gallery order: the product, then worn, then the other angle and the detail. */
 const SHOT_ORDER = Object.keys(SHOT_LABEL);
 
+const card = (i: CatalogItem) => {
+  const e = shopEntry(i);
+  return <ProductCard key={i.id} item={i} photos={e.photos} href={e.path} sizes="(min-width: 1024px) 23vw, 44vw" />;
+};
+
+/** Items that work with this one: one provides what the other requires (e.g. stove and canister thread). */
+const goesWith = (item: CatalogItem) => {
+  const needs = new Set(item.compatibility?.requires ?? []);
+  const gives = new Set(item.compatibility?.provides ?? []);
+  return items.filter(
+    (o) =>
+      o.id !== item.id &&
+      ((o.compatibility?.provides ?? []).some((t) => needs.has(t)) ||
+        (o.compatibility?.requires ?? []).some((t) => gives.has(t))),
+  );
+};
+
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1).replace(/-/g, " ");
+
 export default async function ProductPage({ params }: Props) {
   const item = getItem((await params).id);
   if (!item) notFound();
@@ -39,89 +59,100 @@ export default async function ProductPage({ params }: Props) {
   const images: GalleryImage[] = photos.map((p) => ({
     src: `/photos/${item.id}/${p.kind}-${p.widths[1] ?? p.widths[0]}.webp`,
     srcSet: p.widths.map((w) => `/photos/${item.id}/${p.kind}-${w}.webp ${w}w`).join(", "),
+    full: `/photos/${item.id}/${p.kind}-${p.widths.at(-1)}.webp`,
     alt: p.alt,
     w: p.w,
     h: p.h,
     label: SHOT_LABEL[p.kind],
   }));
   const specs = Object.entries(item.attributes).map(([k, v]) => specRow(k, v));
-  const related = inCategory(item.category)
-    .filter((i) => i.id !== item.id)
-    .slice(0, 3);
+  const features = item.tags.map(cap); // the fit note sits by the sizes, in the buy panel
+  const partners = goesWith(item);
+  const more = inCategory(item.category).filter((i) => i.id !== item.id);
+  const everyCard = Object.fromEntries(items.map((i) => [i.id, card(i)]));
 
   return (
     <>
-      <div className="wrap pt-6">
-        <nav aria-label="Breadcrumb" className="narrow text-xs text-ink-2">
-          <MarketLink href={`/c/${item.category}`} className="hover:text-water">
-            {categoryName(item.category)}
-          </MarketLink>
-          <span aria-hidden="true"> / </span>
-          <span>{item.title}</span>
-        </nav>
-      </div>
-
-      <div className="wrap grid gap-10 pt-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
-        <div className="min-w-0">{images.length ? <Gallery images={images} /> : <PhotoPending item={item} />}</div>
-
-        <div className="min-w-0 lg:pt-2 relative">
-          <Contours
-            seed={item.id}
-            rings={9}
-            cx={0.85}
-            cy={0.1}
-            className="absolute -top-12 -right-4 w-80 h-60 opacity-80 pointer-events-none hidden lg:block"
+      <div className="pdp">
+        <div className="pdp-gallery">{images.length ? <Gallery images={images} /> : <PhotoPending item={item} />}</div>
+        <div className="pdp-panel">
+          <Purchase
+            item={item}
+            dispatch={catalog.store.dispatch}
+            chart={catalog.store.size_charts?.find((c) => c.id === item.fit?.size_chart)}
           />
-          <p className="narrow text-[15px] text-ink-2 relative">{item.brand}</p>
-          <h1 className="text-[2.375rem] md:text-[3.125rem] mt-1 relative">{item.title}</h1>
-          <p className="mt-4 text-[17px] max-w-[54ch] relative">{item.description}</p>
-          <div className="mt-8">
-            <Purchase item={item} />
-          </div>
         </div>
       </div>
 
-      <div className="wrap mt-16 grid gap-10 md:grid-cols-2 md:gap-16">
+      <section className="details" aria-label="Product details">
         {specs.length > 0 && (
-          <section aria-labelledby="specs-h">
-            <h2 id="specs-h" className="text-xl">
-              Specification
-            </h2>
-            <dl className="narrow mt-4 rule-t">
+          <div className="details-row">
+            <h2>Specification</h2>
+            <dl className="narrow">
               {specs.map((s) => (
-                <div key={s.label} className="flex justify-between gap-6 py-2 rule-b text-[15px]">
-                  <dt className="text-ink-2">{s.label}</dt>
-                  <dd className="text-right tabular-nums">{s.value}</dd>
+                <div key={s.label}>
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
                 </div>
               ))}
             </dl>
-          </section>
+          </div>
         )}
-        <section aria-labelledby="returns-h">
-          <h2 id="returns-h" className="text-xl">
-            Returns
-          </h2>
-          <p className="mt-4 rule-t pt-3 text-[15px] max-w-[52ch]">{item.returns_policy}</p>
-        </section>
-      </div>
+        {features.length > 0 && (
+          <div className="details-row">
+            <h2>Features</h2>
+            <ul>
+              {features.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div className="details-row">
+          <h2>Delivery</h2>
+          <dl className="narrow">
+            {item.shipping.map((s) => (
+              <div key={`${s.country}-${s.service}`}>
+                <dt>
+                  {countryLabel(s.country)}, {s.service.toLowerCase()}
+                </dt>
+                <dd>
+                  {s.min_days === s.max_days
+                    ? `${s.max_days} working day${s.max_days === 1 ? "" : "s"}`
+                    : `${s.min_days}–${s.max_days} working days`}
+                  , {s.price.amount} {s.price.currency}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        {item.returns_policy && (
+          <div className="details-row">
+            <h2>Returns</h2>
+            <p>{item.returns_policy}</p>
+          </div>
+        )}
+      </section>
 
       {scene && (
-        <figure className="mt-20">
+        <figure className="mt-24">
           <ProductPhoto item={item} photo={scene} sizes="100vw" className="max-h-[78vh] object-cover" />
           <figcaption className="wrap narrow text-xs text-ink-2 mt-2">{scene.alt}. Illustrative.</figcaption>
         </figure>
       )}
 
-      {related.length > 0 && (
-        <section aria-labelledby="related-h" className="wrap mt-20">
-          <h2 id="related-h" className="text-xl mb-6">
-            More {categoryName(item.category).toLowerCase()}
-          </h2>
-          <div className="max-w-3xl">
-            <ProductIndex items={related} />
-          </div>
-        </section>
-      )}
+      <div className="pdp-rails">
+        {partners.length > 0 && <Carousel title="Goes with">{partners.map(card)}</Carousel>}
+        {more.length > 0 && (
+          <Carousel
+            title={`More ${categoryName(item.category).toLowerCase()}`}
+            seeAll={{ href: `/c/${item.category}`, label: `All ${categoryName(item.category).toLowerCase()}` }}
+          >
+            {more.map(card)}
+          </Carousel>
+        )}
+        <RecentlyViewed current={item.id} cards={everyCard} />
+      </div>
     </>
   );
 }

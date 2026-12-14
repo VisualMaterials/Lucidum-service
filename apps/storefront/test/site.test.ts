@@ -238,6 +238,52 @@ describe("in the browser", () => {
     await page.close();
   }, 30_000);
 
+  it("Product page: Add to bag writes the shared demo basket, the header counts it, and the tools read it", async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const w = await watch(page, base);
+    await page.goto(`${base}/products/nf-001`, { waitUntil: "networkidle" });
+    // The gallery: every image of the product, each opening full screen.
+    await expect.poll(() => page.locator(".gal-grid li").count()).toBe(4);
+    await page.getByRole("button", { name: "Enlarge image 2 of 4: Worn" }).click();
+    await expect.poll(() => page.locator("dialog.zoom[open]").count()).toBe(1);
+    await page.keyboard.press("Escape");
+    // M is out of stock: the button says so and can't add.
+    await page.getByRole("button", { name: "M (out of stock)" }).click();
+    await expect.poll(() => page.locator(".buy-add").textContent()).toBe("Out of stock in M");
+    expect(await page.locator(".buy-add").isDisabled()).toBe(true);
+    await page.getByRole("button", { name: "L", exact: true }).click();
+    await page.getByRole("button", { name: "Add to bag" }).click();
+    await expect.poll(() => page.locator(".buy-status").textContent()).toContain("Fellside Waterproof Jacket, L");
+    await expect.poll(() => page.locator("header .bag-n").textContent()).toBe("1");
+    // The bag is the assistant's basket: the same handle works in get_basket.
+    const href = (await page.locator("header .head-bag").getAttribute("href")) ?? "";
+    const id = new URL(href, base).searchParams.get("basket") ?? "";
+    const viaTool = await callTool("get_basket", { basket_id: id });
+    expect(
+      (viaTool.structuredContent as { basket: { lines: { sku: string }[] } }).basket.lines.map((l) => l.sku),
+    ).toEqual(["NF-001-L"]);
+    await page.locator("header .head-bag").click();
+    await expect.poll(() => page.getByTestId("checkout-total").textContent()).toBe("143.95 GBP");
+    expect(await w.violations()).toEqual([]);
+    expect(w.foreign).toEqual([]);
+    await page.close();
+  }, 30_000);
+
+  it("Find my size: the same answer as recommend_size, and it selects that size", async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(`${base}/products/nf-005`, { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Find my size" }).click();
+    await page.getByLabel("Foot length").fill("258");
+    await page.getByRole("button", { name: "Show my size" }).click();
+    const tool = (await callTool("recommend_size", { product_id: "nf-005", measurements: { foot_length_mm: 258 } }))
+      .structuredContent as { reason: string; recommended: { size: string } };
+    await expect.poll(() => page.locator(".sf-result").textContent()).toContain(tool.reason);
+    expect(
+      await page.getByRole("button", { name: tool.recommended.size, exact: true }).getAttribute("aria-pressed"),
+    ).toBe("true");
+    await page.close();
+  }, 30_000);
+
   for (const [name, path] of Object.entries(PAGES).slice(0, 7)) {
     it(`${name}: axe finds no serious or critical issues`, async () => {
       // Reduced motion: the WebGL scenes hold still, so axe reads a settled page (and runs fast without a GPU).

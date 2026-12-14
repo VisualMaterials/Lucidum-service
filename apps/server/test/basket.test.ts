@@ -327,14 +327,86 @@ describe("GET /api/basket", () => {
     expect(((await res.json()) as { error: { code: string } }).error.code).toBe("BASKET_EXPIRED");
   });
 
-  it("allows only the configured storefront origin, and GET only", async () => {
+  it("allows only the configured storefront origin, and GET or POST only", async () => {
     const { base, basket } = await start({ basket: { secret: SECRET, allowedOrigin: "http://localhost:3001" } });
     const url = `${base}/api/basket?basket=${encodeURIComponent(basket.basket_id)}`;
     const ok = await fetch(url, { headers: { origin: "http://localhost:3001" } });
     expect(ok.headers.get("access-control-allow-origin")).toBe("http://localhost:3001");
     const other = await fetch(url, { headers: { origin: "https://evil.example" } });
     expect(other.headers.get("access-control-allow-origin")).toBeNull();
-    const post = await fetch(url, { method: "POST" });
-    expect(post.status).toBe(405);
+    const preflight = await fetch(url, { method: "OPTIONS", headers: { origin: "http://localhost:3001" } });
+    expect(preflight.status).toBe(204);
+    expect(preflight.headers.get("access-control-allow-methods")).toBe("GET, POST");
+    const strangerPreflight = await fetch(url, { method: "OPTIONS", headers: { origin: "https://evil.example" } });
+    expect(strangerPreflight.status).toBe(405);
+    expect(strangerPreflight.headers.get("access-control-allow-origin")).toBeNull();
+    const del = await fetch(url, { method: "DELETE" });
+    expect(del.status).toBe(405);
+  });
+});
+
+describe("POST /api/basket", () => {
+  const closers: (() => Promise<void>)[] = [];
+  afterEach(async () => {
+    while (closers.length) await closers.pop()?.();
+  });
+  async function start(config: ServerConfig = {}) {
+    const logs: LogEntry[] = [];
+    const app = createServer({ basket: { secret: SECRET }, ...config, logger: (e) => logs.push(e) });
+    const { url, close } = await app.listen(0);
+    closers.push(close);
+    const base = url.replace(/\/mcp$/, "");
+    const post = async (body: unknown, type = "application/json") => {
+      const res = await fetch(`${base}/api/basket`, {
+        method: "POST",
+        headers: { "content-type": type },
+        body: typeof body === "string" ? body : JSON.stringify(body),
+      });
+      return { status: res.status, body: (await res.json()) as { basket?: Basket; error?: { code: string } } };
+    };
+    return { app, post, logs };
+  }
+
+  it("creates, adds to and updates the same basket the tools use", async () => {
+    const { app, post, logs } = await start();
+    const created = await post({ action: "create", ship_to_country: "GB" });
+    expect(created.status).toBe(200);
+    expect(Object.keys(created.body)).toEqual(["basket"]);
+    const id0 = created.body.basket?.basket_id ?? "";
+    const added = await post({ action: "add", basket_id: id0, sku: "NF-010-STD", quantity: 2 });
+    expect(added.body.basket?.lines.map((l) => [l.sku, l.quantity])).toEqual([["NF-010-STD", 2]]);
+    // The handle works in the MCP tools too: the site's basket is the assistant's basket.
+    const viaTool = await app.callTool("get_basket", { basket_id: added.body.basket?.basket_id });
+    expect((viaTool.structuredContent as { basket: Basket }).basket.lines[0]?.quantity).toBe(2);
+    const removed = await post({
+      action: "update",
+      basket_id: added.body.basket?.basket_id,
+      sku: "NF-010-STD",
+      quantity: 0,
+    });
+    expect(removed.body.basket?.lines).toEqual([]);
+    expect(JSON.stringify(logs)).not.toContain(id0);
+  });
+
+  it("rejects what the tools reject, with their error codes", async () => {
+    const { post } = await start();
+    const { body } = await post({ action: "create", ship_to_country: "GB" });
+    const id = body.basket?.basket_id ?? "";
+    const cases: [unknown, string][] = [
+      [{ action: "create", ship_to_country: "XX" }, "UNSUPPORTED_COUNTRY"],
+      [{ action: "add", basket_id: id, sku: "NF-999-NOPE" }, "NOT_FOUND"],
+      [{ action: "add", basket_id: id, sku: "NF-010-STD", quantity: 0 }, "INVALID_INPUT"],
+      [{ action: "add", basket_id: "nope", sku: "NF-010-STD" }, "INVALID_INPUT"],
+      [{ action: "checkout", basket_id: id }, "INVALID_INPUT"],
+      [{ action: "create", ship_to_country: "GB", extra: "field" }, "INVALID_INPUT"],
+    ];
+    for (const [input, code] of cases) {
+      const res = await post(input);
+      expect(res.status, JSON.stringify(input)).toBe(400);
+      expect(res.body.error?.code, JSON.stringify(input)).toBe(code);
+    }
+    expect((await post("{not json")).status).toBe(400);
+    expect((await post({ action: "create", ship_to_country: "GB" }, "text/plain")).status).toBe(400);
+    expect((await post({ action: "create", ship_to_country: "GB", pad: "x".repeat(5000) })).status).toBe(413);
   });
 });
