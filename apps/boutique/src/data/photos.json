@@ -1,0 +1,222 @@
+{
+  "E01": {
+    "width": 1344,
+    "height": 756,
+    "widths": [480, 960, 1344]
+  },
+  "E02": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [480, 960, 1024]
+  },
+  "E03": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [480, 960, 1024]
+  },
+  "E04": {
+    "width": 1024,
+    "height": 1024,
+    "widths": [480, 960, 1024]
+  },
+  "E05": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [480, 960, 1440, 1536]
+  },
+  "E06": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [480, 960, 1440, 1536]
+  },
+  "E07": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [480, 960, 1122]
+  },
+  "E08": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [480, 960, 1122]
+  },
+  "E09": {
+    "width": 1672,
+    "height": 941,
+    "widths": [480, 960, 1440, 1672]
+  },
+  "E10": {
+    "width": 1254,
+    "height": 1254,
+    "widths": [480, 960, 1254]
+  },
+  "sf-001-detail": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-001": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-002-detail": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-002": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-003": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-004": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-005-detail": {
+    "width": 1086,
+    "height": 1358,
+    "widths": [480, 960, 1086]
+  },
+  "sf-005": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-006": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-007": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-008": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-009-detail": {
+    "width": 1086,
+    "height": 1358,
+    "widths": [480, 960, 1086]
+  },
+  "sf-009": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-010": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-011-detail": {
+    "width": 1086,
+    "height": 1358,
+    "widths": [480, 960, 1086]
+  },
+  "sf-011": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-012": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-013": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-014": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-015": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-016-detail": {
+    "width": 1086,
+    "height": 1358,
+    "widths": [480, 960, 1086]
+  },
+  "sf-016": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-017": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-018": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-019-detail": {
+    "width": 1086,
+    "height": 1358,
+    "widths": [480, 960, 1086]
+  },
+  "sf-019": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-020-detail": {
+    "width": 1086,
+    "height": 1358,
+    "widths": [480, 960, 1086]
+  },
+  "sf-020": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-021": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-022": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-023-detail": {
+    "width": 1086,
+    "height": 1358,
+    "widths": [480, 960, 1086]
+  },
+  "sf-023": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  },
+  "sf-024-detail": {
+    "width": 1087,
+    "height": 1359,
+    "widths": [480, 960, 1087]
+  },
+  "sf-024": {
+    "width": 864,
+    "height": 1080,
+    "widths": [480, 864]
+  }
+}

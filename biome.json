@@ -16,7 +16,10 @@
       "!docs/**/*.html",
       "!apps/storefront/.next",
       "!apps/storefront/out",
-      "!apps/storefront/next-env.d.ts"
+      "!apps/storefront/next-env.d.ts",
+      "!apps/boutique/.next",
+      "!apps/boutique/out",
+      "!apps/boutique/next-env.d.ts"
     ]
   },
   "formatter": {
@@ -51,7 +54,7 @@
   },
   "overrides": [
     {
-      "includes": ["apps/storefront/**"],
+      "includes": ["apps/storefront/**", "apps/boutique/**"],
       "linter": {
         "rules": {
           "performance": {
@@ -61,7 +64,7 @@
       }
     },
     {
-      "includes": ["prototypes/**", "apps/storefront/src/styles/**"],
+      "includes": ["prototypes/**", "apps/storefront/src/styles/**", "apps/boutique/src/styles/**"],
       "linter": {
         "rules": {
           "style": {

@@ -188,7 +188,9 @@ export class BasketTools {
       throw new ToolFailure("INVALID_INPUT", "This basket is empty. Add something with add_to_basket first.");
     }
     const basket = this.view(state);
-    const url = new URL(CHECKOUT_PATH, this.catalog.store.base_url);
+    // Relative to the store's base URL, so a site under a path (/s/<id>) keeps its prefix.
+    const base = this.catalog.store.base_url;
+    const url = new URL(CHECKOUT_PATH.slice(1), base.endsWith("/") ? base : `${base}/`);
     url.searchParams.set("basket", basket.basket_id);
     return { checkout_url: url.toString(), basket, note: CHECKOUT_NOTE };
   }
