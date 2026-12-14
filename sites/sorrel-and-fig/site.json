@@ -9,8 +9,8 @@
     "format": "native",
     "path": "catalog.json"
   },
-  "prompts": [],
-  "skills": [],
+  "prompts": ["find_a_gift", "build_a_routine", "refill_what_i_have"],
+  "skills": ["sorrel-gifting"],
   "theme": {
     "colors": {
       "paper": "#FBF3EF",
@@ -29,9 +29,6 @@
     }
   },
   "defaults": {
-    "guided-prompts": false,
-    "guides": false,
-    "skill": false,
     "size-advice": false,
     "sign-in": false
   },
@@ -131,6 +128,27 @@
         "label": "One basket for several people",
         "tool": "create_basket",
         "prompt": "Put the lip mask for my sister and the bath soak for my mum in one basket."
+      }
+    ],
+    "guided-prompts": [
+      {
+        "where": "chat",
+        "label": "Find a gift, from Claude's prompt menu",
+        "prompt": "Find a gift for my mum, who loves baths, about £60, in the UK by Saturday."
+      }
+    ],
+    "guides": [
+      {
+        "where": "chat",
+        "label": "Claude reads the gift guide and routine guide",
+        "prompt": "What does Sorrel & Fig suggest for a housewarming gift under £40?"
+      }
+    ],
+    "skill": [
+      {
+        "where": "chat",
+        "label": "Claude follows the shop's gifting know-how",
+        "prompt": "I need something small for my sister. Can you help?"
       }
     ]
   }

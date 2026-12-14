@@ -12,9 +12,13 @@ Fictional store. These notes describe what the demo shows, not measured results.
 - **Data quality.** The degraded feed loses scent, skin type, shipping and compatibility: the assistant can't
   tell a refill from a candle or promise a date.
 - **In-chat views.** Product list and card with photos; compare for "which gift box?".
-- **Guided prompts, guides and skill.** Off until per-site guidance is built (spec section 7, session B2):
-  `find_a_gift`, `build_a_routine`, `refill_what_i_have`, and a `sorrel-gifting` skill. Until then this site
-  would otherwise serve Northfield's.
+- **Guided prompts.** `find_a_gift` (who, budget, country, arrive-by), `build_a_routine` (skin type, what you
+  already use; no skin claims) and `refill_what_i_have` (only what the compatibility filter returns), served
+  from the pack's `prompts.json`.
+- **Guides.** A gift guide by recipient and budget, a simple routine guide, candle and diffuser care, and
+  delivery, gift wrap and returns.
+- **Skill.** `sorrel-gifting`: ask who it's for and by when, suggest one gift and one small extra, mention free
+  wrap once, never make skin claims.
 - **Size advice.** Not for this vertical: no size charts or fit data.
 - **Sign-in and account.** Off: served at the root URL only for now. Planned: saved recipients and birthdays.
 - **Basket and checkout handoff.** One basket for gifts for several people. No order, no payment.

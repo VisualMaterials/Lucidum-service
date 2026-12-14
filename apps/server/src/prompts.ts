@@ -13,7 +13,7 @@ export interface PromptArgument {
   required: boolean;
 }
 
-interface PromptDef {
+export interface PromptDef {
   name: string;
   title: string;
   description: string;
@@ -21,9 +21,35 @@ interface PromptDef {
   text: (a: Record<string, string>) => string;
 }
 
+/**
+ * A prompt written as data in a site pack's prompts.json (demo console sites other than Northfield).
+ * `template` lines are joined with newlines; `{arg}` is replaced by the shopper's value, or by the
+ * argument's `ifMissing` text (default "not given") when an optional argument is left out.
+ */
+export interface PromptSpec {
+  name: string;
+  title: string;
+  description: string;
+  arguments: (PromptArgument & { ifMissing?: string })[];
+  template: string[];
+}
+
+export function promptFromSpec(spec: PromptSpec): PromptDef {
+  const missing = new Map(spec.arguments.map((a) => [a.name, a.ifMissing ?? "not given"]));
+  const body = spec.template.join("\n");
+  return {
+    name: spec.name,
+    title: spec.title,
+    description: spec.description,
+    arguments: spec.arguments.map(({ name, description, required }) => ({ name, description, required })),
+    text: (a) => body.replace(/\{([a-z_]+)\}/g, (m, k: string) => a[k] ?? missing.get(k) ?? m),
+  };
+}
+
 const MAX_ARG_LENGTH = 500;
 
-const PROMPTS: readonly PromptDef[] = [
+/** Northfield's prompts: what the root URL serves. */
+export const PROMPTS: readonly PromptDef[] = [
   {
     name: "plan_trip_kit",
     title: "Plan kit for a trip",
@@ -90,9 +116,9 @@ const PROMPTS: readonly PromptDef[] = [
   },
 ];
 
-export function listPrompts() {
+export function listPrompts(defs: readonly PromptDef[] = PROMPTS) {
   return {
-    prompts: PROMPTS.map(({ name, title, description, arguments: args }) => ({
+    prompts: defs.map(({ name, title, description, arguments: args }) => ({
       name,
       title,
       description,
@@ -101,8 +127,12 @@ export function listPrompts() {
   };
 }
 
-export function getPrompt(name: string, args: Record<string, string> | undefined) {
-  const prompt = PROMPTS.find((p) => p.name === name);
+export function getPrompt(
+  name: string,
+  args: Record<string, string> | undefined,
+  defs: readonly PromptDef[] = PROMPTS,
+) {
+  const prompt = defs.find((p) => p.name === name);
   if (!prompt) throw new McpError(ErrorCode.InvalidParams, `Unknown prompt "${name}".`);
   const given: Record<string, string> = {};
   for (const a of prompt.arguments) {
