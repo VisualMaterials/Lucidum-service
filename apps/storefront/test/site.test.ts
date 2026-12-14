@@ -80,7 +80,7 @@ describe("in the browser", () => {
     await page.locator("header").getByRole("button", { name: "Ask", exact: true }).click();
     const dialog = page.getByRole("dialog", { name: "Try the MCP" });
     await expect.poll(() => dialog.isVisible()).toBe(true);
-    await page.getByRole("button", { name: /in stock in medium/ }).click();
+    await dialog.getByRole("button", { name: /in stock in medium/ }).click();
     await expect
       .poll(() => page.locator(".answer").textContent(), { timeout: 10_000 })
       .toContain("Out of stock in size M");

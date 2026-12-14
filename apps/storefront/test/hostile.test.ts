@@ -97,7 +97,11 @@ describe("hostile catalogue", () => {
       const w = await watch(page, base);
       await page.goto(base + path, { waitUntil: "networkidle" });
       if (path === "/") {
-        await page.getByRole("button", { name: "Try the MCP" }).first().click();
+        // The home page opens the panel from the assistant band (spec §5.1 item 6).
+        await page
+          .getByRole("button", { name: /See the answer/ })
+          .first()
+          .click();
         await page.waitForTimeout(1500);
       }
       expect(await page.evaluate(() => (window as unknown as { __pwned?: number }).__pwned)).toBeUndefined();
