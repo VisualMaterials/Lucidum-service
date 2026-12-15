@@ -1082,3 +1082,55 @@ dialog.showcase {
   opacity: 0.4;
   cursor: default;
 }
+
+/* ---------- sign-in page (DC6) ---------- */
+.signin-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.signin {
+  width: min(360px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+.signin h1 {
+  font-size: 20px;
+  margin: 20px 0 16px;
+}
+.signin form {
+  display: grid;
+  gap: 10px;
+}
+.signin label {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.signin input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--rule-2);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+}
+.signin input[type="password"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.signin .btn {
+  margin-top: 6px;
+  justify-content: center;
+}
+.signin-msg {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-size: 14px;
+}

@@ -27,6 +27,8 @@ async function api(path, { method = "GET", body } = {}) {
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   const data = await res.json().catch(() => ({}));
+  // Public console (DC6): a session that ran out sends you back to sign in.
+  if (res.status === 401 && data.error === "sign_in_required") location.assign("/console/sign-in");
   if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
   return data;
 }
@@ -77,6 +79,7 @@ async function load(keepId) {
   if (registry) state.registry = registry;
   state.sites = sites.sites;
   state.writable = sites.writable;
+  $("sign-out").hidden = !sites.signedIn;
   const route = readRoute();
   state.id = [keepId, route.site, state.id].find((x) => x && state.sites.some((s) => s.id === x)) || state.sites[0]?.id;
   if (!keepId) applyRoute(route);
@@ -948,6 +951,19 @@ function setTheme(t) {
 }
 setTheme(localStorage.getItem("console.theme") === "light" ? "light" : "dark");
 $("tech").checked = state.tech;
+$("sign-out").addEventListener("click", async () => {
+  try {
+    const res = await fetch("/console/sign-out", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: "{}",
+    });
+    const data = await res.json().catch(() => ({}));
+    location.assign(data.next || "/console/sign-in");
+  } catch (e) {
+    toast(e.message);
+  }
+});
 $("new-site").addEventListener("click", () => $("new-site-dialog").showModal());
 $("showcase").addEventListener("close", () => {
   if (state.tab === "capabilities") writeRoute();

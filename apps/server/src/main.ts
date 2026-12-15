@@ -6,6 +6,7 @@ import { loadSitePacks, SITES_DIR } from "@agent-ready/capabilities";
 import { createAdminHandler, listenAdmin } from "./admin.ts";
 import { ephemeralBasketSecret } from "./basket-token.ts";
 import { configFromEnv } from "./config.ts";
+import { clientKeyFrom, createConsoleAccess } from "./console-access.ts";
 import { fileState, memoryState } from "./console-state.ts";
 import { consoleUi } from "./console-ui.ts";
 import { serverConfig } from "./demo-auth.ts";
@@ -42,11 +43,45 @@ if (packs.length) {
   handler = router.handleHttp;
   process.stderr.write(`Sites: ${packs.map((p) => `/s/${p.json.id}/`).join(", ")}\n`);
 
+  // DC6: the console on the public port, behind a password (specs/demo-console/04-access-and-showcase.md).
+  // Fails closed: with a secret missing, the console stays off the public port and the server still starts.
+  const { CONSOLE_PASSWORD_HASH: passwordHash, CONSOLE_SESSION_KEY: sessionKey } = process.env;
+  const consoleOrigin = process.env.CONSOLE_ORIGIN ?? process.env.PUBLIC_URL;
+  if (process.env.CONSOLE_PUBLIC === "on" && !(passwordHash && sessionKey && consoleOrigin)) {
+    process.stderr.write(
+      "CONSOLE_PUBLIC=on but CONSOLE_PASSWORD_HASH, CONSOLE_SESSION_KEY or CONSOLE_ORIGIN is missing: console stays private.\n",
+    );
+  } else if (process.env.CONSOLE_PUBLIC === "on" && passwordHash && sessionKey && consoleOrigin) {
+    const publicOrigin = new URL(consoleOrigin).origin;
+    const gate = createConsoleAccess({
+      admin: createAdminHandler({
+        router,
+        ui: consoleUi(),
+        via: "signed-in",
+        signedIn: true,
+        allowedOrigins: [publicOrigin],
+        publicUrl: publicOrigin,
+        ...(process.env.STORE_URL ? { storeUrl: process.env.STORE_URL } : {}),
+      }),
+      passwordHash,
+      sessionKey,
+      publicOrigin,
+      clientKey: clientKeyFrom(config),
+      log: (e) => process.stderr.write(`${JSON.stringify({ ts: new Date().toISOString(), ...e })}\n`),
+    });
+    const sites = handler;
+    handler = async (req, res) => {
+      if (!(await gate(req, res))) await sites(req, res);
+    };
+    process.stderr.write(`Console on ${publicOrigin}/console/ (signed in)\n`);
+  }
+
   const adminPort = process.env.ADMIN_PORT ?? "8081";
   if (adminPort !== "off") {
     const admin = createAdminHandler({
       router,
       ui: consoleUi(),
+      via: "private",
       ...(process.env.PUBLIC_URL ? { publicUrl: process.env.PUBLIC_URL } : {}),
       ...(process.env.STORE_URL ? { storeUrl: process.env.STORE_URL } : {}),
     });

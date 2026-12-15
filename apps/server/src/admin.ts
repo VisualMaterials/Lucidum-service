@@ -39,6 +39,10 @@ export interface AdminOptions {
   publicUrl?: string;
   /** Base URL of the storefront for "Open on the store" links (STORE_URL). Default: publicUrl, else none. */
   storeUrl?: string;
+  /** Recorded on each change-log line: "private" (the admin port) or "signed-in" (the public port, DC6). */
+  via?: "private" | "signed-in";
+  /** True on the public port behind the sign-in (DC6): the console then offers "Sign out". */
+  signedIn?: boolean;
   /** Serves the console UI (DC3) for paths outside /admin/api. */
   ui?: (req: IncomingMessage, res: ServerResponse) => boolean;
 }
@@ -210,6 +214,7 @@ export function createAdminHandler(opts: AdminOptions) {
       if (req.method === "GET" && parts[0] === "sites" && parts.length === 1) {
         return send(res, 200, {
           writable: router.state.writable,
+          ...(opts.signedIn ? { signedIn: true } : {}),
           sites: router.sites().map((v) => siteJson(v, publicUrl, storeUrl)),
         });
       }
@@ -260,13 +265,13 @@ export function createAdminHandler(opts: AdminOptions) {
         if (write && (action === "switches" || action === "reset" || action.startsWith("preset/"))) {
           if (!router.state.writable) return send(res, 409, { error: "Switch state is read-only on this server." });
           if (req.method === "PUT" && action === "switches") {
-            router.state.set(id, parseSwitches(await readBody(req)));
+            router.state.set(id, parseSwitches(await readBody(req)), "set", undefined, opts.via);
           } else if (req.method === "POST" && action === "reset") {
-            router.state.reset(id);
+            router.state.reset(id, opts.via);
           } else if (req.method === "POST" && action.startsWith("preset/")) {
             const p = findPreset(action.slice("preset/".length));
             if (!p) return send(res, 404, { error: "No such preset." });
-            router.state.set(id, p.switches, "preset", p.id);
+            router.state.set(id, p.switches, "preset", p.id, opts.via);
           } else return send(res, 405, { error: "method_not_allowed" });
           const after = router.site(id) as SiteView;
           return send(res, 200, {
