@@ -11,6 +11,7 @@ import "@/styles/home.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { AnnouncementStrip } from "@/components/announcement";
+import { DemoSwitch } from "@/components/demo-switch";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { TryMcp } from "@/components/try-mcp";
@@ -37,6 +38,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         >
           Skip to content
         </a>
+        <DemoSwitch />
         <AnnouncementStrip facts={deliveryFacts()} />
         <Header />
         <main id="main" className="flex-1">

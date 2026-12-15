@@ -1355,3 +1355,95 @@ fieldset.options {
   margin-top: 14px;
   font-size: 16px;
 }
+
+/* ---------- Demo store switcher (specs/demo-console/05-store-switcher.md) ----------
+   The same quiet neutral bar on every example store: the demo's frame, not part of the shop. */
+.demo-switch {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 16px;
+  background: #1c1e21;
+  color: #a4abb3;
+  font:
+    400 12px / 16px ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  letter-spacing: 0;
+}
+.demo-switch-dot {
+  color: #5f656d;
+}
+.demo-switch-menu {
+  position: relative;
+}
+.demo-switch-menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 2px;
+  color: #e4e6e9;
+  cursor: pointer;
+  list-style: none;
+}
+.demo-switch-menu summary::-webkit-details-marker {
+  display: none;
+}
+.demo-switch-menu summary:focus-visible {
+  outline: 2px solid #7ea4ff;
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+.demo-switch-chev {
+  width: 9px;
+  height: 6px;
+  color: #8a9099;
+  transition: transform 0.15s;
+}
+.demo-switch-menu[open] .demo-switch-chev {
+  transform: rotate(180deg);
+}
+.demo-switch-menu ul {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: -8px;
+  min-width: 220px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #1c1e21;
+  border: 1px solid #33373c;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+.demo-switch-menu a {
+  display: grid;
+  gap: 1px;
+  padding: 7px 9px;
+  border-radius: 5px;
+  color: #e4e6e9;
+  text-decoration: none;
+}
+.demo-switch-menu a:hover,
+.demo-switch-menu a:focus-visible {
+  background: #2a2e33;
+  outline: none;
+}
+.demo-switch-menu a[aria-current="page"] .demo-switch-name::after {
+  content: " ✓";
+  color: #8a9099;
+}
+.demo-switch-sub {
+  color: #8a9099;
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-switch-chev {
+    transition: none;
+  }
+}
