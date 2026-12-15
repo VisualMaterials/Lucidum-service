@@ -212,11 +212,11 @@ function Line({
             Exchange for another size
           </button>
         )}
-        {open && ex && !closedFor && (
-          <Exchange id={panel} orderId={orderId} line={line} options={ex.options} lastDay={ex.lastDay ?? ""} />
-        )}
       </div>
       <span className="bag-price">{formatMoney(lineTotal(line.unit_price, line.quantity))}</span>
+      {open && ex && !closedFor && (
+        <Exchange id={panel} orderId={orderId} line={line} options={ex.options} lastDay={ex.lastDay ?? ""} />
+      )}
     </li>
   );
 }

@@ -414,9 +414,10 @@
   color: var(--color-ink-2);
 }
 .acc-xp {
+  /* The whole width of the order line, under the photo: the text column is too narrow on a phone. */
+  grid-column: 1 / -1;
   display: grid;
   gap: 16px;
-  margin-top: 14px;
   padding: 18px;
   background: var(--color-band);
 }
