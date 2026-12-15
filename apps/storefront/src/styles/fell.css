@@ -435,7 +435,11 @@
   .fell-stage {
     position: relative;
     top: 0;
-    height: min(82svh, 720px);
+    /* The rest of the first screen below the delivery strip (two lines, 48px, on a phone; the header lies over the
+       hero). Shorter, the next section's first photo peeks in below and, as the largest thing painted, becomes the
+       page's LCP: 4.4s on a throttled 4G phone, against 1.1s for the headline. With the strip dismissed the tiles
+       show 48px, still smaller than the headline. */
+    height: calc(100svh - 48px);
     min-height: 520px;
   }
   .fell-stage::after {

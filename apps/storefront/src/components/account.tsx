@@ -56,10 +56,17 @@ export function AccountClient({ accounts }: { accounts: AccountView[] }) {
     }
     setId(next);
     window.scrollTo({ top: 0 });
+    // The button pressed is gone: move focus to the new view's heading so a keyboard user isn't dropped at the top.
+    requestAnimationFrame(() => document.querySelector<HTMLElement>(".acc-title")?.focus());
   };
 
   const account = accounts.find((a) => a.id === id);
-  if (id === undefined) return <h1 className="acc-title">Your account</h1>;
+  if (id === undefined)
+    return (
+      <h1 className="acc-title" tabIndex={-1}>
+        Your account
+      </h1>
+    );
   if (!account) return <SignIn accounts={accounts} onPick={choose} />;
   return <Account account={account} onSignOut={() => choose(null)} />;
 }
@@ -67,7 +74,9 @@ export function AccountClient({ accounts }: { accounts: AccountView[] }) {
 function SignIn({ accounts, onPick }: { accounts: AccountView[]; onPick: (id: string) => void }) {
   return (
     <>
-      <h1 className="acc-title">Your account</h1>
+      <h1 className="acc-title" tabIndex={-1}>
+        Your account
+      </h1>
       <p className="acc-lede">
         Northfield's demo has two fictional shoppers. Sign in as one to see their orders and saved sizes: the same
         things your assistant sees when you sign in to Northfield there.
@@ -98,7 +107,9 @@ function Account({ account, onSignOut }: { account: AccountView; onSignOut: () =
   return (
     <>
       <div className="acc-top">
-        <h1 className="acc-title">Hello, {account.name.split(" ")[0]}</h1>
+        <h1 className="acc-title" tabIndex={-1}>
+          Hello, {account.name.split(" ")[0]}
+        </h1>
         <p className="acc-signed">
           Signed in as {account.name} (demo).{" "}
           <button type="button" className="link" onClick={onSignOut}>

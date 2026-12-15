@@ -161,8 +161,13 @@ export function Purchase({ item, dispatch, chart }: { item: CatalogItem; dispatc
         <button
           type="button"
           className="buy-add"
-          onClick={onAdd}
-          disabled={blocked !== undefined || add.kind === "adding"}
+          onClick={() => {
+            if (add.kind !== "adding") void onAdd();
+          }}
+          // While adding, aria-disabled rather than disabled: a disabled button drops keyboard focus, and the bag
+          // drawer hands focus back to whatever opened it.
+          disabled={blocked !== undefined}
+          aria-disabled={add.kind === "adding" || undefined}
           aria-describedby="buy-status"
         >
           {blocked ?? (add.kind === "adding" ? "Adding…" : "Add to bag")}

@@ -1,7 +1,7 @@
 // The built storefront, served by the real server (spec 06, done criteria 1, 4, 5 and the security gate).
 // Needs a build: pnpm --filter @agent-ready/storefront build. Run with: pnpm test:site
 import { SECURITY_HEADERS } from "@agent-ready/server";
-import { type Browser, chromium } from "playwright";
+import { type Browser, chromium, type Page } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { AXE_SOURCE, requireBuild, routes, serveSite, watch } from "./helpers";
 
@@ -50,6 +50,17 @@ describe("storefront routes", () => {
     const product = await preloads("/products/nf-001");
     expect(product).toHaveLength(1);
     expect(product[0]).toContain('fetchPriority="high"');
+  });
+
+  it("keeps three.js out of every page's first load: the hero and the film import it when they run", async () => {
+    for (const path of ["/", "/c/jackets", "/products/nf-001"]) {
+      const html = await (await fetch(base + path)).text();
+      const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1] ?? "");
+      expect(scripts.length, path).toBeGreaterThan(0);
+      for (const src of scripts) {
+        expect(await (await fetch(base + src)).text(), `${path} ${src}`).not.toContain("WebGLRenderer");
+      }
+    }
   });
 
   it("sends the security headers on every route", async () => {
@@ -275,6 +286,8 @@ describe("in the browser", () => {
     await expect.poll(() => page.getByTestId("bag-total").textContent()).toBe("143.95 GBP");
     await page.keyboard.press("Escape");
     await expect.poll(() => page.locator("dialog.bag[open]").count()).toBe(0);
+    // Focus goes back to the button that opened it.
+    expect(await page.evaluate(() => document.activeElement?.className)).toBe("buy-add");
     await expect.poll(() => page.locator("header .bag-n").textContent()).toBe("1");
     // The bag is the assistant's basket: the same handle works in get_basket.
     const href = (await page.locator("header .head-bag").getAttribute("href")) ?? "";
@@ -310,7 +323,9 @@ describe("in the browser", () => {
     await expect.poll(() => page.locator(".acc-call").textContent()).toContain('new_sku: "NF-005-UK10"');
     const claude = (await page.getByRole("link", { name: "Ask Claude to exchange it" }).getAttribute("href")) ?? "";
     expect(new URL(claude).searchParams.get("q")).toContain('request_exchange with order_id "NF-DEMO-1001"');
+    // Keyboard: closing the exchange's page state is not needed; sign out moves focus to the sign-in heading.
     await page.getByRole("button", { name: "Sign out" }).click();
+    await expect.poll(() => page.evaluate(() => document.activeElement?.textContent)).toBe("Your account");
     await expect.poll(() => page.getByRole("button", { name: /Sign in as Sam/ }).count()).toBe(1);
     expect(await w.violations()).toEqual([]);
     expect(w.foreign).toEqual([]);
@@ -347,11 +362,54 @@ describe("in the browser", () => {
     await page.close();
   }, 30_000);
 
-  for (const [name, path] of Object.entries(PAGES).slice(0, 7)) {
+  // Every page, and the states a shopper opens: the bag drawer, the Ask panel, an exchange on the account page.
+  const AXE: [string, string, ((page: Page) => Promise<void>)?][] = [
+    ...Object.entries(PAGES).map(([name, path]): [string, string] => [name, path]),
+    [
+      "bag drawer open",
+      "/products/nf-005",
+      async (page) => {
+        await page.getByRole("button", { name: "UK 9" }).click();
+        await page.getByRole("button", { name: "Add to bag" }).click();
+        await page.getByTestId("bag-total").waitFor();
+      },
+    ],
+    [
+      "Ask panel open",
+      "/c/camping",
+      async (page) => {
+        await page.getByRole("button", { name: "Ask", exact: true }).click();
+        await page.getByRole("button", { name: "Compare two" }).waitFor();
+        // The film's cards fade in; axe would measure contrast through a half-faded card.
+        await expect
+          .poll(() =>
+            page.evaluate(() =>
+              [...document.querySelectorAll(".f-card")].every((c) => {
+                let o = 1;
+                for (let e: Element | null = c; e; e = e.parentElement) o *= Number(getComputedStyle(e).opacity);
+                return o === 1;
+              }),
+            ),
+          )
+          .toBe(true);
+      },
+    ],
+    [
+      "account exchange open",
+      "/account",
+      async (page) => {
+        await page.getByRole("button", { name: /Sign in as Alex/ }).click();
+        await page.getByRole("button", { name: "Exchange for another size" }).first().click();
+        await page.locator(".acc-call").waitFor();
+      },
+    ],
+  ];
+  for (const [name, path, open] of AXE) {
     it(`${name}: axe finds no serious or critical issues`, async () => {
       // Reduced motion: the WebGL scenes hold still, so axe reads a settled page (and runs fast without a GPU).
       const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
       await page.goto(base + path, { waitUntil: "networkidle" });
+      await open?.(page);
       await page.evaluate(AXE_SOURCE); // evaluated through the devtools protocol, not as a page script
       const issues = await page.evaluate(async () => {
         const axe = (

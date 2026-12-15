@@ -282,6 +282,10 @@
   padding-top: 48px;
   padding-bottom: 80px;
 }
+/* Focused by script after sign-in and sign-out, to place the keyboard; a heading needs no ring. */
+.acc-title:focus {
+  outline: none;
+}
 .acc-title {
   font-family: var(--font-serif);
   font-size: clamp(38px, 4vw, 50px);

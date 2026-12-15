@@ -86,7 +86,16 @@ describe("hostile catalogue", () => {
     expect(() => loadSite(BUILD)).not.toThrow();
   });
 
-  for (const path of ["/", "/c/jackets", "/products/nf-001", "/products/nf-002", "/search?q=jacket", "/connect"]) {
+  for (const path of [
+    "/",
+    "/c/jackets",
+    "/products/nf-001",
+    "/products/nf-002",
+    "/search?q=jacket",
+    "/connect",
+    "/account",
+    "/field-notes/packing-for-a-wet-weekend",
+  ]) {
     it(`${path}: nothing executes, no CSP violations, no other origins`, async () => {
       const page = await browser.newPage();
       const dialogs: string[] = [];
@@ -103,6 +112,12 @@ describe("hostile catalogue", () => {
           .first()
           .click();
         await page.waitForTimeout(1500);
+      }
+      if (path === "/account") {
+        // The exchange panel shows the catalogue's size names, rendered in the browser.
+        await page.getByRole("button", { name: /Sign in as Alex/ }).click();
+        await page.getByRole("button", { name: "Exchange for another size" }).first().click();
+        await expect.poll(() => page.locator(".acc-xp").textContent()).toContain("<script>window.__pwned");
       }
       expect(await page.evaluate(() => (window as unknown as { __pwned?: number }).__pwned)).toBeUndefined();
       expect(dialogs).toEqual([]);
