@@ -15,7 +15,9 @@ export default function NotFound() {
           width={scene.w}
           height={scene.h}
           alt=""
-          fetchPriority="high"
+          // Lazy, not high priority: Next serialises the not-found boundary into every page, and an eager image here is
+          // preloaded on all of them.
+          loading="lazy"
           decoding="async"
         />
       )}

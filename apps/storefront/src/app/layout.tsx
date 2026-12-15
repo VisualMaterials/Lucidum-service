@@ -8,9 +8,11 @@ import "@/styles/fell.css";
 import "@/styles/try-mcp.css";
 import "@/styles/product.css";
 import "@/styles/home.css";
+import "@/styles/assistant.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { AnnouncementStrip } from "@/components/announcement";
+import { BagDrawer } from "@/components/bag-drawer";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { TryMcp } from "@/components/try-mcp";
@@ -44,6 +46,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </main>
         <Footer />
         <TryMcp data={demos} />
+        <BagDrawer />
       </body>
     </html>
   );

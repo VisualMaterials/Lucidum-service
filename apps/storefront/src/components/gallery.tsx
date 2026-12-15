@@ -83,7 +83,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
         {z && (
           <figure className="zoom-fig">
             {/* The largest file at its own size (CSS caps it to the screen): never enlarged past its pixels. */}
-            <img key={z.full} src={z.full} width={z.w} height={z.h} alt={z.alt} />
+            <img key={z.full} src={z.full} width={z.w} height={z.h} alt={z.alt} loading="lazy" />
             <figcaption className="narrow">
               {zoomed + 1} / {n} · {z.label}
             </figcaption>

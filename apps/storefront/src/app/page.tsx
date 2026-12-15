@@ -135,9 +135,9 @@ export default function Home() {
               photo={kit}
               wide
               title="Packing for a wet weekend"
-              body="Tell your assistant where you're going and for how long. It plans the kit from what's in stock here, sizes included, and says when it would arrive."
-              href="/connect"
-              go="Connect your assistant"
+              body="Two nights' wild camping in the rain, for two: the kit from Northfield's own list and what's in stock, found the way your assistant would find it."
+              href="/field-notes/packing-for-a-wet-weekend"
+              go="Read the kit list"
             />
             <Note
               photo={talk}

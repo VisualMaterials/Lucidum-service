@@ -88,6 +88,47 @@ export async function addToBag(country: string, sku: string): Promise<Basket> {
   return basket;
 }
 
+/** The bag as the server holds it now: today's prices, stock and delivery. */
+export async function getBag(id: string): Promise<Basket> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_ORIGIN}/api/basket?basket=${encodeURIComponent(id)}`);
+  } catch {
+    throw new BagError("NETWORK", "Couldn't reach the store. Check your connection and try again.");
+  }
+  const out = (await res.json().catch(() => ({}))) as { basket?: Basket; error?: { code?: string; message?: string } };
+  if (res.ok && out.basket) return out.basket;
+  throw new BagError(out.error?.code ?? "ERROR", out.error?.message ?? "Your bag couldn't be loaded. Try again.");
+}
+
+/** Sets a line's quantity (0 removes it) and keeps the new handle. */
+export async function setLine(id: string, sku: string, quantity: number): Promise<Basket> {
+  const basket = await call({ action: "update", basket_id: id, sku, quantity });
+  save(basket);
+  return basket;
+}
+
+/** Forgets the bag for `country`, after its handle has expired on the server. */
+export function forgetBag(country: string) {
+  const store = read();
+  delete store[country];
+  try {
+    localStorage.setItem(KEY, JSON.stringify(store));
+  } catch {
+    // Nothing stored to forget.
+  }
+  window.dispatchEvent(new Event(EVENT));
+}
+
+const OPEN = "nf:bag-open";
+/** Opens the bag drawer, with the basket when the caller already has it. */
+export const openBag = (basket?: Basket) => window.dispatchEvent(new CustomEvent(OPEN, { detail: basket }));
+export const onOpenBag = (fn: (basket?: Basket) => void) => {
+  const h = (e: Event) => fn((e as CustomEvent<Basket | undefined>).detail);
+  window.addEventListener(OPEN, h);
+  return () => window.removeEventListener(OPEN, h);
+};
+
 /** The checkout page for the bag: the same page an assistant's start_checkout link opens. */
 export const bagHref = (id: string, country: string) =>
   `/checkout?basket=${encodeURIComponent(id)}${country === "GB" ? "" : `&m=${country}`}`;

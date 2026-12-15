@@ -4,6 +4,7 @@
 // notice. Deliberately no form: it collects no names, addresses or card details.
 import type { Basket } from "@agent-ready/contracts/browser";
 import { useEffect, useState } from "react";
+import { arrivalRange } from "@/lib/delivery";
 import { countryLabel, formatMoney } from "@/lib/format";
 import { SurveyMark } from "./icons";
 
@@ -58,21 +59,21 @@ export function CheckoutClient() {
   }, []);
 
   return (
-    <div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,1fr)_22rem] items-start">
-      <section aria-labelledby="basket-h" aria-busy={state.kind === "loading"}>
-        <h2 id="basket-h" className="text-xl">
-          Your basket
+    <div className="co">
+      <section aria-labelledby="basket-h" aria-busy={state.kind === "loading"} className="co-main">
+        <h2 id="basket-h" className="co-h">
+          Your order
         </h2>
         <div aria-live="polite">
-          {state.kind === "loading" && <p className="mt-4 text-ink-2">Loading your basket…</p>}
+          {state.kind === "loading" && <p className="co-msg">Loading your basket…</p>}
           {state.kind === "none" && (
-            <p className="mt-4 max-w-[52ch]">
+            <p className="co-msg">
               No basket here yet. Add something to your bag, or ask your assistant to build a basket from the Northfield
               catalogue and open the checkout link it gives you.
             </p>
           )}
           {state.kind === "error" && (
-            <p className="mt-4 max-w-[52ch] text-alert" data-testid="checkout-error">
+            <p className="co-msg text-alert" data-testid="checkout-error">
               {state.message}
             </p>
           )}
@@ -80,21 +81,18 @@ export function CheckoutClient() {
         </div>
       </section>
 
-      <aside
-        aria-labelledby="demo-h"
-        className="order-first md:order-none bg-band border-[1.5px] border-ink p-4 grid grid-cols-[28px_minmax(0,1fr)] gap-3"
-        data-testid="demo-panel"
-      >
-        <SurveyMark className="w-7 h-7 text-ink" />
-        <div className="grid gap-2">
-          <h2 id="demo-h" className="font-medium leading-snug text-base">
-            Demo store: no order is placed and no payment is taken.
-          </h2>
-          <p className="text-[15px] text-ink-2">
-            Northfield Outdoor is fictional. A real shop would take your delivery and payment details here, on its own
-            site. This page only shows your basket, built on this site or by your assistant, with today's prices, stock
-            and delivery dates.
-          </p>
+      <aside className="co-side" aria-label="Order summary">
+        {state.kind === "ready" && state.basket.lines.length > 0 && <Summary basket={state.basket} />}
+        <div className="co-demo" data-testid="demo-panel">
+          <SurveyMark className="co-mark" />
+          <div>
+            <h2 className="co-demo-h">Demo store: no order is placed and no payment is taken.</h2>
+            <p>
+              Northfield Outdoor is fictional. A real shop would take your delivery and payment details here, on its own
+              site. This page only shows your basket, built on this site or by your assistant, with today's prices,
+              stock and delivery dates.
+            </p>
+          </div>
         </div>
       </aside>
     </div>
@@ -102,56 +100,65 @@ export function CheckoutClient() {
 }
 
 function BasketView({ basket }: { basket: Basket }) {
-  if (basket.lines.length === 0) return <p className="mt-4">This basket is empty.</p>;
+  if (basket.lines.length === 0) return <p className="co-msg">This basket is empty.</p>;
   return (
-    <div className="mt-4 grid gap-6">
-      <ul className="grid">
+    <>
+      <ul className="bag-lines co-lines">
         {basket.lines.map((l) => (
-          <li key={l.sku} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 rule-b py-3">
-            <a className="link font-medium" href={`/products/${encodeURIComponent(l.product_id)}`}>
-              {l.title}
-            </a>
-            <span className="narrow whitespace-nowrap text-right">{formatMoney(l.line_total)}</span>
-            <span className="text-[15px] text-ink-2">
-              {l.variant_title} · {l.quantity} × {formatMoney(l.unit_price)}
-              {!l.in_stock && <span className="text-alert"> · Not enough in stock</span>}
+          <li key={l.sku} className="bag-line">
+            <span className="bag-img">
+              <img src={`/photos/${encodeURIComponent(l.product_id)}/hero-640.webp`} alt="" width={96} height={120} />
             </span>
+            <div className="bag-info">
+              <a className="bag-name" href={`/products/${encodeURIComponent(l.product_id)}`}>
+                {l.title}
+              </a>
+              <span className="bag-var">
+                {l.variant_title}, {l.quantity} × {formatMoney(l.unit_price)}
+              </span>
+              {!l.in_stock && <span className="bag-warn">Not enough in stock</span>}
+            </div>
+            <span className="bag-price">{formatMoney(l.line_total)}</span>
           </li>
         ))}
       </ul>
-
       {basket.warnings.length > 0 && (
-        <ul className="grid gap-1 text-[15px] text-alert" aria-label="Basket warnings">
+        <ul className="bag-warns" aria-label="Basket warnings">
           {basket.warnings.map((w) => (
             <li key={`${w.code}-${w.sku ?? ""}`}>{w.message}</li>
           ))}
         </ul>
       )}
+      <p className="co-same">
+        The same basket your assistant sees: its <code>get_basket</code> returns these lines, prices and dates.
+      </p>
+    </>
+  );
+}
 
-      <dl className="grid grid-cols-[minmax(0,1fr)_auto] gap-y-2 text-[17px] max-w-md">
+function Summary({ basket }: { basket: Basket }) {
+  const ship = basket.shipping;
+  return (
+    <div className="co-sum">
+      <dl className="bag-sum">
         <dt>Subtotal</dt>
-        <dd className="narrow text-right pl-4">{formatMoney(basket.subtotal)}</dd>
+        <dd>{formatMoney(basket.subtotal)}</dd>
         <dt>
           Delivery to {countryLabel(basket.ship_to_country)}
-          {basket.shipping && (
-            <span className="block text-[15px] text-ink-2">
-              {basket.shipping.service}, arrives{" "}
-              {basket.shipping.estimated_arrival.earliest === basket.shipping.estimated_arrival.latest
-                ? longDate(basket.shipping.estimated_arrival.earliest)
-                : `${longDate(basket.shipping.estimated_arrival.earliest)} to ${longDate(basket.shipping.estimated_arrival.latest)}`}
+          {ship && (
+            <span className="bag-when">
+              {ship.service}, arrives {arrivalRange(ship.estimated_arrival.earliest, ship.estimated_arrival.latest)}
             </span>
           )}
         </dt>
-        <dd className="narrow text-right pl-4">
-          {basket.shipping ? formatMoney(basket.shipping.price) : "Not available"}
-        </dd>
-        <dt className="font-medium rule-t pt-2">Total</dt>
-        <dd className="narrow font-medium text-right rule-t pt-2 pl-4" data-testid="checkout-total">
+        <dd>{ship ? formatMoney(ship.price) : "Not available"}</dd>
+        <dt className="bag-total">Total</dt>
+        <dd className="bag-total" data-testid="checkout-total">
           {formatMoney(basket.total)}
         </dd>
       </dl>
-      {basket.arrive_by && <p className="text-[15px] text-ink-2">Needed by {longDate(basket.arrive_by)}.</p>}
-      <p className="narrow text-xs text-ink-2">This basket link expires at {expiry(basket.expires_at)} UK time.</p>
+      {basket.arrive_by && <p className="co-note">Needed by {longDate(basket.arrive_by)}.</p>}
+      <p className="co-note">This basket link expires at {expiry(basket.expires_at)} UK time.</p>
     </div>
   );
 }

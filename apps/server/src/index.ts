@@ -20,6 +20,7 @@ export {
 } from "./basket-token.ts";
 export { configFromEnv, type DemoAuthEnv, type EnvConfig } from "./config.ts";
 export { serverConfig, withDemoAuth } from "./demo-auth.ts";
+export { KIT_LISTS, type KitList, type KitListEntry, TRIP_TYPES } from "./kit-lists.ts";
 export {
   type HttpLogEntry,
   LOG_FIELDS,

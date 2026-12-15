@@ -29,6 +29,8 @@ const PAGES = {
   connect: "/connect",
   "checkout without a basket": "/checkout",
   "how it works": "/how-it-works",
+  account: "/account",
+  "field note": "/field-notes/packing-for-a-wet-weekend",
   "not found": "/no-such-page",
 };
 
@@ -38,6 +40,16 @@ describe("storefront routes", () => {
       const id = `nf-${String(i).padStart(3, "0")}`;
       expect((await fetch(`${base}/products/${id}`)).status, id).toBe(200);
     }
+  });
+
+  it("preloads no image a page doesn't show", async () => {
+    const preloads = async (path: string) =>
+      (await (await fetch(base + path)).text()).match(/<link rel="preload" as="image"[^>]*>/g) ?? [];
+    expect(await preloads("/connect")).toEqual([]);
+    // A product page preloads its first gallery photo, not the zoom dialog's full-size one.
+    const product = await preloads("/products/nf-001");
+    expect(product).toHaveLength(1);
+    expect(product[0]).toContain('fetchPriority="high"');
   });
 
   it("sends the security headers on every route", async () => {
@@ -254,6 +266,15 @@ describe("in the browser", () => {
     await page.getByRole("button", { name: "L", exact: true }).click();
     await page.getByRole("button", { name: "Add to bag" }).click();
     await expect.poll(() => page.locator(".buy-status").textContent()).toContain("Fellside Waterproof Jacket, L");
+    // The bag drawer slides in with the line, delivery and total.
+    await expect.poll(() => page.locator("dialog.bag[open]").count()).toBe(1);
+    await expect.poll(() => page.getByTestId("bag-total").textContent()).toBe("143.95 GBP");
+    await page.getByRole("button", { name: "One more Fellside Waterproof Jacket" }).click();
+    await expect.poll(() => page.getByTestId("bag-total").textContent()).toBe("283.95 GBP");
+    await page.getByRole("button", { name: "One fewer Fellside Waterproof Jacket" }).click();
+    await expect.poll(() => page.getByTestId("bag-total").textContent()).toBe("143.95 GBP");
+    await page.keyboard.press("Escape");
+    await expect.poll(() => page.locator("dialog.bag[open]").count()).toBe(0);
     await expect.poll(() => page.locator("header .bag-n").textContent()).toBe("1");
     // The bag is the assistant's basket: the same handle works in get_basket.
     const href = (await page.locator("header .head-bag").getAttribute("href")) ?? "";
@@ -262,12 +283,54 @@ describe("in the browser", () => {
     expect(
       (viaTool.structuredContent as { basket: { lines: { sku: string }[] } }).basket.lines.map((l) => l.sku),
     ).toEqual(["NF-001-L"]);
+    // The header Bag opens the drawer, which hands the same basket to checkout.
     await page.locator("header .head-bag").click();
+    await expect.poll(() => page.locator("dialog.bag[open]").count()).toBe(1);
+    await page.getByRole("link", { name: "Go to checkout" }).click();
     await expect.poll(() => page.getByTestId("checkout-total").textContent()).toBe("143.95 GBP");
     expect(await w.violations()).toEqual([]);
     expect(w.foreign).toEqual([]);
     await page.close();
   }, 30_000);
+
+  it("Account: a demo shopper's orders and sizes match the account tools, and an exchange goes to the assistant", async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const w = await watch(page, base);
+    await page.goto(`${base}/account`, { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: /Sign in as Alex/ }).click();
+    await expect.poll(() => page.getByRole("heading", { name: "Hello, Alex" }).count()).toBe(1);
+    const text = (await page.locator("main").textContent()) ?? "";
+    for (const s of ["NF-DEMO-1001", "Scree Mid Hiking Boot", "UK 9", "get_my_orders", "get_my_sizes"]) {
+      expect(text).toContain(s);
+    }
+    // The email in the fixture is never shown.
+    expect(text).not.toContain("@example.com");
+    // Too small: the suggestion is the next size up in stock, and the call is the tool's own arguments.
+    await page.getByRole("button", { name: "Exchange for another size" }).first().click();
+    await expect.poll(() => page.locator(".acc-call").textContent()).toContain('new_sku: "NF-005-UK10"');
+    const claude = (await page.getByRole("link", { name: "Ask Claude to exchange it" }).getAttribute("href")) ?? "";
+    expect(new URL(claude).searchParams.get("q")).toContain('request_exchange with order_id "NF-DEMO-1001"');
+    await page.getByRole("button", { name: "Sign out" }).click();
+    await expect.poll(() => page.getByRole("button", { name: /Sign in as Sam/ }).count()).toBe(1);
+    expect(await w.violations()).toEqual([]);
+    expect(w.foreign).toEqual([]);
+    await page.close();
+  }, 30_000);
+
+  it("Field note: every kit line is a real search result for its kit role", async () => {
+    const res = await fetch(`${base}/field-notes/packing-for-a-wet-weekend`);
+    // React separates adjacent text with <!-- --> markers.
+    const html = (await res.text()).replaceAll("<!-- -->", "");
+    const tent = await callTool("search_products", {
+      query: "two person tent",
+      filters: { kit_role: "shelter", ship_to_country: "GB" },
+      limit: 2,
+    });
+    const first = (tent.structuredContent as { results: { title: string }[] }).results[0]?.title ?? "";
+    expect(first).not.toBe("");
+    expect(html).toContain(first);
+    expect(html).toContain("kit_role: &quot;shelter&quot;");
+  });
 
   it("Find my size: the same answer as recommend_size, and it selects that size", async () => {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
