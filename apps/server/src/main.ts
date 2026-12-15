@@ -11,6 +11,7 @@ import { fileState, memoryState } from "./console-state.ts";
 import { consoleUi } from "./console-ui.ts";
 import { serverConfig } from "./demo-auth.ts";
 import { createServer, HEALTH_PATH } from "./server.ts";
+import { createShowcase } from "./showcase.ts";
 import { createSiteRouter } from "./sites.ts";
 
 const env = configFromEnv();
@@ -74,6 +75,32 @@ if (packs.length) {
       if (!(await gate(req, res))) await sites(req, res);
     };
     process.stderr.write(`Console on ${publicOrigin}/console/ (signed in)\n`);
+  }
+
+  // DC7: the public, read-only showcase at /showcase/ for the sites in SHOWCASE_SITES.
+  const showcaseSites = (process.env.SHOWCASE_SITES ?? "")
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean);
+  if (showcaseSites.length && consoleOrigin) {
+    const origin = new URL(consoleOrigin).origin;
+    const showcase = createShowcase({
+      router,
+      sites: showcaseSites,
+      publicUrl: origin,
+      storeUrls: {
+        northfield: `${origin}/`,
+        ...Object.fromEntries(Object.keys(storefronts).map((id) => [id, `${origin}/s/${id}/`])),
+      },
+      ...(process.env.SHOWCASE_CONTACT ? { contact: process.env.SHOWCASE_CONTACT } : {}),
+      index: process.env.SHOWCASE_INDEX === "on",
+      clientKey: clientKeyFrom(config),
+    });
+    const next = handler;
+    handler = async (req, res) => {
+      if (!(await showcase(req, res))) await next(req, res);
+    };
+    process.stderr.write(`Showcase on ${origin}/showcase/ (${showcaseSites.join(", ")})\n`);
   }
 
   const adminPort = process.env.ADMIN_PORT ?? "8081";

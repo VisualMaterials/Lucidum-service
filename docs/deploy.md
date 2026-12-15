@@ -258,3 +258,20 @@ Limits: 5 wrong passwords from one address lock it out for 15 minutes (the right
 beyond 20 failures an hour from everyone, each try waits longer, up to a minute. Sign-ins are logged
 with a time and the outcome, never an IP address. Each change-log line records `via`: `private` or
 `signed-in`. To change the password, run step 1 again and set the new secrets.
+
+### Public showcase (DC7)
+
+`https://dry-water-8759.fly.dev/showcase/` is a read-only version of the console that anyone can
+open. It shows the sites in `SHOWCASE_SITES` at the fixed ladder levels (the preset URLs), never the
+live switches, and has no route that changes anything. Visitors can move the level picker and the
+switches to preview what changes; that stays in their browser. "Try a call" runs only read-only
+catalogue tools at a preset, 10 calls a minute per visitor.
+
+| Setting | Where | Meaning |
+| --- | --- | --- |
+| `SHOWCASE_SITES` | `fly.toml` | Comma-separated site ids, in order. Empty turns the showcase off |
+| `SHOWCASE_CONTACT` | `fly.toml` or secret | `mailto:` or `https:` link for "Get in touch". Unset hides the button |
+| `SHOWCASE_INDEX` | `fly.toml` | `on` lets search engines index the page. Default: `noindex` |
+
+It uses `CONSOLE_ORIGIN` (or `PUBLIC_URL`) for the connector URLs it shows, and needs no secrets. No
+cookies, no analytics, no third-party requests.

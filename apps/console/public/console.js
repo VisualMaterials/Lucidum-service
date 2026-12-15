@@ -1,8 +1,12 @@
 // Demo console (specs/demo-console, DC3). Plain ES module, no framework, no dependencies.
 // Talks only to the admin API on the same origin. All text goes in through textContent.
+// The same file runs the public showcase (DC7, <body data-mode="showcase">): read-only API, the fixed
+// levels instead of live switches, and changes that stay in this browser.
 
-const API = "/admin/api";
+const SHOWCASE = document.body.dataset.mode === "showcase";
+const API = SHOWCASE ? "/api/showcase" : "/admin/api";
 const $ = (id) => document.getElementById(id);
+const on = (id, ev, fn) => $(id)?.addEventListener(ev, fn);
 
 /** Build an element: h("p", { class: "x" }, "text", child). */
 function h(tag, attrs = {}, ...kids) {
@@ -47,6 +51,9 @@ const state = {
   tryTool: undefined,
   /** Run the picked tool once when the panel opens (from a showcase link). */
   autoRun: false,
+  /** Showcase: the level shown for every site, and the read-only tools a visitor may run. */
+  level: null,
+  tryTools: [],
   /** Show tool names and other technical detail on capability rows. */
   tech: localStorage.getItem("console.tech") === "1",
 };
@@ -79,7 +86,17 @@ async function load(keepId) {
   if (registry) state.registry = registry;
   state.sites = sites.sites;
   state.writable = sites.writable;
-  $("sign-out").hidden = !sites.signedIn;
+  if ($("sign-out")) $("sign-out").hidden = !sites.signedIn;
+  if (SHOWCASE) {
+    state.level = state.level ?? sites.start;
+    state.tryTools = sites.tryTools;
+    state.previewTarget = state.level;
+    for (const s of state.sites) atLevel(s, state.level);
+    if (sites.contact && $("contact")) {
+      $("contact").href = sites.contact;
+      $("contact").hidden = false;
+    }
+  }
   const route = readRoute();
   state.id = [keepId, route.site, state.id].find((x) => x && state.sites.some((s) => s.id === x)) || state.sites[0]?.id;
   if (!keepId) applyRoute(route);
@@ -117,6 +134,7 @@ window.addEventListener("hashchange", () => {
     state.id = route.site;
     state.draft = {};
     state.summary = null;
+    if (SHOWCASE) atLevel(site(), state.level);
   }
   applyRoute(route);
   render();
@@ -129,7 +147,43 @@ function selectSite(id) {
   state.id = id;
   state.draft = {};
   state.summary = null;
+  if (SHOWCASE) atLevel(site(), state.level);
   render();
+}
+
+/* ---------- showcase: levels and switches that stay in this browser ---------- */
+
+/** Can the switches be used here? The console: when the state file is writable. The showcase: always (locally). */
+const canSwitch = () => SHOWCASE || state.writable;
+
+/** Put a site at a level: its switches and what they give come from the preset, never the live state. */
+function atLevel(s, level) {
+  s.switches = { ...s.levels[level].switches };
+  s.effective = s.levels[level].effective;
+}
+
+function setLevel(level) {
+  state.level = level;
+  state.previewTarget = level;
+  state.summary = null;
+  for (const s of state.sites) atLevel(s, level);
+  render();
+}
+
+/** Flip switches on top of the level, and ask the server what that would give. Nothing is stored. */
+async function previewLocal(changes) {
+  const s = site();
+  s.switches = { ...s.switches, ...changes };
+  const base = s.levels[state.level].switches;
+  const extra = Object.fromEntries(Object.entries(s.switches).filter(([k, v]) => base[k] !== v));
+  try {
+    const r = await api(`/sites/${s.id}/preview`, { method: "POST", body: { preset: state.level, switches: extra } });
+    s.effective = r.effective;
+    state.summary = Object.keys(extra).length ? r.summary : null;
+  } catch (e) {
+    toast(e.message);
+  }
+  renderTab();
 }
 
 /* ---------- rendering ---------- */
@@ -142,6 +196,7 @@ function render() {
 }
 
 function renderRail() {
+  if (!$("site-list")) return;
   $("site-list").replaceChildren(
     ...state.sites.map((s) =>
       h(
@@ -165,9 +220,9 @@ function renderHead() {
     $("site-name").textContent = "No sites";
     return;
   }
-  $("site-name").textContent = s.name;
+  renderSiteSwitch(s);
   $("site-vertical").textContent = `${s.vertical} · ${s.items} products · ${s.markets.join(", ")}`;
-  document.title = `${s.name} · Demo console`;
+  document.title = SHOWCASE ? `${s.name} · Agent-Ready showcase` : `${s.name} · Demo console`;
   // The store link comes from STORE_URL (or PUBLIC_URL); other sites' stores come with DC4.
   $("open-store").hidden = !s.urls.store;
   if (s.urls.store) $("open-store").href = `${s.urls.store}/`;
@@ -189,6 +244,7 @@ function current(id) {
 }
 
 function stage(id, value) {
+  if (SHOWCASE) return previewLocal({ [id]: value });
   return stageMany({ [id]: value });
 }
 
@@ -230,14 +286,16 @@ function describe(summary) {
 }
 
 function renderPending() {
+  if (!$("pending")) return;
   const n = Object.keys(state.draft).length;
   $("pending").hidden = n === 0;
   if (n) $("pending-text").textContent = describe(state.summary);
 }
 
 function renderTab() {
+  if (!$(`tab-${state.tab}`)) state.tab = "capabilities";
   if (state.id) writeRoute(state.tab === "preview" ? state.tryTool : undefined);
-  for (const t of ["capabilities", "preview", "scenes", "across", "site"]) {
+  for (const t of ["capabilities", "preview", "scenes", "across", "site"].filter((x) => $(`tab-${x}`))) {
     const on = t === state.tab;
     $(`tab-${t}`).setAttribute("aria-selected", String(on));
     $(`tab-${t}`).tabIndex = on ? 0 : -1;
@@ -277,7 +335,16 @@ function offReason(id) {
 function renderCapabilities() {
   const panel = $("panel-capabilities");
   const kids = [];
-  if (!state.writable) {
+  if (SHOWCASE) {
+    kids.push(
+      h(
+        "p",
+        { class: "note" },
+        "Preview only. Changing levels or switches here doesn't change the live stores.",
+        state.summary ? h("span", { class: "note-line" }, describe(state.summary)) : null,
+      ),
+    );
+  } else if (!state.writable) {
     kids.push(
       h("p", { class: "note" }, "Switches are read-only on this server (no state file). Showing the site's defaults."),
     );
@@ -287,7 +354,9 @@ function renderCapabilities() {
     h(
       "p",
       { class: "section-intro" },
-      "Or fine-tune: switch single capabilities on or off. Nothing changes for Claude until you press Apply.",
+      SHOWCASE
+        ? "Or switch single capabilities on and off to see what each one adds."
+        : "Or fine-tune: switch single capabilities on or off. Nothing changes for Claude until you press Apply.",
     ),
   );
   for (const level of [1, 2, 3, 4, 5, 6, 7]) {
@@ -349,8 +418,8 @@ function levelPicker() {
             role: "radio",
             class: "level-step",
             "aria-checked": String(match?.id === p.id),
-            disabled: !state.writable,
-            onclick: () => stageMany(p.switches, true),
+            disabled: !canSwitch(),
+            onclick: () => (SHOWCASE ? setLevel(p.id) : stageMany(p.switches, true)),
           },
           h("span", { class: "n" }, p.id.toUpperCase()),
           h("span", { class: "name" }, state.registry.levels[p.level]),
@@ -507,7 +576,7 @@ function capRow(c) {
       class: `switch${locked ? " locked" : ""}`,
       "aria-checked": String(checked),
       "aria-label": c.name,
-      disabled: locked || !state.writable,
+      disabled: locked || !canSwitch(),
       onclick: () => stage(c.id, !checked),
     }),
     h(
@@ -538,7 +607,9 @@ function capRow(c) {
               ? "Will turn on"
               : "Will turn off"
             : effectiveOn(c.id)
-              ? "Live"
+              ? SHOWCASE
+                ? "On"
+                : "Live"
               : "Off",
     ),
   );
@@ -547,7 +618,10 @@ function capRow(c) {
 async function renderPreview() {
   const s = site();
   const panel = $("panel-preview");
-  const targets = [["live", "Live URL"], ...state.registry.presets.map((p) => [p.id, p.id.toUpperCase()])];
+  const targets = [
+    ...(SHOWCASE ? [] : [["live", "Live URL"]]),
+    ...state.registry.presets.map((p) => [p.id, p.id.toUpperCase()]),
+  ];
   const seg = h(
     "div",
     { class: "seg", role: "group", "aria-label": "Connector URL" },
@@ -606,7 +680,13 @@ async function renderPreview() {
         : [h("h3", {}, `${title} (0)`), h("p", { class: "muted" }, "None.")];
     seen.replaceChildren(
       h("h2", {}, "What the assistant sees"),
-      h("p", { class: "muted" }, "Read live over MCP from this server, exactly as a connector gets it."),
+      h(
+        "p",
+        { class: "muted" },
+        SHOWCASE
+          ? `Read over MCP from this store's ${state.previewTarget.toUpperCase()} connector, exactly as Claude gets it.`
+          : "Read live over MCP from this server, exactly as a connector gets it.",
+      ),
       ...section("Tools", r.tools, "name", (t) => (t.view ? `${t.title ?? ""} · view ${t.view}` : t.title)),
       ...section("Prompts", r.prompts, "name", (p) => p.title),
       ...section(
@@ -636,9 +716,11 @@ function sampleArgs(tool, s) {
 }
 
 function tryPanel(s) {
-  const tools = s.effective.tools.filter(
-    (t) => !["add_to_basket", "update_basket_line", "get_basket", "start_checkout"].includes(t),
-  );
+  const tools = SHOWCASE
+    ? state.tryTools.filter((t) => (s.levels[state.previewTarget]?.effective.tools ?? []).includes(t))
+    : s.effective.tools.filter(
+        (t) => !["add_to_basket", "update_basket_line", "get_basket", "start_checkout"].includes(t),
+      );
   const select = h("select", { id: "try-tool" }, ...tools.map((t) => h("option", { value: t }, t)));
   const args = h("textarea", { id: "try-args", spellcheck: "false" });
   const out = h("pre", { class: "out", hidden: true });
@@ -656,7 +738,11 @@ function tryPanel(s) {
     try {
       const r = await api(`/sites/${s.id}/try`, {
         method: "POST",
-        body: { tool: select.value, arguments: JSON.parse(args.value || "{}") },
+        body: {
+          tool: select.value,
+          arguments: JSON.parse(args.value || "{}"),
+          ...(SHOWCASE ? { preset: state.previewTarget } : {}),
+        },
       });
       const res = r.result;
       out.textContent = res?.isError
@@ -677,7 +763,9 @@ function tryPanel(s) {
     h(
       "p",
       { class: "muted mb" },
-      "Runs on the live server with the current switches. In-chat views render in Claude; here you see the data they get.",
+      SHOWCASE
+        ? "Runs a read-only call on this store at the level picked above. In Claude the results show as cards; here you see the data they get."
+        : "Runs on the live server with the current switches. In-chat views render in Claude; here you see the data they get.",
     ),
     h("div", { class: "field" }, h("label", { for: "try-tool" }, "Tool"), select),
     h("div", { class: "field" }, h("label", { for: "try-args" }, "Arguments (JSON)"), args),
@@ -716,13 +804,26 @@ function renderScenes() {
               { class: "btn small", type: "button", onclick: () => copy(presetUrl, "Connector URL") },
               "Copy connector URL",
             ),
-            state.writable
+            SHOWCASE
               ? h(
                   "button",
-                  { class: "btn small", type: "button", onclick: () => applyPreset(sc.preset) },
-                  "Set live URL to this preset",
+                  {
+                    class: "btn small",
+                    type: "button",
+                    onclick: () => {
+                      state.tab = "capabilities";
+                      setLevel(sc.preset);
+                    },
+                  },
+                  "Show this level",
                 )
-              : null,
+              : state.writable
+                ? h(
+                    "button",
+                    { class: "btn small", type: "button", onclick: () => applyPreset(sc.preset) },
+                    "Set live URL to this preset",
+                  )
+                : null,
           ),
         ),
         ...sc.beats.map((b, i) =>
@@ -921,24 +1022,26 @@ async function resetSite() {
 
 /* ---------- wiring ---------- */
 
-$("apply").addEventListener("click", apply);
-$("discard").addEventListener("click", () => {
+on("apply", "click", apply);
+on("discard", "click", () => {
   state.draft = {};
   state.summary = null;
   render();
 });
-$("copy-mcp").addEventListener("click", () =>
+on("copy-mcp", "click", () =>
   copy(
-    site().urls.mcp,
-    "Connector link copied. In Claude, open Settings, Connectors, Add custom connector, and paste it",
+    SHOWCASE ? site().urls.presets[state.level] : site().urls.mcp,
+    SHOWCASE
+      ? `Connector link for ${state.level.toUpperCase()} copied. In Claude, open Settings, Connectors, Add custom connector, and paste it`
+      : "Connector link copied. In Claude, open Settings, Connectors, Add custom connector, and paste it",
   ),
 );
-$("tech").addEventListener("change", (e) => {
+on("tech", "change", (e) => {
   state.tech = e.target.checked;
   localStorage.setItem("console.tech", state.tech ? "1" : "0");
   renderTab();
 });
-$("theme").addEventListener("click", () => {
+on("theme", "click", () => {
   const light = document.documentElement.dataset.theme !== "light";
   setTheme(light ? "light" : "dark");
   localStorage.setItem("console.theme", light ? "light" : "dark");
@@ -950,8 +1053,8 @@ function setTheme(t) {
   $("theme-label").textContent = t === "light" ? "Dark mode" : "Light mode";
 }
 setTheme(localStorage.getItem("console.theme") === "light" ? "light" : "dark");
-$("tech").checked = state.tech;
-$("sign-out").addEventListener("click", async () => {
+if ($("tech")) $("tech").checked = state.tech;
+on("sign-out", "click", async () => {
   try {
     const res = await fetch("/console/sign-out", {
       method: "POST",
@@ -964,7 +1067,7 @@ $("sign-out").addEventListener("click", async () => {
     toast(e.message);
   }
 });
-$("new-site").addEventListener("click", () => $("new-site-dialog").showModal());
+on("new-site", "click", () => $("new-site-dialog").showModal());
 $("showcase").addEventListener("close", () => {
   if (state.tab === "capabilities") writeRoute();
 });
@@ -973,7 +1076,7 @@ $("showcase").addEventListener("click", (e) => {
   if (e.target === $("showcase")) $("showcase").close();
 });
 
-const tabs = ["capabilities", "preview", "scenes", "across", "site"];
+const tabs = ["capabilities", "preview", "scenes", "across", "site"].filter((t) => $(`tab-${t}`));
 for (const t of tabs) {
   $(`tab-${t}`).addEventListener("click", () => {
     if (t !== "preview") state.tryTool = undefined;
@@ -1043,6 +1146,87 @@ input.addEventListener("keydown", (e) => {
   } else return;
   e.preventDefault();
   renderSwitcher();
+});
+
+/* ---------- the subtle site switcher: the site's name in the header opens a small menu ---------- */
+
+function renderSiteSwitch(s) {
+  const title = $("site-name");
+  if (state.sites.length < 2) {
+    title.textContent = s.name;
+    return;
+  }
+  const button = h(
+    "button",
+    {
+      type: "button",
+      class: "site-switch",
+      id: "site-switch",
+      "aria-haspopup": "menu",
+      "aria-expanded": "false",
+      "aria-controls": "site-menu",
+      "aria-label": `${s.name}. Switch site`,
+      onclick: () => toggleSiteMenu(),
+      onkeydown: (e) => {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          toggleSiteMenu(true);
+        }
+      },
+    },
+    h("span", {}, s.name),
+    h("span", { class: "chev", "aria-hidden": "true" }, "⌄"),
+  );
+  const menu = h(
+    "div",
+    { class: "site-menu", id: "site-menu", role: "menu", "aria-label": "Switch site", hidden: true },
+    ...state.sites.map((x) =>
+      h(
+        "button",
+        {
+          type: "button",
+          role: "menuitemradio",
+          class: "site-item",
+          "aria-checked": String(x.id === s.id),
+          tabindex: "-1",
+          onclick: () => {
+            toggleSiteMenu(false);
+            selectSite(x.id);
+            $("site-switch")?.focus();
+          },
+        },
+        h("span", { class: "name" }, x.name),
+        h("span", { class: "sub" }, x.vertical),
+      ),
+    ),
+  );
+  menu.addEventListener("keydown", (e) => {
+    const items = [...menu.querySelectorAll("button")];
+    const i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length]?.focus();
+    } else if (e.key === "Escape" || e.key === "Tab") {
+      toggleSiteMenu(false);
+      if (e.key === "Escape") $("site-switch")?.focus();
+    }
+  });
+  title.replaceChildren(button, menu);
+}
+
+function toggleSiteMenu(open) {
+  const menu = $("site-menu");
+  const button = $("site-switch");
+  if (!menu || !button) return;
+  const show = open ?? menu.hidden;
+  menu.hidden = !show;
+  button.setAttribute("aria-expanded", String(show));
+  if (show) (menu.querySelector('[aria-checked="true"]') ?? menu.querySelector("button"))?.focus();
+}
+
+document.addEventListener("click", (e) => {
+  const menu = $("site-menu");
+  if (menu && !menu.hidden && !e.target.closest?.("#site-menu, #site-switch")) toggleSiteMenu(false);
 });
 
 load().catch((e) => {

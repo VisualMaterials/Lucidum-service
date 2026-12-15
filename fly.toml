@@ -26,6 +26,9 @@ primary_region = "lhr"
   # secrets (`pnpm console:password`); without them it stays private and the server starts as before.
   CONSOLE_PUBLIC = "on"
   CONSOLE_ORIGIN = "https://dry-water-8759.fly.dev"
+  # Public read-only showcase at /showcase/ (DC7). SHOWCASE_CONTACT (mailto: or https:) shows a
+  # "Get in touch" button; SHOWCASE_INDEX = "on" lets search engines index it once the copy is approved.
+  SHOWCASE_SITES = "northfield,sorrel-and-fig"
 
 [mounts]
   source = "console_data"

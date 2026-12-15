@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Agent-Ready showcase</title>
+  <meta name="description" content="Two fictional example stores connected to Claude. See what an AI assistant can do at each level, and try it in your own Claude.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/showcase/console.css">
+  <script type="module" src="/showcase/console.js"></script>
+</head>
+<body data-mode="showcase">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app showcase-app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Agent-Ready</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="link-btn" id="theme" type="button" aria-pressed="false"><span id="theme-label">Light mode</span></button>
+        <a class="btn small" id="contact" href="/showcase/" hidden>Get in touch</a>
+      </div>
+    </header>
+
+    <main id="main" class="main" tabindex="-1">
+      <section class="intro" aria-labelledby="intro-title">
+        <h2 id="intro-title">See what an AI assistant can do at a store, level by level.</h2>
+        <p class="muted">Two fictional example stores, each connected to Claude through its own MCP server. Pick a level to see what the assistant can do there, then connect that level to your own Claude to try it.</p>
+      </section>
+
+      <header class="head">
+        <div class="head-title">
+          <h1 id="site-name">Loading…</h1>
+          <p class="muted" id="site-vertical"></p>
+        </div>
+        <div class="head-actions">
+          <a class="btn ghost" id="open-store" href="/" target="_blank" rel="noopener">Open store <span aria-hidden="true">↗</span></a>
+          <button class="btn primary" id="copy-mcp" type="button">Connect to Claude</button>
+        </div>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="Views">
+        <button type="button" role="tab" id="tab-capabilities" aria-controls="panel-capabilities" aria-selected="true">Levels</button>
+        <button type="button" role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="false" tabindex="-1">What Claude sees</button>
+        <button type="button" role="tab" id="tab-scenes" aria-controls="panel-scenes" aria-selected="false" tabindex="-1">Demo scripts</button>
+        <button type="button" role="tab" id="tab-across" aria-controls="panel-across" aria-selected="false" tabindex="-1">Compare stores</button>
+      </div>
+
+      <section role="tabpanel" id="panel-capabilities" aria-labelledby="tab-capabilities" class="panel"></section>
+      <section role="tabpanel" id="panel-preview" aria-labelledby="tab-preview" class="panel" hidden></section>
+      <section role="tabpanel" id="panel-scenes" aria-labelledby="tab-scenes" class="panel" hidden></section>
+      <section role="tabpanel" id="panel-across" aria-labelledby="tab-across" class="panel" hidden></section>
+
+      <footer class="foot muted">Northfield Outdoor and Sorrel &amp; Fig are fictional stores made for this demo. Nothing here is for sale.</footer>
+    </main>
+  </div>
+
+  <dialog id="switcher" aria-label="Switch site">
+    <input id="switcher-input" type="search" placeholder="Jump to a store…" aria-label="Store name" autocomplete="off">
+    <div id="switcher-list" role="listbox" aria-label="Stores"></div>
+  </dialog>
+
+  <dialog id="showcase" class="showcase" aria-labelledby="showcase-title">
+    <button type="button" class="sc-close" id="showcase-close" aria-label="Close">×</button>
+    <div id="showcase-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

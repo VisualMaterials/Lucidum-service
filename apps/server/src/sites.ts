@@ -75,8 +75,16 @@ export interface SiteRouter {
   preview(id: string, switches: Switches): Effective | undefined;
   /** What an assistant connected to the site's live URL (or a preset URL) sees, read over MCP in process. */
   inspect(id: string, presetId?: string): Promise<Inspection | undefined>;
-  /** Run one tool on the site's live server, through the same switches, validation and limits. */
-  tryTool(id: string, name: string, args: unknown): Promise<CallToolResult | undefined>;
+  /** Run one tool on the site's live server (or a preset's), through the same switches, validation and limits. */
+  tryTool(
+    id: string,
+    name: string,
+    args: unknown,
+    presetId?: string,
+    clientKey?: string,
+  ): Promise<CallToolResult | undefined>;
+  /** What a preset gives, optionally with some switches changed: never reads the live overrides (public showcase, DC7). */
+  effectiveAt(id: string, presetId: string, switches?: Switches): Effective | undefined;
   readonly state: ConsoleState;
 }
 
@@ -226,16 +234,23 @@ export function createSiteRouter(opts: SiteRouterOptions): SiteRouter {
     }
   };
 
-  const tryTool = async (id: string, name: string, args: unknown) => {
+  const tryTool = async (id: string, name: string, args: unknown, presetId?: string, clientKey = "console") => {
     const pack = packs.get(id);
-    const server = pack && serverForView(pack);
-    return server?.callTool(name, args, { clientKey: "console" });
+    const server = pack && serverForView(pack, presetId);
+    return server?.callTool(name, args, { clientKey });
+  };
+
+  const effectiveAt = (id: string, presetId: string, switches: Switches = {}) => {
+    const pack = packs.get(id);
+    const p = findPreset(presetId);
+    return pack && p ? effectiveFor(pack, { ...p.switches, ...switches }) : undefined;
   };
 
   return {
     handleHttp,
     inspect,
     tryTool,
+    effectiveAt,
     sites: () => [...packs.values()].map(view),
     site: (id) => {
       const p = packs.get(id);
