@@ -3,8 +3,9 @@
 import { categories } from "@/lib/catalog";
 import { menuCategories } from "@/lib/chrome";
 import { categoryName } from "@/lib/format";
+import { BagLink } from "./bag-link";
 import { HeaderBar, HeaderSearch, SearchLink } from "./header-bar";
-import { BagMark, SurveyMark } from "./icons";
+import { SurveyMark } from "./icons";
 import { MarketLink } from "./market";
 import { MegaMenu } from "./mega-menu";
 import { TryMcpButton } from "./try-mcp-button";
@@ -38,10 +39,7 @@ export function Header() {
         <TryMcpButton className="head-act head-ask" demo="jacket">
           Ask
         </TryMcpButton>
-        <MarketLink href="/checkout" className="head-act head-bag">
-          <BagMark className="ico" />
-          <span className="lbl">Bag</span>
-        </MarketLink>
+        <BagLink />
       </div>
     </HeaderBar>
   );

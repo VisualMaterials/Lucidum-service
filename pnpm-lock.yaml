@@ -43,11 +43,60 @@ importers:
         specifier: 9.15.0
         version: 9.15.0
 
+  apps/boutique:
+    dependencies:
+      '@agent-ready/catalog-core':
+        specifier: workspace:*
+        version: link:../../packages/catalog-core
+      '@agent-ready/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@fontsource/instrument-serif':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/manrope':
+        specifier: ^5.3.2
+        version: 5.3.2
+      next:
+        specifier: 16.4.6
+        version: 16.4.6(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      playwright:
+        specifier: 1.63.0
+        version: 1.63.0
+      sharp:
+        specifier: 0.35.6
+        version: 0.35.6(@types/node@26.6.11)
+
+  apps/console:
+    devDependencies:
+      '@agent-ready/capabilities':
+        specifier: workspace:*
+        version: link:../../packages/capabilities
+      playwright:
+        specifier: 1.63.0
+        version: 1.63.0
+
   apps/server:
     dependencies:
       '@agent-ready/auth':
         specifier: workspace:*
         version: link:../auth
+      '@agent-ready/capabilities':
+        specifier: workspace:*
+        version: link:../../packages/capabilities
       '@agent-ready/catalog-core':
         specifier: workspace:*
         version: link:../../packages/catalog-core
@@ -64,9 +113,6 @@ importers:
         specifier: ^8.20.0
         version: 8.20.0
     devDependencies:
-      '@agent-ready/capabilities':
-        specifier: workspace:*
-        version: link:../../packages/capabilities
       jose:
         specifier: ^6.2.18
         version: 6.2.18
@@ -450,6 +496,12 @@ packages:
 
   '@fontsource/archivo@5.3.0':
     resolution: {integrity: sha512-5DIMgPVJRi62OqdOVoogCFxP73EkNM/E0YVTSDIQlDEJfDbxqZduwM/YoNZwC9Sx1CDgpKinqf8ckRY1QNIecw==}
+
+  '@fontsource/instrument-serif@5.3.1':
+    resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
+
+  '@fontsource/manrope@5.3.2':
+    resolution: {integrity: sha512-XoKwTV3pk08nYlKOwqAIbKeqVUvAy5pmnZU2QzV4L7Jg1V9oyhGeXK23/+OeW80BEdmssChwp+uw1Tl2FGtJDQ==}
 
   '@hono/node-server@2.1.11':
     resolution: {integrity: sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==}
@@ -2092,6 +2144,10 @@ snapshots:
   '@fontsource/archivo-narrow@5.3.0': {}
 
   '@fontsource/archivo@5.3.0': {}
+
+  '@fontsource/instrument-serif@5.3.1': {}
+
+  '@fontsource/manrope@5.3.2': {}
 
   '@hono/node-server@2.1.11(hono@4.13.23)':
     dependencies:

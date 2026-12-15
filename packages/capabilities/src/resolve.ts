@@ -9,7 +9,8 @@ export type OffReason =
   | { kind: "switched-off" }
   | { kind: "planned" }
   | { kind: "missing-data"; reason: string }
-  | { kind: "needs"; capability: CapabilityId };
+  | { kind: "needs"; capability: CapabilityId }
+  | { kind: "unavailable"; reason: string };
 
 export interface Effective {
   /** Capabilities that are on, in registry order. */
@@ -37,7 +38,12 @@ export const defaultSwitches = (): Required<Switches> =>
  * - a capability whose data check fails is off, with the reason;
  * - a capability whose dependency is off is off too (applied until nothing changes).
  */
-export function resolve(switches: Switches, catalog?: Catalog): Effective {
+export function resolve(
+  switches: Switches,
+  catalog?: Catalog,
+  /** Capabilities this server can't offer for the site, with why (e.g. sign-in only at the root URL). */
+  unavailable: Partial<Record<CapabilityId, string>> = {},
+): Effective {
   const want = { ...defaultSwitches(), ...switches };
   const off: Effective["off"] = {};
   const on = new Set<CapabilityId>();
@@ -49,6 +55,11 @@ export function resolve(switches: Switches, catalog?: Catalog): Effective {
     }
     if (c.status !== "floor" && !want[c.id]) {
       off[c.id] = { kind: "switched-off" };
+      continue;
+    }
+    const why = unavailable[c.id];
+    if (why && c.status !== "floor") {
+      off[c.id] = { kind: "unavailable", reason: why };
       continue;
     }
     const failed = catalog ? c.requiresData.map((check) => check(catalog)).find((r) => !r.ok) : undefined;

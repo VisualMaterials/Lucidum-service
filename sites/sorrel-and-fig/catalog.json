@@ -1,0 +1,2282 @@
+{
+  "schema_version": "1",
+  "store": {
+    "name": "Sorrel & Fig (fictional)",
+    "base_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig",
+    "markets": [
+      {
+        "country": "GB",
+        "currency": "GBP"
+      },
+      {
+        "country": "IE",
+        "currency": "EUR"
+      },
+      {
+        "country": "US",
+        "currency": "USD"
+      }
+    ],
+    "dispatch": {
+      "timezone": "Europe/London",
+      "cutoff_local": "14:00",
+      "dispatch_weekdays": [1, 2, 3, 4, 5],
+      "holidays": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year's Day"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday"
+        },
+        {
+          "date": "2026-04-06",
+          "name": "Easter Monday"
+        },
+        {
+          "date": "2026-05-04",
+          "name": "Early May bank holiday"
+        },
+        {
+          "date": "2026-05-25",
+          "name": "Spring bank holiday"
+        },
+        {
+          "date": "2026-08-31",
+          "name": "Summer bank holiday"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day"
+        },
+        {
+          "date": "2026-12-28",
+          "name": "Boxing Day (substitute day)"
+        },
+        {
+          "date": "2027-01-01",
+          "name": "New Year's Day"
+        },
+        {
+          "date": "2027-03-26",
+          "name": "Good Friday"
+        },
+        {
+          "date": "2027-03-29",
+          "name": "Easter Monday"
+        },
+        {
+          "date": "2027-05-03",
+          "name": "Early May bank holiday"
+        },
+        {
+          "date": "2027-05-31",
+          "name": "Spring bank holiday"
+        },
+        {
+          "date": "2027-08-30",
+          "name": "Summer bank holiday"
+        },
+        {
+          "date": "2027-12-27",
+          "name": "Christmas Day (substitute day)"
+        },
+        {
+          "date": "2027-12-28",
+          "name": "Boxing Day (substitute day)"
+        }
+      ],
+      "holidays_source": "England and Wales bank holidays, https://www.gov.uk/bank-holidays.json, read 3 Dec 2026",
+      "note": "Delivery days are business days after dispatch. Only these GB holidays are applied, and only to GB deliveries; other countries skip weekends only."
+    }
+  },
+  "items": [
+    {
+      "id": "sf-001",
+      "title": "Rosehip & Oat Face Oil, 30ml",
+      "brand": "Sorrel & Fig",
+      "category": "beauty",
+      "description": "A light, golden face oil with rosehip and oat for skin that feels tight by evening. Three drops, pressed in, after cleansing.",
+      "tags": ["face oil", "skincare", "self-care", "for her", "for mum"],
+      "attributes": {
+        "subcategory": "skincare",
+        "gift_wrap": "free",
+        "skin_type": "dry, normal",
+        "size": "30ml",
+        "scent_family": "soft, herbal",
+        "vegan": "yes",
+        "key_ingredients": "rosehip seed oil, oat oil, jojoba (illustrative)",
+        "how_to_use": "Press 3 drops into clean skin, morning or night."
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-001",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-001/hero-1080.webp",
+      "image_alt": "Rosehip & Oat Face Oil, 30ml",
+      "variants": [
+        {
+          "sku": "SF-001",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "34.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "43.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "39.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 9
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-002",
+      "title": "Soft Clay Cleansing Balm, 100ml",
+      "brand": "Sorrel & Fig",
+      "category": "beauty",
+      "description": "A soft balm with white clay that melts make-up away and rinses off clean. Pairs with our cotton face cloths.",
+      "tags": ["cleanser", "skincare", "self-care", "for a friend"],
+      "attributes": {
+        "subcategory": "skincare",
+        "gift_wrap": "free",
+        "skin_type": "all",
+        "size": "100ml",
+        "scent_family": "unscented",
+        "vegan": "yes",
+        "key_ingredients": "kaolin clay, sunflower oil, shea butter (illustrative)",
+        "how_to_use": "Massage onto dry skin, add water, wipe off with a warm cloth.",
+        "pairs_with": "sf-008"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-002",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-002/hero-1080.webp",
+      "image_alt": "Soft Clay Cleansing Balm, 100ml",
+      "variants": [
+        {
+          "sku": "SF-002",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "26.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "33.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "30.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 14
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-003",
+      "title": "Overnight Lip Mask",
+      "brand": "Sorrel & Fig",
+      "category": "beauty",
+      "description": "A thick, glossy balm to put on before bed so lips feel soft by morning. In a fig tint or clear.",
+      "tags": ["lips", "stocking filler", "under £15", "for a friend", "for teens"],
+      "attributes": {
+        "subcategory": "lips",
+        "gift_wrap": "free",
+        "size": "15g",
+        "scent_family": "fig, sweet",
+        "vegan": "no (beeswax)",
+        "key_ingredients": "beeswax, shea butter, castor oil (illustrative)"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-003",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-003/hero-1080.webp",
+      "image_alt": "Overnight Lip Mask",
+      "variants": [
+        {
+          "sku": "SF-003-FIG",
+          "title": "Fig",
+          "options": {
+            "shade": "Fig"
+          },
+          "prices": [
+            {
+              "amount": "14.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "17.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "16.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 2
+        },
+        {
+          "sku": "SF-003-PLAIN",
+          "title": "Plain",
+          "options": {
+            "shade": "Plain"
+          },
+          "prices": [
+            {
+              "amount": "14.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "17.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "16.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 18
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-004",
+      "title": "Milk & Honey Hand Cream, 75ml",
+      "brand": "Sorrel & Fig",
+      "category": "beauty",
+      "description": "A rich hand cream that sinks in fast, in a squeezy tube that lives in a handbag.",
+      "tags": ["hand cream", "stocking filler", "under £20", "for mum", "for teachers"],
+      "attributes": {
+        "subcategory": "bath and body",
+        "gift_wrap": "free",
+        "size": "75ml",
+        "scent_family": "warm, honeyed",
+        "vegan": "no (honey)",
+        "key_ingredients": "shea butter, oat milk, honey (illustrative)"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-004",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-004/hero-1080.webp",
+      "image_alt": "Milk & Honey Hand Cream, 75ml",
+      "variants": [
+        {
+          "sku": "SF-004",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "16.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "20.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "18.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 22
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-005",
+      "title": "Fig Leaf Bath Soak, 400g",
+      "brand": "Sorrel & Fig",
+      "category": "beauty",
+      "description": "Mineral salts with a green fig-leaf scent for a long, slow bath. Comes in a glass jar with a wooden scoop.",
+      "tags": ["bath", "self-care", "relaxing", "for mum", "for her", "for a friend"],
+      "attributes": {
+        "subcategory": "bath and body",
+        "gift_wrap": "free",
+        "size": "400g",
+        "scent_family": "green, fig",
+        "vegan": "yes",
+        "key_ingredients": "magnesium flakes, sea salt, fig leaf fragrance (illustrative)"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-005",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-005/hero-1080.webp",
+      "image_alt": "Fig Leaf Bath Soak, 400g",
+      "variants": [
+        {
+          "sku": "SF-005",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "22.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "27.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "25.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 11
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-006",
+      "title": "Neroli Body Oil, 100ml",
+      "brand": "Sorrel & Fig",
+      "category": "beauty",
+      "description": "A silky dry oil with a bright neroli and orange-flower scent. Smooth on after a shower.",
+      "tags": ["body oil", "self-care", "for her", "for mum"],
+      "attributes": {
+        "subcategory": "bath and body",
+        "gift_wrap": "free",
+        "size": "100ml",
+        "scent_family": "citrus, floral",
+        "vegan": "yes",
+        "key_ingredients": "sweet almond oil, neroli, sunflower oil (illustrative)"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-006",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-006/hero-1080.webp",
+      "image_alt": "Neroli Body Oil, 100ml",
+      "variants": [
+        {
+          "sku": "SF-006",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "30.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "38.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "35.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 7
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-007",
+      "title": "Silk Eye Mask",
+      "brand": "Sorrel & Fig",
+      "category": "beauty",
+      "description": "A soft mulberry silk eye mask with a gentle elastic band, for proper dark sleep and long-haul flights.",
+      "tags": ["sleep", "travel", "self-care", "for her", "for a friend"],
+      "attributes": {
+        "subcategory": "sleep",
+        "gift_wrap": "free",
+        "material": "mulberry silk, cotton lining",
+        "care": "Hand wash cold"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-007",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-007/hero-1080.webp",
+      "image_alt": "Silk Eye Mask",
+      "variants": [
+        {
+          "sku": "SF-007-PEONY",
+          "title": "Peony",
+          "options": {
+            "colour": "Peony"
+          },
+          "prices": [
+            {
+              "amount": "28.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "35.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "32.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 8
+        },
+        {
+          "sku": "SF-007-PISTACHIO",
+          "title": "Pistachio",
+          "options": {
+            "colour": "Pistachio"
+          },
+          "prices": [
+            {
+              "amount": "28.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "35.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "32.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 5
+        },
+        {
+          "sku": "SF-007-CHERRY",
+          "title": "Cherry",
+          "options": {
+            "colour": "Cherry"
+          },
+          "prices": [
+            {
+              "amount": "28.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "35.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "32.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 0
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-008",
+      "title": "Cotton Face Cloths, set of 3",
+      "brand": "Sorrel & Fig",
+      "category": "beauty",
+      "description": "Three soft muslin face cloths in pink, green and cream, for taking off cleansing balm.",
+      "tags": ["skincare", "under £20", "for a friend"],
+      "attributes": {
+        "subcategory": "skincare",
+        "gift_wrap": "free",
+        "material": "organic cotton muslin",
+        "size": "30 x 30cm each",
+        "pairs_with": "sf-002"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-008",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-008/hero-1080.webp",
+      "image_alt": "Cotton Face Cloths, set of 3",
+      "variants": [
+        {
+          "sku": "SF-008",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "15.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "19.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "17.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 25
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-009",
+      "title": "Fig & Cedar Candle, ceramic vessel",
+      "brand": "Sorrel & Fig",
+      "category": "home",
+      "description": "Our signature candle: ripe fig and soft cedar, poured into a glazed ceramic vessel you can refill again and again.",
+      "tags": ["candle", "home fragrance", "refillable", "for mum", "for her", "housewarming"],
+      "attributes": {
+        "subcategory": "fragrance",
+        "gift_wrap": "free",
+        "scent_family": "fig, woody",
+        "burn_time_hours": "50",
+        "wax": "rapeseed and coconut",
+        "refillable": "yes, with sf-010"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-009",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-009/hero-1080.webp",
+      "image_alt": "Fig & Cedar Candle, ceramic vessel",
+      "variants": [
+        {
+          "sku": "SF-009",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "42.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "53.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "49.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 6
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund.",
+      "compatibility": {
+        "provides": ["candle:vessel-classic"],
+        "requires": []
+      }
+    },
+    {
+      "id": "sf-010",
+      "title": "Fig & Cedar Candle Refill",
+      "brand": "Sorrel & Fig",
+      "category": "home",
+      "description": "A refill for the Fig & Cedar ceramic vessel. Drop it in, no tools needed.",
+      "tags": ["candle", "refill", "home fragrance", "under £25"],
+      "attributes": {
+        "subcategory": "fragrance",
+        "gift_wrap": "free",
+        "scent_family": "fig, woody",
+        "burn_time_hours": "50",
+        "wax": "rapeseed and coconut"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-010",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-010/hero-1080.webp",
+      "image_alt": "Fig & Cedar Candle Refill",
+      "variants": [
+        {
+          "sku": "SF-010",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "24.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "30.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "28.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 19
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund.",
+      "compatibility": {
+        "provides": [],
+        "requires": ["candle:vessel-classic"]
+      }
+    },
+    {
+      "id": "sf-011",
+      "title": "Orange Blossom Reed Diffuser, 200ml",
+      "brand": "Sorrel & Fig",
+      "category": "home",
+      "description": "A cherry-red glass bottle with natural reeds and a fresh orange-blossom scent for a hallway or bathroom.",
+      "tags": ["diffuser", "home fragrance", "refillable", "housewarming", "for mum"],
+      "attributes": {
+        "subcategory": "fragrance",
+        "gift_wrap": "free",
+        "scent_family": "citrus, floral",
+        "size": "200ml",
+        "lasts_weeks": "12",
+        "refillable": "yes, with sf-012"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-011",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-011/hero-1080.webp",
+      "image_alt": "Orange Blossom Reed Diffuser, 200ml",
+      "variants": [
+        {
+          "sku": "SF-011",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "36.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "45.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "42.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 10
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund.",
+      "compatibility": {
+        "provides": ["diffuser:reed-200"],
+        "requires": []
+      }
+    },
+    {
+      "id": "sf-012",
+      "title": "Orange Blossom Diffuser Refill, 200ml",
+      "brand": "Sorrel & Fig",
+      "category": "home",
+      "description": "A refill for the 200ml Orange Blossom diffuser, with a fresh set of reeds.",
+      "tags": ["diffuser", "refill", "home fragrance", "under £25"],
+      "attributes": {
+        "subcategory": "fragrance",
+        "gift_wrap": "free",
+        "scent_family": "citrus, floral",
+        "size": "200ml"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-012",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-012/hero-1080.webp",
+      "image_alt": "Orange Blossom Diffuser Refill, 200ml",
+      "variants": [
+        {
+          "sku": "SF-012",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "22.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "27.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "25.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 14
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund.",
+      "compatibility": {
+        "provides": [],
+        "requires": ["diffuser:reed-200"]
+      }
+    },
+    {
+      "id": "sf-013",
+      "title": "Brass Candle Snuffer",
+      "brand": "Sorrel & Fig",
+      "category": "home",
+      "description": "A small solid-brass snuffer to put candles out without smoke or splashes.",
+      "tags": ["candle", "stocking filler", "under £20", "housewarming"],
+      "attributes": {
+        "subcategory": "fragrance",
+        "gift_wrap": "free",
+        "material": "solid brass",
+        "length_cm": "18"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-013",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-013/hero-1080.webp",
+      "image_alt": "Brass Candle Snuffer",
+      "variants": [
+        {
+          "sku": "SF-013",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "16.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "20.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "18.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 12
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-014",
+      "title": "Hand-thrown Bud Vase",
+      "brand": "Sorrel & Fig",
+      "category": "home",
+      "description": "A small stoneware vase, thrown by hand so each one is slightly different. Just right for three stems.",
+      "tags": ["vase", "ceramics", "housewarming", "for mum"],
+      "attributes": {
+        "subcategory": "ceramics",
+        "gift_wrap": "free",
+        "material": "stoneware",
+        "height_cm": "14",
+        "care": "Hand wash"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-014",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-014/hero-1080.webp",
+      "image_alt": "Hand-thrown Bud Vase",
+      "variants": [
+        {
+          "sku": "SF-014-PISTACHIO",
+          "title": "Pistachio",
+          "options": {
+            "glaze": "Pistachio"
+          },
+          "prices": [
+            {
+              "amount": "28.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "35.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "32.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 4
+        },
+        {
+          "sku": "SF-014-BUTTER",
+          "title": "Butter",
+          "options": {
+            "glaze": "Butter"
+          },
+          "prices": [
+            {
+              "amount": "28.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "35.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "32.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 0
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-015",
+      "title": "Speckled Stoneware Mug",
+      "brand": "Sorrel & Fig",
+      "category": "home",
+      "description": "A generous speckled mug with a thumb-rest handle, for slow mornings.",
+      "tags": ["mug", "ceramics", "under £20", "for a friend", "for dad"],
+      "attributes": {
+        "subcategory": "ceramics",
+        "gift_wrap": "free",
+        "material": "stoneware",
+        "capacity_ml": "350",
+        "care": "Dishwasher safe"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-015",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-015/hero-1080.webp",
+      "image_alt": "Speckled Stoneware Mug",
+      "variants": [
+        {
+          "sku": "SF-015-PEONY",
+          "title": "Peony",
+          "options": {
+            "colour": "Peony"
+          },
+          "prices": [
+            {
+              "amount": "18.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "22.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "21.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 16
+        },
+        {
+          "sku": "SF-015-PINE",
+          "title": "Pine",
+          "options": {
+            "colour": "Pine"
+          },
+          "prices": [
+            {
+              "amount": "18.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "22.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "21.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 9
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-016",
+      "title": "Scalloped Linen Napkins, set of 4",
+      "brand": "Sorrel & Fig",
+      "category": "home",
+      "description": "Washed linen napkins with a scalloped edge, for laid tables and long lunches.",
+      "tags": ["table", "linen", "housewarming", "hosting"],
+      "attributes": {
+        "subcategory": "table",
+        "gift_wrap": "free",
+        "material": "washed linen",
+        "size": "45 x 45cm",
+        "care": "Machine wash 40"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-016",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-016/hero-1080.webp",
+      "image_alt": "Scalloped Linen Napkins, set of 4",
+      "variants": [
+        {
+          "sku": "SF-016-PEONY",
+          "title": "Peony",
+          "options": {
+            "colour": "Peony"
+          },
+          "prices": [
+            {
+              "amount": "38.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "48.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "44.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 7
+        },
+        {
+          "sku": "SF-016-PISTACHIO",
+          "title": "Pistachio",
+          "options": {
+            "colour": "Pistachio"
+          },
+          "prices": [
+            {
+              "amount": "38.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "48.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "44.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 3
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-017",
+      "title": "Screen-printed Tea Towel",
+      "brand": "Sorrel & Fig",
+      "category": "home",
+      "description": "A heavy cotton tea towel screen-printed with our fig-leaf motif in poppy red.",
+      "tags": ["kitchen", "stocking filler", "under £15", "housewarming"],
+      "attributes": {
+        "subcategory": "kitchen",
+        "gift_wrap": "free",
+        "material": "cotton",
+        "size": "50 x 70cm",
+        "care": "Machine wash 40"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-017",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-017/hero-1080.webp",
+      "image_alt": "Screen-printed Tea Towel",
+      "variants": [
+        {
+          "sku": "SF-017",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "14.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "17.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "16.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 30
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-018",
+      "title": "Oval Rattan Tray",
+      "brand": "Sorrel & Fig",
+      "category": "home",
+      "description": "A hand-woven rattan tray for candles, keys or a breakfast in bed.",
+      "tags": ["tray", "living", "housewarming"],
+      "attributes": {
+        "subcategory": "living",
+        "gift_wrap": "free",
+        "material": "rattan",
+        "size": "40 x 28cm"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-018",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-018/hero-1080.webp",
+      "image_alt": "Oval Rattan Tray",
+      "variants": [
+        {
+          "sku": "SF-018",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "32.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "40.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "37.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 8
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-019",
+      "title": "Lambswool Throw",
+      "brand": "Sorrel & Fig",
+      "category": "home",
+      "description": "A soft lambswool throw in a big, happy check. Woven in Britain (fictional maker).",
+      "tags": ["throw", "living", "cosy", "big gift", "for mum"],
+      "attributes": {
+        "subcategory": "living",
+        "gift_wrap": "free",
+        "material": "lambswool",
+        "size": "130 x 180cm",
+        "care": "Dry clean or cool hand wash"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-019",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-019/hero-1080.webp",
+      "image_alt": "Lambswool Throw",
+      "variants": [
+        {
+          "sku": "SF-019-ROSEHIP",
+          "title": "Rosehip check",
+          "options": {
+            "colour": "Rosehip check"
+          },
+          "prices": [
+            {
+              "amount": "95.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "120.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "111.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 3
+        },
+        {
+          "sku": "SF-019-PISTACHIO",
+          "title": "Pistachio check",
+          "options": {
+            "colour": "Pistachio check"
+          },
+          "prices": [
+            {
+              "amount": "95.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "120.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "111.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 5
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-020",
+      "title": "Linen-bound Notebook, A5",
+      "brand": "Sorrel & Fig",
+      "category": "gifts",
+      "description": "A lay-flat A5 notebook bound in linen. Add up to three initials, foiled on the cover, for 3 extra days.",
+      "tags": ["notebook", "stationery", "personalised", "under £20", "for a friend", "for teachers"],
+      "attributes": {
+        "subcategory": "stationery",
+        "gift_wrap": "free",
+        "pages": "192 dotted",
+        "size": "A5",
+        "personalisable": "up to 3 initials, adds 3 working days"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-020",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-020/hero-1080.webp",
+      "image_alt": "Linen-bound Notebook, A5",
+      "variants": [
+        {
+          "sku": "SF-020-CHERRY",
+          "title": "Cherry",
+          "options": {
+            "colour": "Cherry"
+          },
+          "prices": [
+            {
+              "amount": "18.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "22.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "21.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 15
+        },
+        {
+          "sku": "SF-020-PISTACHIO",
+          "title": "Pistachio",
+          "options": {
+            "colour": "Pistachio"
+          },
+          "prices": [
+            {
+              "amount": "18.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "22.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "21.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 12
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 5,
+          "max_days": 7
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 4,
+          "max_days": 4
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 6,
+          "max_days": 9
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 8,
+          "max_days": 12
+        }
+      ],
+      "returns_policy": "Personalised items are made for you, so they can't be returned unless they arrive damaged."
+    },
+    {
+      "id": "sf-021",
+      "title": "Pressed-flower Cards, set of 6",
+      "brand": "Sorrel & Fig",
+      "category": "gifts",
+      "description": "Six blank cards printed with pressed-flower photographs, with pink envelopes.",
+      "tags": ["cards", "stationery", "under £15", "stocking filler"],
+      "attributes": {
+        "subcategory": "stationery",
+        "gift_wrap": "free",
+        "size": "A6",
+        "contents": "6 cards, 6 envelopes"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-021",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-021/hero-1080.webp",
+      "image_alt": "Pressed-flower Cards, set of 6",
+      "variants": [
+        {
+          "sku": "SF-021",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "12.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "15.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "14.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 40
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-022",
+      "title": "Recycled Glass Tumblers, pair",
+      "brand": "Sorrel & Fig",
+      "category": "gifts",
+      "description": "Two chunky tumblers in pale green recycled glass, for water, wine or a jug of flowers.",
+      "tags": ["glassware", "housewarming", "hosting", "for a friend"],
+      "attributes": {
+        "subcategory": "home",
+        "gift_wrap": "free",
+        "material": "recycled glass",
+        "capacity_ml": "300",
+        "care": "Dishwasher safe"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-022",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-022/hero-1080.webp",
+      "image_alt": "Recycled Glass Tumblers, pair",
+      "variants": [
+        {
+          "sku": "SF-022",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "26.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "33.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "30.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 10
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    },
+    {
+      "id": "sf-023",
+      "title": "The Slow Sunday Box",
+      "brand": "Sorrel & Fig",
+      "category": "gifts",
+      "description": "Our favourite way to spend a Sunday, boxed: the Fig & Cedar candle, the Fig Leaf Bath Soak and a speckled mug in Peony. Wrapped, with a handwritten card.",
+      "tags": ["gift set", "big gift", "self-care", "for mum", "for her", "birthday"],
+      "attributes": {
+        "subcategory": "gift sets",
+        "gift_wrap": "included",
+        "contents": "sf-009 candle, sf-005 bath soak, sf-015 mug (Peony)"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-023",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-023/hero-1080.webp",
+      "image_alt": "The Slow Sunday Box",
+      "variants": [
+        {
+          "sku": "SF-023",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "78.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "99.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "91.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 5
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund.",
+      "compatibility": {
+        "provides": ["candle:vessel-classic"],
+        "requires": []
+      }
+    },
+    {
+      "id": "sf-024",
+      "title": "The Little Treat Box",
+      "brand": "Sorrel & Fig",
+      "category": "gifts",
+      "description": "A small hello in a box: the Overnight Lip Mask, Milk & Honey Hand Cream and Cotton Face Cloths. Wrapped, with a card.",
+      "tags": ["gift set", "under £40", "self-care", "for a friend", "thank you"],
+      "attributes": {
+        "subcategory": "gift sets",
+        "gift_wrap": "included",
+        "contents": "sf-003 lip mask (Plain), sf-004 hand cream, sf-008 face cloths"
+      },
+      "url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/products/sf-024",
+      "image_url": "https://dry-water-8759.fly.dev/s/sorrel-and-fig/photos/sf-024/hero-1080.webp",
+      "image_alt": "The Little Treat Box",
+      "variants": [
+        {
+          "sku": "SF-024",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "36.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "45.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "42.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 13
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.95",
+            "currency": "GBP"
+          },
+          "min_days": 2,
+          "max_days": 4
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "6.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "6.50",
+            "currency": "EUR"
+          },
+          "min_days": 3,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Standard",
+          "price": {
+            "amount": "12.00",
+            "currency": "USD"
+          },
+          "min_days": 5,
+          "max_days": 9
+        }
+      ],
+      "returns_policy": "Unopened beauty and unused homeware can be returned within 30 days of delivery for a full refund."
+    }
+  ]
+}

@@ -34,6 +34,15 @@ import { fixedClock } from "./tools.ts";
  * |                            |             | dev server, e.g. http://localhost:3001)                       |
  * | CLOCK_FIXED                | (none)      | ISO instant, e.g. 2026-12-07T10:00:00Z. Pins the clock for    |
  * |                            |             | delivery dates and honours `order_date`. Tests and evals only |
+ *
+ * Demo console (specs/demo-console, DC2), read in main.ts:
+ *
+ * | SITES_DIR                  | sites/      | Site packs served under /s/<id>/. `off`: root server only     |
+ * | CONSOLE_STATE_PATH         | (none)      | Switch state file, e.g. /data/console-state.json on a volume. |
+ * |                            |             | Unset: switches live in memory and reset on restart           |
+ * | ADMIN_PORT                 | 8081        | Admin API port. `off` disables it. Never expose it publicly   |
+ * | ADMIN_HOST                 | 127.0.0.1   | Admin bind address. On Fly: fly-local-6pn (private network)   |
+ * | STORE_URL                  | PUBLIC_URL  | Storefront base for the console's store links              |
  */
 export interface EnvConfig {
   port: number;

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
+import { capabilityFor, type Effective, servesName, servesResource } from "@agent-ready/capabilities";
 import { loadCatalog, loadDemoAccounts } from "@agent-ready/catalog-core";
 import {
   type Catalog,
@@ -44,9 +45,10 @@ import { BasketSigner, ephemeralBasketSecret } from "./basket-token.ts";
 import { errorResult, INTERNAL_MESSAGE, ToolFailure } from "./errors.ts";
 import { GUIDE_TEMPLATES, guideDocs } from "./guides.ts";
 import { type Logger, stdoutLogger } from "./logging.ts";
-import { getPrompt, listPrompts } from "./prompts.ts";
+import { getPrompt, listPrompts, PROMPTS } from "./prompts.ts";
 import { DEFAULT_RATE_LIMIT, type RateLimitConfig, TokenBucketLimiter } from "./rate-limit.ts";
 import { loadSite, SECURITY_HEADERS } from "./site.ts";
+import type { SiteGuidance } from "./site-guidance.ts";
 import { MEASUREMENTS, neededMeasurement, recommendSize } from "./sizing.ts";
 import { getSkillResult, listSkillsResult, loadSkill, SKILL_NAMES, SKILLS_EXTENSION } from "./skills.ts";
 import { CatalogTools, type Clock } from "./tools.ts";
@@ -79,7 +81,7 @@ async function readJsonBody(req: IncomingMessage, limit: number): Promise<BodyRe
     return { ok: false, status: 400, message: "Parse error: the body is not valid JSON." };
   }
 }
-/** Read-only basket lookup for the storefront's checkout page (spec 04). */
+/** The storefront's basket API: GET reads a basket (checkout page, spec 04); POST changes one (Add to bag). */
 export const BASKET_API_PATH = "/api/basket";
 
 export interface ServerConfig {
@@ -149,6 +151,17 @@ export interface ServerConfig {
    * storefront is same-origin and needs none).
    */
   basket?: { secret?: string; allowedOrigin?: string };
+  /**
+   * Demo console (DC2): the site's live capability switches, read on every request. Tools, prompts,
+   * resources and skills of switched-off capabilities are not listed, and a call to a switched-off tool
+   * gets a plain NOT_FOUND error naming the capability. Absent: everything this server has is served.
+   */
+  capabilities?: () => Effective;
+  /**
+   * Demo console sites other than Northfield: prompts, guides and skills from the site pack
+   * (site-guidance.ts). Absent: Northfield's, from code, exactly as before.
+   */
+  guidance?: SiteGuidance;
 }
 
 /** Sign-in requests per client address: a sign-in takes about six; untuned demo values. */
@@ -261,9 +274,28 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
   );
   const basketOrigin = config.basket?.allowedOrigin;
 
-  const guides = guideDocs(catalog);
-  const skills = SKILL_NAMES.map((n) => loadSkill(n));
+  const g = config.guidance;
+  const prompts = g ? g.prompts : PROMPTS;
+  const guides = g ? g.guides.map((d) => ({ ...d, render: () => d.text })) : guideDocs(catalog);
+  const guideTemplates = g ? [] : GUIDE_TEMPLATES;
+  const skills = g ? g.skills : SKILL_NAMES.map((n) => loadSkill(n));
   const skillFiles = skills.flatMap((s) => s.files);
+
+  // Demo console switches (DC2). Read per request so a change applies on the next call.
+  const live = () => config.capabilities?.();
+  const toolOn = (name: string) => live()?.tools.includes(name) ?? true;
+  const promptOn = (name: string) => {
+    const e = live();
+    return e ? servesName(e.prompts, name) : true;
+  };
+  const resourceOn = (uri: string) => {
+    const e = live();
+    return e ? servesResource(e, uri) : true;
+  };
+  const liveSkills = () => {
+    const e = live();
+    return e ? skills.filter((sk) => servesName(e.skills, sk.frontmatter.name ?? "")) : skills;
+  };
 
   /**
    * recommend_size, with one optional round of form elicitation: when nothing usable was
@@ -361,6 +393,13 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     let result: CallToolResult;
     try {
       if (!isToolName(name)) throw new ToolFailure("INVALID_INPUT", `Unknown tool "${name}".`);
+      if (!toolOn(name)) {
+        const cap = capabilityFor(name);
+        throw new ToolFailure(
+          "NOT_FOUND",
+          `${cap ? `${cap.name} is` : "This tool is"} switched off on this store for the demo, so ${name} isn't available right now.`,
+        );
+      }
       const take = limiter?.take(ctx.clientKey ?? "anonymous");
       if (take && !take.allowed) {
         throw new ToolFailure(
@@ -422,18 +461,22 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
       },
     );
     server.setRequestHandler(ListToolsRequestSchema, () => ({
-      tools: definitions.map((d) => ({
-        name: d.name,
-        title: d.title,
-        description: d.description,
-        annotations: d.annotations,
-        ...(d._meta || securitySchemes(d.name)
-          ? { _meta: { ...d._meta, ...(securitySchemes(d.name) ? { securitySchemes: securitySchemes(d.name) } : {}) } }
-          : {}),
-        ...(securitySchemes(d.name) ? { securitySchemes: securitySchemes(d.name) } : {}),
-        inputSchema: d.inputSchema as { type: "object" },
-        outputSchema: d.outputSchema as { type: "object" },
-      })),
+      tools: definitions
+        .filter((d) => toolOn(d.name))
+        .map((d) => ({
+          name: d.name,
+          title: d.title,
+          description: d.description,
+          annotations: d.annotations,
+          ...(d._meta || securitySchemes(d.name)
+            ? {
+                _meta: { ...d._meta, ...(securitySchemes(d.name) ? { securitySchemes: securitySchemes(d.name) } : {}) },
+              }
+            : {}),
+          ...(securitySchemes(d.name) ? { securitySchemes: securitySchemes(d.name) } : {}),
+          inputSchema: d.inputSchema as { type: "object" },
+          outputSchema: d.outputSchema as { type: "object" },
+        })),
     }));
     server.setRequestHandler(CallToolRequestSchema, (req, extra) => {
       // Elicitation needs the client's capabilities from initialize on this same server
@@ -449,27 +492,34 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
       return callTool(req.params.name, req.params.arguments, { ...ctx, ...(elicit ? { elicit } : {}) });
     });
 
-    server.setRequestHandler(ListPromptsRequestSchema, () => listPrompts());
-    server.setRequestHandler(GetPromptRequestSchema, (req) => getPrompt(req.params.name, req.params.arguments));
+    server.setRequestHandler(ListPromptsRequestSchema, () => {
+      const all = listPrompts(prompts);
+      return { ...all, prompts: all.prompts.filter((p) => promptOn(p.name)) };
+    });
+    server.setRequestHandler(GetPromptRequestSchema, (req) => {
+      if (!promptOn(req.params.name)) throw new McpError(ErrorCode.InvalidParams, `Unknown prompt ${req.params.name}.`);
+      return getPrompt(req.params.name, req.params.arguments, prompts);
+    });
 
     server.setRequestHandler(ListResourcesRequestSchema, () => ({
       resources: [
         ...(ui ? listUiResources({ imageDomains: ui.imageDomains }) : []),
         ...guides.map(({ uri, name, title, description, mimeType }) => ({ uri, name, title, description, mimeType })),
-        ...skills.map((s) => ({
+        ...liveSkills().map((s) => ({
           uri: s.uri,
           name: `skill-${s.frontmatter.name}`,
           title: `Skill: ${s.frontmatter.name}`,
           description: s.frontmatter.description,
           mimeType: "text/markdown",
         })),
-      ],
+      ].filter((r) => resourceOn(r.uri)),
     }));
     server.setRequestHandler(ListResourceTemplatesRequestSchema, () => ({
-      resourceTemplates: GUIDE_TEMPLATES.map((t) => ({ ...t })),
+      resourceTemplates: guideTemplates.filter((t) => resourceOn(t.uriTemplate)).map((t) => ({ ...t })),
     }));
     server.setRequestHandler(ReadResourceRequestSchema, (req) => {
       const { uri } = req.params;
+      if (!resourceOn(uri)) throw new McpError(ErrorCode.InvalidParams, `Unknown resource ${uri}.`);
       const guide = guides.find((g) => g.uri === uri);
       if (guide) return { contents: [{ uri, mimeType: guide.mimeType, text: guide.render() }] };
       const file = skillFiles.find((f) => f.uri === uri);
@@ -488,10 +538,10 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
     // Skills extension methods. The SDK has no schemas for them, so they go through
     // the fallback handler; anything else unknown is still "method not found".
     server.fallbackRequestHandler = async (request) => {
-      if (request.method === "skills/list") return listSkillsResult(skills);
+      if (request.method === "skills/list") return listSkillsResult(liveSkills());
       if (request.method === "skills/get") {
         const uri = (request.params as { uri?: unknown } | undefined)?.uri;
-        const found = typeof uri === "string" ? getSkillResult(skills, uri) : undefined;
+        const found = typeof uri === "string" ? getSkillResult(liveSkills(), uri) : undefined;
         if (!found) throw new McpError(ErrorCode.InvalidParams, `Unknown skill ${String(uri)}.`);
         return found;
       }
@@ -565,21 +615,38 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
   };
 
   /**
-   * GET /api/basket?basket=<basket_id>: the basket, rebuilt from the catalogue, for the checkout page.
-   * Read-only, no cookies, never cached. Returns only the Basket object (the same as get_basket), or 400
-   * for a bad or expired handle. The handle is never logged (the log has the path only).
+   * /api/basket, for the storefront. No cookies, never cached, and the handle is never logged (the log has
+   * the path only). Baskets are the same signed handles the MCP basket tools use, so a basket started on
+   * the site can be finished in an assistant and the reverse.
+   * - GET ?basket=<basket_id>: the basket, rebuilt from the catalogue (the same as get_basket).
+   * - POST {"action":"create","ship_to_country"} | {"action":"add","basket_id","sku","quantity"?} |
+   *   {"action":"update","basket_id","sku","quantity"}: create_basket, add_to_basket or update_basket_line,
+   *   with the same input validation as the tools. The site's "Add to bag" (storefront-finish §9, Q2).
+   * Either returns only {basket}, or 400 with the tool's error code.
    */
-  const serveBasket = (req: IncomingMessage, res: ServerResponse) => {
+  const BASKET_ACTIONS = { create: "create_basket", add: "add_to_basket", update: "update_basket_line" } as const;
+  /** A basket call is a few short fields; anything bigger is not from the site. */
+  const MAX_BASKET_BODY_BYTES = 4096;
+  const serveBasket = async (req: IncomingMessage, res: ServerResponse) => {
     const origin = req.headers.origin;
     const cors: Record<string, string> =
       basketOrigin && origin === basketOrigin ? { "access-control-allow-origin": basketOrigin, vary: "Origin" } : {};
     const headers = { "cache-control": "no-store", ...cors };
-    if (req.method !== "GET" && req.method !== "HEAD") {
+    if (req.method === "OPTIONS" && cors["access-control-allow-origin"]) {
+      res.writeHead(204, {
+        ...headers,
+        "access-control-allow-methods": "GET, POST",
+        "access-control-allow-headers": "content-type",
+        "access-control-max-age": "600",
+      });
+      return void res.end();
+    }
+    if (req.method !== "GET" && req.method !== "HEAD" && req.method !== "POST") {
       return sendJson(
         res,
         405,
-        { error: { code: "INVALID_INPUT", message: "Method not allowed. Use GET." } },
-        { allow: "GET, HEAD", ...headers },
+        { error: { code: "INVALID_INPUT", message: "Method not allowed. Use GET or POST." } },
+        { allow: "GET, HEAD, POST", ...headers },
       );
     }
     const take = limiter?.take(clientKeyFor(req, undefined));
@@ -591,8 +658,28 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
         { "retry-after": String(take.retryAfterSeconds), ...headers },
       );
     }
-    const id = new URL(req.url ?? "/", "http://localhost").searchParams.get("basket") ?? "";
     try {
+      if (req.method === "POST") {
+        if (!(req.headers["content-type"] ?? "").startsWith("application/json")) {
+          throw new ToolFailure("INVALID_INPUT", "Send the request as application/json.");
+        }
+        const body = await readJsonBody(req, MAX_BASKET_BODY_BYTES);
+        if (!body.ok) {
+          return sendJson(res, body.status, { error: { code: "INVALID_INPUT", message: body.message } }, headers);
+        }
+        const { action, ...args } = (body.value ?? {}) as { action?: unknown };
+        const tool = typeof action === "string" ? BASKET_ACTIONS[action as keyof typeof BASKET_ACTIONS] : undefined;
+        if (!tool) throw new ToolFailure("INVALID_INPUT", 'action must be "create", "add" or "update".');
+        validate(tool, args);
+        const out =
+          tool === "create_basket"
+            ? baskets.createBasket(args as Parameters<BasketTools["createBasket"]>[0])
+            : tool === "add_to_basket"
+              ? baskets.addToBasket(args as Parameters<BasketTools["addToBasket"]>[0])
+              : baskets.updateBasketLine(args as Parameters<BasketTools["updateBasketLine"]>[0]);
+        return sendJson(res, 200, { basket: out.basket }, headers);
+      }
+      const id = new URL(req.url ?? "/", "http://localhost").searchParams.get("basket") ?? "";
       if (id.length === 0) throw new ToolFailure("INVALID_INPUT", "Add ?basket=<basket_id> to the address.");
       const { basket } = baskets.getBasket({ basket_id: id });
       return sendJson(res, 200, { basket }, headers);
@@ -655,7 +742,7 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
           "cache-control": "public, max-age=300",
         });
       }
-      if (path === BASKET_API_PATH) return serveBasket(req, res);
+      if (path === BASKET_API_PATH) return await serveBasket(req, res);
       if (path !== MCP_PATH && site) {
         const served = serveSite(req, res, path);
         if (served) logPath = served;

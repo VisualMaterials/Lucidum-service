@@ -5,7 +5,10 @@
   "fictional": true,
   "vertical": "Outdoor kit",
   "summary": "A fictional premium outdoor store: jackets, footwear, bags, camping and accessories. The first example site and the one the evals run against.",
-  "catalog": { "format": "native", "path": "../../fixtures/northfield/catalog.json" },
+  "catalog": {
+    "format": "native",
+    "path": "../../fixtures/northfield/catalog.json"
+  },
   "accounts": "../../fixtures/northfield/demo-accounts.json",
   "prompts": ["plan_trip_kit", "check_my_fit", "compare_with"],
   "skills": ["northfield-fitting"],
@@ -14,8 +17,15 @@
     "root": "../../apps/storefront/public/photos"
   },
   "theme": {
-    "colors": { "paper": "#EEF1EB", "ink": "#17201C", "accent": "#1F4E8C" },
-    "fonts": { "display": "Newsreader", "text": "Archivo" }
+    "colors": {
+      "paper": "#EEF1EB",
+      "ink": "#17201C",
+      "accent": "#1F4E8C"
+    },
+    "fonts": {
+      "display": "Newsreader",
+      "text": "Archivo"
+    }
   },
   "defaults": {},
   "scenes": [
@@ -28,10 +38,22 @@
           "prompt": "My partner and I are doing a two-night wild camp in the Cairngorms, leaving Friday. I'm a size 10 and already have a gas stove. Budget about £400. What do we need from Northfield?",
           "shows": "guided-prompts"
         },
-        { "prompt": "Only keep what can arrive by Friday in the UK.", "shows": "stock-and-shipping" },
-        { "prompt": "Which size of the Fellside jacket should I get? I'm usually a UK 10.", "shows": "size-advice" },
-        { "prompt": "Will the gas canister fit the stove I already have?", "shows": "stock-and-shipping" },
-        { "prompt": "Put the kit in a basket and give me the checkout link.", "shows": "basket-handoff" }
+        {
+          "prompt": "Only keep what can arrive by Friday in the UK.",
+          "shows": "stock-and-shipping"
+        },
+        {
+          "prompt": "Which size of the Fellside jacket should I get? I'm usually a UK 10.",
+          "shows": "size-advice"
+        },
+        {
+          "prompt": "Will the gas canister fit the stove I already have?",
+          "shows": "stock-and-shipping"
+        },
+        {
+          "prompt": "Put the kit in a basket and give me the checkout link.",
+          "shows": "basket-handoff"
+        }
       ]
     },
     {
@@ -39,7 +61,10 @@
       "name": "Why product data matters",
       "preset": "l2",
       "beats": [
-        { "prompt": "I need a waterproof jacket under £150 that ships to Ireland.", "shows": "catalogue" },
+        {
+          "prompt": "I need a waterproof jacket under £150 that ships to Ireland.",
+          "shows": "catalogue"
+        },
         {
           "prompt": "(Switch Data quality off in the console, then ask the same again in a new chat.)",
           "shows": "data-quality"
@@ -47,5 +72,112 @@
       ]
     }
   ],
-  "caseNotes": "case-notes.md"
+  "caseNotes": "case-notes.md",
+  "showcase": {
+    "catalogue": [
+      {
+        "where": "chat",
+        "label": "Search results in the chat",
+        "image": "../../packages/ui/screenshots/product-list-dark.png",
+        "tool": "search_products",
+        "prompt": "Find me a waterproof jacket under £200."
+      },
+      {
+        "where": "store",
+        "label": "The same catalogue on the store",
+        "image": "showcase/store-search.jpg",
+        "path": "/search?q=jacket"
+      }
+    ],
+    "stock-and-shipping": [
+      {
+        "where": "chat",
+        "label": "Stock check from a product card",
+        "image": "../../packages/ui/screenshots/product-card-availability.png",
+        "tool": "check_availability",
+        "prompt": "Is the Fellside jacket in small in stock, and can it reach Manchester by Friday?"
+      },
+      {
+        "where": "store",
+        "label": "Sizes, stock and delivery on the product page",
+        "image": "showcase/store-product.jpg",
+        "path": "/products/nf-001"
+      }
+    ],
+    "data-quality": [
+      {
+        "where": "chat",
+        "label": "Turn it off and ask again: answers get vaguer",
+        "prompt": "I need a waterproof jacket under £150 that ships to Ireland.",
+        "tool": "search_products"
+      }
+    ],
+    "in-chat-views": [
+      {
+        "where": "chat",
+        "label": "Product card",
+        "image": "../../packages/ui/screenshots/product-card-dark.png",
+        "tool": "get_product",
+        "prompt": "Show me the Fellside Waterproof Jacket."
+      },
+      {
+        "where": "chat",
+        "label": "Side-by-side compare",
+        "image": "../../packages/ui/screenshots/compare-3-dark.png",
+        "prompt": "Compare those three side by side."
+      }
+    ],
+    "guided-prompts": [
+      {
+        "where": "chat",
+        "label": "Ready-made starters in Claude's prompt menu",
+        "prompt": "Plan kit for a two-night wild camp in the Cairngorms."
+      }
+    ],
+    "guides": [
+      {
+        "where": "chat",
+        "label": "Claude reads the size charts and kit lists",
+        "prompt": "What does Northfield's kit list say I need for a winter day hike?"
+      }
+    ],
+    "skill": [
+      {
+        "where": "chat",
+        "label": "Claude follows the store's fitting know-how",
+        "prompt": "I'm between sizes on the Fellside jacket. Which should I pick?"
+      }
+    ],
+    "size-advice": [
+      {
+        "where": "chat",
+        "label": "Size advice on the product card",
+        "image": "../../packages/ui/screenshots/card-size-found.png",
+        "tool": "recommend_size",
+        "prompt": "Which size Scree Mid boot should I get? I'm usually a UK 9."
+      }
+    ],
+    "sign-in": [
+      {
+        "where": "chat",
+        "label": "Orders and saved sizes after sign-in",
+        "prompt": "What did I order last time, and what size was it?"
+      }
+    ],
+    "basket-handoff": [
+      {
+        "where": "chat",
+        "label": "The basket in the chat",
+        "image": "../../packages/ui/screenshots/basket-under-budget.png",
+        "tool": "create_basket",
+        "prompt": "Put the kit in a basket and give me the checkout link."
+      },
+      {
+        "where": "store",
+        "label": "Hand-off to the store's checkout page",
+        "image": "showcase/store-checkout.jpg",
+        "path": "/checkout"
+      }
+    ]
+  }
 }

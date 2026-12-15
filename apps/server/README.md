@@ -88,10 +88,20 @@ note that no order is placed and no payment is taken. The storefront's
 checkout page reads the basket from `GET /api/basket?basket=<basket_id>`:
 JSON `{ "basket": … }` (the same object as `get_basket`), or 400 with
 `{ "error": { code, message } }` for a missing, bad or expired handle.
-`Cache-Control: no-store`, GET only, rate-limited like `tools/call`, and the
-handle is never logged. It sends `Access-Control-Allow-Origin` only to
-`STOREFRONT_ORIGIN`, for a storefront dev server on another port; the
-deployed storefront is same-origin and needs none.
+
+The site's "Add to bag" (storefront-finish §9, Q2) writes to the same baskets
+with `POST /api/basket` and a JSON body: `{"action":"create","ship_to_country"}`,
+`{"action":"add","basket_id","sku","quantity"?}` or
+`{"action":"update","basket_id","sku","quantity"}`. Each runs
+`create_basket`, `add_to_basket` or `update_basket_line` with the same input
+validation and error codes as the tools, and returns `{ "basket": … }`. Bodies
+over 4 KB or not `application/json` are refused.
+
+Both methods: `Cache-Control: no-store`, no cookies, rate-limited like
+`tools/call`, and the handle is never logged. CORS (including the preflight a
+JSON POST needs) is answered only for `STOREFRONT_ORIGIN`, for a storefront dev
+server on another port (run it with `NEXT_PUBLIC_BASKET_API_ORIGIN` set to this
+server); the deployed storefront is same-origin and needs none.
 
 ## UI resources (spec 04)
 

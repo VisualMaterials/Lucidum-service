@@ -201,3 +201,36 @@ Things you may see:
 fly deploy --ha=false          # after pulling new code
 fly apps destroy <your-app-name>   # remove the app and stop all billing
 ```
+
+## Demo console (specs/demo-console, DC2)
+
+Deployed 13 Dec 2026 with Taylor's go-ahead. Steps 1 and 2 are done; `fly.toml` holds the settings below, and the
+Dockerfile starts as root only to hand the root-owned volume at `/data` to the `node` user (`apps/server/start.sh`).
+
+The server now also serves every site pack in `sites/` under `/s/<id>/` (MCP at `/s/<id>/mcp`, fixed
+ladder presets at `/s/<id>/p/l1/mcp` to `/s/<id>/p/l5/mcp`, `/s/<id>/capabilities.json`). The root URLs
+serve Northfield exactly as before. The admin API that changes the switches listens on a separate port
+that must never be public.
+
+1. **Volume for the switch state** (about 1 GB, $0.15/month on Fly's price list):
+   `fly volumes create console_data --size 1 --region lhr -a dry-water-8759` (Fly no longer offers cdg for new volumes, so the app moved to London on 13 Dec 2026)
+2. **fly.toml** additions:
+
+   ```toml
+   [env]
+     CONSOLE_STATE_PATH = "/data/console-state.json"
+     ADMIN_PORT = "8081"
+     ADMIN_HOST = "fly-local-6pn"   # Fly's private network address; to verify on first deploy
+
+   [mounts]
+     source = "console_data"
+     destination = "/data"
+   ```
+
+   Do **not** add a `[[services]]` or `[http_service]` entry for 8081: with none, Fly's proxy never
+   routes public traffic to it.
+3. **Open the console from your Mac:** `fly proxy 8081 -a dry-water-8759`, then
+   http://localhost:8081/console (DC3) or http://localhost:8081/admin/api/sites.
+
+Without `CONSOLE_STATE_PATH` the switches live in memory and reset when the machine stops (it scales
+to zero), which is fine for a local demo but not for the deployed one.

@@ -67,8 +67,8 @@ export function CheckoutClient() {
           {state.kind === "loading" && <p className="mt-4 text-ink-2">Loading your basket…</p>}
           {state.kind === "none" && (
             <p className="mt-4 max-w-[52ch]">
-              No basket here yet. Ask your assistant to build one from the Northfield catalogue, then open the checkout
-              link it gives you.
+              No basket here yet. Add something to your bag, or ask your assistant to build a basket from the Northfield
+              catalogue and open the checkout link it gives you.
             </p>
           )}
           {state.kind === "error" && (
@@ -92,7 +92,8 @@ export function CheckoutClient() {
           </h2>
           <p className="text-[15px] text-ink-2">
             Northfield Outdoor is fictional. A real shop would take your delivery and payment details here, on its own
-            site. This page only shows the basket your assistant built, with today's prices, stock and delivery dates.
+            site. This page only shows your basket, built on this site or by your assistant, with today's prices, stock
+            and delivery dates.
           </p>
         </div>
       </aside>

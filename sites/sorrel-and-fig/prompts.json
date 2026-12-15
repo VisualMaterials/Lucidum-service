@@ -1,0 +1,80 @@
+[
+  {
+    "name": "find_a_gift",
+    "title": "Find a gift",
+    "description": "Pick a gift from Sorrel & Fig for someone, within a budget, that arrives in time.",
+    "arguments": [
+      {
+        "name": "recipient",
+        "description": "Who it's for and what they like, e.g. my mum, loves baths and candles.",
+        "required": true
+      },
+      { "name": "budget", "description": "Budget with currency, e.g. £60.", "required": true },
+      { "name": "ship_to_country", "description": "Two-letter country code for delivery, e.g. GB.", "required": true },
+      {
+        "name": "arrive_by",
+        "description": "The latest day it can arrive, as YYYY-MM-DD.",
+        "required": false,
+        "ifMissing": "no date"
+      },
+      {
+        "name": "occasion",
+        "description": "The occasion, e.g. birthday or thank you.",
+        "required": false,
+        "ifMissing": "not given"
+      }
+    ],
+    "template": [
+      "I'm looking for a gift for {recipient}. Budget {budget}, delivery to {ship_to_country}, needs to arrive by: {arrive_by}. Occasion: {occasion}.",
+      "",
+      "Please suggest options from the Sorrel & Fig catalogue:",
+      "1. Call search_products with words from what they like, filters.max_price from my budget, ship_to_country {ship_to_country}, in_stock_only true, and arrive_by {arrive_by} if I gave a date.",
+      "2. Suggest one main gift and, if the budget allows, one small extra that goes with it. A gift set counts as one gift.",
+      "3. For each, show the price as returned, why it suits them in one line, and the delivery dates. Gift wrap is free; mention it once.",
+      "4. If nothing fits the date or the budget, say so plainly and show the closest options, with what would have to change."
+    ]
+  },
+  {
+    "name": "build_a_routine",
+    "title": "Build a simple routine",
+    "description": "A short morning or evening routine from Sorrel & Fig's skincare, for your skin type and budget.",
+    "arguments": [
+      {
+        "name": "skin_type",
+        "description": "How your skin usually feels, e.g. dry, normal, oily or a mix.",
+        "required": true
+      },
+      {
+        "name": "already_use",
+        "description": "Products you already use and like.",
+        "required": false,
+        "ifMissing": "nothing listed"
+      },
+      { "name": "budget", "description": "Budget with currency, e.g. £50.", "required": false, "ifMissing": "not set" }
+    ],
+    "template": [
+      "I'd like a simple skincare routine. My skin is usually: {skin_type}. I already use: {already_use}. Budget: {budget}.",
+      "",
+      "Read sorrel-and-fig://guides/routine-guide first, then use search_products with category beauty.",
+      "Suggest at most three steps, using products whose skin_type attribute fits mine. Skip a step if I already have something for it.",
+      "Show each product with its price as returned and how to use it, from its how_to_use attribute.",
+      "Describe how products feel to use. Don't promise results or treat skin conditions; if I mention one, suggest I ask a pharmacist or doctor."
+    ]
+  },
+  {
+    "name": "refill_what_i_have",
+    "title": "Refill what I have",
+    "description": "Find the refill or accessory that fits a Sorrel & Fig product you already own.",
+    "arguments": [
+      { "name": "product_id", "description": "The Sorrel & Fig product you own, e.g. sf-009.", "required": true },
+      { "name": "ship_to_country", "description": "Two-letter country code for delivery, e.g. GB.", "required": true }
+    ],
+    "template": [
+      "I own Sorrel & Fig product {product_id}. What refills or accessories fit it?",
+      "",
+      "Call get_product for {product_id}, then search_products with filters.compatible_with {product_id} and ship_to_country {ship_to_country}.",
+      "Only suggest products the compatible_with filter returns. Show each with its price as returned and delivery dates.",
+      "If nothing fits, say so rather than suggesting something similar."
+    ]
+  }
+]
