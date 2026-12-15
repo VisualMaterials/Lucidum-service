@@ -234,3 +234,27 @@ that must never be public.
 
 Without `CONSOLE_STATE_PATH` the switches live in memory and reset when the machine stops (it scales
 to zero), which is fine for a local demo but not for the deployed one.
+
+### Signed-in console on the public URL (DC6, specs/demo-console/04-access-and-showcase.md)
+
+With `CONSOLE_PUBLIC=on` (set in `fly.toml`), the console and its admin API are also served at
+`https://dry-water-8759.fly.dev/console/`, behind one password. The private port and `fly proxy 8081`
+keep working, with no sign-in, as the way back in if the password is lost.
+
+1. **Make the secrets** (nothing is written to disk; the password is shown once):
+   `pnpm console:password`
+2. **Set them on Fly** with the `fly secrets set` line it prints. Until both secrets exist the server
+   starts normally and the console stays private (a line in the log says so).
+3. **Sign in** at `/console/` and let the browser save the password. A session lasts 30 days.
+
+| Setting | Where | Meaning |
+| --- | --- | --- |
+| `CONSOLE_PUBLIC` | `fly.toml` | `on` serves the signed-in console on the public port |
+| `CONSOLE_ORIGIN` | `fly.toml` | The public origin; sign-in and writes must come from it (falls back to `PUBLIC_URL`) |
+| `CONSOLE_PASSWORD_HASH` | Fly secret | scrypt hash from `pnpm console:password` |
+| `CONSOLE_SESSION_KEY` | Fly secret | Signs session cookies. Changing it signs every session out |
+
+Limits: 5 wrong passwords from one address lock it out for 15 minutes (the right password included);
+beyond 20 failures an hour from everyone, each try waits longer, up to a minute. Sign-ins are logged
+with a time and the outcome, never an IP address. Each change-log line records `via`: `private` or
+`signed-in`. To change the password, run step 1 again and set the new secrets.

@@ -11,6 +11,8 @@ export interface ChangeEntry {
   site: string;
   action: "set" | "reset" | "preset";
   preset?: string;
+  /** How the change was made: through the private port or a signed-in session on the public one (DC6). */
+  via?: "private" | "signed-in";
   before: Switches;
   after: Switches;
 }
@@ -21,8 +23,14 @@ export interface ConsoleState {
   /** False when the state file can't be written: switches then stay at the packs' defaults. */
   readonly writable: boolean;
   get(site: string): Switches;
-  set(site: string, switches: Switches, action?: ChangeEntry["action"], preset?: string): Switches;
-  reset(site: string): void;
+  set(
+    site: string,
+    switches: Switches,
+    action?: ChangeEntry["action"],
+    preset?: string,
+    via?: ChangeEntry["via"],
+  ): Switches;
+  reset(site: string, via?: ChangeEntry["via"]): void;
   changes(site?: string, limit?: number): ChangeEntry[];
 }
 
@@ -40,7 +48,7 @@ export function memoryState(): ConsoleState {
   return {
     writable: false,
     get: (site) => ({ ...sites[site] }),
-    set(site, switches, action = "set", preset) {
+    set(site, switches, action = "set", preset, via) {
       const before = { ...sites[site] };
       sites[site] = { ...before, ...clean(switches) };
       log.push({
@@ -48,15 +56,16 @@ export function memoryState(): ConsoleState {
         site,
         action,
         ...(preset ? { preset } : {}),
+        ...(via ? { via } : {}),
         before,
         after: { ...sites[site] },
       });
       return { ...sites[site] };
     },
-    reset(site) {
+    reset(site, via) {
       const before = { ...sites[site] };
       delete sites[site];
-      log.push({ ts: new Date().toISOString(), site, action: "reset", before, after: {} });
+      log.push({ ts: new Date().toISOString(), site, action: "reset", ...(via ? { via } : {}), before, after: {} });
     },
     changes: (site, limit = 50) =>
       log
@@ -100,19 +109,30 @@ export function fileState(path: string): ConsoleState {
       return writable;
     },
     get: (site) => ({ ...data.sites[site] }),
-    set(site, switches, action = "set", preset) {
+    set(site, switches, action = "set", preset, via) {
       const before = { ...data.sites[site] };
       const after = { ...before, ...clean(switches) };
       save(
-        { ts: new Date().toISOString(), site, action, ...(preset ? { preset } : {}), before, after },
+        {
+          ts: new Date().toISOString(),
+          site,
+          action,
+          ...(preset ? { preset } : {}),
+          ...(via ? { via } : {}),
+          before,
+          after,
+        },
         { version: 1, sites: { ...data.sites, [site]: after } },
       );
       return { ...after };
     },
-    reset(site) {
+    reset(site, via) {
       const before = { ...data.sites[site] };
       const { [site]: _gone, ...rest } = data.sites;
-      save({ ts: new Date().toISOString(), site, action: "reset", before, after: {} }, { version: 1, sites: rest });
+      save(
+        { ts: new Date().toISOString(), site, action: "reset", ...(via ? { via } : {}), before, after: {} },
+        { version: 1, sites: rest },
+      );
     },
     changes(site, limit = 50) {
       if (!existsSync(logPath)) return [];

@@ -16,7 +16,8 @@
     "test:site": "vitest run --config vitest.site.config.ts",
     "audit": "pnpm audit --audit-level high",
     "site:check": "node packages/capabilities/src/cli.ts",
-    "site:shots": "pnpm --filter @agent-ready/console shots"
+    "site:shots": "pnpm --filter @agent-ready/console shots",
+    "console:password": "node apps/server/src/console-password.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

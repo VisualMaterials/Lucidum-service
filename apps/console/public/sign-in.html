@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sign in · Demo console</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/console/console.css">
+</head>
+<body class="signin-page">
+  <main class="signin">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Demo console</span>
+    </div>
+    <h1>Sign in</h1>
+    <!--message-->
+    <form method="post" action="/console/sign-in">
+      <input type="text" name="username" value="console" autocomplete="username" hidden aria-hidden="true" tabindex="-1">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+  </main>
+</body>
+</html>

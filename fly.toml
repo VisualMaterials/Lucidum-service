@@ -22,6 +22,10 @@ primary_region = "lhr"
   CONSOLE_STATE_PATH = "/data/console-state.json"
   ADMIN_PORT = "8081"
   ADMIN_HOST = "fly-local-6pn"
+  # Signed-in console on the public port (DC6): needs the CONSOLE_PASSWORD_HASH and CONSOLE_SESSION_KEY
+  # secrets (`pnpm console:password`); without them it stays private and the server starts as before.
+  CONSOLE_PUBLIC = "on"
+  CONSOLE_ORIGIN = "https://dry-water-8759.fly.dev"
 
 [mounts]
   source = "console_data"
