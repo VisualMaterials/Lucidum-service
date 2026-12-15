@@ -218,7 +218,7 @@ export function createConsoleAccess(o: ConsoleAccessOptions) {
     res.end(JSON.stringify(body));
   };
   const signInPage = (res: ServerResponse, status: number, msg?: string) => {
-    const text = msg && MESSAGES[msg] ? MESSAGES[msg] : "";
+    const text = msg && Object.hasOwn(MESSAGES, msg) ? MESSAGES[msg] : "";
     // The message is one of three fixed strings: nothing from the request reaches the page.
     const html = page.replace("<!--message-->", text ? `<p class="signin-msg" role="alert">${text}</p>` : "");
     res.writeHead(status, {

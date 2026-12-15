@@ -183,6 +183,7 @@ describe("the gate on the public port", () => {
     const evil = await (await fetch(`${base}/console/sign-in?m=%3Cscript%3E`)).text();
     expect(evil).not.toContain("<script>");
     expect(evil).not.toContain("signin-msg");
+    expect(await (await fetch(`${base}/console/sign-in?m=constructor`)).text()).not.toContain("signin-msg");
   });
 
   it("refuses a sign-in posted from another origin, or not as a form", async () => {
