@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { href } from "@/lib/paths";
+import { DemoSwitch } from "./demo-switch";
 import { Bag, FigLeaf, Menu, Search } from "./icons";
 
 const NAV = [
@@ -18,6 +19,7 @@ export function Header({ current }: { current?: string }) {
       <a className="skip" href="#main">
         Skip to content
       </a>
+      <DemoSwitch />
       <p className="announce">
         <strong>Free gift wrap</strong> on everything · Order by 2pm for next-day UK delivery · A fictional demo shop
       </p>

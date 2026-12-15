@@ -1355,3 +1355,133 @@ fieldset.options {
   margin-top: 14px;
   font-size: 16px;
 }
+
+/* ---------- Demo store switcher (specs/demo-console/05-store-switcher.md) ----------
+   A small light notch at the top centre, the same on every example store: the demo's frame, not part of
+   the shop. It takes no room in the page. The nav is an 8px strip along the top edge: reaching it with the
+   mouse opens the notch out; so do keyboard focus and a tap (the <details> is then open). */
+.demo-switch {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  height: 8px;
+  font:
+    500 12px / 16px ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  letter-spacing: 0;
+  color: #3a3f45;
+}
+.demo-switch-menu {
+  position: relative;
+  height: max-content;
+}
+.demo-notch {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 12px 3px;
+  background: rgb(255 255 255 / 0.66);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  border: 1px solid rgb(20 24 28 / 0.08);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 2px 10px rgb(20 24 28 / 0.06);
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+  transition:
+    padding 0.18s ease,
+    background-color 0.18s ease;
+}
+.demo-notch::-webkit-details-marker {
+  display: none;
+}
+.demo-notch-short {
+  color: #6b7178;
+  font-size: 11px;
+}
+.demo-notch-long {
+  display: none;
+}
+.demo-switch:hover .demo-notch,
+.demo-switch:focus-within .demo-notch,
+.demo-switch-menu[open] .demo-notch {
+  padding: 6px 14px 7px;
+  background: rgb(255 255 255 / 0.86);
+}
+.demo-switch:hover .demo-notch-short,
+.demo-switch:focus-within .demo-notch-short,
+.demo-switch-menu[open] .demo-notch-short {
+  display: none;
+}
+.demo-switch:hover .demo-notch-long,
+.demo-switch:focus-within .demo-notch-long,
+.demo-switch-menu[open] .demo-notch-long {
+  display: inline;
+}
+.demo-notch:focus-visible {
+  outline: 2px solid #2a55c0;
+  outline-offset: 2px;
+}
+.demo-switch-chev {
+  width: 9px;
+  height: 6px;
+  color: #8a9099;
+  transition: transform 0.15s;
+}
+.demo-switch-menu[open] .demo-switch-chev {
+  transform: rotate(180deg);
+}
+.demo-switch-menu ul {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 230px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: rgb(255 255 255 / 0.92);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgb(20 24 28 / 0.08);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgb(20 24 28 / 0.12);
+}
+.demo-switch-menu a {
+  display: grid;
+  gap: 1px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  color: #1f2326;
+  font-weight: 500;
+  text-decoration: none;
+}
+.demo-switch-menu a:hover,
+.demo-switch-menu a:focus-visible {
+  background: rgb(20 24 28 / 0.05);
+  outline: none;
+}
+.demo-switch-menu a[aria-current="page"] .demo-switch-name::after {
+  content: " ✓";
+  color: #8a9099;
+}
+.demo-switch-sub {
+  color: #6b7178;
+  font-weight: 400;
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-notch,
+  .demo-switch-chev {
+    transition: none;
+  }
+}
