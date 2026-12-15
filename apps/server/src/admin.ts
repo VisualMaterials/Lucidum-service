@@ -24,6 +24,7 @@ import {
   isCapabilityId,
   LEVEL_NAMES,
   PRESETS,
+  type SitePack,
   type Switches,
 } from "@agent-ready/capabilities";
 import type { SiteRouter, SiteView } from "./sites.ts";
@@ -88,15 +89,32 @@ const SHOWCASE_TYPES: Record<string, string> = {
   webp: "image/webp",
 };
 
+/** A showcase shot named in site.json, by capability id and index: the URL never carries a path. */
+export function showcaseImage(
+  pack: SitePack,
+  capability: string,
+  index: string,
+): { type: string; body: Buffer } | undefined {
+  if (!/^\d{1,3}$/.test(index)) return undefined;
+  const item = pack.json.showcase?.[capability]?.[Number(index)];
+  const type = item?.image ? SHOWCASE_TYPES[item.image.split(".").pop()?.toLowerCase() ?? ""] : undefined;
+  if (!item?.image || !type) return undefined;
+  try {
+    return { type, body: readFileSync(resolvePath(pack.dir, item.image)) };
+  } catch {
+    return undefined;
+  }
+}
+
 /** Showcase entries with image paths swapped for API URLs, so the console never sees file paths. */
-const showcaseJson = (v: SiteView) =>
+export const showcaseJson = (v: { pack: SitePack }, api: string = API) =>
   Object.fromEntries(
     Object.entries(v.pack.json.showcase ?? {}).map(([cap, items]) => [
       cap,
       items.map(({ image, focus: _focus, ...item }, i) => ({
         ...item,
         ...(image && existsSync(resolvePath(v.pack.dir, image))
-          ? { image: `${API}/sites/${v.pack.json.id}/showcase/${cap}/${i}` }
+          ? { image: `${api}/sites/${v.pack.json.id}/showcase/${cap}/${i}` }
           : {}),
       })),
     ]),
@@ -134,7 +152,7 @@ const siteJson = (v: SiteView, publicUrl: string, storeUrl: string) => {
   };
 };
 
-const registryJson = () => ({
+export const registryJson = () => ({
   levels: LEVEL_NAMES,
   presets: PRESETS.map(({ id, name, level, switches }) => ({ id, name, level, switches })),
   capabilities: CAPABILITIES.map(({ requiresData: _fns, ...c }) => c),
@@ -228,22 +246,14 @@ export function createAdminHandler(opts: AdminOptions) {
         const action = parts.slice(2).join("/");
         if (req.method === "GET" && action === "") return send(res, 200, siteJson(before, publicUrl, storeUrl));
         if (req.method === "GET" && parts[2] === "showcase" && parts.length === 5) {
-          // Only files that site.json names: the URL carries a capability id and an index, never a path.
-          const item = before.pack.json.showcase?.[parts[3] ?? ""]?.[Number(parts[4])];
-          const type = item?.image ? SHOWCASE_TYPES[item.image.split(".").pop()?.toLowerCase() ?? ""] : undefined;
-          if (!item?.image || !type) return send(res, 404, { error: "No such image." });
-          let body: Buffer;
-          try {
-            body = readFileSync(resolvePath(before.pack.dir, item.image));
-          } catch {
-            return send(res, 404, { error: "No such image." });
-          }
+          const img = showcaseImage(before.pack, parts[3] ?? "", parts[4] ?? "");
+          if (!img) return send(res, 404, { error: "No such image." });
           res.writeHead(200, {
-            "content-type": type,
+            "content-type": img.type,
             "cache-control": "no-cache",
             "x-content-type-options": "nosniff",
           });
-          res.end(body);
+          res.end(img.body);
           return;
         }
         if (req.method === "GET" && action === "inspect") {

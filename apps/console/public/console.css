@@ -1134,3 +1134,117 @@ dialog.showcase {
   color: var(--warn-ink);
   font-size: 14px;
 }
+
+/* ---------- subtle site switcher (DC7): the name in the header opens a small menu ---------- */
+.head-title h1 {
+  position: relative;
+}
+.site-switch {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.site-switch .chev {
+  color: var(--ink-3);
+  font-size: 0.7em;
+  transform: translateY(-0.15em);
+}
+.site-switch:hover .chev,
+.site-switch[aria-expanded="true"] .chev {
+  color: var(--ink-2);
+}
+.site-switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.site-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  min-width: 240px;
+  max-width: calc(100vw - 32px);
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--rule-2);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px var(--shadow);
+  font-size: 14px;
+  font-weight: 400;
+}
+.site-menu .site-item {
+  display: grid;
+  width: 100%;
+  gap: 1px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.site-menu .site-item .sub {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.site-menu .site-item:hover,
+.site-menu .site-item:focus-visible {
+  background: var(--surface-2);
+  outline: none;
+}
+.site-menu .site-item[aria-checked="true"] .name::after {
+  content: " ✓";
+  color: var(--ink-3);
+}
+
+/* ---------- public showcase page (DC7) ---------- */
+.showcase-app {
+  display: block;
+}
+.showcase-app .main {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.intro {
+  margin-bottom: 24px;
+}
+.intro h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+.intro p {
+  margin: 0;
+  max-width: 68ch;
+}
+.note-line {
+  display: block;
+  margin-top: 4px;
+}
+.foot {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+}
