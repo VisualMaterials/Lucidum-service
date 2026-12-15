@@ -1,5 +1,6 @@
-// The switcher between the demo stores (specs/demo-console/05-store-switcher.md): a thin, quiet bar at the
-// top of every page. A native <details> menu, so it needs no JavaScript and works with the keyboard.
+// The switcher between the demo stores (specs/demo-console/05-store-switcher.md): a small, light, translucent
+// notch at the top centre of every page. It opens out when the mouse reaches the top edge (or on focus, or a
+// tap on a phone). A native <details> menu, so it needs no JavaScript and works with the keyboard.
 // Same component and look on every example store; only CURRENT differs.
 import { BASE } from "@/lib/paths";
 
@@ -13,14 +14,14 @@ export function DemoSwitch() {
   const current = STORES.find((s) => s.id === CURRENT) ?? STORES[0];
   return (
     <nav className="demo-switch" aria-label="Demo stores">
-      <span className="demo-switch-label">Demo store</span>
-      <span aria-hidden="true" className="demo-switch-dot">
-        ·
-      </span>
       <details className="demo-switch-menu">
-        <summary>
-          {current.name}
-          <span className="visually-hidden">: switch store</span>
+        <summary className="demo-notch" aria-label={`Demo store: ${current.name}. Switch store`}>
+          <span className="demo-notch-short" aria-hidden="true">
+            Demo
+          </span>
+          <span className="demo-notch-long" aria-hidden="true">
+            Demo store <span aria-hidden="true">·</span> {current.name}
+          </span>
           <svg viewBox="0 0 10 6" aria-hidden="true" className="demo-switch-chev">
             <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.3" />
           </svg>

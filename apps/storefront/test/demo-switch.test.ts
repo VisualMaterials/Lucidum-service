@@ -30,6 +30,15 @@ describe("store switcher on Northfield", () => {
     expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual(["/", "/s/sorrel-and-fig/"]);
     expect(await nav.locator('a[aria-current="page"]').getAttribute("href")).toBe("/");
     expect(await links.first().isVisible()).toBe(false);
+    // A small notch that takes no room in the page, and opens out when the mouse reaches the top edge.
+    expect(await nav.evaluate((n) => getComputedStyle(n).position)).toBe("fixed");
+    const long = nav.locator(".demo-notch-long");
+    await page.mouse.move(700, 400); // Playwright's pointer starts at (0, 0), on the top edge
+    expect(await long.isVisible()).toBe(false);
+    await page.mouse.move(700, 2);
+    expect(await long.isVisible()).toBe(true);
+    await page.mouse.move(700, 400);
+    expect(await long.isVisible()).toBe(false);
     await nav.locator("summary").focus();
     await page.keyboard.press("Enter");
     expect(await links.nth(1).isVisible()).toBe(true);

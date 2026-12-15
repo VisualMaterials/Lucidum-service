@@ -6,13 +6,14 @@ Branch: `stores/demo-switch`. Small: one component per store app, no server chan
 
 ## What a visitor sees
 
-A thin, quiet bar at the very top of both stores, above each store's own announcement line:
+Revised 15 Dec 2026 after Taylor's review: not a dark bar, but a small light notch with some transparency
+that opens out only when the mouse reaches the top of the page.
 
-```
- Demo store  ·  Northfield Outdoor ⌄                       (12px, neutral, 28px tall)
-```
-
-Clicking the store name opens a small menu:
+- At rest: a small translucent white tab hanging from the top centre, reading "Demo ⌄". It takes no room in
+  the page (fixed position) and sits over the store's own top line.
+- Mouse at the very top edge (an 8px strip), keyboard focus, or a tap on a phone: it opens out to
+  "Demo store · Northfield Outdoor ⌄".
+- Clicking it opens a small light menu:
 
 ```
  Northfield Outdoor ✓     Outdoor kit
@@ -20,8 +21,8 @@ Clicking the store name opens a small menu:
 ```
 
 Picking the other store goes to its home page (`/` for Northfield, `/s/sorrel-and-fig/` for Sorrel & Fig).
-The bar is the same on both stores, in neutral greys rather than either store's colours, so it reads as
-the demo's frame, not part of a shop.
+The notch is the same on both stores, in neutral light greys rather than either store's colours, so it reads
+as the demo's frame, not part of a shop.
 
 ## Design
 
@@ -33,7 +34,9 @@ the demo's frame, not part of a shop.
 - Styles in `apps/storefront/src/styles/chrome.css` and `apps/boutique/src/styles/globals.css`; no inline
   styles (the store CSP forbids them).
 - Northfield: one element above `<AnnouncementStrip>` in `layout.tsx`. Sorrel & Fig: above `.announce` in
-  `header.tsx`.
+  `header.tsx`. Both are `position: fixed`, so the place in the markup only sets the tab order (first).
+- The summary carries an `aria-label` ("Demo store: <name>. Switch store"), since its visible text changes
+  with hover.
 - Not dismissible: it is the way between the stores.
 
 ## Out of scope
