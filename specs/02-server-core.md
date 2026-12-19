@@ -20,7 +20,7 @@ A remote MCP server that lets Claude and ChatGPT search a store's catalogue, che
 - Feed adapters in `packages/catalog-core`: load from the native fixture, an ACP-style product feed file, and a Shopify-style product export. Each adapter has a mapping table in code comments.
 - Rate limiting per client (token bucket, configurable; default values set in config, documented, not claimed as tuned).
 - Structured errors: clear messages for unknown IDs, bad countries and out-of-stock cases, never stack traces.
-- Result size kept well under Claude's 25,000-token tool-result limit and 300-second timeout ([FAQ](https://claude.com/docs/connectors/faq)).
+- Result size and duration kept well under Claude's limits: about 150,000 characters and 240 seconds per tool call on claude.ai and Desktop, and 25,000 tokens per tool result in Claude Code (configurable there with `MAX_MCP_OUTPUT_TOKENS`) ([Anthropic, checked 3 Dec 2026](https://claude.com/docs/connectors/building/index.md)).
 - Auth mode switch: `none` (public catalogue, default) and an `oauth` interface stub ready for OAuth 2.0, since the directory requires OAuth for authenticated services.
 - Structured request logs with no personal data. Log fields documented for the privacy policy in 05.
 - `/healthz` endpoint and a local `pnpm dev` server.
@@ -46,7 +46,7 @@ A remote MCP server that lets Claude and ChatGPT search a store's catalogue, che
 3. The server works as a custom connector in Claude, with each tool run by hand once (PR notes record the date and result).
 4. A test shows rate limiting returns a clear error after the limit.
 5. ACP-style and Shopify-style sample files load into identical `CatalogItem` output for the same products.
-6. No tool response in tests exceeds 25,000 tokens.
+6. No tool response in tests exceeds 25,000 tokens (Claude Code's default limit, the tightest of the hosts above).
 7. No personal data appears in logs (test asserts on log fields).
 
 ## Open questions for Taylor

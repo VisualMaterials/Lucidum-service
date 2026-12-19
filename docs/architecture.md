@@ -1,12 +1,13 @@
 # Architecture
 
-Status: 29 Nov 2026. Specs 01 to 04 are built and merged. Nothing has yet been
-tested against a real Claude or ChatGPT host, hosted publicly, or run on a real
-model in the evals. Those parts are marked **not yet** below.
+Status: 3 Dec 2026. Specs 01 to 04 are built and merged. The server is live on
+Fly.io at `dry-water-8759.fly.dev` and has answered tool calls as a Claude
+connector. It has not been tested in ChatGPT. Evals have run on real models
+(see the README).
 
 ```mermaid
 flowchart TB
-  subgraph hosts["MCP hosts · NOT YET TESTED"]
+  subgraph hosts["MCP hosts · Claude connected, ChatGPT not yet tested"]
     claude["Claude (custom connector)"]
     chatgpt["ChatGPT (developer mode)"]
   end
@@ -70,8 +71,8 @@ flowchart TB
 | Auth              | Stub    | `apps/server/src/auth.ts`                                | `none` by default. `oauth` is an interface with no provider included. |
 | `ui://` resources | Built   | `packages/ui`                                            | Render from `structuredContent` only. The only network requests are images. Served by the server through `resources/read`. |
 | Evals harness     | Built   | `packages/evals`, `evals/`                               | 48 prompts, full vs degraded catalogue, deterministic grading. Local runs and tests call the real server through `createServer`, in process. |
-| Host testing      | Not yet | n/a                                                      | Spec 02 and spec 04 done criteria. |
-| Hosting           | Not yet | n/a                                                      | Spec 02 open question 2. |
+| Host testing      | Partly  | n/a                                                      | Answered tool calls as a Claude connector on 3 Dec 2026; by-hand run of each tool not recorded yet. Not tested in ChatGPT. Spec 02 and spec 04 done criteria. |
+| Hosting           | Live    | `fly.toml`, `Dockerfile`                                 | Fly.io at `dry-water-8759.fly.dev`. Guide in [deploy.md](deploy.md). |
 | Real eval run     | Done    | `evals/reports/`                                         | Opus 5.5 (2026-12-02) and Sonnet 5.5 (2026-11-30), 288 runs each, local transport. |
 
 ## How a host gets the UI
