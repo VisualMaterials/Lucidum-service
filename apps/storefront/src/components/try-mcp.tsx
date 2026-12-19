@@ -2,11 +2,13 @@
 // "Try the MCP" (docs/style.md, Components and set piece 2): the film, "Use it in your assistant", then a real call.
 // No AI runs on the page. On the deployed site the page and the MCP server share an origin, so "See a real call"
 // goes to the live server; anywhere else it shows the answers computed at build from the same tools.
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { countryLabel, currencyFor } from "@/lib/format";
+import { categoryName, countryLabel, currencyFor } from "@/lib/format";
 import type { Demo, DemoData } from "@/lib/mcp-demos";
-import { CAPTIONS, type Film, type FilmElements, MATCHED_TILES, TILE_COUNT } from "@/lib/mcp-film";
-import { CLAUDE_INSTALL, chatUrl, demoPrompt, MCP_URL, type Provider, productPrompt } from "@/lib/prompts";
+import type { Film, FilmElements } from "@/lib/mcp-film";
+import { CAPTIONS, MATCHED_TILES, TILE_COUNT } from "@/lib/mcp-film-script";
+import { CLAUDE_INSTALL, chatUrl, MCP_URL, type Provider, pagePrompts } from "@/lib/prompts";
 import { AssistantMark } from "./icons";
 import { useMarket } from "./market";
 import type { DemoId, TryMcpOpen } from "./try-mcp-button";
@@ -97,7 +99,7 @@ function Answer({ demo, data, photographed }: { demo: Demo; data: unknown; photo
       <>
         {results.map((p) => (
           <div key={p.id} className={`card${photographed.has(p.id) ? "" : " noimg"}`}>
-            {photographed.has(p.id) && <img src={photo(p.id)} alt="" width={56} height={70} />}
+            {photographed.has(p.id) && <img loading="lazy" src={photo(p.id)} alt="" width={56} height={70} />}
             <div>
               <p className="ct">{p.title}</p>
               <p className={`cm ${p.in_stock ? "in" : "out-s"}`}>{p.in_stock ? "In stock" : "Out of stock"}</p>
@@ -338,8 +340,19 @@ export function TryMcp({ data }: { data: DemoData }) {
   const results = ((filmDemo?.result as { results?: SearchHit[] } | undefined)?.results ?? []).slice(0, 3);
   const filmPhoto = useRef(results[0] && photographed.has(results[0].id) ? photo(results[0].id) : null);
   const market = { country: countryLabel(country), currency: currencyFor(country) };
-  const promptFor = (provider: Provider) =>
-    product ? productPrompt(product, market, provider) : demoPrompt(demo?.id ?? "jacket", provider);
+  // The first message: three to choose from, about the page the panel opened on (spec §6.1).
+  const path = usePathname() ?? "/";
+  const [pick, setPick] = useState(0);
+  const onPage = {
+    product: product ?? data.products[/^\/products\/([^/]+)/.exec(path)?.[1] ?? ""],
+    category: /^\/c\/([^/]+)/.exec(path)?.[1],
+  };
+  const page = { product: onPage.product, category: onPage.category && categoryName(onPage.category) };
+  const promptFor = (provider: Provider) => {
+    const all = pagePrompts(page, market, provider);
+    return all[pick]?.text ?? all[0]?.text ?? "";
+  };
+  const choices = pagePrompts(page, market, "claude");
   const prompt = promptFor("claude");
 
   // the film's elements
@@ -367,6 +380,7 @@ export function TryMcp({ data }: { data: DemoData }) {
   const openPanel = useCallback(({ demo: id, product: p }: TryMcpOpen) => {
     setDemoId(id);
     setProduct(p ?? null);
+    setPick(0);
     setRun((n) => n + 1);
     setOpen(true);
   }, []);
@@ -529,14 +543,14 @@ export function TryMcp({ data }: { data: DemoData }) {
                 {Array.from({ length: TILE_COUNT }, (_, i) => (
                   // biome-ignore lint/suspicious/noArrayIndexKey: a fixed grid
                   <div key={i} ref={into("tiles", i)} className="f-tile">
-                    {tilePhoto[i] && <img src={photo(tilePhoto[i])} alt="" />}
+                    {tilePhoto[i] && <img loading="lazy" src={photo(tilePhoto[i])} alt="" />}
                   </div>
                 ))}
               </div>
               <div>
                 {MATCHED_TILES.map((t, i) => (
                   <div key={t} ref={into("flyers", i)} className="f-tile fly">
-                    {tilePhoto[t] && <img src={photo(tilePhoto[t])} alt="" />}
+                    {tilePhoto[t] && <img loading="lazy" src={photo(tilePhoto[t])} alt="" />}
                   </div>
                 ))}
               </div>
@@ -547,7 +561,7 @@ export function TryMcp({ data }: { data: DemoData }) {
                 <div className="f-cards">
                   {heroCards.map((p, i) => (
                     <div key={p.id} ref={into("cards", i)} className="f-card hero">
-                      <img src={photo(p.id)} alt="" />
+                      <img loading="lazy" src={photo(p.id)} alt="" />
                       <p className="f-c-t">{p.title}</p>
                       <p className="f-c-m">
                         <b>{money(p.price_from)}</b>
@@ -618,7 +632,16 @@ export function TryMcp({ data }: { data: DemoData }) {
           <section className="use" aria-labelledby="use-h">
             <h3 id="use-h">Use it in your assistant</h3>
             <div className="first">
-              <p className="first-l">Your first message</p>
+              <fieldset className="picks-fs">
+                <legend className="first-l">Your first message</legend>
+                <div className="picks">
+                  {choices.map((c, i) => (
+                    <button key={c.label} type="button" aria-pressed={i === pick} onClick={() => setPick(i)}>
+                      {c.label}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
               <p className="prompt">{prompt}</p>
             </div>
             <div className="providers">

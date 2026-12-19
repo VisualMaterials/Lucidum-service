@@ -3,7 +3,7 @@
 // answers can't drift from the catalogue. On the deployed site the panel calls the live server instead.
 import { createServer, silentLogger } from "@agent-ready/server";
 import type { DemoId } from "@/components/try-mcp-button";
-import { catalog, photographed } from "./catalog";
+import { catalog, items, photographed } from "./catalog";
 
 export interface Demo {
   id: DemoId;
@@ -52,6 +52,8 @@ export interface DemoData {
   demos: Demo[];
   /** Products with studio photography, so the panel can show their photo. */
   photographed: string[];
+  /** Every product's title and category, so the panel can suggest questions about the page it opens on. */
+  products: Record<string, { title: string; category: string }>;
 }
 
 export async function getDemoData(): Promise<DemoData> {
@@ -62,5 +64,9 @@ export async function getDemoData(): Promise<DemoData> {
     if (res.isError || !res.structuredContent) throw new Error(`Demo "${q.id}": ${q.tool} returned an error at build`);
     demos.push({ ...q, result: res.structuredContent });
   }
-  return { demos, photographed: photographed.map((p) => p.id) };
+  return {
+    demos,
+    photographed: photographed.map((p) => p.id),
+    products: Object.fromEntries(items.map((i) => [i.id, { title: i.title, category: i.category }])),
+  };
 }

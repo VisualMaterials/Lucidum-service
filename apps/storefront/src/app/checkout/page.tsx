@@ -8,8 +8,8 @@ export const metadata: Metadata = { title: "Checkout", robots: { index: false } 
 // from the catalogue. Demo store: no form, no order, no payment.
 export default function CheckoutPage() {
   return (
-    <div className="wrap pt-10 pb-16">
-      <h1 className="text-[2.375rem] md:text-[3.125rem]">Checkout</h1>
+    <div className="wrap co-page">
+      <h1 className="co-title">Checkout</h1>
       <CheckoutClient />
     </div>
   );

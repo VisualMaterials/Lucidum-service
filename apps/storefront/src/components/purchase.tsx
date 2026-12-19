@@ -4,7 +4,7 @@
 // Everything shown comes from the catalogue item passed in; no payment is ever taken.
 import type { CatalogItem, Dispatch, SizeChart } from "@agent-ready/contracts/browser";
 import { useEffect, useState } from "react";
-import { addToBag, BagError, bagHref, useBag } from "@/lib/bag";
+import { addToBag, BagError, openBag, useBag } from "@/lib/bag";
 import { deliveryPromise, deliveryRule, shipsToLine } from "@/lib/delivery";
 import {
   categoryName,
@@ -67,7 +67,8 @@ export function Purchase({ item, dispatch, chart }: { item: CatalogItem; dispatc
   const onAdd = async () => {
     setAdd({ kind: "adding" });
     try {
-      await addToBag(country, variant.sku);
+      const basket = await addToBag(country, variant.sku);
+      openBag(basket);
       setAdd({ kind: "added", label: single ? item.title : `${item.title}, ${variantLabel(variant)}` });
     } catch (e) {
       setAdd({ kind: "error", message: e instanceof BagError ? e.message : "The bag couldn't be updated. Try again." });
@@ -160,8 +161,13 @@ export function Purchase({ item, dispatch, chart }: { item: CatalogItem; dispatc
         <button
           type="button"
           className="buy-add"
-          onClick={onAdd}
-          disabled={blocked !== undefined || add.kind === "adding"}
+          onClick={() => {
+            if (add.kind !== "adding") void onAdd();
+          }}
+          // While adding, aria-disabled rather than disabled: a disabled button drops keyboard focus, and the bag
+          // drawer hands focus back to whatever opened it.
+          disabled={blocked !== undefined}
+          aria-disabled={add.kind === "adding" || undefined}
           aria-describedby="buy-status"
         >
           {blocked ?? (add.kind === "adding" ? "Adding…" : "Add to bag")}
@@ -171,9 +177,9 @@ export function Purchase({ item, dispatch, chart }: { item: CatalogItem; dispatc
             <>
               Added to your bag: {add.label}.{" "}
               {bag && (
-                <a className="link" href={bagHref(bag.id, country)}>
+                <button type="button" className="link" onClick={() => openBag()} aria-haspopup="dialog">
                   View bag ({bag.count})
-                </a>
+                </button>
               )}
             </>
           )}

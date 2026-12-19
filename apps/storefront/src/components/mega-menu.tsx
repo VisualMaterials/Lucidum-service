@@ -164,6 +164,11 @@ export function MegaMenu({ categories }: { categories: MenuCategory[] }) {
               </MarketLink>
             </li>
             <li>
+              <MarketLink href="/account" className="quiet">
+                Your account
+              </MarketLink>
+            </li>
+            <li>
               <MarketLink href="/connect" className="quiet">
                 Connect your assistant
               </MarketLink>

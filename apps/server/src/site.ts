@@ -8,10 +8,13 @@
  *   page's inline scripts (Next.js's bootstrap), computed here from the built files. Never 'unsafe-inline'.
  * - The page markup carries no inline styles (the build is checked for them), so style-src is 'self' only.
  * - GET and HEAD only. No cookies, no sessions, no query handling: the query string never reaches this code.
+ * - Text files are sent brotli- or gzip-compressed when the browser accepts it, compressed once and kept. They
+ *   are the static build, with no secret and nothing from the request in them, so compression leaks nothing.
  */
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { extname, join, relative, sep } from "node:path";
+import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 
 /** Headers on every response, pages and API alike. */
 export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
@@ -83,6 +86,39 @@ export interface SiteEntry {
   cacheControl: string;
   /** Pages only: the page's own Content-Security-Policy. */
   csp?: string;
+  /** Compressed copies, made on first request (text types only). */
+  br?: Buffer;
+  gzip?: Buffer;
+}
+
+/** Fonts and images are compressed formats already; everything else served here is text. */
+const compressible = (type: string) => !/^(image\/(webp|png|x-icon)|font\/)/.test(type);
+
+/**
+ * The body to send for this Accept-Encoding: brotli, then gzip, else as stored. Small files go as they are.
+ * Exported for the server and its tests.
+ */
+export function encodeFor(
+  entry: SiteEntry,
+  acceptEncoding: string | undefined,
+): { body: Buffer; encoding?: "br" | "gzip" } {
+  if (!compressible(entry.type) || entry.body.length < 1024 || !acceptEncoding) return { body: entry.body };
+  const accepts = (name: string) =>
+    acceptEncoding.split(",").some((part) => {
+      const [token, ...params] = part.trim().split(";");
+      return token?.trim().toLowerCase() === name && !params.some((q) => /^\s*q=0(\.0*)?\s*$/.test(q));
+    });
+  if (accepts("br")) {
+    entry.br ??= brotliCompressSync(entry.body, {
+      params: { [constants.BROTLI_PARAM_QUALITY]: 9, [constants.BROTLI_PARAM_SIZE_HINT]: entry.body.length },
+    });
+    return { body: entry.br, encoding: "br" };
+  }
+  if (accepts("gzip")) {
+    entry.gzip ??= gzipSync(entry.body, { level: 9 });
+    return { body: entry.gzip, encoding: "gzip" };
+  }
+  return { body: entry.body };
 }
 
 export interface StaticSite {

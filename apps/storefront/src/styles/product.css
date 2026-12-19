@@ -308,6 +308,9 @@
 .buy-add[disabled]:not([aria-disabled]) {
   cursor: default;
 }
+.buy-add[aria-disabled="true"] {
+  cursor: progress;
+}
 .buy-status:empty {
   display: none;
 }

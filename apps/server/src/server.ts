@@ -47,7 +47,7 @@ import { GUIDE_TEMPLATES, guideDocs } from "./guides.ts";
 import { type Logger, stdoutLogger } from "./logging.ts";
 import { getPrompt, listPrompts, PROMPTS } from "./prompts.ts";
 import { DEFAULT_RATE_LIMIT, type RateLimitConfig, TokenBucketLimiter } from "./rate-limit.ts";
-import { loadSite, SECURITY_HEADERS } from "./site.ts";
+import { encodeFor, loadSite, SECURITY_HEADERS } from "./site.ts";
 import type { SiteGuidance } from "./site-guidance.ts";
 import { MEASUREMENTS, neededMeasurement, recommendSize } from "./sizing.ts";
 import { getSkillResult, listSkillsResult, loadSkill, SKILL_NAMES, SKILLS_EXTENSION } from "./skills.ts";
@@ -604,13 +604,17 @@ export function createServer(config: ServerConfig = {}): AgentReadyServer {
       res.end("Not found.");
       return undefined;
     }
+    const { body, encoding } = encodeFor(entry, req.headers["accept-encoding"]);
     res.writeHead(hit ? 200 : 404, {
       "content-type": entry.type,
-      "content-length": String(entry.body.length),
+      "content-length": String(body.length),
       "cache-control": hit ? entry.cacheControl : "no-cache",
+      ...(encoding ? { "content-encoding": encoding } : {}),
+      // Every text file may be sent compressed or not, so caches must key on the header.
+      ...(entry.type.startsWith("image/") || entry.type.startsWith("font/") ? {} : { vary: "accept-encoding" }),
       ...(entry.csp ? { "content-security-policy": entry.csp } : {}),
     });
-    res.end(req.method === "HEAD" ? undefined : entry.body);
+    res.end(req.method === "HEAD" ? undefined : body);
     return hit?.path;
   };
 

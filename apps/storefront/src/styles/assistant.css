@@ -1,0 +1,647 @@
+/* Assistant surfaces (spec storefront-finish S5): bag drawer and handoff, checkout, account, field notes.
+   The drawer shell (.drawer, .dr-head, .dr-body) is the filter drawer's, from shop.css. */
+
+/* ---------- Bag drawer ---------- */
+.bag .dr-head h2 {
+  font-family: var(--font-serif);
+}
+.bag-count {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--color-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.bag-msg {
+  padding-top: 24px;
+  font-size: 17px;
+}
+.bag-sub {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--color-ink-2);
+  max-width: 40ch;
+}
+.bag-lines {
+  display: grid;
+}
+.bag-line {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+.bag-line[aria-busy="true"] {
+  opacity: 0.55;
+}
+.bag-img {
+  display: block;
+  align-self: start;
+  background: var(--color-tile);
+}
+.bag-img img {
+  display: block;
+  width: 80px;
+  height: 100px;
+  object-fit: cover;
+}
+.bag-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.bag-name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.bag-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bag-var {
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+.bag-warn {
+  font-size: 13px;
+  color: var(--color-alert);
+}
+.bag-qty {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-control);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.qty-btn:hover:not(:disabled) {
+  border-color: var(--color-ink);
+}
+.qty-btn:disabled,
+.bag-rm:disabled {
+  cursor: default;
+}
+.qty-n {
+  min-width: 32px;
+  text-align: center;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.bag-rm {
+  margin-left: 14px;
+  font-size: 13px;
+  color: var(--color-ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.bag-price {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bag-warns {
+  display: grid;
+  gap: 4px;
+  padding-top: 14px;
+  font-size: 14px;
+  color: var(--color-alert);
+}
+.bag-foot {
+  display: grid;
+  gap: 14px;
+  padding: 16px var(--inset) 20px;
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-canvas);
+  flex: none;
+}
+.bag-sum {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 6px;
+  font-size: 15px;
+}
+.bag-sum dd {
+  padding-left: 16px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bag-when {
+  display: block;
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+.bag-sum .bag-total {
+  padding-top: 8px;
+  border-top: 1px solid var(--color-rule);
+  font-size: 17px;
+  font-weight: 500;
+}
+.bag-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bag-hand {
+  padding: 14px 16px;
+  background: var(--color-band);
+}
+.bag-hand-h {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.25;
+}
+.bag-hand .ai-links {
+  margin-top: 10px;
+}
+.bag-demo {
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+@media (max-height: 700px) {
+  .bag-hand .bag-sub {
+    display: none;
+  }
+}
+
+/* ---------- Checkout (spec §5.4): an order summary, no form ---------- */
+.co-page {
+  padding-top: 48px;
+  padding-bottom: 72px;
+}
+.co-title {
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 4vw, 50px);
+  line-height: 1.1;
+}
+.co {
+  display: grid;
+  gap: 32px;
+  margin-top: 28px;
+}
+@media (min-width: 900px) {
+  .co {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 64px;
+    align-items: start;
+  }
+  .co-side {
+    position: sticky;
+    top: calc(var(--head-h) + 24px);
+  }
+}
+.co-h,
+.co-demo-h {
+  font-family: var(--font-sans);
+}
+.co-h {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.co-msg {
+  padding-top: 20px;
+  font-size: 17px;
+  max-width: 52ch;
+}
+.co-lines .bag-line {
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 20px;
+}
+.co-lines .bag-img img {
+  width: 96px;
+  height: 120px;
+}
+.co-lines .bag-name {
+  font-size: 17px;
+}
+.co-same {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+.co-same code {
+  font-family: var(--font-narrow);
+}
+.co-side {
+  display: grid;
+  gap: 16px;
+}
+.co-sum {
+  display: grid;
+  gap: 10px;
+  padding: 20px 22px;
+  border: 1px solid var(--color-rule-strong);
+}
+.co-sum .bag-sum {
+  font-size: 16px;
+}
+.co-sum .bag-total {
+  font-size: 19px;
+}
+.co-note {
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+.co-demo {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--color-band);
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+.co-mark {
+  width: 24px;
+  height: 24px;
+  color: var(--color-ink);
+}
+.co-demo-h {
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+/* ---------- Account (spec §5.4, §6.9) ---------- */
+.acc-page {
+  padding-top: 48px;
+  padding-bottom: 80px;
+}
+/* Focused by script after sign-in and sign-out, to place the keyboard; a heading needs no ring. */
+.acc-title:focus {
+  outline: none;
+}
+.acc-title {
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 4vw, 50px);
+  line-height: 1.1;
+}
+.acc-lede {
+  margin-top: 14px;
+  max-width: 56ch;
+  font-size: 17px;
+}
+.acc-pick {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+  max-width: 760px;
+}
+@media (min-width: 640px) {
+  .acc-pick {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.acc-who {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 24px;
+  text-align: left;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition: border-color 150ms;
+}
+.acc-who:hover {
+  border-color: var(--color-ink);
+}
+.acc-name {
+  font-size: 26px;
+  line-height: 1.2;
+}
+.acc-meta {
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+.acc-go {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-water);
+}
+.acc-fine {
+  margin-top: 16px;
+  max-width: 56ch;
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+.acc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.acc-signed {
+  font-size: 15px;
+  color: var(--color-ink-2);
+}
+.acc-grid {
+  display: grid;
+  gap: 48px;
+  margin-top: 36px;
+}
+@media (min-width: 900px) {
+  .acc-grid {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 64px;
+    align-items: start;
+  }
+}
+.acc-h {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+}
+.acc-sees {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+.acc-sees code,
+.acc-call {
+  font-family: var(--font-narrow);
+}
+.acc-msg {
+  padding-top: 18px;
+}
+.acc-order {
+  margin-top: 24px;
+}
+.acc-oh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+.acc-oid {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.acc-ototal {
+  margin-left: auto;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.acc-line .bag-info {
+  gap: 4px;
+}
+.acc-ex {
+  align-self: start;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.acc-closed {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+.acc-xp {
+  /* The whole width of the order line, under the photo: the text column is too narrow on a phone. */
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  background: var(--color-band);
+}
+.acc-fs legend {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.acc-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.acc-call {
+  font-size: 13px;
+  color: var(--color-ink-2);
+  overflow-wrap: anywhere;
+}
+.acc-xp .acc-fine {
+  margin-top: 0;
+}
+.acc-sz {
+  display: grid;
+}
+.acc-sz > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 15px;
+}
+.acc-sz dd {
+  font-weight: 500;
+}
+.chip:disabled {
+  color: var(--color-ink-2);
+  border-style: dashed;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+/* ---------- Field note (spec §5.1.8, §6.7) ---------- */
+.fn-head,
+.fn-body {
+  box-sizing: content-box;
+  width: auto;
+  max-width: 54rem;
+  margin-inline: auto;
+}
+.fn-head {
+  padding-top: 56px;
+  padding-bottom: 32px;
+}
+.fn-title {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 5.2vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+.fn-dek {
+  margin-top: 18px;
+  max-width: 46ch;
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 1.7vw, 22px);
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+.fn-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 78vh;
+  object-fit: cover;
+}
+.fn-body {
+  display: grid;
+  gap: 40px;
+  padding-top: 48px;
+  padding-bottom: 88px;
+}
+.fn-prose {
+  display: grid;
+  gap: 16px;
+  max-width: 62ch;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.fn-prose code,
+.fn-trip code,
+.fn-cta code {
+  font-family: var(--font-narrow);
+  font-size: 0.92em;
+}
+.fn-list-note {
+  padding-left: 16px;
+  border-left: 2px solid var(--color-rule-strong);
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-ink-2);
+}
+.fn-trip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 16px 32px;
+  padding: 18px 0;
+  border-block: 1px solid var(--color-rule);
+}
+.fn-trip dt {
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+.fn-trip dd {
+  margin-top: 2px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.fn-gh {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+}
+.fn-row {
+  display: grid;
+  gap: 14px 32px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+@media (min-width: 768px) {
+  .fn-row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+  .fn-call {
+    grid-column: 1 / -1;
+  }
+}
+.fn-role h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.2;
+}
+.fn-advice {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--color-ink-2);
+  max-width: 40ch;
+}
+.fn-need {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--color-ink-2);
+}
+.fn-pick {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.fn-img {
+  display: block;
+  background: var(--color-tile);
+}
+.fn-img img {
+  display: block;
+  width: 72px;
+  height: 90px;
+  object-fit: cover;
+}
+.fn-ptext {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fn-alt {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--color-ink-2);
+}
+.fn-none {
+  font-size: 15px;
+  color: var(--color-ink-2);
+}
+.fn-call {
+  font-family: var(--font-narrow);
+  font-size: 12px;
+  color: var(--color-ink-2);
+  overflow-wrap: anywhere;
+}
+.fn-total {
+  display: grid;
+  gap: 10px;
+  max-width: 62ch;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.fn-sum {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.fn-also {
+  font-size: 15px;
+  color: var(--color-ink-2);
+}
+.fn-cta {
+  display: grid;
+  gap: 12px;
+  padding: 28px;
+  background: var(--color-band);
+}
+.fn-cta h2 {
+  font-size: 28px;
+  line-height: 1.15;
+}
+.fn-cta > p:not(.ai-links) {
+  max-width: 56ch;
+  font-size: 16px;
+}
+.fn-connect {
+  font-size: 13px;
+  color: var(--color-ink-2);
+}

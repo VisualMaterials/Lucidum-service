@@ -1,8 +1,10 @@
 // The storefront's static export, served from the MCP server's origin (spec 06, security gate).
 import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { get } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { brotliDecompressSync, gunzipSync } from "node:zlib";
 import { afterEach, describe, expect, it } from "vitest";
 import { createServer, inlineScriptHashes, type LogEntry, loadSite, SECURITY_HEADERS } from "../src/index.ts";
 
@@ -20,6 +22,7 @@ function fixtureSite() {
   writeFileSync(join(root, "products", "nf-001.html"), page("Fellside"));
   mkdirSync(join(root, "_next", "static", "chunks"), { recursive: true });
   writeFileSync(join(root, "_next", "static", "chunks", "app.js"), "console.log(1)");
+  writeFileSync(join(root, "_next", "static", "chunks", "big.js"), "console.log('northfield');\n".repeat(400));
   mkdirSync(join(root, "photos", "nf-001"), { recursive: true });
   writeFileSync(join(root, "photos", "nf-001", "hero-640.webp"), Buffer.from([0x52, 0x49, 0x46, 0x46]));
   writeFileSync(join(root, "secret.env"), "API_KEY=nope"); // an unknown type: never served
@@ -43,6 +46,36 @@ async function start(root = fixtureSite(), rateLimit?: { capacity: number; refil
 }
 
 describe("static site", () => {
+  it("compresses text for browsers that accept it, never images, and says it varies", async () => {
+    const { base } = await start();
+    const raw = (path: string, acceptEncoding?: string) =>
+      new Promise<{ headers: Record<string, string | string[] | undefined>; body: Buffer }>((ok, fail) => {
+        get(base + path, { headers: acceptEncoding ? { "accept-encoding": acceptEncoding } : {} }, (res) => {
+          const parts: Buffer[] = [];
+          res.on("data", (c: Buffer) => parts.push(c));
+          res.on("end", () => ok({ headers: res.headers, body: Buffer.concat(parts) }));
+        }).on("error", fail);
+      });
+    const plain = "console.log('northfield');\n".repeat(400);
+    const br = await raw("/_next/static/chunks/big.js", "gzip, deflate, br");
+    expect(br.headers["content-encoding"]).toBe("br");
+    expect(br.headers.vary).toBe("accept-encoding");
+    expect(Number(br.headers["content-length"])).toBe(br.body.length);
+    expect(brotliDecompressSync(br.body).toString()).toBe(plain);
+    const gz = await raw("/_next/static/chunks/big.js", "gzip");
+    expect(gz.headers["content-encoding"]).toBe("gzip");
+    expect(gunzipSync(gz.body).toString()).toBe(plain);
+    // Refused with q=0, or not offered: sent as stored.
+    for (const ae of ["br;q=0, gzip;q=0", undefined]) {
+      const none = await raw("/_next/static/chunks/big.js", ae);
+      expect(none.headers["content-encoding"]).toBeUndefined();
+      expect(none.body.toString()).toBe(plain);
+    }
+    const img = await raw("/photos/nf-001/hero-640.webp", "br");
+    expect(img.headers["content-encoding"]).toBeUndefined();
+    expect(img.headers.vary).toBeUndefined();
+  });
+
   it("hashes inline scripts, and only inline scripts", () => {
     const html = `<script src="/a.js"></script><script>${BOOT}</script><script>${BOOT}</script><script></script>`;
     expect(inlineScriptHashes(html)).toEqual([sha(BOOT)]);

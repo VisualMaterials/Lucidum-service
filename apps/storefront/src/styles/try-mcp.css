@@ -563,8 +563,30 @@
     sans-serif;
   color: var(--t2);
 }
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.picks button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--nr);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--t2);
+  cursor: pointer;
+}
+.picks button:hover {
+  color: inherit;
+}
+.picks button[aria-pressed="true"] {
+  border-color: currentColor;
+  color: inherit;
+}
 .prompt {
-  margin-top: 4px;
+  margin-top: 10px;
   font-size: 17px;
   line-height: 1.4;
 }
@@ -677,8 +699,9 @@
 
 @media (min-width: 1000px) {
   .try-body {
-    grid-template-areas: "demo demo" "use use" "mode trace" "ask trace" "foot foot";
-    grid-template-rows: auto auto auto 1fr auto;
+    /* The footnote shares the left column: the sticky trace would slide over a full-width last row. */
+    grid-template-areas: "demo demo" "use use" "mode trace" "ask trace" "foot trace";
+    grid-template-rows: auto auto auto auto 1fr;
   }
   .use {
     grid-area: use;

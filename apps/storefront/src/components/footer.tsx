@@ -53,6 +53,11 @@ export function Footer() {
                 How it works
               </MarketLink>
             </li>
+            <li>
+              <MarketLink href="/account" className="quiet">
+                Your account
+              </MarketLink>
+            </li>
           </ul>
         </nav>
 
