@@ -46,6 +46,20 @@ describe("site packs", () => {
     expect(checkSitePack(nf.dir).errors).toEqual([]);
   });
 
+  it("leaves lab packs (agent shopper lab rivals) out unless asked, so nothing serves or lists them", () => {
+    const listed = loadSitePacks().map((p) => p.json.id);
+    expect(listed).toEqual(["northfield", "sorrel-and-fig"]);
+    const lab = loadSitePacks(undefined, { lab: "only" });
+    expect(lab.map((p) => p.json.id)).toEqual(["morrow-and-quill", "thimble-and-pine"]);
+    for (const p of lab) {
+      expect(p.json.lab).toBe(true);
+      expect(checkSitePack(p.dir).errors).toEqual([]);
+      expect(p.catalog.items.length).toBeGreaterThanOrEqual(20);
+      expect(p.catalog.items.length).toBeLessThanOrEqual(25);
+    }
+    expect(loadSitePacks(undefined, { lab: "include" })).toHaveLength(4);
+  });
+
   it("rejects a site that isn't marked fictional, with every problem listed", () => {
     const dir = tmpSite({ ...base, fictional: false, id: "Bad Id" });
     try {

@@ -1,0 +1,1587 @@
+{
+  "schema_version": "1",
+  "store": {
+    "name": "Thimble & Pine (fictional)",
+    "base_url": "https://thimble-and-pine.example",
+    "markets": [
+      {
+        "country": "GB",
+        "currency": "GBP"
+      },
+      {
+        "country": "IE",
+        "currency": "EUR"
+      }
+    ],
+    "dispatch": {
+      "timezone": "Europe/London",
+      "cutoff_local": "12:00",
+      "dispatch_weekdays": [1, 2, 3, 4, 5],
+      "holidays": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year's Day"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday"
+        },
+        {
+          "date": "2026-04-06",
+          "name": "Easter Monday"
+        },
+        {
+          "date": "2026-05-04",
+          "name": "Early May bank holiday"
+        },
+        {
+          "date": "2026-05-25",
+          "name": "Spring bank holiday"
+        },
+        {
+          "date": "2026-08-31",
+          "name": "Summer bank holiday"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day"
+        },
+        {
+          "date": "2026-12-28",
+          "name": "Boxing Day (substitute day)"
+        },
+        {
+          "date": "2027-01-01",
+          "name": "New Year's Day"
+        },
+        {
+          "date": "2027-03-26",
+          "name": "Good Friday"
+        },
+        {
+          "date": "2027-03-29",
+          "name": "Easter Monday"
+        },
+        {
+          "date": "2027-05-03",
+          "name": "Early May bank holiday"
+        },
+        {
+          "date": "2027-05-31",
+          "name": "Spring bank holiday"
+        },
+        {
+          "date": "2027-08-30",
+          "name": "Summer bank holiday"
+        },
+        {
+          "date": "2027-12-27",
+          "name": "Christmas Day (substitute day)"
+        },
+        {
+          "date": "2027-12-28",
+          "name": "Boxing Day (substitute day)"
+        }
+      ],
+      "holidays_source": "England and Wales bank holidays, https://www.gov.uk/bank-holidays.json, read 3 Dec 2026",
+      "note": "Delivery days are business days after dispatch. Only these GB holidays are applied, and only to GB deliveries; other countries skip weekends only."
+    }
+  },
+  "items": [
+    {
+      "id": "tp-001",
+      "title": "Oat Milk Face Cream, 50ml",
+      "brand": "Thimble & Pine",
+      "category": "beauty",
+      "description": "A plain, soothing day cream with oat milk for dry or sensitive skin. No added fragrance.",
+      "tags": ["face cream", "skincare", "for mum", "under £15"],
+      "attributes": {
+        "subcategory": "skincare",
+        "gift_wrap": "not offered",
+        "skin_type": "dry, sensitive",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "50ml"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-001",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-001",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "14.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "17.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "16.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 30
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-002",
+      "title": "Gentle Gel Cleanser, 150ml",
+      "brand": "Thimble & Pine",
+      "category": "beauty",
+      "description": "A low-foam gel cleanser for every skin type. No added fragrance.",
+      "tags": ["cleanser", "skincare", "under £10"],
+      "attributes": {
+        "subcategory": "skincare",
+        "gift_wrap": "not offered",
+        "skin_type": "all",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "150ml"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-002",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-002",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "9.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "11.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "10.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 40
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-003",
+      "title": "Rosehip Face Oil, 30ml",
+      "brand": "Thimble & Pine",
+      "category": "beauty",
+      "description": "A simple rosehip face oil with a light rose scent, for skin that feels dry by evening.",
+      "tags": ["face oil", "skincare", "for her", "under £20"],
+      "attributes": {
+        "subcategory": "skincare",
+        "gift_wrap": "not offered",
+        "skin_type": "dry, normal",
+        "vegan": "yes",
+        "fragrance_free": "no",
+        "size": "30ml",
+        "scent_family": "rose"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-003",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-003",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "19.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "24.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "22.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 18
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-004",
+      "title": "Shea Lip Balm, pair",
+      "brand": "Thimble & Pine",
+      "category": "beauty",
+      "description": "Two tins of shea and beeswax lip balm with a hint of vanilla.",
+      "tags": ["lips", "stocking filler", "under £10"],
+      "attributes": {
+        "subcategory": "lips",
+        "gift_wrap": "not offered",
+        "skin_type": "not applicable",
+        "vegan": "no (beeswax)",
+        "fragrance_free": "no",
+        "size": "2 x 15g",
+        "scent_family": "vanilla"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-004",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-004",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "6.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "7.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "7.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 50
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-005",
+      "title": "Unscented Hand Cream, 75ml",
+      "brand": "Thimble & Pine",
+      "category": "beauty",
+      "description": "A thick, fast-absorbing hand cream for dry hands. No added fragrance.",
+      "tags": ["hand cream", "stocking filler", "under £10", "for teachers"],
+      "attributes": {
+        "subcategory": "bath and body",
+        "gift_wrap": "not offered",
+        "skin_type": "dry",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "75ml"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-005",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-005",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "8.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "10.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "9.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 35
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-006",
+      "title": "Lavender Bath Salts, 500g",
+      "brand": "Thimble & Pine",
+      "category": "beauty",
+      "description": "Coarse sea salt and magnesium with lavender oil, in a resealable pouch.",
+      "tags": ["bath", "relaxing", "for mum", "under £15"],
+      "attributes": {
+        "subcategory": "bath and body",
+        "gift_wrap": "not offered",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "no",
+        "size": "500g",
+        "scent_family": "lavender"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-006",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-006",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "12.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "15.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "14.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 22
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-007",
+      "title": "Cocoa Body Butter, 200ml",
+      "brand": "Thimble & Pine",
+      "category": "beauty",
+      "description": "A rich cocoa and shea body butter for dry skin, in a recycled tub.",
+      "tags": ["body", "bath", "for her", "under £15"],
+      "attributes": {
+        "subcategory": "bath and body",
+        "gift_wrap": "not offered",
+        "skin_type": "dry",
+        "vegan": "yes",
+        "fragrance_free": "no",
+        "size": "200ml",
+        "scent_family": "cocoa"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-007",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-007",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "11.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "13.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "12.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 16
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-008",
+      "title": "Unscented Bath Oil, 100ml",
+      "brand": "Thimble & Pine",
+      "category": "beauty",
+      "description": "A light bath oil of sunflower and oat oils for dry or sensitive skin. No added fragrance.",
+      "tags": ["bath", "relaxing", "under £10"],
+      "attributes": {
+        "subcategory": "bath and body",
+        "gift_wrap": "not offered",
+        "skin_type": "dry, sensitive",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "100ml"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-008",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-008",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "10.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "12.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "11.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 20
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-009",
+      "title": "Cotton Sleep Mask",
+      "brand": "Thimble & Pine",
+      "category": "beauty",
+      "description": "A padded cotton sleep mask with an adjustable strap.",
+      "tags": ["sleep", "travel", "stocking filler", "under £10"],
+      "attributes": {
+        "subcategory": "sleep",
+        "gift_wrap": "not offered",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "one size",
+        "material": "cotton"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-009",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-009",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "9.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "11.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "10.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 25
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-010",
+      "title": "Bamboo Face Cloths, set of 5",
+      "brand": "Thimble & Pine",
+      "category": "beauty",
+      "description": "Five soft bamboo face cloths in natural colours.",
+      "tags": ["skincare", "stocking filler", "under £10"],
+      "attributes": {
+        "subcategory": "skincare",
+        "gift_wrap": "not offered",
+        "skin_type": "all",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "25 x 25cm each",
+        "material": "bamboo viscose"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-010",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-010",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "7.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "8.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "8.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 45
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-011",
+      "title": "Fig & Amber Candle, travel tin",
+      "brand": "Thimble & Pine",
+      "category": "home",
+      "description": "A soy wax candle in a lidded tin with a warm fig and amber scent. About 25 hours.",
+      "tags": ["candle", "home fragrance", "stocking filler", "under £15"],
+      "attributes": {
+        "subcategory": "fragrance",
+        "gift_wrap": "paid, £3.50",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "no",
+        "size": "200g",
+        "scent_family": "fig, amber",
+        "burn_time_hours": "25",
+        "wax": "soy"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-011",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-011",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "12.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "15.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "14.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 28
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-012",
+      "title": "Pine & Cedar Candle, glass jar",
+      "brand": "Thimble & Pine",
+      "category": "home",
+      "description": "A soy wax candle in a clear glass jar with a fresh pine and cedar scent. About 45 hours.",
+      "tags": ["candle", "home fragrance", "housewarming", "under £20"],
+      "attributes": {
+        "subcategory": "fragrance",
+        "gift_wrap": "paid, £3.50",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "no",
+        "size": "300g",
+        "scent_family": "pine, woody",
+        "burn_time_hours": "45",
+        "wax": "soy"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-012",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-012",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "18.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "22.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "21.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 14
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-013",
+      "title": "Lemon Verbena Reed Diffuser, 100ml",
+      "brand": "Thimble & Pine",
+      "category": "home",
+      "description": "A small reed diffuser with a bright lemon verbena scent. About 6 weeks.",
+      "tags": ["diffuser", "home fragrance", "housewarming", "under £20"],
+      "attributes": {
+        "subcategory": "fragrance",
+        "gift_wrap": "not offered",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "no",
+        "size": "100ml",
+        "scent_family": "citrus",
+        "lasts_weeks": "6"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-013",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-013",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "15.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "19.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "17.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 12
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-014",
+      "title": "Stoneware Mug",
+      "brand": "Thimble & Pine",
+      "category": "home",
+      "description": "A plain glazed stoneware mug that holds a big tea.",
+      "tags": ["mug", "ceramics", "for dad", "under £10"],
+      "attributes": {
+        "subcategory": "ceramics",
+        "gift_wrap": "not offered",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "350ml",
+        "material": "stoneware"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-014",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-014",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "9.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "11.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "10.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 30
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-015",
+      "title": "Glass Bud Vase",
+      "brand": "Thimble & Pine",
+      "category": "home",
+      "description": "A small recycled-glass bud vase in soft green.",
+      "tags": ["vase", "housewarming", "under £10"],
+      "attributes": {
+        "subcategory": "living",
+        "gift_wrap": "not offered",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "15cm tall",
+        "material": "recycled glass"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-015",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-015",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "10.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "12.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "11.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 0
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-016",
+      "title": "Cotton Napkins, set of 4",
+      "brand": "Thimble & Pine",
+      "category": "home",
+      "description": "Four washed cotton napkins in oatmeal.",
+      "tags": ["table", "hosting", "housewarming", "under £15"],
+      "attributes": {
+        "subcategory": "table",
+        "gift_wrap": "not offered",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "40 x 40cm",
+        "material": "cotton"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-016",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-016",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "14.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "17.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "16.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 20
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-017",
+      "title": "Printed Tea Towels, pair",
+      "brand": "Thimble & Pine",
+      "category": "home",
+      "description": "Two cotton tea towels with a simple leaf print.",
+      "tags": ["kitchen", "stocking filler", "housewarming", "under £10"],
+      "attributes": {
+        "subcategory": "kitchen",
+        "gift_wrap": "not offered",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "50 x 70cm",
+        "material": "cotton"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-017",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-017",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "8.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "10.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "9.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 40
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-018",
+      "title": "Wool-blend Throw",
+      "brand": "Thimble & Pine",
+      "category": "home",
+      "description": "A soft wool and acrylic blend throw in a grey herringbone.",
+      "tags": ["throw", "living", "cosy", "for mum"],
+      "attributes": {
+        "subcategory": "living",
+        "gift_wrap": "not offered",
+        "skin_type": "not applicable",
+        "vegan": "no (wool)",
+        "fragrance_free": "yes",
+        "size": "130 x 170cm",
+        "material": "50% wool, 50% acrylic"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-018",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-018",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "45.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "57.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "52.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 9
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-019",
+      "title": "Kraft Notebook, A5",
+      "brand": "Thimble & Pine",
+      "category": "gifts",
+      "description": "A plain kraft-covered A5 notebook with 120 lined pages.",
+      "tags": ["notebook", "stationery", "for teachers", "under £10"],
+      "attributes": {
+        "subcategory": "stationery",
+        "gift_wrap": "not offered",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "A5",
+        "pages": "120 lined"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-019",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-019",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "5.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "6.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "5.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 60
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-020",
+      "title": "Thank You Cards, set of 8",
+      "brand": "Thimble & Pine",
+      "category": "gifts",
+      "description": "Eight blank cards printed with 'thank you', with kraft envelopes.",
+      "tags": ["cards", "stationery", "thank you", "for teachers", "under £10"],
+      "attributes": {
+        "subcategory": "stationery",
+        "gift_wrap": "not offered",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "A6"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-020",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-020",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "6.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "7.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "7.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 50
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-021",
+      "title": "Pamper Gift Set",
+      "brand": "Thimble & Pine",
+      "category": "gifts",
+      "description": "Lavender bath salts, a cocoa body butter and two bamboo face cloths in a kraft box.",
+      "tags": ["gift set", "bath", "self-care", "for mum", "birthday", "under £25"],
+      "attributes": {
+        "subcategory": "gift sets",
+        "gift_wrap": "paid, £3.50",
+        "skin_type": "dry",
+        "vegan": "yes",
+        "fragrance_free": "no",
+        "size": "3 items",
+        "contents": "tp-006 bath salts (250g), tp-007 body butter (100ml), 2 bamboo face cloths"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-021",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-021",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "24.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "30.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "28.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 15
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-022",
+      "title": "Mini Candle Trio",
+      "brand": "Thimble & Pine",
+      "category": "gifts",
+      "description": "Three small soy candles: fig and amber, pine and cedar, lemon verbena.",
+      "tags": ["gift set", "candle", "housewarming", "under £20"],
+      "attributes": {
+        "subcategory": "gift sets",
+        "gift_wrap": "paid, £3.50",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "no",
+        "size": "3 x 80g",
+        "wax": "soy"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-022",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-022",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "20.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "25.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "23.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 12
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    },
+    {
+      "id": "tp-023",
+      "title": "Fragrance-free Skincare Trio",
+      "brand": "Thimble & Pine",
+      "category": "gifts",
+      "description": "The gel cleanser, oat milk face cream and unscented hand cream in a box, for sensitive skin.",
+      "tags": ["gift set", "skincare", "for a friend", "under £30"],
+      "attributes": {
+        "subcategory": "gift sets",
+        "gift_wrap": "paid, £3.50",
+        "skin_type": "sensitive, dry",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "3 items",
+        "contents": "tp-002 cleanser, tp-001 face cream, tp-005 hand cream"
+      },
+      "url": "https://thimble-and-pine.example/products/tp-023",
+      "image_url": "https://thimble-and-pine.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "TP-023",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "28.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "35.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "32.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 10
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "2.95",
+            "currency": "GBP"
+          },
+          "min_days": 3,
+          "max_days": 5
+        },
+        {
+          "country": "IE",
+          "service": "Standard",
+          "price": {
+            "amount": "5.95",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 14 days of delivery. Return postage is paid by the customer."
+    }
+  ]
+}

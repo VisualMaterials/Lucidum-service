@@ -1,0 +1,14 @@
+{
+  "$schema": "../../contracts/site.schema.json",
+  "id": "morrow-and-quill",
+  "name": "Morrow & Quill",
+  "fictional": true,
+  "lab": true,
+  "vertical": "Beauty, gifts and home",
+  "summary": "A fictional premium beauty, gifts and home shop: higher prices, free gift wrap, Saturday dispatch and express delivery abroad. A rival store for the agent shopper lab only.",
+  "catalog": { "format": "native", "path": "catalog.json" },
+  "prompts": [],
+  "skills": [],
+  "defaults": { "size-advice": false, "sign-in": false },
+  "caseNotes": "case-notes.md"
+}
