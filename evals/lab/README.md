@@ -74,3 +74,20 @@ means the report is incomplete: a trip failed, or the run stopped early.
   trips may start. While running, no new trip starts if it could take recorded cost past the budget.
 - **`--batch`** uses the Message Batches API at half price. Every tool round of every trip is one batch, and each batch
   can take up to 24 hours (most end within one), so a run can take many hours and must stay running throughout.
+
+## First run, 21 December 2026
+
+240 trips (20 briefs, 2 models, 2 conditions, 3 repeats), no run errors, $12.50 at list prices:
+[report](../reports/lab/2026-12-21-mxxu0w8c.md). The brand's share of agent choice with its full catalogue was 30.0%
+(18/60) for `claude-opus-5-5` and 31.7% (19/60) for `claude-sonnet-5-5`, where 55% was the most it could win. With the
+degraded catalogue it was 0/60 for both.
+
+Read it with these in mind, as well as the report's own limitations:
+
+- **The zero is mostly a delivery result.** The degraded catalogue has no delivery data, so the tools say the brand
+  ships nowhere. The run can't say what vague titles or missing attributes cost on their own.
+- **"Right answers" is graded against the full catalogues.** In the degraded condition, 12 of the 14 answers counted as
+  wrong are "none" on lab-16 and lab-19, which only the brand can satisfy. Given what the tools showed, "none" was a
+  fair answer. The other two are a mug picked for lab-07 that isn't tagged as a housewarming gift.
+- **Repeats mostly agree.** In the full condition only lab-15 and lab-20 had different winners across their six trips,
+  so this is closer to 20 observations per cell than 60, and the intervals are too narrow.
