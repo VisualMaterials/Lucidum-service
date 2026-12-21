@@ -12,6 +12,7 @@ within budget. Code is in `packages/evals`.
 | `evals/prompts/*.jsonl` | 48 spec 03 shopper prompts (the regression set, unchanged) and 31 gem prompts (`deadline`, `kit`, `fit`, `compatibility`, `kit-budget`), one file per intent, each with its expectations, expected tool calls and a note citing the fixture facts behind it. |
 | `evals/reports/` | Real model-run reports only (`<run id>.md` and `.json`, where the run id is `<date>-<model>-<suffix>`), plus `TEMPLATE.md`. Empty of results until the first real run. Reports are never overwritten. |
 | `evals/transcripts/<run id>/` | Transcripts of real runs: `full.jsonl` and `degraded.jsonl`, one complete run per line. |
+| `evals/lab/` | The agent shopper lab: several stores, one pick per trip. See [its README](lab/README.md). |
 | `evals/examples/pipeline-check/` | The scripted-baseline pipeline check and its transcripts. Not a model result. |
 
 ## Current status

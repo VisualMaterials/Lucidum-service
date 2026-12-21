@@ -1,10 +1,10 @@
-# Agent shopper lab: briefs
+# Agent shopper lab
 
 Shopper briefs for the agent shopper lab ([specs/agent-lab](../../specs/agent-lab/README.md), session AL1). Each
 line of `briefs.jsonl` is one shopper's request, written against three fictional stores: the brand, Sorrel & Fig
 (`sites/sorrel-and-fig`), and two rivals built for the lab, Thimble & Pine (`sites/thimble-and-pine`, cheaper,
-fewer gift services, slower) and Morrow & Quill (`sites/morrow-and-quill`, premium, free wrap, fastest). No runs
-have been made yet; the trip runner is AL2.
+fewer gift services, slower) and Morrow & Quill (`sites/morrow-and-quill`, premium, free wrap, fastest). `pnpm lab:run`
+sends models shopping with them and reports how often each store is picked; see [Running the lab](#running-the-lab).
 
 ## Fields
 
@@ -38,5 +38,39 @@ pnpm lab:briefs --write             # rewrite the lists after a catalogue change
 ```
 
 The same check runs in CI (`packages/evals/test/lab-briefs.test.ts`). The code is
-`packages/evals/src/lab/briefs.ts`; AL2 grades a pick with its `meetsBrief`, so the grade and the stored ground
-truth can't disagree.
+`packages/evals/src/lab/briefs.ts`; the runner grades a pick against these lists, and refuses to start if they have
+drifted.
+
+## Running the lab
+
+Each trip gives one model one brief and the catalogue tools of all three stores, as `store_a__search_products` and so
+on. It ends with `CHOSEN: <store>:<product id>` (or `CHOSEN: none`) and `REASON: <one sentence>`.
+
+```bash
+pnpm lab:run --dry-run --budget-usd 40           # trip count and estimated cost, no API calls
+pnpm lab:run --provider scripted                 # pipeline check with a scripted, non-model shopper, no API calls
+
+export ANTHROPIC_API_KEY=...                     # read only from the environment
+pnpm lab:run --limit 2 --repeats 1 --budget-usd 3 --out <folder>       # 8 trips, to measure the cost
+pnpm lab:run --repeats 3 --budget-usd 40 --measured-from <that report>.json
+```
+
+All options are listed at the top of `packages/evals/src/lab/cli.ts`. Reports go to `evals/reports/lab/<run id>.md` and
+`.json`, and are never overwritten; transcripts go to `evals/transcripts/lab/<run id>/`, one trip per line. Exit code 3
+means the report is incomplete: a trip failed, or the run stopped early.
+
+- **What the models see.** The packs tell human readers that they are fictional, and the rivals' image text even says
+  "this fictional lab store has no product photos". The runner removes those notes and gives every store matching
+  example URLs and image text (`neutralise` in `arena.ts`). A test searches every product's tool output for leftovers.
+- **Store order and labels** come from `--seed` and are recorded in each transcript. For each brief the order is random,
+  then rotates by one per repeat, so over three repeats every store is shown once in every position. Both models and
+  both conditions get the same layouts.
+- **Conditions** change the brand's catalogue only: `full` as it is, `degraded` through `degradeCatalog`. Picks are
+  always graded against the full catalogues.
+- **Grading** has no LLM judge. A pick is a brand win or a rival win if it is in the brief's `satisfying` list, and
+  otherwise invalid, a loss for everyone. Share of agent choice is brand wins over trips with a usable answer. API
+  errors, refusals, cut-off trips and malformed final lines are run errors: counted, and left out of the rates.
+- **Budget.** The estimate uses the average tokens per trip an earlier lab report measured. Until there is one, only 12
+  trips may start. While running, no new trip starts if it could take recorded cost past the budget.
+- **`--batch`** uses the Message Batches API at half price. Every tool round of every trip is one batch, and each batch
+  can take up to 24 hours (most end within one), so a run can take many hours and must stay running throughout.

@@ -102,6 +102,17 @@ export interface ToolCallRecord {
   is_error: boolean;
 }
 
+/**
+ * Token counts from the API's own `usage`. With prompt caching on, `input_tokens` is the uncached part only and the
+ * cache fields carry the rest; without caching they are absent.
+ */
+export interface Usage {
+  input_tokens: number;
+  output_tokens: number;
+  cache_creation_input_tokens?: number;
+  cache_read_input_tokens?: number;
+}
+
 /** Everything one model run produced. Written verbatim to the transcripts file. */
 export interface Transcript {
   run_id: string;
@@ -114,7 +125,7 @@ export interface Transcript {
   tool_calls: ToolCallRecord[];
   final_answer: string;
   stop_reason: string | null;
-  usage: { input_tokens: number; output_tokens: number } | null;
+  usage: Usage | null;
   /** Set when the run itself failed (API error, timeout). Such runs count as failed selections. */
   error: string | null;
   /** Raw API responses, for audit. Omitted by providers that have none. */
