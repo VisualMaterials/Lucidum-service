@@ -29,6 +29,8 @@ export interface SiteJson {
   id: string;
   name: string;
   fictional: true;
+  /** A rival store for the agent shopper lab: never served or listed. */
+  lab?: boolean;
   vertical: string;
   summary?: string;
   catalog: { format: "native" | "acp" | "shopify"; path: string; storePath?: string };
@@ -132,12 +134,19 @@ export function loadSitePack(dir: string): SitePack {
   return { dir, json, catalog, ...(accounts ? { accounts } : {}), defaults };
 }
 
-/** Every site pack under a folder, sorted by id. */
-export function loadSitePacks(root: string = SITES_DIR): SitePack[] {
+/**
+ * Every site pack under a folder, sorted by id. Lab packs (`"lab": true`, rival stores for the agent
+ * shopper lab) are left out unless `lab` is "include" or "only", so the server, console and showcase never see them.
+ */
+export function loadSitePacks(
+  root: string = SITES_DIR,
+  { lab = "exclude" }: { lab?: "exclude" | "include" | "only" } = {},
+): SitePack[] {
   if (!existsSync(root)) return [];
   return readdirSync(root, { withFileTypes: true })
     .filter((d) => d.isDirectory() && existsSync(join(root, d.name, "site.json")))
     .map((d) => loadSitePack(join(root, d.name)))
+    .filter((p) => (lab === "include" ? true : lab === "only" ? p.json.lab === true : p.json.lab !== true))
     .sort((a, b) => a.json.id.localeCompare(b.json.id));
 }
 

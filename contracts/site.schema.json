@@ -15,6 +15,10 @@
     },
     "name": { "type": "string", "minLength": 1, "maxLength": 80 },
     "fictional": { "const": true, "description": "Every example site is a fictional store." },
+    "lab": {
+      "type": "boolean",
+      "description": "true: a rival store for the agent shopper lab (specs/agent-lab). Lab sites are not served, listed in the console or switcher, or shown on the showcase; only the lab and site:check load them."
+    },
     "vertical": { "type": "string", "minLength": 1, "maxLength": 40 },
     "summary": { "type": "string", "maxLength": 280 },
     "catalog": {

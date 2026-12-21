@@ -1,0 +1,14 @@
+{
+  "$schema": "../../contracts/site.schema.json",
+  "id": "thimble-and-pine",
+  "name": "Thimble & Pine",
+  "fictional": true,
+  "lab": true,
+  "vertical": "Beauty, gifts and home",
+  "summary": "A fictional everyday beauty and home shop: lower prices and a fragrance-free range, few gift services, no next-day delivery. A rival store for the agent shopper lab only.",
+  "catalog": { "format": "native", "path": "catalog.json" },
+  "prompts": [],
+  "skills": [],
+  "defaults": { "size-advice": false, "sign-in": false },
+  "caseNotes": "case-notes.md"
+}

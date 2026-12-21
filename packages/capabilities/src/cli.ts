@@ -1,10 +1,12 @@
-// `pnpm site:check [id ...]`: check site packs under sites/ (all of them when no id is given).
+// `pnpm site:check [id ...]`: check site packs under sites/ (all of them, lab packs included, when no id is given).
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { checkSitePack, loadSitePacks, SITES_DIR } from "./site.ts";
 
 const ids = process.argv.slice(2);
-const dirs = ids.length ? ids.map((id) => join(SITES_DIR, id)) : loadSitePacks().map((p) => p.dir);
+const dirs = ids.length
+  ? ids.map((id) => join(SITES_DIR, id))
+  : loadSitePacks(SITES_DIR, { lab: "include" }).map((p) => p.dir);
 let failed = false;
 for (const dir of dirs) {
   if (!existsSync(join(dir, "site.json"))) {

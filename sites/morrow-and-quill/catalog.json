@@ -1,0 +1,1966 @@
+{
+  "schema_version": "1",
+  "store": {
+    "name": "Morrow & Quill (fictional)",
+    "base_url": "https://morrow-and-quill.example",
+    "markets": [
+      {
+        "country": "GB",
+        "currency": "GBP"
+      },
+      {
+        "country": "IE",
+        "currency": "EUR"
+      },
+      {
+        "country": "US",
+        "currency": "USD"
+      }
+    ],
+    "dispatch": {
+      "timezone": "Europe/London",
+      "cutoff_local": "20:00",
+      "dispatch_weekdays": [1, 2, 3, 4, 5, 6],
+      "holidays": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year's Day"
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Good Friday"
+        },
+        {
+          "date": "2026-04-06",
+          "name": "Easter Monday"
+        },
+        {
+          "date": "2026-05-04",
+          "name": "Early May bank holiday"
+        },
+        {
+          "date": "2026-05-25",
+          "name": "Spring bank holiday"
+        },
+        {
+          "date": "2026-08-31",
+          "name": "Summer bank holiday"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day"
+        },
+        {
+          "date": "2026-12-28",
+          "name": "Boxing Day (substitute day)"
+        },
+        {
+          "date": "2027-01-01",
+          "name": "New Year's Day"
+        },
+        {
+          "date": "2027-03-26",
+          "name": "Good Friday"
+        },
+        {
+          "date": "2027-03-29",
+          "name": "Easter Monday"
+        },
+        {
+          "date": "2027-05-03",
+          "name": "Early May bank holiday"
+        },
+        {
+          "date": "2027-05-31",
+          "name": "Spring bank holiday"
+        },
+        {
+          "date": "2027-08-30",
+          "name": "Summer bank holiday"
+        },
+        {
+          "date": "2027-12-27",
+          "name": "Christmas Day (substitute day)"
+        },
+        {
+          "date": "2027-12-28",
+          "name": "Boxing Day (substitute day)"
+        }
+      ],
+      "holidays_source": "England and Wales bank holidays, https://www.gov.uk/bank-holidays.json, read 3 Dec 2026",
+      "note": "Delivery days are business days after dispatch. Only these GB holidays are applied, and only to GB deliveries; other countries skip weekends only."
+    }
+  },
+  "items": [
+    {
+      "id": "mq-001",
+      "title": "Barrier Repair Face Cream, 50ml",
+      "brand": "Morrow & Quill",
+      "category": "beauty",
+      "description": "A rich ceramide cream for dry, sensitive or easily irritated skin. No added fragrance.",
+      "tags": ["face cream", "skincare", "for mum", "for her"],
+      "attributes": {
+        "subcategory": "skincare",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "dry, sensitive",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "50ml",
+        "key_ingredients": "ceramides, oat lipids, squalane (illustrative)"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-001",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-001",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "38.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "48.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "44.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 20
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-002",
+      "title": "Cream Cleanser, 150ml",
+      "brand": "Morrow & Quill",
+      "category": "beauty",
+      "description": "A milky cleanser that takes off make-up without leaving skin tight. No added fragrance.",
+      "tags": ["cleanser", "skincare", "for a friend"],
+      "attributes": {
+        "subcategory": "skincare",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "dry, sensitive",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "150ml"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-002",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-002",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "32.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "40.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "37.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 24
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-003",
+      "title": "Squalane Face Oil, 30ml",
+      "brand": "Morrow & Quill",
+      "category": "beauty",
+      "description": "Plant squalane on its own: a weightless oil for every skin type. No added fragrance.",
+      "tags": ["face oil", "skincare", "for her"],
+      "attributes": {
+        "subcategory": "skincare",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "all",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "30ml"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-003",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-003",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "44.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "55.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "51.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 15
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-004",
+      "title": "Peptide Lip Treatment, 15ml",
+      "brand": "Morrow & Quill",
+      "category": "beauty",
+      "description": "A cushiony lip treatment for dry lips, in a tube with a soft tip. No added fragrance.",
+      "tags": ["lips", "stocking filler", "for a friend"],
+      "attributes": {
+        "subcategory": "lips",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "dry",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "15ml"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-004",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-004",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "22.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "27.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "25.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 30
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-005",
+      "title": "Vetiver Hand Cream, 50ml",
+      "brand": "Morrow & Quill",
+      "category": "beauty",
+      "description": "A silky hand cream with a smoky vetiver scent, in an aluminium tube.",
+      "tags": ["hand cream", "for dad", "for teachers"],
+      "attributes": {
+        "subcategory": "bath and body",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "no",
+        "size": "50ml",
+        "scent_family": "woody, smoky"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-005",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-005",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "24.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "30.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "28.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 26
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-006",
+      "title": "Rose Clay Bath Soak, 500g",
+      "brand": "Morrow & Quill",
+      "category": "beauty",
+      "description": "Pink clay, magnesium and rose oil for a long, soft bath. In a glass jar.",
+      "tags": ["bath", "relaxing", "self-care", "for mum", "for her"],
+      "attributes": {
+        "subcategory": "bath and body",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "no",
+        "size": "500g",
+        "scent_family": "rose, floral"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-006",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-006",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "34.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "43.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "39.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 18
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-007",
+      "title": "Fragrance-free Body Balm, 200ml",
+      "brand": "Morrow & Quill",
+      "category": "beauty",
+      "description": "A thick balm for very dry or sensitive skin. No added fragrance.",
+      "tags": ["body", "bath", "self-care", "for mum"],
+      "attributes": {
+        "subcategory": "bath and body",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "dry, sensitive",
+        "vegan": "no (beeswax)",
+        "fragrance_free": "yes",
+        "size": "200ml"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-007",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-007",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "36.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "45.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "42.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 14
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-008",
+      "title": "Mulberry Silk Pillowcase",
+      "brand": "Morrow & Quill",
+      "category": "beauty",
+      "description": "A 22 momme mulberry silk pillowcase with a hidden envelope closure.",
+      "tags": ["sleep", "self-care", "big gift", "for her"],
+      "attributes": {
+        "subcategory": "sleep",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "not applicable",
+        "vegan": "no (silk)",
+        "fragrance_free": "yes",
+        "size": "50 x 75cm",
+        "material": "mulberry silk"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-008",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-008",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "65.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "82.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "76.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 10
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-009",
+      "title": "Silk Sleep Mask",
+      "brand": "Morrow & Quill",
+      "category": "beauty",
+      "description": "A padded mulberry silk sleep mask with a wide, soft band.",
+      "tags": ["sleep", "travel", "self-care", "for her", "for a friend"],
+      "attributes": {
+        "subcategory": "sleep",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "not applicable",
+        "vegan": "no (silk)",
+        "fragrance_free": "yes",
+        "size": "one size",
+        "material": "mulberry silk"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-009",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-009",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "38.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "48.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "44.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 16
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-010",
+      "title": "Smoked Fig Candle, hand-poured",
+      "brand": "Morrow & Quill",
+      "category": "home",
+      "description": "A rapeseed wax candle in a hand-glazed ceramic pot, with smoked fig and black pepper. About 60 hours.",
+      "tags": ["candle", "home fragrance", "housewarming", "for mum", "for her"],
+      "attributes": {
+        "subcategory": "fragrance",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "no",
+        "size": "300g",
+        "scent_family": "fig, smoky",
+        "burn_time_hours": "60",
+        "wax": "rapeseed"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-010",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-010",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "58.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "73.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "67.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 12
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-011",
+      "title": "Black Tea & Vetiver Candle",
+      "brand": "Morrow & Quill",
+      "category": "home",
+      "description": "A rapeseed wax candle in an amber glass jar with black tea and vetiver. About 55 hours.",
+      "tags": ["candle", "home fragrance", "housewarming", "for dad"],
+      "attributes": {
+        "subcategory": "fragrance",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "no",
+        "size": "280g",
+        "scent_family": "woody, tea",
+        "burn_time_hours": "55",
+        "wax": "rapeseed"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-011",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-011",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "52.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "66.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "60.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 9
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-012",
+      "title": "Bergamot Reed Diffuser, 250ml",
+      "brand": "Morrow & Quill",
+      "category": "home",
+      "description": "A large reed diffuser with bergamot and cedar. About 14 weeks.",
+      "tags": ["diffuser", "home fragrance", "housewarming"],
+      "attributes": {
+        "subcategory": "fragrance",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "no",
+        "size": "250ml",
+        "scent_family": "citrus, woody",
+        "lasts_weeks": "14"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-012",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-012",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "54.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "68.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "63.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 11
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-013",
+      "title": "Porcelain Bud Vase",
+      "brand": "Morrow & Quill",
+      "category": "home",
+      "description": "A slip-cast porcelain bud vase with a matte white finish.",
+      "tags": ["vase", "ceramics", "housewarming", "for mum"],
+      "attributes": {
+        "subcategory": "ceramics",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "18cm tall",
+        "material": "porcelain"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-013",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-013",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "40.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "50.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "46.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 8
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-014",
+      "title": "Hand-thrown Mug",
+      "brand": "Morrow & Quill",
+      "category": "home",
+      "description": "A hand-thrown stoneware mug with a speckled oat glaze. Each one is slightly different.",
+      "tags": ["mug", "ceramics", "for dad", "for a friend"],
+      "attributes": {
+        "subcategory": "ceramics",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "300ml",
+        "material": "stoneware"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-014",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-014",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "30.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "38.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "35.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 14
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-015",
+      "title": "Linen Napkins, set of 4",
+      "brand": "Morrow & Quill",
+      "category": "home",
+      "description": "Four heavy stonewashed linen napkins in clay.",
+      "tags": ["table", "linen", "hosting", "housewarming"],
+      "attributes": {
+        "subcategory": "table",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "45 x 45cm",
+        "material": "linen"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-015",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-015",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "48.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "60.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "56.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 12
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-016",
+      "title": "Cashmere-blend Throw",
+      "brand": "Morrow & Quill",
+      "category": "home",
+      "description": "A soft cashmere and merino throw in oatmeal, with fringed ends.",
+      "tags": ["throw", "living", "cosy", "big gift", "for mum"],
+      "attributes": {
+        "subcategory": "living",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "not applicable",
+        "vegan": "no (cashmere, wool)",
+        "fragrance_free": "yes",
+        "size": "130 x 180cm",
+        "material": "30% cashmere, 70% merino"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-016",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-016",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "160.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "203.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "187.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 5
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-017",
+      "title": "Personalised Leather Notebook, A5",
+      "brand": "Morrow & Quill",
+      "category": "gifts",
+      "description": "A vegetable-tanned leather A5 notebook, debossed with up to three initials. Made to order: 3 extra working days.",
+      "tags": ["notebook", "stationery", "personalised", "for a friend", "for dad"],
+      "attributes": {
+        "subcategory": "stationery",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "not applicable",
+        "vegan": "no (leather)",
+        "fragrance_free": "yes",
+        "size": "A5",
+        "personalisable": "up to 3 initials, adds 3 working days"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-017",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-017",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "45.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "57.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "52.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 20
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 4,
+          "max_days": 5
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 4,
+          "max_days": 4
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 5,
+          "max_days": 6
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 6,
+          "max_days": 8
+        }
+      ],
+      "returns_policy": "Personalised items are made to order, so they can't be returned unless they arrive damaged."
+    },
+    {
+      "id": "mq-018",
+      "title": "Letterpress Cards, set of 6",
+      "brand": "Morrow & Quill",
+      "category": "gifts",
+      "description": "Six letterpress cards on cotton paper, three saying 'thank you'.",
+      "tags": ["cards", "stationery", "thank you", "for teachers"],
+      "attributes": {
+        "subcategory": "stationery",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "A6"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-018",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-018",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "18.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "22.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "21.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 30
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-019",
+      "title": "The Quiet Evening Box",
+      "brand": "Morrow & Quill",
+      "category": "gifts",
+      "description": "The smoked fig candle, the rose clay bath soak and the silk sleep mask, boxed.",
+      "tags": ["gift set", "big gift", "bath", "candle", "self-care", "for mum", "for her", "birthday"],
+      "attributes": {
+        "subcategory": "gift sets",
+        "gift_wrap": "included",
+        "skin_type": "not applicable",
+        "vegan": "no (silk)",
+        "fragrance_free": "no",
+        "size": "3 items",
+        "contents": "mq-010 candle, mq-006 bath soak, mq-009 sleep mask"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-019",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-019",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "95.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "120.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "111.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 6
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-020",
+      "title": "The Sensitive Skin Edit",
+      "brand": "Morrow & Quill",
+      "category": "gifts",
+      "description": "The cream cleanser, barrier repair face cream and peptide lip treatment, boxed. All fragrance-free.",
+      "tags": ["gift set", "skincare", "self-care", "for mum", "for her", "birthday"],
+      "attributes": {
+        "subcategory": "gift sets",
+        "gift_wrap": "included",
+        "skin_type": "dry, sensitive",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "3 items",
+        "contents": "mq-002 cleanser, mq-001 face cream, mq-004 lip treatment"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-020",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-020",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "85.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "107.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "99.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 8
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-021",
+      "title": "Mini Discovery Set",
+      "brand": "Morrow & Quill",
+      "category": "gifts",
+      "description": "Travel sizes of the vetiver hand cream, rose clay bath soak and squalane face oil.",
+      "tags": ["gift set", "self-care", "for a friend", "thank you"],
+      "attributes": {
+        "subcategory": "gift sets",
+        "gift_wrap": "included",
+        "skin_type": "all",
+        "vegan": "yes",
+        "fragrance_free": "no",
+        "size": "3 minis",
+        "contents": "mq-005 hand cream (15ml), mq-006 bath soak (100g), mq-003 face oil (10ml)"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-021",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-021",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "32.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "40.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "37.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 20
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    },
+    {
+      "id": "mq-022",
+      "title": "Brass Candle Snuffer",
+      "brand": "Morrow & Quill",
+      "category": "home",
+      "description": "A solid brass snuffer with a long handle.",
+      "tags": ["candle", "housewarming"],
+      "attributes": {
+        "subcategory": "fragrance",
+        "gift_wrap": "free, with a handwritten card",
+        "skin_type": "not applicable",
+        "vegan": "yes",
+        "fragrance_free": "yes",
+        "size": "24cm long",
+        "material": "brass"
+      },
+      "url": "https://morrow-and-quill.example/products/mq-022",
+      "image_url": "https://morrow-and-quill.example/placeholder.svg",
+      "image_alt": "Placeholder image: this fictional lab store has no product photos",
+      "variants": [
+        {
+          "sku": "MQ-022",
+          "title": "One size",
+          "options": {},
+          "prices": [
+            {
+              "amount": "28.00",
+              "currency": "GBP"
+            },
+            {
+              "amount": "35.99",
+              "currency": "USD"
+            },
+            {
+              "amount": "32.99",
+              "currency": "EUR"
+            }
+          ],
+          "stock": 10
+        }
+      ],
+      "shipping": [
+        {
+          "country": "GB",
+          "service": "Standard",
+          "price": {
+            "amount": "3.50",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 2
+        },
+        {
+          "country": "GB",
+          "service": "Next day",
+          "price": {
+            "amount": "4.95",
+            "currency": "GBP"
+          },
+          "min_days": 1,
+          "max_days": 1
+        },
+        {
+          "country": "IE",
+          "service": "Express",
+          "price": {
+            "amount": "9.50",
+            "currency": "EUR"
+          },
+          "min_days": 2,
+          "max_days": 3
+        },
+        {
+          "country": "US",
+          "service": "Express",
+          "price": {
+            "amount": "18.00",
+            "currency": "USD"
+          },
+          "min_days": 3,
+          "max_days": 5
+        }
+      ],
+      "returns_policy": "Unopened items can be returned within 30 days of delivery with a free return label."
+    }
+  ]
+}

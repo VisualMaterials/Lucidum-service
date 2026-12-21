@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p apps/storefront && tsc --noEmit -p apps/boutique",
     "test": "vitest run",
     "evals:run": "node packages/evals/src/cli.ts",
+    "lab:briefs": "node packages/evals/src/lab/briefs-cli.ts",
     "test:site": "vitest run --config vitest.site.config.ts",
     "audit": "pnpm audit --audit-level high",
     "site:check": "node packages/capabilities/src/cli.ts",
