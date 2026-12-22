@@ -15,18 +15,21 @@
 // longer a worst case; the worst case is still computed and printed, and the
 // runner's stop on recorded usage still applies.
 import type { ToolDefinition } from "@agent-ready/contracts";
-import type { Condition, EvalPrompt } from "./types.ts";
+import type { Condition, EvalPrompt, Usage } from "./types.ts";
 
 /**
  * USD per million tokens, copied from Anthropic's published price list as
  * cached in the claude-api skill on 2026-11-03. Verify before relying on it.
  * A model missing here cannot be budgeted, so a real run refuses to start.
  */
-export const PRICES_USD_PER_MTOK: Record<string, { input: number; output: number }> = {
-  "claude-opus-5-5": { input: 4, output: 20 },
-  "claude-sonnet-5-5": { input: 2, output: 10 },
+export const PRICES_USD_PER_MTOK: Record<string, { input: number; output: number; cache_read?: number }> = {
+  "claude-opus-5-5": { input: 4, output: 20, cache_read: 0.2 },
+  "claude-sonnet-5-5": { input: 2, output: 10, cache_read: 0.1 },
   "claude-haiku-5-5": { input: 0.1, output: 0.5 },
 };
+
+/** A 5-minute cache write costs 1.25x the input price (same source and date as the table above). */
+export const CACHE_WRITE_MULTIPLIER = 1.25;
 
 export interface PlanAssumptions {
   /** Model turns per run: each tool round adds one, plus the final answer. Each turn re-reads the context. */
@@ -83,9 +86,15 @@ export interface RunPlan {
 
 export const estimateTokens = (text: string): number => Math.ceil(text.length / 4);
 
-export function costUsd(model: string, usage: { input_tokens: number; output_tokens: number }): number | null {
+export function costUsd(model: string, usage: Usage): number | null {
   const price = PRICES_USD_PER_MTOK[model];
-  return price ? (usage.input_tokens * price.input + usage.output_tokens * price.output) / 1e6 : null;
+  if (!price) return null;
+  const input =
+    usage.input_tokens * price.input +
+    (usage.cache_creation_input_tokens ?? 0) * price.input * CACHE_WRITE_MULTIPLIER +
+    // No cache-read price listed: charge the full input price, so the figure errs high.
+    (usage.cache_read_input_tokens ?? 0) * (price.cache_read ?? price.input);
+  return (input + usage.output_tokens * price.output) / 1e6;
 }
 
 export function planRun(opts: {

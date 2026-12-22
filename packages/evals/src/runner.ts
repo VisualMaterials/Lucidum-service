@@ -2,6 +2,7 @@ import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import type { GemContext } from "./gem-checks.ts";
 import { gradeRun } from "./grade.ts";
+import { runPool } from "./pool.ts";
 import { REPO_ROOT } from "./prompts.ts";
 import { errorMessage, type ModelProvider } from "./providers/provider.ts";
 import type { CatalogServer } from "./server.ts";
@@ -58,13 +59,12 @@ export async function runEval(o: RunOptions): Promise<RunOutput> {
   const graded: GradedRun[] = [];
   const runErrors: string[] = [];
   let usage: RunOutput["usage"] = null;
-  let stoppedEarly: string | null = null;
-  let next = 0;
-  let done = 0;
-  async function worker() {
-    while (next < jobs.length && stoppedEarly === null) {
-      const job = jobs[next++];
-      if (!job) break;
+  const pool = await runPool({
+    jobs,
+    concurrency: o.concurrency ?? 1,
+    ...(o.costLimit ? { budgetUsd: o.costLimit.usd } : {}),
+    ...(o.onProgress ? { onProgress: o.onProgress } : {}),
+    run: async (job) => {
       const started_at = new Date().toISOString();
       let result: Awaited<ReturnType<ModelProvider["run"]>>;
       try {
@@ -94,10 +94,6 @@ export async function runEval(o: RunOptions): Promise<RunOutput> {
         usage ??= { input_tokens: 0, output_tokens: 0 };
         usage.input_tokens += transcript.usage.input_tokens;
         usage.output_tokens += transcript.usage.output_tokens;
-        const spent = o.costLimit?.costOf(usage);
-        if (o.costLimit && spent != null && spent >= o.costLimit.usd && stoppedEarly === null) {
-          stoppedEarly = `Recorded usage cost $${spent.toFixed(2)}, reaching the $${o.costLimit.usd.toFixed(2)} budget; no further runs were started.`;
-        }
       }
       if (transcript.error) runErrors.push(transcript.error);
       appendFileSync(files[job.condition], `${JSON.stringify(transcript)}\n`);
@@ -110,10 +106,9 @@ export async function runEval(o: RunOptions): Promise<RunOutput> {
         grade: gradeRun(job.prompt, transcript, o.gem),
         transcript_ref: `${relative(REPO_ROOT, files[job.condition])}#L${lineCount[job.condition]}`,
       });
-      o.onProgress?.(++done, jobs.length);
-    }
-  }
-  await Promise.all(Array.from({ length: Math.max(1, o.concurrency ?? 1) }, worker));
+      return transcript.usage && o.costLimit ? o.costLimit.costOf(transcript.usage) : null;
+    },
+  });
   const order = (g: GradedRun) => `${g.condition}|${String(g.repeat).padStart(4, "0")}|${g.prompt_id}`;
   graded.sort((a, b) => order(a).localeCompare(order(b)));
   return {
@@ -121,7 +116,7 @@ export async function runEval(o: RunOptions): Promise<RunOutput> {
     transcriptFiles: o.conditions.map((c) => relative(REPO_ROOT, files[c])),
     graded,
     usage,
-    stopped_early: stoppedEarly,
+    stopped_early: pool.stopped_early,
     runErrors,
   };
 }

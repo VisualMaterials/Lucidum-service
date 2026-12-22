@@ -8,13 +8,14 @@
 import { parseToolError } from "@agent-ready/contracts";
 import Anthropic from "@anthropic-ai/sdk";
 import { DEFAULT_MAX_TOKENS } from "../budget.ts";
-import type { ToolCallRecord } from "../types.ts";
+import type { ToolCallRecord, Usage } from "../types.ts";
 import {
   errorMessage,
   type ModelProvider,
   type ProviderResult,
   parseToolText,
   type RunInput,
+  type ShopperPrompt,
   SYSTEM_PROMPT,
   userMessage,
 } from "./provider.ts";
@@ -32,12 +33,25 @@ export interface AnthropicOptions {
   maxTokens?: number;
   /** Optional bearer token the MCP connector sends to the server (spec 02 auth mode "oauth"). */
   mcpAuthToken?: string;
+  /**
+   * Local tools only: cache the growing conversation (top-level cache_control), so each tool round re-reads earlier
+   * ones at the cache-read price. Doesn't change what the model sees. Usage then includes the cache fields.
+   */
+  cache?: boolean;
+  /** Local tools only: most model turns in one run (default MAX_LOCAL_ROUNDS). */
+  maxRounds?: number;
+  /** SDK retries for rate limits, overload and dropped connections (default 2). */
+  maxRetries?: number;
+  /** Local tools only: how a request is sent. Default messages.create; the lab's --batch sends them in batches. */
+  send?: SendMessage;
   /** Test hook: replaces the HTTP client so tests can inspect requests without a key or network. */
   fetch?: typeof fetch;
 }
 
-const makeClient = (o: AnthropicOptions) =>
-  new Anthropic({ apiKey: o.apiKey, maxRetries: 2, ...(o.fetch ? { fetch: o.fetch } : {}) });
+export type SendMessage = (params: Anthropic.MessageCreateParamsNonStreaming) => Promise<Anthropic.Message>;
+
+export const makeClient = (o: Pick<AnthropicOptions, "apiKey" | "maxRetries" | "fetch">) =>
+  new Anthropic({ apiKey: o.apiKey, maxRetries: o.maxRetries ?? 2, ...(o.fetch ? { fetch: o.fetch } : {}) });
 
 const textOf = (blocks: Array<{ type: string; text?: string }>): string =>
   blocks
@@ -126,12 +140,13 @@ export function anthropicMcpProvider(opts: AnthropicOptions): ModelProvider {
  * in-process against the CatalogServer. Useful before the server is deployed;
  * reports record which transport was used.
  */
-export function anthropicLocalProvider(opts: AnthropicOptions): ModelProvider {
+export function anthropicLocalProvider(opts: AnthropicOptions): ModelProvider<ShopperPrompt> {
   const client = makeClient(opts);
+  const send: SendMessage = opts.send ?? ((params) => client.messages.create(params));
   return {
     name: "anthropic-local-tools",
     model: opts.model,
-    async run({ prompt, server }: RunInput): Promise<ProviderResult> {
+    async run({ prompt, server, systemPrompt }: RunInput<ShopperPrompt>): Promise<ProviderResult> {
       const tools: Anthropic.Tool[] = server.listTools().map((t) => ({
         name: t.name,
         description: t.description,
@@ -140,15 +155,16 @@ export function anthropicLocalProvider(opts: AnthropicOptions): ModelProvider {
       const messages: Anthropic.MessageParam[] = [{ role: "user", content: userMessage(prompt) }];
       const raw: unknown[] = [];
       const calls: ToolCallRecord[] = [];
-      const usage = { input_tokens: 0, output_tokens: 0 };
+      const usage: Usage = { input_tokens: 0, output_tokens: 0 };
       let answer = "";
       let stop: string | null = null;
       try {
-        for (let round = 0; round < MAX_LOCAL_ROUNDS; round++) {
-          const res = await client.messages.create({
+        for (let round = 0; round < (opts.maxRounds ?? MAX_LOCAL_ROUNDS); round++) {
+          const res = await send({
             model: opts.model,
             max_tokens: opts.maxTokens ?? DEFAULT_MAX_TOKENS,
-            system: SYSTEM_PROMPT,
+            ...(opts.cache ? { cache_control: { type: "ephemeral" as const } } : {}),
+            system: systemPrompt ?? SYSTEM_PROMPT,
             tools,
             messages,
             ...(opts.effort ? { output_config: { effort: opts.effort } } : {}),
@@ -156,6 +172,12 @@ export function anthropicLocalProvider(opts: AnthropicOptions): ModelProvider {
           raw.push(res);
           usage.input_tokens += res.usage.input_tokens;
           usage.output_tokens += res.usage.output_tokens;
+          if (opts.cache) {
+            usage.cache_creation_input_tokens =
+              (usage.cache_creation_input_tokens ?? 0) + (res.usage.cache_creation_input_tokens ?? 0);
+            usage.cache_read_input_tokens =
+              (usage.cache_read_input_tokens ?? 0) + (res.usage.cache_read_input_tokens ?? 0);
+          }
           answer = textOf(res.content as Array<{ type: string; text?: string }>);
           stop = res.stop_reason;
           if (res.stop_reason !== "tool_use") break;
